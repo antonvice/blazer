@@ -2,7 +2,7 @@
 
 **Run language models locally on Apple Silicon.** Blazer pairs a Mojo CLI with custom Metal kernels for selected Qwen models. It also runs compatible GGUF files through a pinned llama.cpp build and local MLX checkpoints through MLX-LM.
 
-[Quick start](#build-and-reproduce-on-the-mac) · [Local API](#serve-a-model) · [Benchmarks](#m4-benchmarks) · [Model guide](GUIDE.md) · [Research](research/README.md)
+[Quick start](#build-and-reproduce-on-the-mac) · [Local API](#serve-a-model) · [Benchmarks](#m4-benchmarks) · [v0.2 roadmap](#v02-roadmap) · [Model guide](GUIDE.md) · [Research](research/README.md)
 
 [![Blazer finished sooner than Uzu on 26 of 30 chats using identical Mirai 4B-S weights. Median time saved was 8.17 percent.](research/blazer/uzu.svg)](research/v0.01/README.md)
 
@@ -10,7 +10,7 @@ On the same Mirai weights, Blazer decoded at **17.65 tokens/s** versus Uzu's **1
 
 ## Build and reproduce on the Mac
 
-Start with the default **Qwen3.5-4B Q4_K_M** on Metal. You'll need Apple Silicon, Xcode Command Line Tools, CMake, rsync and uv. The following steps use the [pinned backend and model](engine/models.json). The repository is private, so clone with an account that has access.
+Start with the default **Qwen3.5-4B Q4_K_M** on Metal. You'll need Apple Silicon, Xcode Command Line Tools, CMake, rsync and uv. The following steps use the [pinned backend and model](engine/models.json). The model download is about 2.74 GB.
 
 ```bash
 git clone https://github.com/antonvice/blazer.git
@@ -106,5 +106,16 @@ The quick start builds the GGUF path. These experimental commands require the we
 The Mirai worker shares 1,024 tokens between prompt and answer. The long-context MLX workers allow 66,560 total tokens, including the template. The `mlx4` alias selects a compatible worker for short enough inputs on the base M4 and otherwise uses MLX-LM. An explicit MLX directory always selects MLX-LM.
 
 For larger GGUFs, the [Muse Glimmer 1.5 IQ3_XXS smoke test](research/affine-recurrent/README.md#local-model-support) verified one final answer on Metal. For images, model discovery, CPU tuning and the older Qwen MoE experiments, see the [full guide](GUIDE.md).
+
+## v0.2 roadmap
+
+We're working toward a CLI that can tell you which model fits your Mac, why it picked a backend and how long you can expect to wait. These are planned milestones.
+
+- **Start long answers sooner.** Cut repeated reads in fused attention. Measure full 16K, 32K and 64K requests against MLX-LM.
+- **Make model selection predictable.** Extend `--explain` with quantization, usable context, memory estimates and fallback reasons. Test GGUF and MLX on M4 and M5 separately.
+- **Go beyond a single answer.** Validate Muse Glimmer 1.5 IQ3_XXS on longer chats. Test streaming, cancellation and session isolation.
+- **Choose when to draft.** Use measured verification cost and acceptance to decide when multi-token prediction helps. Keep ordinary decoding available.
+
+[Full v0.2 plan and release checks](ROADMAP.md#v02) · [Architecture and measurement overview](research/blazer/launch/Blazer.pdf)
 
 [Kernel notes](research/KERNELS.md) · [Research archive](research/README.md) · [Roadmap](ROADMAP.md)

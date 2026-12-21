@@ -1,6 +1,33 @@
 # Blazer · Mac inference roadmap
 
-## Qwen3.5 · multi-token prediction
+## v0.2
+
+Give someone with a local checkpoint a reliable answer to three questions. Will it fit? How quickly will text appear? Which settings should I use? The following items are planned. Current support and measured results are in the [README](README.md).
+
+| Priority | Work | How we'll check it |
+|---|---|---|
+| 1. Long prompts | Reduce repeated key and value reads in the Mojo fused attention kernel. Test projection tiles separately on shorter prompts. | Run real documents at 2K, 16K, 32K and 64K on Qwen3.5-4B. Check late-position logits and recurrent state, measure first token and total time, and reproduce peak memory after the scratch-buffer change. |
+| 2. Model fit | Extend `--explain` to report the detected format and quantization, context and reply budgets, estimated memory, selected backend and reasons for falling back. | Exercise GGUF and MLX directories, missing weights, unsupported formats and requests at and over the context boundary. Compare estimates with measured memory. |
+| 3. Larger models | Use Muse Glimmer 1.5 30B IQ3_XXS for the large-model test. Keep Qwen 0.8B and 4B as fast regression cases. | Pin files and prompts. Compare final answers on CPU and Metal where practical. Account for reasoning tokens, run multi-turn chats and verify recovery after cancellation. |
+| 4. Adaptive decoding | Decide when to draft, verify or stop speculating using the observed cost per accepted token. | Compare plain decoding, prompt lookup and trained MTP where supported. Use held-out edits and original writing with 128, 256 and 512 output tokens. Verify state after both accepted and rejected drafts. |
+| 5. Mac release | Run the same CLI and loopback API checks on M4 and M5. Publish a support table by chip, backend, format and quantization. | Build from a clean checkout, verify two isolated clients, cancel a stream and issue a fresh request. Mark hardware that hasn't been tested. |
+
+**Why start with attention?** The [four-layer replay](research/affine-recurrent/README.md#how-context-changes-the-bottleneck) put 56.4% of measured GPU stage time in attention over history near 64K. The [full document run](research/affine-flash/README.md) used 57.3% less peak process memory than MLX-LM, but delivered the first token 118 seconds later. The replay suggests where to look. Only the full request can tell us whether the change helped.
+
+### Release checks
+
+- Pin the model, tokenizer, prompt IDs and software versions. Compare the same weights wherever possible. Report different quantizations separately.
+- Run one benchmark engine at a time and reverse the order. Record chip, power mode, memory pressure, swap activity and warmup. Keep noisy trials visible.
+- Publish time to first token, total latency, sustained decode, memory and answer checks together. Report p99 only with enough repeated requests per configuration and include the sample count.
+- Change a default only after a repeatable improvement on complete requests and passing correctness checks. Keep the previous path available for comparison.
+
+### After v0.2
+
+Evaluate fixed-depth looped models against reference implementations, then test dynamic exits. Bring up NVIDIA and AMD with the same fixtures when hardware is available. Keep the GUI last.
+
+## Engineering notes
+
+### Qwen3.5 · multi-token prediction
 
 The native CLI can select a trained MTP head in a full GGUF or a matching separate draft GGUF. The pinned 4B Q4_K_M requires a separate head. Prompt lookup and MTP are mutually exclusive. [All three initial 4B MTP configurations](research/4b-conversation/REPORT.md#mtp) matched the greedy answers and lost time on everyday prompts. Keep ordinary generation as the default.
 
@@ -26,9 +53,9 @@ The [recurrent projection study](research/step/REPORT.md) measured the individua
 
 The [recurrent output and FFN study](research/fuse/REPORT.md) saved 1.66% in median chat time against stock on 12 unseen conversations. Only one averaged 10% savings. Both recurrent fusions together tied the previous Q5_K kernel on an independent decode retest. All five gate/up variants lost in screening. Keep the CLI unchanged.
 
-Next, isolate weight reads and unpacking in the Q4_K gate/up kernel. Compare one change at a time with Q5_K alone on unprofiled decode steps. Track first text and sustained decode separately before testing new held-out chats.
+For the next GGUF decode experiment, isolate weight reads and unpacking in the Q4_K gate/up kernel. Compare one change at a time with Q5_K alone on unprofiled decode steps. Track first text and sustained decode separately before testing new held-out chats.
 
-## Looped transformers · next model work
+### Looped transformers · next model work
 
 Implement one fixed-depth reference before adding dynamic exits. The native backend needs an execution path for each architecture. Repeating the existing Qwen3.5 layer list would omit trained operations and produce different logits.
 

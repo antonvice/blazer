@@ -1,0 +1,6 @@
+01. Blazer, a local LLM inference engine built on a 32 GB M4 MacBook Air with Mojo, Metal and handwritten Arm assembly. Orange curves flow across a dark background.
+02. The Mojo CLI can route GGUFs to a pinned llama.cpp build, MLX directories to MLX-LM, and selected models to specialized Mojo GPU workers on the M4.
+03. Thirty sorted bars show time saved on complete 128-token replies using the same Mirai 4B-S weights. Blazer finished sooner on 26 chats, saving a median 8.2%. Uzu 0.7.5 usually delivered the first token sooner. All replies matched after trimming whitespace.
+04. Mojo drafting beat built-in lookup on 23 of 24 edit and extraction trials. Median time saved was 18.3%. Adaptive multi-token prediction beat MLX-LM on decode speed in 23 of 30 chats. Median decode gain was 7.9%. The answers could differ.
+05. One 65,536-token document on 4-bit Qwen3.5-4B. Blazer peaked at 5.57 GB versus 13.04 GB for MLX-LM. Time to first token was 861 seconds for Blazer and 743 seconds for MLX-LM. Both generated the same 32 tokens.
+06. Planned for Blazer v0.2 are faster long prompts, clearer model and memory estimates, multi-turn and cancellation tests including Muse Glimmer, and separate M4 and M5 benchmarks. github.com/antonvice/blazer

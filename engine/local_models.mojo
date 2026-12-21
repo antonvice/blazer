@@ -44,7 +44,7 @@ def mlx_command(root: String, mode: String, model: String, prompt: String,
         return [worker, root, prompt, String(tokens)]
 
     # Let the installed MLX-LM load its own tokenizer, shards and quantization.
-    var entry = "generate" if mode == "run" else mode
+    var entry = "generate" if mode == "run" else "server" if mode == "serve" else "chat"
     var exe = root + "/.cache/bench001/lm/bin/mlx_lm." + entry
     if not readable(exe):
         raise Error("MLX-LM missing. Install mlx-lm into .cache/bench001/lm")

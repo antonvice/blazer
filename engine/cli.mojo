@@ -1,6 +1,7 @@
 """Local text inference. Pass the backend an argv array, never a shell string."""
 from std.ffi import external_call
 from std.sys import argv, stderr
+from local_models import apple_chip, mlx_command, readable
 
 
 def usage():
@@ -21,7 +22,10 @@ def usage():
   --fused          Try fused decode and adaptive packed prefill on the M4
 
 Options
-  --model FILE     Local GGUF (default Qwen3.5-4B Q4_K_M)
+  --model PATH     Local GGUF file or MLX-LM directory (default Qwen3.5-4B GGUF)
+  --model mlx2     Pinned 2-bit Qwen3.5-4B, native for short runs on M4
+  --model mlx4     Pinned 4-bit Qwen3.5-4B, native for supported runs on M4
+  --explain        Print the selected backend without loading the model
   --model moe      Qwen3.5-35B-A3B Q3_K_M (python3 engine/fetch.py --moe)
   --cpu-moe        Keep routed experts on CPU while using Metal for other layers
   --device NAME    metal (default) or cpu
@@ -115,6 +119,8 @@ def run() raises:
         raise Error("Expected run, chat, serve, mlx or mirai. See ./qwen --help")
     var default_model = root + "/.cache/models/Qwen3.5-4B-Q4_K_M.gguf"
     var model = default_model
+    var explain = False
+    var context_given = False
     var device = String("metal")
     var cpu_moe = False
     var context = 4096
@@ -140,6 +146,9 @@ def run() raises:
         if flag == "--help" or flag == "-h":
             usage()
             return
+        if flag == "--explain":
+            explain = True
+            continue
         if flag == "--cpu-moe":
             cpu_moe = True
             continue
@@ -198,6 +207,7 @@ def run() raises:
         elif flag == "--device":
             device = value
         elif flag == "--context":
+            context_given = True
             context = Int(value)
         elif flag == "--tokens" and not serve:
             tokens = Int(value)
@@ -206,12 +216,23 @@ def run() raises:
         else:
             raise Error("Unexpected argument ", flag, ". See ./qwen --help")
 
-    if mode == "run" and not prompt.strip():
+    if mode == "run" and not explain and not prompt.strip():
         raise Error("Expected one quoted prompt. See ./qwen --help")
     if context < 1 or tokens < 1 or port < 1 or port > 65535:
         raise Error("Use positive token counts and a port in 1..65535")
     if device != "cpu" and device != "metal":
         raise Error("Expected --device cpu or --device metal")
+    if not model:
+        raise Error("Expected a local model path")
+    if model == "mlx2" or model == "mlx4" or readable(model + "/."):
+        if cpu_moe or device != "metal" or context_given or fresh or lookup or mtp or mojo_ffn or mojo_qkv:
+            raise Error("MLX manages context and device. GGUF overrides do not apply to MLX models")
+        var mlx = mlx_command(root, mode, model, prompt, tokens, port)
+        if explain:
+            print("MLX", model, "on", apple_chip(), "via", mlx[0])
+        else:
+            launch(mlx^, "see the MLX setup in README.md")
+        return
     if cpu_moe and (device != "metal" or model == default_model):
         raise Error("--cpu-moe needs --device metal and --model moe or a local MoE GGUF")
     var moe_model = root + "/.cache/models/Qwen3.5-35B-A3B-Q3_K_M.gguf"
@@ -339,6 +360,11 @@ def run() raises:
         if mode == "run":
             command.extend(["--single-turn", "--simple-io", "--color", "off",
                             "--no-escape", "-p", prompt])
+    if not readable(model):
+        raise Error("Cannot read local model ", model)
+    if explain:
+        print("GGUF", model, "on", device, "via", binary, "context", context)
+        return
     launch(command^)
 
 

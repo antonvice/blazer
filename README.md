@@ -1,5 +1,23 @@
 # Mojo inference on Apple M4
 
+## Local text models
+
+Use the same Mojo entry point for a GGUF file or a directory containing an MLX-LM checkpoint. Use absolute paths or paths relative to your working directory. Add `--explain` to inspect backend selection without loading weights.
+
+```sh
+./qwen run --model /path/to/model.gguf "What causes tides?" --tokens 128
+./qwen run --model /path/to/mlx-directory "What causes tides?" --tokens 128
+./qwen chat --model /path/to/mlx-directory
+./qwen serve --model /path/to/mlx-directory --port 8080
+./qwen run --model mlx4 --explain
+```
+
+- Local GGUFs use the project's llama.cpp build and its quantization support. The model's architecture must be implemented by that build. GGUF-specific options stay on this path.
+- Local MLX directories use the installed MLX-LM entry points for generation, chat and loopback serving. The model supplies its own tokenizer and quantization settings. This is the compatibility path for M4 and M5. It uses the model's context settings. Remote model code is not enabled. Install the tested version with `uv venv --python 3.13 .cache/bench001/lm` and `uv pip install --python .cache/bench001/lm/bin/python mlx-lm==0.32.2 mlx==0.32.4` if the environment is absent.
+- The `mlx2` and `mlx4` aliases refer to the [pinned Qwen3.5-4B conversions](research/affine-tile/README.md) under `.cache/bench001/`. On base M4, short single requests can use the 2-bit tiled worker or the [4-bit shared Q4 and fused attention worker](research/affine-flash/REPRODUCE.md). The aliases use MLX-LM for chat, serving, other chips, missing workers and prompts that might exceed the native budget. The check conservatively counts UTF-8 bytes, template allowance and output tokens. Use the explicit directory to force MLX-LM. The direct experimental `./qwen mlx` command still requires the M4 setup.
+
+These routes are for text. Reading a checkpoint does not guarantee correct answers or a fast custom implementation for every model and quantization.
+
 Try `./qwen mlx "What is 17 + 26?" 32` for the experimental 4-bit Qwen3.5-4B worker. [Tiled Mojo prefill, setup and MLX comparisons](research/affine-tile/README.md).
 
 `./qwen mlx --fused "Explain rainbows" 48` tries [fused Mojo decode and scheduling overlap](research/affine-decode/README.md). Complete chats showed no consistent speedup on the M4.

@@ -1,0 +1,146 @@
+[
+  {
+    "question": "What is 17 + 26? Reply with the number only.",
+    "expected": "43",
+    "responses": {
+      "ours": "43",
+      "uzu": "43",
+      "mlx2": " 17 + 26; 26; 26",
+      "mlx4": "43",
+      "q2": "43",
+      "q4": "43"
+    }
+  },
+  {
+    "question": "Return only the two-letter country code for Japan in uppercase.",
+    "expected": "JP",
+    "responses": {
+      "ours": "JP",
+      "uzu": "JP",
+      "mlx2": " 100\\%\n 100\\%\n ",
+      "mlx4": "JP",
+      "q2": "JP",
+      "q4": "JP"
+    }
+  },
+  {
+    "question": "What is 8 times 7? Reply with just the number.",
+    "expected": "56",
+    "responses": {
+      "ours": "56",
+      "uzu": "56",
+      "mlx2": "(20, 20, 20, 20,",
+      "mlx4": "56",
+      "q2": "56",
+      "q4": "56"
+    }
+  },
+  {
+    "question": "From 'Order AB-041 arrived Tuesday', extract the order ID. Reply with only that ID.",
+    "expected": "AB-041",
+    "responses": {
+      "ours": "AB-041",
+      "uzu": "AB-041",
+      "mlx2": "The order 20: 'Order 20: 'Order 2",
+      "mlx4": "AB-041",
+      "q2": "AB-041",
+      "q4": "AB-041"
+    }
+  },
+  {
+    "question": "Sort these numbers in ascending order: 8, 2, 5. Output only the numbers with commas and no spaces.",
+    "expected": "2,5,8",
+    "responses": {
+      "ours": "2,5,8",
+      "uzu": "2,5,8",
+      "mlx2": "The output of the 2, 5, 2, 5,",
+      "mlx4": "2,5,8",
+      "q2": "<think>\n\n<think>>",
+      "q4": "2,5,8"
+    }
+  },
+  {
+    "question": "Translate 'cat' to Spanish. Reply with just the lowercase noun, no article.",
+    "expected": "gato",
+    "responses": {
+      "ours": "gato",
+      "uzu": "gato",
+      "mlx2": "`if`\n\n`if`\n\n`if`\n\n`if`\n\n",
+      "mlx4": "gato",
+      "q2": "<think>",
+      "q4": "gato"
+    }
+  },
+  {
+    "question": "Return the ISO date only, YYYY-MM-DD. The date is 9 April 2023.",
+    "expected": "2023-04-09",
+    "responses": {
+      "ours": "2023-04-09",
+      "uzu": "2023-04-09",
+      "mlx2": "The ISO 100,2023, 202",
+      "mlx4": "2023-04-09",
+      "q2": "2023-04-09",
+      "q4": "2023-04-09"
+    }
+  },
+  {
+    "question": "If a box has 12 pencils and I remove 5, how many are left? Output only the digit.",
+    "expected": "7",
+    "responses": {
+      "ours": "7",
+      "uzu": "7",
+      "mlx2": "The 5, 5, 5, 5, 5,",
+      "mlx4": "7",
+      "q2": "<think>\n\n</think>\n\n4",
+      "q4": "7"
+    }
+  },
+  {
+    "question": "Return only the capital of France, in English, with normal capitalization.",
+    "expected": "Paris",
+    "responses": {
+      "ours": "France",
+      "uzu": "France",
+      "mlx2": "The return of the 10, in 10, in 1",
+      "mlx4": "Paris",
+      "q2": "<think>",
+      "q4": "Paris"
+    }
+  },
+  {
+    "question": "Is 19 a prime number? Answer only yes or no in lowercase.",
+    "expected": "yes",
+    "responses": {
+      "ours": "yes",
+      "uzu": "yes",
+      "mlx2": "19 a 19 a 19 a 19 a",
+      "mlx4": "yes",
+      "q2": "<think>>",
+      "q4": "yes"
+    }
+  },
+  {
+    "question": "The key for violet is 3621 and the key for lime is 1853. Reply with only the key for lime.",
+    "expected": "1853",
+    "responses": {
+      "ours": "1853",
+      "uzu": "1853",
+      "mlx2": "The 18:\n\n 18:\n\n 18:\n\n",
+      "mlx4": "1853",
+      "q2": "<think>\n\n</think>\n\n<think>\n\n</think>\n\n<think>\n\n</think>\n\n<think>\n\n</think>\n\n",
+      "q4": "1853"
+    }
+  },
+  {
+    "question": "Complete this sequence: 3, 6, 12, 24, ... Return only the next number.",
+    "expected": "48",
+    "responses": {
+      "ours": "48",
+      "uzu": "48",
+      "mlx2": "The 24, 12, 24, ... 2",
+      "mlx4": "48",
+      "q2": "<think>\n\n</think>\n\n32",
+      "q4": "48"
+    }
+  }
+]

@@ -1,0 +1,23 @@
+--- experiments/trellis_isolated.mjs
++++ experiments/trellis_isolated.mjs
+@@ -15,8 +15,8 @@
+ const record=(k,r)=>appendFileSync(dir+'/'+k+'.jsonl',JSON.stringify(r)+'\n')
+ const {list,sha256}=JSON.parse(read(dir+'/sources.json'))
+ const config=JSON.parse(read(dir+'/config.json'))
+-const pulse=config.suite==='pulse',lanes=config.suite==='lanes',prefill=pulse||lanes||config.suite==='prompt',decode=config.suite==='decode',ffn=config.suite==='ffn'||decode||prefill
+-const d=base+(pulse?'/pulse':lanes?'/lanes':prefill?'/prompt':decode?'/decode':ffn?'/ffn':'/packed')
++const lanes=config.suite==='lanes',prefill=lanes||config.suite==='prompt',decode=config.suite==='decode',ffn=config.suite==='ffn'||decode||prefill
++const d=base+(lanes?'/lanes':prefill?'/prompt':decode?'/decode':ffn?'/ffn':'/packed')
+ const data=read(d+'/'+sha256+'.json')
+ assert.equal(sha(data),sha256)
+ const prompts=JSON.parse(data)
+@@ -27,8 +27,7 @@
+   const stock=arm==='uzu',lab=arm==='lab'
+   const options=prefill?{
+     LAB_PACKED_PREFILL:'1',LAB_FFN:'7',LAB_ROW_REUSE:'15',
+-    ...(lab||lanes||pulse)&&{LAB_LAYERED:'1'},
+-    ...pulse&&lab&&{LAB_FAST_DECODE:'1'},
++    ...(lab||lanes)&&{LAB_LAYERED:'1'},
+     ...lanes&&(lab?{LAB_STATE:d+'/packed.metallib',LAB_SCAN:'1'}:{LAB_STATE:d+'/old/packed.metallib'})
+   }:
+     decode?{LAB_PACKED_PREFILL:'1',LAB_FFN:'7',...lab&&{LAB_ROW_REUSE:String(config.lab.reuse)}}:

@@ -1,0 +1,110 @@
+diff --git a/crates/uzu-engine/build/metal/bindgen/arguments.rs b/crates/uzu-engine/build/metal/bindgen/arguments.rs
+index 402d6a9..6a19827 100644
+--- a/crates/uzu-engine/build/metal/bindgen/arguments.rs
++++ b/crates/uzu-engine/build/metal/bindgen/arguments.rs
+@@ -240,6 +240,14 @@ impl ArgumentEmission {
+         }
+     }
+ 
++    pub fn sample(&self, kernel: &str) -> Option<TokenStream> {
++        let Self::Buffer(b) = self else { return None };
++        let name = &b.name;
++        if !matches!(b.access, KernelBufferAccess::ReadWrite) && name != "token_ids" { return None; }
++        let sample = quote! { command_buffer.sample(concat!(#kernel, "-", stringify!(#name)), #name); };
++        Some(if b.condition.is_some() { quote! { if let Some(#name) = #name { #sample } } } else { sample })
++    }
++
+     pub fn encode_deconstruct(&self) -> Option<TokenStream> {
+         match self {
+             ArgumentEmission::Buffer(buffer) => {
+diff --git a/crates/uzu-engine/build/metal/bindgen/mod.rs b/crates/uzu-engine/build/metal/bindgen/mod.rs
+index d88b776..a4dc6a0 100644
+--- a/crates/uzu-engine/build/metal/bindgen/mod.rs
++++ b/crates/uzu-engine/build/metal/bindgen/mod.rs
+@@ -70,6 +70,7 @@ pub fn bindgen(
+     let function_constants_argument = specialize_emission.function_constants_argument();
+     let cache_key = specialize_emission.cache_key();
+ 
++    let samples = argument_emissions.iter().filter(|_| !kernel_name.starts_with("Blit")).filter_map(|a| a.sample(kernel_name));
+     let dispatch_code = &dispatch_emission.dispatch_code;
+     let empty_dispatch_guards = &dispatch_emission.empty_dispatch_guards;
+ 
+@@ -128,6 +129,7 @@ pub fn bindgen(
+                 command_buffer.compute_encoder.set_compute_pipeline_state(&self.pipeline);
+                 #(#encode_set_calls)*
+                 #dispatch_code
++                #(#samples)*
+             }
+         }
+     };
+diff --git a/crates/uzu-engine/src/backends/metal/command_buffer.rs b/crates/uzu-engine/src/backends/metal/command_buffer.rs
+index d36352d..006e78d 100644
+--- a/crates/uzu-engine/src/backends/metal/command_buffer.rs
++++ b/crates/uzu-engine/src/backends/metal/command_buffer.rs
+@@ -17,7 +17,7 @@ use rangemap::RangeSet;
+ 
+ use crate::backends::{
+     common::{
+-        Backend, BufferMut, BufferRef, CommandBuffer, CommandBufferCompleted, CommandBufferEncoding,
++        Backend, BufferMut, BufferRef, CpuBuffer, GpuBuffer, CommandBuffer, CommandBufferCompleted, CommandBufferEncoding,
+         CommandBufferExecutable, CommandBufferPending, Context, TimestampSpan, allocator::bump::BumpAllocator,
+     },
+     metal::{
+@@ -56,6 +56,7 @@ pub struct MetalCommandBufferEncoding {
+     constant_allocator: Option<BumpAllocator<<Metal as Backend>::GlobalGpuBuffer>>,
+     allocation_pool: Arc<<Metal as Backend>::AllocationPool>,
+     pub(super) context: Arc<MetalContext>,
++    samples: Vec<(String, <Metal as Backend>::GlobalGpuBuffer)>,
+     timestamps: Option<MetalTimestampRecorder>,
+ }
+ 
+@@ -110,10 +111,21 @@ impl MetalCommandBufferEncoding {
+             constant_allocator: Some(constant_allocator),
+             allocation_pool,
+             context,
++            samples: Vec::new(),
+             timestamps: None,
+         })
+     }
+ 
++    pub(super) fn sample<B: GpuBuffer<Backend=Metal> + ?Sized>(&mut self, name: &str, (buffer,r): (&B,Range<usize>)) {
++        let Ok(dir) = std::env::var("LAB_UZU_TRACE") else {return};
++        static INDEX: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
++        let index = INDEX.fetch_add(1,std::sync::atomic::Ordering::Relaxed);
++        if index >= 135 || r.end == r.start || r.end-r.start > 4_194_304 { return; }
++        let mut dst = self.context.create_buffer_gpu(r.end-r.start).unwrap();
++        self.encode_copy(buffer.subrange(r.start..r.end), &mut dst);
++        self.samples.push((format!("{dir}/{index:03}-{name}"),dst));
++    }
++
+     pub(super) fn access(
+         &mut self,
+         accesses: &[Access],
+@@ -239,6 +251,7 @@ impl CommandBufferEncoding for MetalCommandBufferEncoding {
+             constant_allocator,
+             allocation_pool: self.allocation_pool.clone(),
+             context: self.context.clone(),
++            samples: std::mem::take(&mut self.samples),
+             timestamps: self.timestamps.take(),
+         }
+     }
+@@ -290,6 +303,7 @@ pub struct MetalCommandBufferExecutable {
+     constant_allocator: BumpAllocator<<Metal as Backend>::GlobalGpuBuffer>,
+     allocation_pool: Arc<<Metal as Backend>::AllocationPool>,
+     context: Arc<MetalContext>,
++    samples: Vec<(String, <Metal as Backend>::GlobalGpuBuffer)>,
+     timestamps: Option<MetalTimestampRecorder>,
+ }
+ 
+@@ -325,6 +339,11 @@ impl CommandBufferExecutable for MetalCommandBufferExecutable {
+                     .map_or_else(|| Ok(Box::default()), |timestamps| timestamps.resolve(&context_clone.device))
+                     .map(|spans| (Duration::from_secs_f64(feedback.gpu_end_time() - feedback.gpu_start_time()), spans))
+             };
++            if message.is_ok() {
++                for (path, buf) in &self.samples {
++                    std::fs::write(path,buf.as_slice::<u8>()).unwrap();
++                }
++            }
+             let _ = sender.unbounded_send(message);
+             context_clone.command_allocator_cache.lock().push(command_allocator.clone());
+             let _keep_alive = (&command_buffer, &constant_allocator, &allocation_pool);

@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="866"><g font-family="Helvetica Neue,Arial,sans-serif">
+<rect x="0" y="0" width="1200" height="866" fill="white"/>
+<text x="38" y="39" font-weight="700" font-size="15" fill="#02705a" text-anchor="start">QWEN3.5-4B     /     APPLE M4     /     16 LANGUAGES</text>
+<text x="38" y="83" font-weight="700" font-size="32" fill="#152c42" text-anchor="start">What did the new policy change?</text>
+<text x="38" y="116" font-weight="400" font-size="17" fill="#536b80" text-anchor="start">Q4_K_M only. Each chart compares the previous fixed-depth engine with adaptive vocabulary, shutdown and first-text changes.</text>
+<text x="38" y="173" font-weight="700" font-size="20" fill="#152c42" text-anchor="start">Full vocabulary fallbacks</text>
+<text x="38" y="213" font-weight="700" font-size="16" fill="#3757a1" text-anchor="start">Fixed</text>
+<rect x="128" y="199" width="260" height="16" fill="#3757a1"/>
+<text x="538" y="213" font-weight="700" font-size="17" fill="#152c42" text-anchor="end">30 requests</text>
+<text x="38" y="253" font-weight="700" font-size="16" fill="#02705a" text-anchor="start">Adaptive</text>
+<rect x="128" y="239" width="43.333333333333336" height="16" fill="#02705a"/>
+<text x="538" y="253" font-weight="700" font-size="17" fill="#152c42" text-anchor="end">5 requests</text>
+<text x="611" y="173" font-weight="700" font-size="20" fill="#152c42" text-anchor="start">Accepted draft tokens</text>
+<text x="611" y="213" font-weight="700" font-size="16" fill="#3757a1" text-anchor="start">Fixed</text>
+<rect x="701" y="199" width="257.1771165179459" height="16" fill="#3757a1"/>
+<text x="1111" y="213" font-weight="700" font-size="17" fill="#152c42" text-anchor="end">34.5 %</text>
+<text x="611" y="253" font-weight="700" font-size="16" fill="#02705a" text-anchor="start">Adaptive</text>
+<rect x="701" y="239" width="260" height="16" fill="#02705a"/>
+<text x="1111" y="253" font-weight="700" font-size="17" fill="#152c42" text-anchor="end">34.9 %</text>
+<text x="38" y="336" font-weight="700" font-size="20" fill="#152c42" text-anchor="start">Time spent drafting</text>
+<text x="38" y="376" font-weight="700" font-size="16" fill="#3757a1" text-anchor="start">Fixed</text>
+<rect x="128" y="362" width="260" height="16" fill="#3757a1"/>
+<text x="538" y="376" font-weight="700" font-size="17" fill="#152c42" text-anchor="end">1.85 s</text>
+<text x="38" y="416" font-weight="700" font-size="16" fill="#02705a" text-anchor="start">Adaptive</text>
+<rect x="128" y="402" width="37.3222479816258" height="16" fill="#02705a"/>
+<text x="538" y="416" font-weight="700" font-size="17" fill="#152c42" text-anchor="end">0.27 s</text>
+<text x="611" y="336" font-weight="700" font-size="20" fill="#152c42" text-anchor="start">Target decode time</text>
+<text x="611" y="376" font-weight="700" font-size="16" fill="#3757a1" text-anchor="start">Fixed</text>
+<rect x="701" y="362" width="211.4319947683007" height="16" fill="#3757a1"/>
+<text x="1111" y="376" font-weight="700" font-size="17" fill="#152c42" text-anchor="end">5.25 s</text>
+<text x="611" y="416" font-weight="700" font-size="16" fill="#02705a" text-anchor="start">Adaptive</text>
+<rect x="701" y="402" width="260" height="16" fill="#02705a"/>
+<text x="1111" y="416" font-weight="700" font-size="17" fill="#152c42" text-anchor="end">6.45 s</text>
+<text x="38" y="499" font-weight="700" font-size="20" fill="#152c42" text-anchor="start">First text · conversation</text>
+<text x="38" y="539" font-weight="700" font-size="16" fill="#3757a1" text-anchor="start">Fixed</text>
+<rect x="128" y="525" width="260" height="16" fill="#3757a1"/>
+<text x="538" y="539" font-weight="700" font-size="17" fill="#152c42" text-anchor="end">0.85 s</text>
+<text x="38" y="579" font-weight="700" font-size="16" fill="#02705a" text-anchor="start">Adaptive</text>
+<rect x="128" y="565" width="230.3856517803724" height="16" fill="#02705a"/>
+<text x="538" y="579" font-weight="700" font-size="17" fill="#152c42" text-anchor="end">0.75 s</text>
+<text x="611" y="499" font-weight="700" font-size="20" fill="#152c42" text-anchor="start">First text · report</text>
+<text x="611" y="539" font-weight="700" font-size="16" fill="#3757a1" text-anchor="start">Fixed</text>
+<rect x="701" y="525" width="260" height="16" fill="#3757a1"/>
+<text x="1111" y="539" font-weight="700" font-size="17" fill="#152c42" text-anchor="end">5.35 s</text>
+<text x="611" y="579" font-weight="700" font-size="16" fill="#02705a" text-anchor="start">Adaptive</text>
+<rect x="701" y="565" width="256.24356142926877" height="16" fill="#02705a"/>
+<text x="1111" y="579" font-weight="700" font-size="17" fill="#152c42" text-anchor="end">5.27 s</text>
+<rect x="38" y="630" width="1120" height="1" fill="#dae5eb"/>
+<text x="38" y="673" font-weight="700" font-size="22" fill="#152c42" text-anchor="start">Shutdown and vocabulary changes</text>
+<text x="38" y="716" font-weight="700" font-size="19" fill="#152c42" text-anchor="start">29 / 32 requests stopped drafting. 1641 subsequent tokens used ordinary decoding.</text>
+<text x="38" y="758" font-weight="400" font-size="17" fill="#152c42" text-anchor="start">Median vocabulary update cost was 24.4 ms. 0 requests refreshed the shortlist after their first four tokens.</text>
+<rect x="38" y="790" width="1120" height="1" fill="#dae5eb"/>
+<text x="38" y="823" font-weight="400" font-size="16" fill="#536b80" text-anchor="start">Times are medians per request. Acceptance is pooled. The two policies propose different numbers of tokens.</text>
+<text x="38" y="849" font-weight="400" font-size="16" fill="#536b80" text-anchor="start">Lower draft time can coincide with more target passes. Whole-request timing includes both effects.</text>
+</g></svg>

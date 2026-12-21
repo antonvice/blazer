@@ -1,0 +1,130 @@
+[
+  {
+    "model": "Qwen3.5-0.8B-Q4_K_M.gguf",
+    "device": "cpu",
+    "steps": 128,
+    "identical_files": [
+      "logits.f32",
+      "state-0.bin",
+      "state-127.bin",
+      "state-31.bin",
+      "text.txt",
+      "tokens.txt"
+    ],
+    "cpu_kernels": [
+      "weighted_rms",
+      "gated_delta",
+      "delta_tile_128"
+    ]
+  },
+  {
+    "model": "Qwen3.5-0.8B-Q4_K_M.gguf",
+    "device": "MTL0",
+    "steps": 128,
+    "identical_files": [
+      "logits.f32",
+      "state-0.bin",
+      "state-127.bin",
+      "state-31.bin",
+      "text.txt",
+      "tokens.txt"
+    ],
+    "cpu_kernels": []
+  },
+  {
+    "model": "Qwen3.5-0.8B-Q8_0.gguf",
+    "device": "cpu",
+    "steps": 128,
+    "identical_files": [
+      "logits.f32",
+      "state-0.bin",
+      "state-127.bin",
+      "state-31.bin",
+      "text.txt",
+      "tokens.txt"
+    ],
+    "cpu_kernels": [
+      "weighted_rms",
+      "gated_delta",
+      "delta_tile_128"
+    ]
+  },
+  {
+    "model": "Qwen3.5-0.8B-Q8_0.gguf",
+    "device": "MTL0",
+    "steps": 128,
+    "identical_files": [
+      "logits.f32",
+      "state-0.bin",
+      "state-127.bin",
+      "state-31.bin",
+      "text.txt",
+      "tokens.txt"
+    ],
+    "cpu_kernels": []
+  },
+  {
+    "model": "Qwen3.5-0.8B-Q4_0.gguf",
+    "device": "cpu",
+    "steps": 128,
+    "identical_files": [
+      "logits.f32",
+      "state-0.bin",
+      "state-127.bin",
+      "state-31.bin",
+      "text.txt",
+      "tokens.txt"
+    ],
+    "cpu_kernels": [
+      "weighted_rms",
+      "delta_tile_128",
+      "gated_delta"
+    ]
+  },
+  {
+    "model": "Qwen3.5-0.8B-Q4_0.gguf",
+    "device": "MTL0",
+    "steps": 128,
+    "identical_files": [
+      "logits.f32",
+      "state-0.bin",
+      "state-127.bin",
+      "state-31.bin",
+      "text.txt",
+      "tokens.txt"
+    ],
+    "cpu_kernels": []
+  },
+  {
+    "model": "Qwen3.5-4B-Q4_K_M.gguf",
+    "device": "cpu",
+    "steps": 32,
+    "identical_files": [
+      "logits.f32",
+      "state-0.bin",
+      "state-31.bin",
+      "text.txt",
+      "tokens.txt"
+    ],
+    "cpu_kernels": [
+      "weighted_rms",
+      "delta_tile_128",
+      "gated_delta"
+    ]
+  },
+  {
+    "model": "SmolLM2-135M-Instruct-Q4_K_M.gguf",
+    "device": "cpu",
+    "steps": 16,
+    "identical_files": [
+      "logits.f32",
+      "state-0.bin",
+      "state-15.bin",
+      "text.txt",
+      "tokens.txt"
+    ],
+    "cpu_kernels": [
+      "weighted_rms"
+    ]
+  }
+]

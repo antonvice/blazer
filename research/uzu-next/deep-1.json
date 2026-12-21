@@ -1,0 +1,159 @@
+{
+  "task": "guitar",
+  "layer": 1,
+  "ids": [
+    248045,
+    846,
+    198,
+    4199,
+    310,
+    1151,
+    6618,
+    16488,
+    321,
+    3512,
+    264,
+    7110,
+    506,
+    424,
+    30,
+    248046,
+    198,
+    248045,
+    74455,
+    198,
+    248068,
+    271,
+    248069,
+    271
+  ],
+  "traceReplyMatchesRelease": true,
+  "labReplyMatchesRelease": false,
+  "matchedScales": 24,
+  "matchedSums": 96,
+  "state": {
+    "n": 0,
+    "values": 524288,
+    "max": 0,
+    "rms": 0
+  },
+  "trace": [
+    {
+      "name": "residual",
+      "id": 34,
+      "n": 61440,
+      "count": 0,
+      "first": null,
+      "ours": "9139805358bdb10fd6c5a1836cc216ecc349b6e38f81524eca5609cf712dd817",
+      "uzu": "9139805358bdb10fd6c5a1836cc216ecc349b6e38f81524eca5609cf712dd817"
+    },
+    {
+      "name": "pre",
+      "id": 35,
+      "n": 61440,
+      "count": 0,
+      "first": null,
+      "ours": "a2200a8a340c1a5eedc8aa7f9231cef4af3e5fde5209cf476992ce39ec95cccb",
+      "uzu": "a2200a8a340c1a5eedc8aa7f9231cef4af3e5fde5209cf476992ce39ec95cccb"
+    },
+    {
+      "name": "in.q",
+      "id": 36,
+      "n": 61440,
+      "count": 0,
+      "first": null,
+      "ours": "419aca5be59030708d27ac143a5a26fc907b765dcb09a0722094031a77db101b",
+      "uzu": "419aca5be59030708d27ac143a5a26fc907b765dcb09a0722094031a77db101b"
+    },
+    {
+      "name": "in",
+      "id": 39,
+      "n": 296448,
+      "count": 0,
+      "first": null,
+      "ours": "63f3c43a56088fbac92f6a780674e4fdd899665dc77e94d6798836c3f69c0c31",
+      "uzu": "63f3c43a56088fbac92f6a780674e4fdd899665dc77e94d6798836c3f69c0c31"
+    },
+    {
+      "name": "conv",
+      "id": 41,
+      "n": 296448,
+      "count": 0,
+      "first": null,
+      "ours": "937482cea3d9fdea28d17c58df71d9a1313dade9795c4cad21345c8c19adee44",
+      "uzu": "937482cea3d9fdea28d17c58df71d9a1313dade9795c4cad21345c8c19adee44"
+    },
+    {
+      "name": "delta",
+      "id": 49,
+      "n": 98304,
+      "count": 0,
+      "first": null,
+      "ours": "c96b93183ad713dc24e5fa1cc86ac2d1e1d2fc3d7bc400f2cef17ebcf6a73992",
+      "uzu": "c96b93183ad713dc24e5fa1cc86ac2d1e1d2fc3d7bc400f2cef17ebcf6a73992"
+    },
+    {
+      "name": "out.q",
+      "id": 50,
+      "n": 98304,
+      "count": 0,
+      "first": null,
+      "ours": "363a6cefa94676de6242944915f261444ca93046a85e27ad9da34934c4d6fbf1",
+      "uzu": "363a6cefa94676de6242944915f261444ca93046a85e27ad9da34934c4d6fbf1"
+    },
+    {
+      "name": "out",
+      "id": 54,
+      "n": 61440,
+      "count": 0,
+      "first": null,
+      "ours": "e8ff1f3c3c72e9eda626498d85ac850f12aaaf333b5844ed0285b60a102f5b9f",
+      "uzu": "e8ff1f3c3c72e9eda626498d85ac850f12aaaf333b5844ed0285b60a102f5b9f"
+    },
+    {
+      "name": "post",
+      "id": 56,
+      "n": 61440,
+      "count": 0,
+      "first": null,
+      "ours": "4f8f012a2148f37ab3713454535aba26f02490e6ca0d0cb8056deae06d324b7d",
+      "uzu": "4f8f012a2148f37ab3713454535aba26f02490e6ca0d0cb8056deae06d324b7d"
+    },
+    {
+      "name": "up.q",
+      "id": 57,
+      "n": 61440,
+      "count": 0,
+      "first": null,
+      "ours": "87caea6e0fa968f37dd13c90512546a4438a3251f881c7d3bff1861b981b6a3b",
+      "uzu": "87caea6e0fa968f37dd13c90512546a4438a3251f881c7d3bff1861b981b6a3b"
+    },
+    {
+      "name": "up",
+      "id": 60,
+      "n": 442368,
+      "count": 0,
+      "first": null,
+      "ours": "d85e054a1db1e56ed5545b61d5f9dd5ac702e27c8a72a4d8516031a43e3d6136",
+      "uzu": "d85e054a1db1e56ed5545b61d5f9dd5ac702e27c8a72a4d8516031a43e3d6136"
+    },
+    {
+      "name": "down.q",
+      "id": 62,
+      "n": 221184,
+      "count": 0,
+      "first": null,
+      "ours": "e505c9f064b8b6d0957038280da25ed7946cb654342ea8fe46c45112338c1bf5",
+      "uzu": "e505c9f064b8b6d0957038280da25ed7946cb654342ea8fe46c45112338c1bf5"
+    },
+    {
+      "name": "down",
+      "id": 66,
+      "n": 61440,
+      "count": 0,
+      "first": null,
+      "ours": "b7fc6d06d8751336058c10cb88ee35264a6ca658a81c58dfbe7a8fd7b9201210",
+      "uzu": "b7fc6d06d8751336058c10cb88ee35264a6ca658a81c58dfbe7a8fd7b9201210"
+    }
+  ]
+}

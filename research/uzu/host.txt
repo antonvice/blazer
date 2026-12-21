@@ -1,0 +1,19 @@
+ProductName:		macOS
+ProductVersion:		26.6.2
+BuildVersion:		25G83
+Xcode 26.6
+Build version 17F113
+hw.model: Mac16,13
+hw.memsize: 34359738368
+machdep.cpu.brand_string: Apple M4
+hw.perflevel0.physicalcpu: 4
+hw.perflevel1.physicalcpu: 6
+hw.cachelinesize: 128
+hw.perflevel0.l1dcachesize: 131072
+hw.perflevel0.l2cachesize: 16777216
+hw.optional.arm.FEAT_DotProd: 1
+hw.optional.arm.FEAT_I8MM: 1
+hw.optional.arm.FEAT_SME: 1
+b5f88d15920063dbfc3230415877550fd22b37b2
+99337c682ea92bcbea8e8f7c216339d7204e8cba
+v26.3.0

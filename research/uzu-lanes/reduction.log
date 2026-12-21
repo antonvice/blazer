@@ -1,0 +1,18 @@
+air
+   8 air.dot.v4f32
+   4 air.fma.v4f32
+   1 air.max.s.i64
+   8 air.simd_sum.f32
+warp
+   8 air.dot.v4f32
+   4 air.fma.v4f32
+   1 air.max.s.i64
+  40 air.simd_shuffle_xor.f32.i16
+{"argmax":45884,"conv":{"bad":499870,"first":2,"max":0.28125,"rms":0.024567723780777758},"input":-1,"logits":{"bad":233400,"first":32,"max":0.28125,"rms":0.058398333706052824},"pos":24,"predicted":45884,"state":{"bad":12242723,"first":0,"max":0.033038973808288574,"rms":0.0001698529461039691},"step":0,"task":"guitar","uzu":45884}
+{"argmax":32,"conv":{"bad":459803,"first":1,"max":0.251953125,"rms":0.023640473636762308},"input":-1,"logits":{"bad":229614,"first":32,"max":0.34375,"rms":0.051438077180926474},"pos":19,"predicted":32,"state":{"bad":12234582,"first":0,"max":0.032368600368499756,"rms":0.0001539925527581414},"step":0,"task":"sphere","uzu":32}
+{"argmax":3758,"conv":{"bad":475594,"first":4,"max":0.296875,"rms":0.02391904162645695},"input":-1,"logits":{"bad":235706,"first":32,"max":0.34375,"rms":0.06799981085129746},"pos":33,"predicted":3758,"state":{"bad":11510423,"first":0,"max":0.03410029411315918,"rms":0.00019687857213166764},"step":0,"task":"circuit","uzu":3758}
+{"argmax":26623,"conv":{"bad":498836,"first":2,"max":0.375,"rms":0.023845482010234457},"input":-1,"logits":{"bad":235042,"first":32,"max":0.32421875,"rms":0.061157428085550386},"pos":53,"predicted":26623,"state":{"bad":12048423,"first":0,"max":0.027526769787073135,"rms":0.00019433090882954034},"step":0,"task":"facts","uzu":26623}
+{"argmax":29220,"conv":{"bad":510036,"first":1,"max":0.34375,"rms":0.02644412197159534},"input":-1,"logits":{"bad":235615,"first":32,"max":0.328125,"rms":0.06543299670327339},"pos":75,"predicted":29220,"state":{"bad":12288935,"first":0,"max":0.034133315086364746,"rms":0.00020750936123589163},"step":0,"task":"travel","uzu":29220}
+{"argmax":760,"conv":{"bad":500003,"first":2,"max":0.4375,"rms":0.02518023314152354},"input":-1,"logits":{"bad":236735,"first":32,"max":0.359375,"rms":0.07271520227244573},"pos":83,"predicted":1919,"state":{"bad":12024523,"first":0,"max":0.04257022589445114,"rms":0.00026253959178441574},"step":0,"task":"ethics","uzu":760}
+{"argmax":8160,"conv":{"bad":477035,"first":4,"max":0.2734375,"rms":0.023930139920708852},"input":-1,"logits":{"bad":234066,"first":32,"max":0.28125,"rms":0.056825261810741344},"pos":35,"predicted":8160,"state":{"bad":11649194,"first":0,"max":0.028798222541809082,"rms":0.00018303942510298983},"step":0,"task":"1766","uzu":8160}
+{"argmax":182987,"conv":{"bad":475085,"first":4,"max":0.390625,"rms":0.02391187879496924},"input":-1,"logits":{"bad":237563,"first":32,"max":0.3955078125,"rms":0.077607067862092},"pos":35,"predicted":182987,"state":{"bad":11499373,"first":0,"max":0.05493974685668945,"rms":0.000233227020322428},"step":0,"task":"1753","uzu":182987}

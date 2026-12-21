@@ -1,0 +1,115 @@
+--- experiments/trellis.mm
++++ experiments/trellis.mm
+@@ -61,7 +61,7 @@
+ struct Matrix{
+     int n,k;
+     float level,offset[4];
+-    Buffer levels,scales,signs,mix,tape;
++    Buffer levels,scales,signs,mix,tape,biases;
+     string op;
+     int stride;
+     void load(Loader &loader,string name,int rows,int cols){@autoreleasepool{
+@@ -145,7 +145,9 @@
+ }
+ 
+ #include "trellis_profile.h"
++#include "affine.h"
+ struct Run {
++    std::unique_ptr<Affine> affine;
+     StageTimer stages;
+     const char *projection=nullptr;
+     id<MTLCommandQueue> queue=[gpu newCommandQueue];
+@@ -276,7 +278,7 @@
+             pipes[op.UTF8String]=pipeline(@".cache/uzu/air/kv8.metallib",op);
+         if(!lean)for(NSString *op in @[@"one",@"two",@"four",@"aligned"])
+             pipes[op.UTF8String]=pipeline([NSString stringWithFormat:@".cache/uzu/air/%@.metallib",op]);
+-        if(direct){
++        if(direct&&!getenv("LAB_MLX")){
+             const char *ops=rowMode?"vgjeacimnrowxy":lean?(experiment||fusedCLI?"vgjeacimnro":"vgje"):"qhdfblpstv";
+             for(char prefix:string(ops))for(string code:{"26","46","47","48"}){
+                 string op=prefix+code;
+@@ -298,6 +300,21 @@
+             lut=alloc(4*65536);
+             auto p=(int8_t*)lut.contents;
+             for(int i=0;i<65536;i++)for(int j=0;j<4;j++)p[4*i+j]=int((levels(i)>>(8*j))&255)-54;
++        }
++        if(auto dir=getenv("LAB_MLX")){
++            Json cfg=Json::parse(std::ifstream(string(dir)+"/config.json"));
++            auto q=cfg.at("quantization");
++            int bits=q.at("bits");
++            if(q.at("mode")!="affine"||q.at("group_size")!=64||(bits!=2&&bits!=4)||
++                !cfg.at("tie_word_embeddings").get<bool>()||cfg.at("model_type")!="qwen3_5")
++                throw std::runtime_error("expected Qwen3.5 affine 2 or 4-bit group 64");
++            affine.reset(new Affine{t,bits});
++            pipes["affine"]=pipeline([NSString stringWithFormat:@".cache/affine/a%d.metallib",bits]);
++            lastNorm=affine->vector("norm.weight",K,true);
++            affine->matrix(head,K,{"embed_tokens"});
++            if(head.n!=N)throw std::runtime_error("vocab size mismatch");
++            for(int i=0;i<32;i++)affine->load(layers[i],i);
++            return;
+         }
+         lastNorm=alloc(K*4,t.get<float>("decoder.transformer.output_norm.scales",K));
+         embeddings=t.get<uint16_t>("decoder.embedding.input_embedding.weights",size_t(N)*K);
+@@ -334,6 +351,12 @@
+     void linear(Matrix &m,Buffer input,Buffer output,bool final=false){
+         if(stages.buffer)projection=final?"head":&m==&layer->in?"in":&m==&layer->out?"out":&m==&layer->up?"up":"down";
+         int batch=final?1:count;
++        if(affine){
++            bind("affine",{m.tape,m.scales,m.biases,input,output},true);
++            arg(5,m.k);arg(6,m.n);arg(7,final?count-1:0);
++            launch(m.n*8,64,batch);
++            return;
++        }
+         bind("rotateQ",{input,m.signs,m.mix,q,meta});
+         if(final)[enc setBufferOffset:(count-1)*K*4 atIndex:0];
+         arg(5,m.k);arg(6,m.offset);launch(batch*512,512);
+@@ -609,7 +632,9 @@
+             if(!rows&&count==1)return cpuStep(*ids,output);
+             cmd=[queue commandBuffer];
+             enc=[cmd computeCommandEncoder];
+-            if(lean){
++            if(affine){
++                for(int i=0;i<n;i++)affine->lookup(head,ids[i],ptr(x)+i*K);
++            }else if(lean){
+                 // Only touch the selected 5 KiB rows of the mapped BF16 embedding table.
+                 for(int i=0;i<n;i++){
+                     auto row=embeddings+size_t(ids[i])*K;
+@@ -686,11 +711,17 @@
+         auto model=llama_model_load_from_file(".cache/models/Qwen3.5-4B-Q4_K_M.gguf",params);
+         if(!model)throw std::runtime_error("missing tokenizer");
+         auto vocab=llama_model_get_vocab(model);
+-        Tape t(".cache/uzu/split/model.safetensors");
++        auto dir=getenv("LAB_MLX");
++        Tape t(dir?(string(dir)+"/model.safetensors").c_str():".cache/uzu/split/model.safetensors");
+         // The one-shot M4 CLI uses the measured preset. Research workers select modes explicitly.
+         const bool packed=cli&&[gpu.name isEqualToString:@"Apple M4"];
+         kv8|=packed||lean;
+         direct=packed||lean||getenv("LAB_QTIP");
++        if(dir){
++            if(cli||layered||experiment||smeEnabled||rowCLI||getenv("LAB_ROW_REUSE"))
++                throw std::runtime_error("affine experiment expects plain JSON input");
++            lean=true;kv8=false;direct=true;
++        }
+         Run run(t,packed);
+         if(getenv("LAB_QTIP_CHECK")&&direct){run.check();llama_model_free(model);return 0;}
+         fprintf(stderr,"Ready in %.2f s, %.2f GB allocated on %s\n",Ms(Clock::now()-loaded).count()/1000,gpu.currentAllocatedSize/1e9,gpu.name.UTF8String);
+@@ -709,6 +740,8 @@
+                 auto start=Clock::now();
+                 Json req=cli?Json{{"user",chat?line:string(argv[2])},{"limit",std::stoi(argv[3])}}:Json::parse(line);
+                 // Preserve the original 16-token control for JSON experiment requests.
++                if(dir&&(req.size()!=2||!req.contains("limit")||!req.contains("prompt")))
++                    throw std::runtime_error("use prompt and limit");
+                 int batch=req.value("batch",layered?CTX:lean?B:cli?32:16),cap=req.value("limit",32);
+                 run.rows=req.value("rows",packed||lean?14:2);
+                 if(lean){
+@@ -780,6 +813,10 @@
+                 double ms=Ms(Clock::now()-start).count();
+                 Json result={{"text",text},{"tokens",tokens},{"prompt_tokens",n},{"ms",ms},
+                     {"ttft_ms",Ms(first-start).count()},{"gpu_ms",run.gpuMs},{"ids",std::vector<int>(ids,ids+n)}};
++                if(dir&&getenv("LAB_FIRST_LOGITS")){
++                    std::ofstream f(getenv("LAB_FIRST_LOGITS"),std::ios::app|std::ios::binary);
++                    f.write((char*)run.logits.contents,N*4);
++                }
+                 if(run.submitAfter)result["submission"]={{"after",run.submitAfter},{"steps",run.splitSteps},
+                     {"gap_ms",run.splitGap},{"fast_projections",run.fastDecode}};
+                 if(run.useSME){result["sme_ms"]=run.smeMs;result["sme_tiles"]=run.smeCalls;}

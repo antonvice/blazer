@@ -1,0 +1,40 @@
+--- experiments/trellis.mm
++++ experiments/trellis.mm
+@@ -163,6 +163,7 @@
+     Buffer q=alloc(B*9216),meta=alloc(B*8),query=alloc(B*16*headBytes()),logits=alloc(N*4),winner=alloc(4);
+     int pos=0,count=0,rows=2,promptSize=0;
+     Buffer partial;
++    string test;
+     int parts=0,width=0,capacity=B;
+     // M4 sweep in research/uzu-prompt. Charge narrower tiles for extra tape reads.
+     int tileWidth(int n)const{
+@@ -269,7 +270,11 @@
+             const char *ops=rowMode?"vgjeacimnrowxy":lean?(experiment||fusedCLI?"vgjeacimnro":"vgje"):"qhdfblpstv";
+             for(char prefix:string(ops))for(string code:{"26","46","47","48"}){
+                 string op=prefix+code;
+-                if(layered&&strchr("egjmn",prefix))op="p"+op;
++                if(layered&&strchr("egjmn",prefix)){
++                    pipes[op]=pipeline([NSString stringWithFormat:@".cache/uzu/air/%s.metallib",op.c_str()]);
++                    pipes["s"+op]=pipeline([NSString stringWithFormat:@".cache/uzu/prompt/single/p%s.metallib",op.c_str()]);
++                    op="p"+op;
++                }
+                 pipes[op]=pipeline([NSString stringWithFormat:@".cache/uzu/air/%s.metallib",op.c_str()]);
+             }
+         }
+@@ -420,7 +425,7 @@
+                 splits=splitCount(batch,m.n);
+                 groups=(batch+w-1)/w;
+                 op[0]=w==16?'e':w==24?'m':w==32?'g':w==48?'n':'j';
+-                op="p"+op;
++                op=test+op;
+             }
+             bind(op.c_str(),{m.tape,q,m.scales,meta,splits>1?partial:output},true);
+             arg(5,m.k);arg(6,m.level);arg(7,m.stride);arg(8,m.n);arg(9,batch);arg(10,reduce);arg(11,splits);
+@@ -712,6 +717,7 @@
+                 if(lean&&(run.rows!=14||run.parts>8))throw std::runtime_error("packed prefill needs rows=14 and at most 8 splits");
+                 if(!lean&&batch>32)throw std::runtime_error("expanded prefill tile limit is 32");
+                 if(run.parts<0||run.parts>16||(run.parts&(run.parts-1)))throw std::runtime_error("invalid split");
++                run.test=req.value("test","p");
+                 run.width=req.value("width",0);
+                 if(run.width&&(!layered||!(run.width==16||run.width==24||run.width==32||run.width==48||run.width==64)))
+                     throw std::runtime_error("invalid tile width");

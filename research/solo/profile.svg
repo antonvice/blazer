@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="688"><g font-family="Helvetica Neue,Arial,sans-serif">
+<rect x="0" y="0" width="1200" height="688" fill="#fff"/>
+<text x="40" y="39" font-size="16" font-weight="700" fill="#007465" text-anchor="start">QWEN3.5-4B    /    APPLE M4    /    Q4_K_M   /   ONE TOKEN</text>
+<text x="40" y="89" font-size="35" font-weight="700" fill="#152d43" text-anchor="start">Where the time goes after speculation stops</text>
+<text x="40" y="125" font-size="19" font-weight="400" fill="#61778a" text-anchor="start">Positions 95–592 matched all 498 ordinary input tokens. Draft time was zero after shutdown.</text>
+<rect x="40" y="147" width="1120" height="1" fill="#d7e1e7"/>
+<text x="40" y="190" font-size="22" font-weight="700" fill="#152d43" text-anchor="start">Share of synchronized layer time</text>
+<circle cx="47" cy="222" r="6" fill="#8ba0b2"/>
+<text x="63" y="228" font-size="16" font-weight="400" fill="#152d43" text-anchor="start">Plain</text>
+<circle cx="155" cy="222" r="6" fill="#007465"/>
+<text x="171" y="228" font-size="16" font-weight="400" fill="#152d43" text-anchor="start">After shutdown</text>
+<text x="40" y="276" font-size="17" font-weight="400" fill="#152d43" text-anchor="start">Recurrent blocks</text>
+<rect x="229" y="256" width="239.330224835697" height="13" fill="#8ba0b2"/>
+<text x="476.330224835697" y="268" font-size="15" font-weight="600" fill="#61778a" text-anchor="start">30.7%</text>
+<rect x="229" y="274" width="257.05172908349755" height="13" fill="#007465"/>
+<text x="494.05172908349755" y="286" font-size="15" font-weight="600" fill="#007465" text-anchor="start">33.0%</text>
+<text x="40" y="333" font-size="17" font-weight="400" fill="#152d43" text-anchor="start">Full attention</text>
+<rect x="229" y="313" width="55.56384365271532" height="13" fill="#8ba0b2"/>
+<text x="292.5638436527153" y="325" font-size="15" font-weight="600" fill="#61778a" text-anchor="start">7.1%</text>
+<rect x="229" y="331" width="56.808781075739674" height="13" fill="#007465"/>
+<text x="293.80878107573966" y="343" font-size="15" font-weight="600" fill="#007465" text-anchor="start">7.3%</text>
+<text x="40" y="390" font-size="17" font-weight="400" fill="#152d43" text-anchor="start">Gate + up + SwiGLU</text>
+<rect x="229" y="370" width="243.1178249740574" height="13" fill="#8ba0b2"/>
+<text x="480.1178249740574" y="382" font-size="15" font-weight="600" fill="#61778a" text-anchor="start">31.2%</text>
+<rect x="229" y="388" width="222.61915426093225" height="13" fill="#007465"/>
+<text x="459.61915426093225" y="400" font-size="15" font-weight="600" fill="#007465" text-anchor="start">28.5%</text>
+<text x="40" y="447" font-size="17" font-weight="400" fill="#152d43" text-anchor="start">Down + residual</text>
+<rect x="229" y="427" width="183.1123791075752" height="13" fill="#8ba0b2"/>
+<text x="420.1123791075752" y="439" font-size="15" font-weight="600" fill="#61778a" text-anchor="start">23.5%</text>
+<rect x="229" y="445" width="168.50384343116693" height="13" fill="#007465"/>
+<text x="405.50384343116696" y="457" font-size="15" font-weight="600" fill="#007465" text-anchor="start">21.6%</text>
+<text x="40" y="504" font-size="17" font-weight="400" fill="#152d43" text-anchor="start">Vocabulary</text>
+<rect x="229" y="484" width="58.87572742995503" height="13" fill="#8ba0b2"/>
+<text x="295.875727429955" y="496" font-size="15" font-weight="600" fill="#61778a" text-anchor="start">7.5%</text>
+<rect x="229" y="502" width="75.01649214866354" height="13" fill="#007465"/>
+<text x="312.01649214866353" y="514" font-size="15" font-weight="600" fill="#007465" text-anchor="start">9.6%</text>
+<rect x="578" y="172" width="1" height="371" fill="#d7e1e7"/>
+<text x="615" y="190" font-size="22" font-weight="700" fill="#152d43" text-anchor="start">Effective input bandwidth</text>
+<text x="615" y="226" font-size="16" font-weight="400" fill="#61778a" text-anchor="start">849 MB per pass   /   GB per second</text>
+<text x="615" y="263" font-size="16" font-weight="600" fill="#152d43" text-anchor="start">Metal</text>
+<rect x="746" y="249" width="109.47051764774763" height="16" fill="#152d43"/>
+<text x="867.4705176477477" y="263" font-size="16" font-weight="600" fill="#152d43" text-anchor="start">36.1</text>
+<text x="615" y="290" font-size="16" font-weight="600" fill="#61778a" text-anchor="start">row1g32</text>
+<rect x="746" y="276" width="103.3078806438436" height="16" fill="#8ba0b2"/>
+<text x="861.3078806438436" y="290" font-size="16" font-weight="600" fill="#152d43" text-anchor="start">34.1</text>
+<text x="615" y="317" font-size="16" font-weight="600" fill="#61778a" text-anchor="start">row1g64</text>
+<rect x="746" y="303" width="101.57934382039625" height="16" fill="#8ba0b2"/>
+<text x="859.5793438203963" y="317" font-size="16" font-weight="600" fill="#152d43" text-anchor="start">33.5</text>
+<text x="615" y="344" font-size="16" font-weight="600" fill="#61778a" text-anchor="start">row1g128</text>
+<rect x="746" y="330" width="104.45272825922437" height="16" fill="#8ba0b2"/>
+<text x="862.4527282592244" y="344" font-size="16" font-weight="600" fill="#152d43" text-anchor="start">34.4</text>
+<text x="615" y="371" font-size="16" font-weight="600" fill="#61778a" text-anchor="start">row2g32</text>
+<rect x="746" y="357" width="106.85183745198364" height="16" fill="#8ba0b2"/>
+<text x="864.8518374519837" y="371" font-size="16" font-weight="600" fill="#152d43" text-anchor="start">35.2</text>
+<text x="615" y="398" font-size="16" font-weight="600" fill="#61778a" text-anchor="start">row2g64</text>
+<rect x="746" y="384" width="107.08851437699481" height="16" fill="#8ba0b2"/>
+<text x="865.0885143769948" y="398" font-size="16" font-weight="600" fill="#152d43" text-anchor="start">35.3</text>
+<text x="615" y="425" font-size="16" font-weight="600" fill="#61778a" text-anchor="start">row2g128</text>
+<rect x="746" y="411" width="102.7380320244172" height="16" fill="#8ba0b2"/>
+<text x="860.7380320244172" y="425" font-size="16" font-weight="600" fill="#152d43" text-anchor="start">33.9</text>
+<text x="615" y="452" font-size="16" font-weight="600" fill="#61778a" text-anchor="start">splitg32</text>
+<rect x="746" y="438" width="111.29901858560412" height="16" fill="#8ba0b2"/>
+<text x="869.2990185856041" y="452" font-size="16" font-weight="600" fill="#152d43" text-anchor="start">36.7</text>
+<text x="615" y="479" font-size="16" font-weight="600" fill="#007465" text-anchor="start">splitg64</text>
+<rect x="746" y="465" width="113.43683193226754" height="16" fill="#007465"/>
+<text x="871.4368319322675" y="479" font-size="16" font-weight="600" fill="#152d43" text-anchor="start">37.4</text>
+<text x="615" y="506" font-size="16" font-weight="600" fill="#61778a" text-anchor="start">splitg128</text>
+<rect x="746" y="492" width="112.3724069730334" height="16" fill="#8ba0b2"/>
+<text x="870.3724069730334" y="506" font-size="16" font-weight="600" fill="#152d43" text-anchor="start">37.0</text>
+<text x="615" y="533" font-size="16" font-weight="600" fill="#395fa8" text-anchor="start">Checksum</text>
+<rect x="746" y="519" width="290" height="16" fill="#395fa8"/>
+<text x="1048" y="533" font-size="16" font-weight="600" fill="#152d43" text-anchor="start">95.6</text>
+<rect x="40" y="557" width="1120" height="1" fill="#d7e1e7"/>
+<text x="40" y="594" font-size="19" font-weight="700" fill="#152d43" text-anchor="start">Fresh 48-pair check</text>
+<text x="245" y="594" font-size="19" font-weight="400" fill="#152d43" text-anchor="start">Metal 22.96 ms    /    Mojo splitg64 21.93 ms    /    +4.4% paired time saved</text>
+<text x="40" y="633" font-size="16" font-weight="400" fill="#61778a" text-anchor="start">Left   ·   16 sampled positions per path. Synchronization adds overhead. The first two groups include normalization.</text>
+<text x="40" y="660" font-size="16" font-weight="400" fill="#61778a" text-anchor="start">Right   ·   32 distinct gate + up pairs. Logical bytes per elapsed time. The separate checksum omits FFN arithmetic.</text>
+</g></svg>

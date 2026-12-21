@@ -1,0 +1,73 @@
+{
+  "previous_launcher": "79da8deca98167799de196c0bed1a21a8e7666c62cadd3f0ea92bc1ea63d8a20",
+  "launcher": "50e958339d55a8d904817580cb32073c0075f98c337fa1ed1fc258b1323f454b",
+  "changed_functions": [
+    "command",
+    "main",
+    "plan",
+    "runtime_env"
+  ],
+  "legacy_commands_matched": 64,
+  "same_inputs_and_outputs": true,
+  "same_binaries": true,
+  "fresh_samples": [
+    {
+      "engine": "stock",
+      "device": "cpu",
+      "quant": "Q4_K_M",
+      "ready_s": 1.7075402084738016,
+      "idle_physical": 673629792,
+      "peak_physical": 750061200,
+      "physical": 750061200,
+      "rss": 1055637504,
+      "input_hash": "02f9124e7b5a58555af1861a7b908b485888ad95f444b8b68288b4cf72c29507",
+      "runs": [
+        {
+          "prompt": 128,
+          "output": 64,
+          "seconds": 2.3210444590076804,
+          "pp": 150.06899656599927,
+          "tg": 42.976013926957144,
+          "token_hash": "a6ff88579925fb1434282d25357cef129d64646a369c61a6e15e0d0ffc58742d"
+        },
+        {
+          "prompt": 1024,
+          "output": 64,
+          "seconds": 7.136411708779633,
+          "pp": 188.7724976168394,
+          "tg": 36.8607080649474,
+          "token_hash": "1d020695ff53bfc226e0c661cc1e8097abf269b70a7368eb49fce62cbcc99ea6"
+        }
+      ]
+    },
+    {
+      "engine": "mojo",
+      "device": "cpu",
+      "quant": "Q4_K_M",
+      "ready_s": 2.372464209794998,
+      "idle_physical": 171394632,
+      "peak_physical": 247432824,
+      "physical": 247432824,
+      "rss": 1046609920,
+      "input_hash": "02f9124e7b5a58555af1861a7b908b485888ad95f444b8b68288b4cf72c29507",
+      "runs": [
+        {
+          "prompt": 128,
+          "output": 64,
+          "seconds": 2.183946999721229,
+          "pp": 302.17114690475233,
+          "tg": 35.814297749838836,
+          "token_hash": "a6ff88579925fb1434282d25357cef129d64646a369c61a6e15e0d0ffc58742d"
+        },
+        {
+          "prompt": 1024,
+          "output": 64,
+          "seconds": 7.623862166889012,
+          "pp": 173.44267448604057,
+          "tg": 36.66378206116799,
+          "token_hash": "1d020695ff53bfc226e0c661cc1e8097abf269b70a7368eb49fce62cbcc99ea6"
+        }
+      ]
+    }
+  ]
+}

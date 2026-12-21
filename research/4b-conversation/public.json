@@ -1,0 +1,24 @@
+{
+  "text": "**Quick Lemon Chickpea & Egg Rice**\n\n1.  **Sauté:** Heat a little oil in a",
+  "usage": {
+    "completion_tokens": 24,
+    "prompt_tokens": 48,
+    "total_tokens": 72,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "timings": {
+    "cache_n": 0,
+    "prompt_n": 48,
+    "prompt_ms": 755.171,
+    "prompt_per_token_ms": 15.732729166666667,
+    "prompt_per_second": 63.561762832524025,
+    "predicted_n": 24,
+    "predicted_ms": 2752.669,
+    "predicted_per_token_ms": 119.68126086956521,
+    "predicted_per_second": 8.355526944939621,
+    "draft_n": 14,
+    "draft_n_accepted": 8
+  }
+}

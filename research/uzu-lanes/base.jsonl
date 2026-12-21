@@ -1,0 +1,16 @@
+{"arm":"base","key":"sphere","pass":0,"j":0,"n":19,"tokens":[32,2972],"hash":"687c123b210d67093f9f7664dccf65faf7e8d107020d5b4554b1b9e42ebbb60c","ms":354.875291,"gpu":331.0923334211111,"ttft":290.21725}
+{"arm":"base","key":"guitar","pass":0,"j":0,"n":24,"tokens":[45884,16488],"hash":"0f524d8d92108dda45a54083d401f4936435f9d4d84fb481cf0e10d482d3e1e4","ms":294.390166,"gpu":273.2070414349437,"ttft":230.942291}
+{"arm":"base","key":"circuit","pass":0,"j":0,"n":33,"tokens":[3758,1564],"hash":"9b7a457a2ebd35b1b3ed63f44fe9b7fbb75a199276e36ee50c5438b65ea07c00","ms":419.798792,"gpu":395.90166602283716,"ttft":360.356917}
+{"arm":"base","key":"facts","pass":0,"j":0,"n":53,"tokens":[26623,3266],"hash":"24e61a67a9a2e3710edc6b8dc4d08243ccf9e09b5ad369dbd873d100acd995c9","ms":499.844167,"gpu":473.4271252527833,"ttft":441.644667}
+{"arm":"base","key":"ethics","pass":0,"j":0,"n":83,"tokens":[760,2716],"hash":"c36ddae8a69572bb69b52375f098d18362493ffb8bf8151ef8fc218036d1f7ca","ms":693.84025,"gpu":663.4205002337694,"ttft":633.887041}
+{"arm":"base","key":"heating","pass":0,"j":0,"n":108,"tokens":[21365,678],"hash":"034e5cbb591970dd03a57474bde3ebe8c305de11320bbf354679ab39d249100b","ms":927.249875,"gpu":901.3851247727871,"ttft":863.523625}
+{"arm":"base","key":128,"pass":0,"j":0,"n":128,"tokens":[2438,2438],"hash":"b7aab81768a0800c82bbf2d9037e270820f29ecf83edbe13eebee6b174048149","ms":1158.56,"gpu":1140.7712083309889,"ttft":1087.419083}
+{"arm":"base","key":256,"pass":0,"j":0,"n":256,"tokens":[2438,2438],"hash":"bfa28af841ecec55ac47bcc192d9bd878475a16f1d1f88a0b9d9f42309aa95b6","ms":1761.972625,"gpu":1740.1202507317066,"ttft":1700.876083}
+{"arm":"base","key":256,"pass":1,"j":0,"n":256,"tokens":[2438,2438],"hash":"bfa28af841ecec55ac47bcc192d9bd878475a16f1d1f88a0b9d9f42309aa95b6","ms":1683.459,"gpu":1663.8643331825733,"ttft":1627.380958}
+{"arm":"base","key":128,"pass":1,"j":0,"n":128,"tokens":[2438,2438],"hash":"b7aab81768a0800c82bbf2d9037e270820f29ecf83edbe13eebee6b174048149","ms":907.621292,"gpu":889.5267499610782,"ttft":839.3775}
+{"arm":"base","key":"heating","pass":1,"j":0,"n":108,"tokens":[21365,678],"hash":"034e5cbb591970dd03a57474bde3ebe8c305de11320bbf354679ab39d249100b","ms":1027.017417,"gpu":1008.5262497887015,"ttft":967.362333}
+{"arm":"base","key":"ethics","pass":1,"j":0,"n":83,"tokens":[760,2716],"hash":"c36ddae8a69572bb69b52375f098d18362493ffb8bf8151ef8fc218036d1f7ca","ms":892.411667,"gpu":874.8025419190526,"ttft":827.117875}
+{"arm":"base","key":"facts","pass":1,"j":0,"n":53,"tokens":[26623,3266],"hash":"24e61a67a9a2e3710edc6b8dc4d08243ccf9e09b5ad369dbd873d100acd995c9","ms":637.299542,"gpu":617.8250005468726,"ttft":577.028833}
+{"arm":"base","key":"circuit","pass":1,"j":0,"n":33,"tokens":[3758,1564],"hash":"9b7a457a2ebd35b1b3ed63f44fe9b7fbb75a199276e36ee50c5438b65ea07c00","ms":353.211458,"gpu":335.79874970018864,"ttft":300.564333}
+{"arm":"base","key":"guitar","pass":1,"j":0,"n":24,"tokens":[45884,16488],"hash":"0f524d8d92108dda45a54083d401f4936435f9d4d84fb481cf0e10d482d3e1e4","ms":253.9165,"gpu":240.51383323967457,"ttft":190.941709}
+{"arm":"base","key":"sphere","pass":1,"j":0,"n":19,"tokens":[32,2972],"hash":"687c123b210d67093f9f7664dccf65faf7e8d107020d5b4554b1b9e42ebbb60c","ms":270.193209,"gpu":257.574750110507,"ttft":205.528542}

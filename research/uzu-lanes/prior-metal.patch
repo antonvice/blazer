@@ -1,0 +1,37 @@
+--- experiments/trellis.metal
++++ experiments/trellis.metal
+@@ -280,34 +280,3 @@
+         if(i==0)*token=id;
+     }
+ }
+-
+-#ifdef LAB_PACKED_ROTATION
+-// Keep token order within each independent state row. Prepare the shared
+-// coefficients once per token and pair of value heads before updating rows.
+-kernel void coefficients(device float *p,device const float *logA,device const float *bias,ID){
+-    uint l=i%32,h=i/32%16;
+-    device float *v=p+(i/512)*12352;
+-    uint j=h*128+l;
+-    float4 q,k;
+-    for(uint z=0;z<4;z++){q[z]=v[j+z*32];k[z]=v[j+2048+z*32];}
+-    q*=rsqrt(simd_sum(dot(q,q))+1e-6f)*rsqrt(128.f);
+-    k*=rsqrt(simd_sum(dot(k,k))+1e-6f);
+-    for(uint z=0;z<4;z++){v[j+z*32]=q[z];v[j+2048+z*32]=k[z];}
+-    if(l<2){
+-        uint t=h*2+l;
+-        float raw=bf(v[12320+t])+bias[t];
+-        v[12288+t]=1/(1+fast::exp(-bf(v[12288+t])));
+-        v[12320+t]=fast::exp(-fast::exp(logA[t])*(raw>20.f?raw:fast::log(1+fast::exp(raw))));
+-    }
+-}
+-
+-kernel void recurrentGate(device const float *p,device const float *norm,device float *out,TG){
+-    threadgroup float partial[4];
+-    uint l=i%32,j=t*128+i;
+-    float value=bf(out[j]),sum=simd_sum(value*value);
+-    if(!l)partial[i/32]=sum;
+-    SYNC;
+-    float inv=rsqrt(simd_sum(l<4?partial[l]:0.f)/128+1e-6f);
+-    out[j]=bf(value*inv*norm[i]*silu(bf(p[t/32*12352+8192+j%4096])));
+-}
+-#endif

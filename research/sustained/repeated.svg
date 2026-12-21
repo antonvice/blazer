@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="605"><g font-family="Helvetica Neue,Arial,sans-serif">
+<rect x="0" y="0" width="1120" height="605" fill="white"/>
+<text x="40" y="38" text-anchor="start" font-size="14" fill="#007267" font-weight="700">QWEN3.5-4B    /    Q4_K_M    /    APPLE M4</text>
+<text x="40" y="81" text-anchor="start" font-size="31" fill="#102f43" font-weight="700">When did fixed depth three finish sooner?</text>
+<text x="40" y="115" text-anchor="start" font-size="17" fill="#596f80" font-weight="400">Time saved versus ordinary llama.cpp, including the wait for first text. Each pair of bars represents two runs.</text>
+<text x="40" y="157" text-anchor="start" font-size="16" fill="#596f80" font-weight="400">Pooled decode</text>
+<text x="180" y="157" text-anchor="start" font-size="18" fill="#102f43" font-weight="700">10.55 → 11.35 tokens/s</text>
+<text x="618" y="157" text-anchor="start" font-size="17" fill="#007267" font-weight="700">Faster in 13 of 18 comparisons</text>
+<rect x="40" y="180" width="1040" height="1" fill="#dae5ec"/>
+<text x="287" y="214" text-anchor="middle" font-size="19" fill="#102f43" font-weight="700">128 tokens</text>
+<rect x="287" y="235" width="1" height="270" fill="#93a4af"/>
+<text x="40" y="280" text-anchor="start" font-size="17" fill="#102f43" font-weight="700">Advice</text>
+<rect x="287" y="252" width="78.65803697276917" height="16" fill="#007267"/>
+<text x="371.6580369727692" y="265" text-anchor="start" font-size="15" fill="#007267" font-weight="700">+25.4%</text>
+<rect x="287" y="278" width="88.70961611928664" height="16" fill="#007267"/>
+<text x="381.70961611928664" y="291" text-anchor="start" font-size="15" fill="#007267" font-weight="700">+28.6%</text>
+<text x="40" y="372" text-anchor="start" font-size="17" fill="#102f43" font-weight="700">Fiction</text>
+<rect x="287" y="344" width="46.77032475961223" height="16" fill="#007267"/>
+<text x="339.7703247596122" y="357" text-anchor="start" font-size="15" fill="#007267" font-weight="700">+15.1%</text>
+<rect x="287" y="370" width="46.14667553040587" height="16" fill="#007267"/>
+<text x="339.1466755304059" y="383" text-anchor="start" font-size="15" fill="#007267" font-weight="700">+14.9%</text>
+<text x="40" y="464" text-anchor="start" font-size="17" fill="#102f43" font-weight="700">Chinese</text>
+<rect x="219.7663755955732" y="436" width="67.23362440442678" height="16" fill="#ad4820"/>
+<text x="213.7663755955732" y="449" text-anchor="end" font-size="15" fill="#ad4820" font-weight="700">-21.7%</text>
+<rect x="220.26916555960742" y="462" width="66.7308344403926" height="16" fill="#ad4820"/>
+<text x="214.26916555960742" y="475" text-anchor="end" font-size="15" fill="#ad4820" font-weight="700">-21.5%</text>
+<text x="597" y="214" text-anchor="middle" font-size="19" fill="#102f43" font-weight="700">256 tokens</text>
+<rect x="597" y="235" width="1" height="270" fill="#93a4af"/>
+<rect x="597" y="252" width="66.19551093568603" height="16" fill="#007267"/>
+<text x="669.195510935686" y="265" text-anchor="start" font-size="15" fill="#007267" font-weight="700">+21.4%</text>
+<rect x="597" y="278" width="56.75287543258198" height="16" fill="#007267"/>
+<text x="659.752875432582" y="291" text-anchor="start" font-size="15" fill="#007267" font-weight="700">+18.3%</text>
+<rect x="597" y="344" width="28.31004896588579" height="16" fill="#007267"/>
+<text x="631.3100489658858" y="357" text-anchor="start" font-size="15" fill="#007267" font-weight="700">+9.1%</text>
+<rect x="597" y="370" width="44.1591625274109" height="16" fill="#007267"/>
+<text x="647.1591625274109" y="383" text-anchor="start" font-size="15" fill="#007267" font-weight="700">+14.2%</text>
+<rect x="540.0647219048105" y="436" width="56.93527809518943" height="16" fill="#ad4820"/>
+<text x="534.0647219048105" y="449" text-anchor="end" font-size="15" fill="#ad4820" font-weight="700">-18.4%</text>
+<rect x="532.1066747278417" y="462" width="64.89332527215831" height="16" fill="#ad4820"/>
+<text x="526.1066747278417" y="475" text-anchor="end" font-size="15" fill="#ad4820" font-weight="700">-20.9%</text>
+<text x="907" y="214" text-anchor="middle" font-size="19" fill="#102f43" font-weight="700">512 tokens</text>
+<rect x="907" y="235" width="1" height="270" fill="#93a4af"/>
+<rect x="907" y="252" width="70.40816506686265" height="16" fill="#007267"/>
+<text x="983.4081650668627" y="265" text-anchor="start" font-size="15" fill="#007267" font-weight="700">+22.7%</text>
+<rect x="907" y="278" width="70.00278161499483" height="16" fill="#007267"/>
+<text x="983.0027816149948" y="291" text-anchor="start" font-size="15" fill="#007267" font-weight="700">+22.6%</text>
+<rect x="907" y="344" width="44.17248440343239" height="16" fill="#007267"/>
+<text x="957.1724844034323" y="357" text-anchor="start" font-size="15" fill="#007267" font-weight="700">+14.2%</text>
+<rect x="907" y="370" width="28.747891695254733" height="16" fill="#007267"/>
+<text x="941.7478916952547" y="383" text-anchor="start" font-size="15" fill="#007267" font-weight="700">+9.3%</text>
+<rect x="833.8238338232743" y="436" width="73.17616617672576" height="16" fill="#ad4820"/>
+<text x="827.8238338232743" y="449" text-anchor="end" font-size="15" fill="#ad4820" font-weight="700">-23.6%</text>
+<rect x="907" y="462" width="4.181309264461009" height="16" fill="#007267"/>
+<text x="917.181309264461" y="475" text-anchor="start" font-size="15" fill="#007267" font-weight="700">+1.3%</text>
+<rect x="40" y="520" width="1040" height="1" fill="#dae5ec"/>
+<text x="40" y="554" text-anchor="start" font-size="16" fill="#596f80" font-weight="400">Green saves time. Orange takes longer. The upper bar is the pilot run and the lower bar reverses engine order.</text>
+<text x="40" y="580" text-anchor="start" font-size="16" fill="#596f80" font-weight="400">The two engines shown here kept the same settings across both runs. All 18 paired replies matched exactly.</text>
+</g></svg>

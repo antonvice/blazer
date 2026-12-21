@@ -1,0 +1,5 @@
+# Frozen before scoring
+
+Three warm, sequential loopback requests per human question, all on the same Mac. Compare packed four-row vector Mojo with GPU prefill against the previous expanded + serial SME engine and the unmodified Mirai 0.7.5 release. Use greedy chat with thinking off and prefix caching disabled. Use 10 questions at each cap of 128, 256 and 512. Cycle all six arm orders five times. Count every primary question even if it stops early. Append reserves in order only until 30 triples have at least 128 tokens per arm. Report reserves separately from the fixed 30.
+
+The primary metric is paired complete response time saved, 100 × (1 − candidate / control). Require a majority of wins and a positive lower bound on a 95% paired median bootstrap interval across primary questions. Require the same on equal-token pairs and zero mismatches on every forced replay checkpoint to promote the candidate over the previous engine. Apply the same speed checks separately to Uzu. Inspect identical-answer pairs and disclose any different outputs. Report first token and decode separately. Do not tune on this set.

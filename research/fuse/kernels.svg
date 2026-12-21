@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="745"><rect width="100%" height="100%" fill="white"/><g font-family="Helvetica Neue,Arial,sans-serif">
+<text x="42" y="40" font-size="16" fill="#087662" font-weight="700" text-anchor="start">QWEN3.5-4B    /    APPLE M4    /    Q4_K_M   /   ORDINARY DECODE</text>
+<text x="42" y="92" font-size="34" fill="#142b40" font-weight="700" text-anchor="start">Recurrent output and FFN fusion trials</text>
+<text x="42" y="130" font-size="19" fill="#54697b" font-weight="400" text-anchor="start">Median time saved in each operator group against the prior Q5_K build. Each split uses 40 matched token positions.</text>
+<path d="M42 153L1197 153" stroke="#d6e1e9" stroke-width="1"/>
+<circle cx="49" cy="184" r="6" fill="#4765b3"/>
+<text x="65" y="190" font-size="17" fill="#142b40" font-weight="400" text-anchor="start">Screen · explain and edit</text>
+<circle cx="365" cy="184" r="6" fill="#087662"/>
+<text x="381" y="190" font-size="17" fill="#142b40" font-weight="400" text-anchor="start">Repeat · extract and configure</text>
+<text x="1197" y="190" font-size="17" fill="#54697b" font-weight="400" text-anchor="end">Positive values mean less time</text>
+<path d="M345 239L345 633" stroke="#d6e1e9" stroke-width="1"/>
+<text x="345" y="226" font-size="16" fill="#54697b" font-weight="700" text-anchor="middle">-10%</text>
+<path d="M505.5 239L505.5 633" stroke="#d6e1e9" stroke-width="1"/>
+<text x="505.5" y="226" font-size="16" fill="#54697b" font-weight="700" text-anchor="middle">-5%</text>
+<path d="M666 239L666 633" stroke="#54697b" stroke-width="2"/>
+<text x="666" y="226" font-size="16" fill="#54697b" font-weight="700" text-anchor="middle">0%</text>
+<path d="M826.5 239L826.5 633" stroke="#d6e1e9" stroke-width="1"/>
+<text x="826.5" y="226" font-size="16" fill="#54697b" font-weight="700" text-anchor="middle">5%</text>
+<path d="M987 239L987 633" stroke="#d6e1e9" stroke-width="1"/>
+<text x="987" y="226" font-size="16" fill="#54697b" font-weight="700" text-anchor="middle">10%</text>
+<text x="42" y="226" font-size="16" fill="#54697b" font-weight="700" text-anchor="start">Trial</text>
+<text x="1197" y="226" font-size="16" fill="#54697b" font-weight="700" text-anchor="end">Screen / repeat</text>
+<text x="42" y="265" font-size="17" fill="#142b40" font-weight="400" text-anchor="start">RMS + SiLU, 1 head</text>
+<circle cx="806.2004833243129" cy="259" r="6" fill="#4765b3"/>
+<text x="1197" y="265" font-size="17" fill="#087662" font-weight="700" text-anchor="end">+4.4%  /  —</text>
+<text x="42" y="303" font-size="17" fill="#142b40" font-weight="400" text-anchor="start">RMS + SiLU, 4 heads</text>
+<circle cx="585.8209057583974" cy="297" r="6" fill="#4765b3"/>
+<text x="1197" y="303" font-size="17" fill="#ae452c" font-weight="700" text-anchor="end">−2.5%  /  —</text>
+<text x="42" y="341" font-size="17" fill="#142b40" font-weight="400" text-anchor="start">RMS + SiLU, AIR sum and rsqrt</text>
+<path d="M844.7727366829608 335L812.478765955996 335" stroke="#b0c1cc" stroke-width="3"/>
+<circle cx="812.478765955996" cy="335" r="6" fill="#087662"/>
+<circle cx="844.7727366829608" cy="335" r="6" fill="#4765b3"/>
+<text x="1197" y="341" font-size="17" fill="#087662" font-weight="700" text-anchor="end">+5.6%  /  +4.6%</text>
+<text x="42" y="379" font-size="17" fill="#142b40" font-weight="400" text-anchor="start">Q5_K + residual, 1 row</text>
+<circle cx="624.1124317654896" cy="373" r="6" fill="#4765b3"/>
+<text x="1197" y="379" font-size="17" fill="#ae452c" font-weight="700" text-anchor="end">−1.3%  /  —</text>
+<text x="42" y="417" font-size="17" fill="#142b40" font-weight="400" text-anchor="start">Q5_K + residual, 2 rows</text>
+<path d="M746.5472888301225 411L831.1353237478056 411" stroke="#b0c1cc" stroke-width="3"/>
+<circle cx="831.1353237478056" cy="411" r="6" fill="#087662"/>
+<circle cx="746.5472888301225" cy="411" r="6" fill="#4765b3"/>
+<text x="1197" y="417" font-size="17" fill="#087662" font-weight="700" text-anchor="end">+2.5%  /  +5.1%</text>
+<text x="42" y="455" font-size="17" fill="#142b40" font-weight="400" text-anchor="start">gate/up, 8 lanes each</text>
+<circle cx="548.9993491751443" cy="449" r="6" fill="#4765b3"/>
+<text x="1197" y="455" font-size="17" fill="#ae452c" font-weight="700" text-anchor="end">−3.6%  /  —</text>
+<text x="42" y="493" font-size="17" fill="#142b40" font-weight="400" text-anchor="start">gate/up, 16 lanes each</text>
+<circle cx="572.8064394961693" cy="487" r="6" fill="#4765b3"/>
+<text x="1197" y="493" font-size="17" fill="#ae452c" font-weight="700" text-anchor="end">−2.9%  /  —</text>
+<text x="42" y="531" font-size="17" fill="#142b40" font-weight="400" text-anchor="start">gate/up, 2 rows in 16 lanes</text>
+<circle cx="401.36779177833586" cy="525" r="6" fill="#4765b3"/>
+<text x="1197" y="531" font-size="17" fill="#ae452c" font-weight="700" text-anchor="end">−8.2%  /  —</text>
+<text x="42" y="569" font-size="17" fill="#142b40" font-weight="400" text-anchor="start">gate/up, 2 rows in 32 lanes</text>
+<path d="M580.0263632540134 563L870.988381424396 563" stroke="#b0c1cc" stroke-width="3"/>
+<circle cx="870.988381424396" cy="563" r="6" fill="#087662"/>
+<circle cx="580.0263632540134" cy="563" r="6" fill="#4765b3"/>
+<text x="1197" y="569" font-size="17" fill="#087662" font-weight="700" text-anchor="end">−2.7%  /  +6.4%</text>
+<text x="42" y="607" font-size="17" fill="#142b40" font-weight="400" text-anchor="start">gate/up, 2 rows with AIR sum</text>
+<circle cx="555.0228645777776" cy="601" r="6" fill="#4765b3"/>
+<text x="1197" y="607" font-size="17" fill="#ae452c" font-weight="700" text-anchor="end">−3.5%  /  —</text>
+<path d="M42 639L1197 639" stroke="#d6e1e9" stroke-width="1"/>
+<text x="42" y="676" font-size="17" fill="#142b40" font-weight="700" text-anchor="start">Each family sends its best screen result to the repeat. A dash means that trial stopped after screening.</text>
+<text x="42" y="708" font-size="17" fill="#54697b" font-weight="400" text-anchor="start">Synchronized groups include adjacent work. Request latency is measured independently on new conversations.</text>
+</g></svg>

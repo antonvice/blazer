@@ -1,0 +1,279 @@
+mojo.log:0.00.308.675 I llama_context: n_rs_seq              = 0
+mojo.log:0.00.673.123 I llama_context: n_rs_seq              = 0
+mojo.log:0.01.648.460 D slot handle_last_: id  0 | task 0 | slot decode token, id=1628, n_ctx = 4096, n_tokens = 132, truncated = 0
+mojo.log:0.01.725.753 D slot handle_last_: id  0 | task 0 | generate_draft: id=2081, #tokens=133, #draft=4, pos_next=133
+mojo.log:0.01.905.212 D slot handle_last_: id  0 | task 0 | generate_draft: id=11, #tokens=138, #draft=16, pos_next=138
+mojo.log:0.02.310.702 D slot handle_last_: id  0 | task 0 | generate_draft: id=361, #tokens=155, #draft=16, pos_next=155
+mojo.log:0.02.555.522 D slot handle_last_: id  0 | task 0 | generate_draft: id=220, #tokens=172, #draft=16, pos_next=172
+mojo.log:0.02.841.336 D slot handle_last_: id  0 | task 0 | generate_draft: id=220, #tokens=189, #draft=16, pos_next=189
+mojo.log:0.03.122.979 D slot handle_last_: id  0 | task 0 | generate_draft: id=21932, #tokens=206, #draft=16, pos_next=206
+mojo.log:0.03.362.163 D slot   operator(): id  0 | task 0 | restoring speculative checkpoint (pos_min = 205, pos_max = 205, size = 52691548)
+mojo.log:0.03.366.464 D slot handle_last_: id  0 | task 0 | generate_draft: id=21932, #tokens=206, #draft=1, pos_next=206
+mojo.log:0.03.466.836 D slot handle_last_: id  0 | task 0 | generate_draft: id=198, #tokens=208, #draft=4, pos_next=208
+mojo.log:0.03.578.861 D slot   operator(): id  0 | task 0 | restoring speculative checkpoint (pos_min = 207, pos_max = 207, size = 52691548)
+mojo.log:0.03.583.169 D slot handle_last_: id  0 | task 0 | generate_draft: id=198, #tokens=208, #draft=2, pos_next=208
+mojo.log:0.03.706.169 D slot handle_last_: id  0 | task 0 | generate_draft: id=9861, #tokens=211, #draft=16, pos_next=211
+mojo.log:0.03.998.094 D slot   operator(): id  0 | task 0 | restoring speculative checkpoint (pos_min = 210, pos_max = 210, size = 52691548)
+mojo.log:0.04.005.362 D slot handle_last_: id  0 | task 0 | generate_draft: id=9861, #tokens=211, #draft=8, pos_next=211
+mojo.log:0.04.163.083 I slot print_timing: id  0 | task 0 | prompt eval time =     775.46 ms /   132 tokens (    5.87 ms per token,   170.22 tokens per second)
+mojo.log:0.04.163.086 I slot print_timing: id  0 | task 0 |        eval time =    2514.60 ms /    88 tokens (   28.90 ms per token,    34.60 tokens per second)
+mojo.log:0.04.163.116 I slot print_timing: id  0 | task 0 | draft acceptance = 0.73077 (   76 accepted /   104 generated), mean len = 10.50
+mojo.log:0.04.163.153 I spec common_specu: statistics     ngram-simple: #calls(b,g,a) =    1      9      8, #gen drafts =      8, #acc drafts =     8, #gen tokens =    104, #acc tokens =    79, #mean acc len = 10.88, #acc rate/pos = (1.000, 0.875, 0.750, 0.750, 0.625, 0.625, 0.625, 0.625, 0.500, 0.500, 0.500, 0.500, 0.500, 0.500, 0.500, 0.500), dur(b,g,a) = 0.000, 0.022, 0.004 ms
+mojo.log:0.05.869.394 D slot handle_last_: id  0 | task 15 | slot decode token, id=7686, n_ctx = 4096, n_tokens = 141, truncated = 0
+mojo.log:0.06.006.094 D slot handle_last_: id  0 | task 15 | generate_draft: id=25, #tokens=142, #draft=4, pos_next=142
+mojo.log:0.06.204.473 D slot handle_last_: id  0 | task 15 | generate_draft: id=14991, #tokens=147, #draft=16, pos_next=147
+mojo.log:0.06.624.790 D slot handle_last_: id  0 | task 15 | generate_draft: id=15, #tokens=164, #draft=16, pos_next=164
+mojo.log:0.06.979.017 D slot   operator(): id  0 | task 15 | restoring speculative checkpoint (pos_min = 163, pos_max = 163, size = 52691548)
+mojo.log:0.06.984.571 D slot handle_last_: id  0 | task 15 | generate_draft: id=15, #tokens=164, #draft=8, pos_next=164
+mojo.log:0.07.240.589 D slot handle_last_: id  0 | task 15 | generate_draft: id=15, #tokens=173, #draft=4, pos_next=173
+mojo.log:0.07.480.584 D slot   operator(): id  0 | task 15 | restoring speculative checkpoint (pos_min = 172, pos_max = 172, size = 52691548)
+mojo.log:0.07.486.882 D slot handle_last_: id  0 | task 15 | generate_draft: id=15, #tokens=173, #draft=3, pos_next=173
+mojo.log:0.07.681.839 D slot handle_last_: id  0 | task 15 | generate_draft: id=220, #tokens=177, #draft=4, pos_next=177
+mojo.log:0.07.818.167 D slot handle_last_: id  0 | task 15 | generate_draft: id=6025, #tokens=182, #draft=16, pos_next=182
+mojo.log:0.08.092.551 D slot handle_last_: id  0 | task 15 | generate_draft: id=262, #tokens=199, #draft=16, pos_next=199
+mojo.log:0.08.407.292 D slot handle_last_: id  0 | task 15 | slot decode token, id=8543, n_ctx = 4096, n_tokens = 216, truncated = 0
+mojo.log:0.08.515.053 D slot handle_last_: id  0 | task 15 | slot decode token, id=198, n_ctx = 4096, n_tokens = 217, truncated = 0
+mojo.log:0.08.616.441 D slot handle_last_: id  0 | task 15 | slot decode token, id=262, n_ctx = 4096, n_tokens = 218, truncated = 0
+mojo.log:0.08.724.848 D slot handle_last_: id  0 | task 15 | generate_draft: id=3443, #tokens=219, #draft=4, pos_next=219
+mojo.log:0.08.888.763 D slot handle_last_: id  0 | task 15 | generate_draft: id=2830, #tokens=224, #draft=16, pos_next=224
+mojo.log:0.09.219.488 D slot   operator(): id  0 | task 15 | restoring speculative checkpoint (pos_min = 223, pos_max = 223, size = 52691548)
+mojo.log:0.09.222.863 D slot handle_last_: id  0 | task 15 | generate_draft: id=2830, #tokens=224, #draft=5, pos_next=224
+mojo.log:0.09.417.068 I slot print_timing: id  0 | task 15 | prompt eval time =    1644.76 ms /   141 tokens (   11.66 ms per token,    85.73 tokens per second)
+mojo.log:0.09.417.070 I slot print_timing: id  0 | task 15 |        eval time =    3547.74 ms /    89 tokens (   40.32 ms per token,    24.80 tokens per second)
+mojo.log:0.09.417.086 I slot print_timing: id  0 | task 15 | draft acceptance = 0.76042 (   73 accepted /    96 generated), mean len =  9.11
+mojo.log:0.09.417.107 I spec common_specu: statistics     ngram-simple: #calls(b,g,a) =    2     22     17, #gen drafts =     17, #acc drafts =    17, #gen tokens =    200, #acc tokens =   155, #mean acc len = 10.12, #acc rate/pos = (1.000, 0.941, 0.882, 0.824, 0.588, 0.529, 0.529, 0.529, 0.412, 0.412, 0.412, 0.412, 0.412, 0.412, 0.412, 0.412), dur(b,g,a) = 0.001, 0.053, 0.008 ms
+mojo.log:0.10.995.203 D slot handle_last_: id  0 | task 34 | slot decode token, id=11179, n_ctx = 4096, n_tokens = 130, truncated = 0
+mojo.log:0.11.072.309 D slot handle_last_: id  0 | task 34 | slot decode token, id=854, n_ctx = 4096, n_tokens = 131, truncated = 0
+mojo.log:0.11.150.900 D slot handle_last_: id  0 | task 34 | slot decode token, id=353, n_ctx = 4096, n_tokens = 132, truncated = 0
+mojo.log:0.11.239.266 D slot handle_last_: id  0 | task 34 | generate_draft: id=48352, #tokens=133, #draft=4, pos_next=133
+mojo.log:0.11.380.458 D slot handle_last_: id  0 | task 34 | generate_draft: id=1238, #tokens=138, #draft=16, pos_next=138
+mojo.log:0.11.658.849 D slot handle_last_: id  0 | task 34 | generate_draft: id=3425, #tokens=155, #draft=16, pos_next=155
+mojo.log:0.11.943.852 D slot handle_last_: id  0 | task 34 | generate_draft: id=9017, #tokens=172, #draft=16, pos_next=172
+mojo.log:0.12.209.785 I slot print_timing: id  0 | task 34 | prompt eval time =    1507.95 ms /   130 tokens (   11.60 ms per token,    86.21 tokens per second)
+mojo.log:0.12.209.787 I slot print_timing: id  0 | task 34 |        eval time =    1214.62 ms /    60 tokens (   20.59 ms per token,    48.57 tokens per second)
+mojo.log:0.12.209.798 I slot print_timing: id  0 | task 34 | draft acceptance = 1.00000 (   52 accepted /    52 generated), mean len = 14.00
+mojo.log:0.12.209.814 I spec common_specu: statistics     ngram-simple: #calls(b,g,a) =    3     29     21, #gen drafts =     21, #acc drafts =    21, #gen tokens =    252, #acc tokens =   207, #mean acc len = 10.86, #acc rate/pos = (1.000, 0.952, 0.905, 0.857, 0.619, 0.571, 0.571, 0.571, 0.476, 0.476, 0.476, 0.476, 0.476, 0.476, 0.476, 0.476), dur(b,g,a) = 0.002, 0.062, 0.009 ms
+mojo.log:0.12.764.014 D slot handle_last_: id  0 | task 44 | slot decode token, id=2014, n_ctx = 4096, n_tokens = 52, truncated = 0
+mojo.log:0.12.841.658 D slot handle_last_: id  0 | task 44 | slot decode token, id=9830, n_ctx = 4096, n_tokens = 53, truncated = 0
+mojo.log:0.12.918.510 D slot handle_last_: id  0 | task 44 | slot decode token, id=9345, n_ctx = 4096, n_tokens = 54, truncated = 0
+mojo.log:0.13.038.993 D slot handle_last_: id  0 | task 44 | slot decode token, id=13273, n_ctx = 4096, n_tokens = 55, truncated = 0
+mojo.log:0.13.113.371 D slot handle_last_: id  0 | task 44 | slot decode token, id=948, n_ctx = 4096, n_tokens = 56, truncated = 0
+mojo.log:0.13.193.284 D slot handle_last_: id  0 | task 44 | slot decode token, id=279, n_ctx = 4096, n_tokens = 57, truncated = 0
+mojo.log:0.13.269.902 D slot handle_last_: id  0 | task 44 | slot decode token, id=2849, n_ctx = 4096, n_tokens = 58, truncated = 0
+mojo.log:0.13.383.456 D slot handle_last_: id  0 | task 44 | slot decode token, id=17397, n_ctx = 4096, n_tokens = 59, truncated = 0
+mojo.log:0.13.524.191 D slot handle_last_: id  0 | task 44 | slot decode token, id=11955, n_ctx = 4096, n_tokens = 60, truncated = 0
+mojo.log:0.13.644.620 D slot handle_last_: id  0 | task 44 | slot decode token, id=795, n_ctx = 4096, n_tokens = 61, truncated = 0
+mojo.log:0.13.762.296 D slot handle_last_: id  0 | task 44 | slot decode token, id=494, n_ctx = 4096, n_tokens = 62, truncated = 0
+mojo.log:0.13.877.981 D slot handle_last_: id  0 | task 44 | slot decode token, id=279, n_ctx = 4096, n_tokens = 63, truncated = 0
+mojo.log:0.14.000.316 D slot handle_last_: id  0 | task 44 | slot decode token, id=3421, n_ctx = 4096, n_tokens = 64, truncated = 0
+mojo.log:0.14.114.597 D slot handle_last_: id  0 | task 44 | slot decode token, id=1518, n_ctx = 4096, n_tokens = 65, truncated = 0
+mojo.log:0.14.231.229 D slot handle_last_: id  0 | task 44 | slot decode token, id=279, n_ctx = 4096, n_tokens = 66, truncated = 0
+mojo.log:0.14.438.683 D slot handle_last_: id  0 | task 44 | slot decode token, id=1965, n_ctx = 4096, n_tokens = 67, truncated = 0
+mojo.log:0.14.518.959 D slot handle_last_: id  0 | task 44 | slot decode token, id=369, n_ctx = 4096, n_tokens = 68, truncated = 0
+mojo.log:0.14.591.163 D slot handle_last_: id  0 | task 44 | slot decode token, id=6999, n_ctx = 4096, n_tokens = 69, truncated = 0
+mojo.log:0.14.650.480 D slot handle_last_: id  0 | task 44 | slot decode token, id=3106, n_ctx = 4096, n_tokens = 70, truncated = 0
+mojo.log:0.14.730.352 D slot handle_last_: id  0 | task 44 | slot decode token, id=11, n_ctx = 4096, n_tokens = 71, truncated = 0
+mojo.log:0.14.827.179 D slot handle_last_: id  0 | task 44 | slot decode token, id=1442, n_ctx = 4096, n_tokens = 72, truncated = 0
+mojo.log:0.14.905.348 D slot handle_last_: id  0 | task 44 | slot decode token, id=413, n_ctx = 4096, n_tokens = 73, truncated = 0
+mojo.log:0.14.986.388 D slot handle_last_: id  0 | task 44 | slot decode token, id=279, n_ctx = 4096, n_tokens = 74, truncated = 0
+mojo.log:0.15.073.739 D slot handle_last_: id  0 | task 44 | slot decode token, id=3421, n_ctx = 4096, n_tokens = 75, truncated = 0
+mojo.log:0.15.144.403 D slot handle_last_: id  0 | task 44 | slot decode token, id=682, n_ctx = 4096, n_tokens = 76, truncated = 0
+mojo.log:0.15.217.191 D slot handle_last_: id  0 | task 44 | slot decode token, id=2582, n_ctx = 4096, n_tokens = 77, truncated = 0
+mojo.log:0.15.294.720 D slot handle_last_: id  0 | task 44 | slot decode token, id=7888, n_ctx = 4096, n_tokens = 78, truncated = 0
+mojo.log:0.15.370.008 D slot handle_last_: id  0 | task 44 | slot decode token, id=279, n_ctx = 4096, n_tokens = 79, truncated = 0
+mojo.log:0.15.458.372 D slot handle_last_: id  0 | task 44 | slot decode token, id=3274, n_ctx = 4096, n_tokens = 80, truncated = 0
+mojo.log:0.15.550.396 D slot handle_last_: id  0 | task 44 | slot decode token, id=31972, n_ctx = 4096, n_tokens = 81, truncated = 0
+mojo.log:0.15.633.548 D slot handle_last_: id  0 | task 44 | slot decode token, id=13, n_ctx = 4096, n_tokens = 82, truncated = 0
+mojo.log:0.15.719.452 D slot handle_last_: id  0 | task 44 | slot decode token, id=1946, n_ctx = 4096, n_tokens = 83, truncated = 0
+mojo.log:0.15.809.594 D slot handle_last_: id  0 | task 44 | slot decode token, id=5190, n_ctx = 4096, n_tokens = 84, truncated = 0
+mojo.log:0.15.882.383 D slot handle_last_: id  0 | task 44 | slot decode token, id=1923, n_ctx = 4096, n_tokens = 85, truncated = 0
+mojo.log:0.15.954.202 D slot handle_last_: id  0 | task 44 | slot decode token, id=21938, n_ctx = 4096, n_tokens = 86, truncated = 0
+mojo.log:0.16.044.378 D slot handle_last_: id  0 | task 44 | slot decode token, id=11, n_ctx = 4096, n_tokens = 87, truncated = 0
+mojo.log:0.16.126.911 D slot handle_last_: id  0 | task 44 | slot decode token, id=4072, n_ctx = 4096, n_tokens = 88, truncated = 0
+mojo.log:0.16.198.810 D slot handle_last_: id  0 | task 44 | slot decode token, id=449, n_ctx = 4096, n_tokens = 89, truncated = 0
+mojo.log:0.16.272.000 D slot handle_last_: id  0 | task 44 | slot decode token, id=850, n_ctx = 4096, n_tokens = 90, truncated = 0
+mojo.log:0.16.357.359 D slot handle_last_: id  0 | task 44 | slot decode token, id=3157, n_ctx = 4096, n_tokens = 91, truncated = 0
+mojo.log:0.16.434.705 D slot handle_last_: id  0 | task 44 | slot decode token, id=349, n_ctx = 4096, n_tokens = 92, truncated = 0
+mojo.log:0.16.548.375 D slot handle_last_: id  0 | task 44 | slot decode token, id=2179, n_ctx = 4096, n_tokens = 93, truncated = 0
+mojo.log:0.16.661.094 D slot handle_last_: id  0 | task 44 | slot decode token, id=1328, n_ctx = 4096, n_tokens = 94, truncated = 0
+mojo.log:0.16.740.309 D slot handle_last_: id  0 | task 44 | slot decode token, id=303, n_ctx = 4096, n_tokens = 95, truncated = 0
+mojo.log:0.16.812.825 D slot handle_last_: id  0 | task 44 | slot decode token, id=279, n_ctx = 4096, n_tokens = 96, truncated = 0
+mojo.log:0.16.892.302 D slot handle_last_: id  0 | task 44 | slot decode token, id=1622, n_ctx = 4096, n_tokens = 97, truncated = 0
+mojo.log:0.16.984.850 D slot handle_last_: id  0 | task 44 | slot decode token, id=4108, n_ctx = 4096, n_tokens = 98, truncated = 0
+mojo.log:0.17.059.313 D slot handle_last_: id  0 | task 44 | slot decode token, id=748, n_ctx = 4096, n_tokens = 99, truncated = 0
+mojo.log:0.17.134.181 D slot handle_last_: id  0 | task 44 | slot decode token, id=279, n_ctx = 4096, n_tokens = 100, truncated = 0
+mojo.log:0.17.217.186 D slot handle_last_: id  0 | task 44 | slot decode token, id=3421, n_ctx = 4096, n_tokens = 101, truncated = 0
+mojo.log:0.17.300.227 D slot handle_last_: id  0 | task 44 | slot decode token, id=628, n_ctx = 4096, n_tokens = 102, truncated = 0
+mojo.log:0.17.382.016 D slot handle_last_: id  0 | task 44 | slot decode token, id=14838, n_ctx = 4096, n_tokens = 103, truncated = 0
+mojo.log:0.17.462.494 D slot handle_last_: id  0 | task 44 | slot decode token, id=321, n_ctx = 4096, n_tokens = 104, truncated = 0
+mojo.log:0.17.539.573 D slot handle_last_: id  0 | task 44 | slot decode token, id=9738, n_ctx = 4096, n_tokens = 105, truncated = 0
+mojo.log:0.17.624.003 D slot handle_last_: id  0 | task 44 | slot decode token, id=21814, n_ctx = 4096, n_tokens = 106, truncated = 0
+mojo.log:0.17.706.561 D slot handle_last_: id  0 | task 44 | slot decode token, id=7154, n_ctx = 4096, n_tokens = 107, truncated = 0
+mojo.log:0.17.798.917 D slot handle_last_: id  0 | task 44 | slot decode token, id=494, n_ctx = 4096, n_tokens = 108, truncated = 0
+mojo.log:0.17.878.230 D slot handle_last_: id  0 | task 44 | slot decode token, id=279, n_ctx = 4096, n_tokens = 109, truncated = 0
+mojo.log:0.17.943.979 D slot handle_last_: id  0 | task 44 | slot decode token, id=1788, n_ctx = 4096, n_tokens = 110, truncated = 0
+mojo.log:0.18.026.982 D slot handle_last_: id  0 | task 44 | slot decode token, id=2849, n_ctx = 4096, n_tokens = 111, truncated = 0
+mojo.log:0.18.114.172 D slot handle_last_: id  0 | task 44 | slot decode token, id=13, n_ctx = 4096, n_tokens = 112, truncated = 0
+mojo.log:0.18.194.134 D slot handle_last_: id  0 | task 44 | slot decode token, id=1061, n_ctx = 4096, n_tokens = 113, truncated = 0
+mojo.log:0.18.264.559 D slot handle_last_: id  0 | task 44 | slot decode token, id=24546, n_ctx = 4096, n_tokens = 114, truncated = 0
+mojo.log:0.18.343.494 D slot handle_last_: id  0 | task 44 | slot decode token, id=421, n_ctx = 4096, n_tokens = 115, truncated = 0
+mojo.log:0.18.482.146 D slot handle_last_: id  0 | task 44 | slot decode token, id=264, n_ctx = 4096, n_tokens = 116, truncated = 0
+mojo.log:0.18.583.154 D slot handle_last_: id  0 | task 44 | slot decode token, id=5813, n_ctx = 4096, n_tokens = 117, truncated = 0
+mojo.log:0.18.684.749 D slot handle_last_: id  0 | task 44 | slot decode token, id=579, n_ctx = 4096, n_tokens = 118, truncated = 0
+mojo.log:0.18.799.354 D slot handle_last_: id  0 | task 44 | slot decode token, id=21979, n_ctx = 4096, n_tokens = 119, truncated = 0
+mojo.log:0.18.933.294 D slot handle_last_: id  0 | task 44 | slot decode token, id=1238, n_ctx = 4096, n_tokens = 120, truncated = 0
+mojo.log:0.19.034.828 D slot handle_last_: id  0 | task 44 | slot decode token, id=264, n_ctx = 4096, n_tokens = 121, truncated = 0
+mojo.log:0.19.134.338 D slot handle_last_: id  0 | task 44 | slot decode token, id=9345, n_ctx = 4096, n_tokens = 122, truncated = 0
+mojo.log:0.19.239.066 D slot handle_last_: id  0 | task 44 | slot decode token, id=2961, n_ctx = 4096, n_tokens = 123, truncated = 0
+mojo.log:0.19.344.826 D slot handle_last_: id  0 | task 44 | slot decode token, id=303, n_ctx = 4096, n_tokens = 124, truncated = 0
+mojo.log:0.19.459.758 D slot handle_last_: id  0 | task 44 | slot decode token, id=264, n_ctx = 4096, n_tokens = 125, truncated = 0
+mojo.log:0.19.547.672 D slot handle_last_: id  0 | task 44 | slot decode token, id=3074, n_ctx = 4096, n_tokens = 126, truncated = 0
+mojo.log:0.19.631.615 D slot handle_last_: id  0 | task 44 | slot decode token, id=6545, n_ctx = 4096, n_tokens = 127, truncated = 0
+mojo.log:0.19.697.346 D slot handle_last_: id  0 | task 44 | slot decode token, id=4598, n_ctx = 4096, n_tokens = 128, truncated = 0
+mojo.log:0.19.774.866 D slot handle_last_: id  0 | task 44 | slot decode token, id=1056, n_ctx = 4096, n_tokens = 129, truncated = 0
+mojo.log:0.19.865.782 D slot handle_last_: id  0 | task 44 | slot decode token, id=1330, n_ctx = 4096, n_tokens = 130, truncated = 0
+mojo.log:0.19.948.744 D slot handle_last_: id  0 | task 44 | slot decode token, id=13, n_ctx = 4096, n_tokens = 131, truncated = 0
+mojo.log:0.20.020.520 I slot print_timing: id  0 | task 44 | prompt eval time =     503.30 ms /    52 tokens (    9.68 ms per token,   103.32 tokens per second)
+mojo.log:0.20.020.522 I slot print_timing: id  0 | task 44 |        eval time =    7256.52 ms /    81 tokens (   90.71 ms per token,    11.02 tokens per second)
+mojo.log:0.20.020.571 I spec common_specu: statistics     ngram-simple: #calls(b,g,a) =    4    109     21, #gen drafts =     21, #acc drafts =    21, #gen tokens =    252, #acc tokens =   207, #mean acc len = 10.86, #acc rate/pos = (1.000, 0.952, 0.905, 0.857, 0.619, 0.571, 0.571, 0.571, 0.476, 0.476, 0.476, 0.476, 0.476, 0.476, 0.476, 0.476), dur(b,g,a) = 0.002, 0.239, 0.009 ms
+matched.log:0.00.407.349 I llama_context: n_rs_seq              = 0
+matched.log:0.00.894.086 I llama_context: n_rs_seq              = 0
+matched.log:0.01.949.427 D slot handle_last_: id  0 | task 0 | slot decode token, id=1628, n_ctx = 4096, n_tokens = 132, truncated = 0
+matched.log:0.02.038.449 D slot handle_last_: id  0 | task 0 | generate_draft: id=2081, #tokens=133, #draft=16, pos_next=133
+matched.log:0.02.323.311 D slot handle_last_: id  0 | task 0 | generate_draft: id=3373, #tokens=150, #draft=16, pos_next=150
+matched.log:0.02.612.546 D slot handle_last_: id  0 | task 0 | generate_draft: id=7678, #tokens=167, #draft=16, pos_next=167
+matched.log:0.02.889.256 D slot handle_last_: id  0 | task 0 | generate_draft: id=8, #tokens=184, #draft=16, pos_next=184
+matched.log:0.03.169.655 D slot   operator(): id  0 | task 0 | restoring speculative checkpoint (pos_min = 183, pos_max = 183, size = 52691548)
+matched.log:0.03.174.844 D slot handle_last_: id  0 | task 0 | generate_draft: id=8, #tokens=184, #draft=1, pos_next=184
+matched.log:0.03.268.889 D slot handle_last_: id  0 | task 0 | generate_draft: id=21932, #tokens=186, #draft=16, pos_next=186
+matched.log:0.03.621.758 D slot handle_last_: id  0 | task 0 | generate_draft: id=283, #tokens=203, #draft=16, pos_next=203
+matched.log:0.03.915.340 D slot   operator(): id  0 | task 0 | restoring speculative checkpoint (pos_min = 202, pos_max = 202, size = 52691548)
+matched.log:0.03.917.975 D slot handle_last_: id  0 | task 0 | generate_draft: id=283, #tokens=203, #draft=4, pos_next=203
+matched.log:0.04.129.598 D slot handle_last_: id  0 | task 0 | generate_draft: id=198, #tokens=208, #draft=16, pos_next=208
+matched.log:0.04.819.378 D slot   operator(): id  0 | task 0 | restoring speculative checkpoint (pos_min = 207, pos_max = 207, size = 52691548)
+matched.log:0.04.825.115 D slot handle_last_: id  0 | task 0 | generate_draft: id=198, #tokens=208, #draft=2, pos_next=208
+matched.log:0.05.080.942 D slot handle_last_: id  0 | task 0 | generate_draft: id=9861, #tokens=211, #draft=16, pos_next=211
+matched.log:0.05.388.925 D slot   operator(): id  0 | task 0 | restoring speculative checkpoint (pos_min = 210, pos_max = 210, size = 52691548)
+matched.log:0.05.393.721 D slot handle_last_: id  0 | task 0 | generate_draft: id=9861, #tokens=211, #draft=8, pos_next=211
+matched.log:0.05.570.089 I slot print_timing: id  0 | task 0 | prompt eval time =     647.92 ms /   132 tokens (    4.91 ms per token,   203.73 tokens per second)
+matched.log:0.05.570.092 I slot print_timing: id  0 | task 0 |        eval time =    3620.77 ms /    88 tokens (   41.62 ms per token,    24.03 tokens per second)
+matched.log:0.05.570.121 I slot print_timing: id  0 | task 0 | draft acceptance = 0.58594 (   75 accepted /   128 generated), mean len = 10.38
+matched.log:0.05.570.160 I spec common_specu: statistics     ngram-simple: #calls(b,g,a) =    1      9      8, #gen drafts =      8, #acc drafts =     8, #gen tokens =    128, #acc tokens =    79, #mean acc len = 10.88, #acc rate/pos = (1.000, 0.875, 0.750, 0.750, 0.625, 0.625, 0.625, 0.625, 0.500, 0.500, 0.500, 0.500, 0.500, 0.500, 0.500, 0.500), dur(b,g,a) = 0.001, 0.110, 0.005 ms
+matched.log:0.06.805.706 D slot handle_last_: id  0 | task 16 | slot decode token, id=7686, n_ctx = 4096, n_tokens = 141, truncated = 0
+matched.log:0.06.875.472 D slot handle_last_: id  0 | task 16 | generate_draft: id=25, #tokens=142, #draft=16, pos_next=142
+matched.log:0.07.379.099 D slot handle_last_: id  0 | task 16 | generate_draft: id=17, #tokens=159, #draft=16, pos_next=159
+matched.log:0.07.646.345 D slot   operator(): id  0 | task 16 | restoring speculative checkpoint (pos_min = 158, pos_max = 158, size = 52691548)
+matched.log:0.07.657.622 D slot handle_last_: id  0 | task 16 | generate_draft: id=17, #tokens=159, #draft=13, pos_next=159
+matched.log:0.07.863.468 D slot handle_last_: id  0 | task 16 | generate_draft: id=15, #tokens=173, #draft=16, pos_next=173
+matched.log:0.08.174.523 D slot   operator(): id  0 | task 16 | restoring speculative checkpoint (pos_min = 172, pos_max = 172, size = 52691548)
+matched.log:0.08.180.510 D slot handle_last_: id  0 | task 16 | generate_draft: id=15, #tokens=173, #draft=3, pos_next=173
+matched.log:0.08.277.934 D slot handle_last_: id  0 | task 16 | generate_draft: id=220, #tokens=177, #draft=16, pos_next=177
+matched.log:0.08.576.069 D slot handle_last_: id  0 | task 16 | generate_draft: id=25, #tokens=194, #draft=16, pos_next=194
+matched.log:0.08.840.120 D slot handle_last_: id  0 | task 16 | generate_draft: id=25, #tokens=211, #draft=16, pos_next=211
+matched.log:0.09.215.287 D slot   operator(): id  0 | task 16 | restoring speculative checkpoint (pos_min = 210, pos_max = 210, size = 52691548)
+matched.log:0.09.222.638 D slot handle_last_: id  0 | task 16 | generate_draft: id=25, #tokens=211, #draft=5, pos_next=211
+matched.log:0.09.381.170 D slot handle_last_: id  0 | task 16 | slot decode token, id=198, n_ctx = 4096, n_tokens = 217, truncated = 0
+matched.log:0.09.492.492 D slot handle_last_: id  0 | task 16 | slot decode token, id=262, n_ctx = 4096, n_tokens = 218, truncated = 0
+matched.log:0.09.613.176 D slot handle_last_: id  0 | task 16 | generate_draft: id=3443, #tokens=219, #draft=16, pos_next=219
+matched.log:0.10.037.570 D slot   operator(): id  0 | task 16 | restoring speculative checkpoint (pos_min = 218, pos_max = 218, size = 52691548)
+matched.log:0.10.042.144 D slot handle_last_: id  0 | task 16 | generate_draft: id=3443, #tokens=219, #draft=10, pos_next=219
+matched.log:0.10.256.743 I slot print_timing: id  0 | task 16 | prompt eval time =    1171.53 ms /   141 tokens (    8.31 ms per token,   120.36 tokens per second)
+matched.log:0.10.256.744 I slot print_timing: id  0 | task 16 |        eval time =    3451.04 ms /    89 tokens (   39.22 ms per token,    25.50 tokens per second)
+matched.log:0.10.256.761 I slot print_timing: id  0 | task 16 | draft acceptance = 0.66964 (   75 accepted /   112 generated), mean len = 11.71
+matched.log:0.10.256.783 I spec common_specu: statistics     ngram-simple: #calls(b,g,a) =    2     19     15, #gen drafts =     15, #acc drafts =    15, #gen tokens =    240, #acc tokens =   158, #mean acc len = 11.53, #acc rate/pos = (1.000, 0.933, 0.867, 0.800, 0.733, 0.667, 0.667, 0.667, 0.600, 0.600, 0.533, 0.533, 0.533, 0.467, 0.467, 0.467), dur(b,g,a) = 0.002, 0.141, 0.010 ms
+matched.log:0.11.383.788 D slot handle_last_: id  0 | task 33 | slot decode token, id=11179, n_ctx = 4096, n_tokens = 130, truncated = 0
+matched.log:0.11.439.316 D slot handle_last_: id  0 | task 33 | slot decode token, id=854, n_ctx = 4096, n_tokens = 131, truncated = 0
+matched.log:0.11.515.661 D slot handle_last_: id  0 | task 33 | slot decode token, id=353, n_ctx = 4096, n_tokens = 132, truncated = 0
+matched.log:0.11.605.205 D slot handle_last_: id  0 | task 33 | generate_draft: id=48352, #tokens=133, #draft=16, pos_next=133
+matched.log:0.11.889.427 D slot handle_last_: id  0 | task 33 | generate_draft: id=8265, #tokens=150, #draft=16, pos_next=150
+matched.log:0.12.148.657 D slot handle_last_: id  0 | task 33 | generate_draft: id=11, #tokens=167, #draft=16, pos_next=167
+matched.log:0.12.409.105 D slot handle_last_: id  0 | task 33 | generate_draft: id=321, #tokens=184, #draft=16, pos_next=184
+matched.log:0.12.666.788 D slot   operator(): id  0 | task 33 | restoring speculative checkpoint (pos_min = 183, pos_max = 183, size = 52691548)
+matched.log:0.12.668.943 D slot handle_last_: id  0 | task 33 | generate_draft: id=321, #tokens=184, #draft=5, pos_next=184
+matched.log:0.12.772.925 I slot print_timing: id  0 | task 33 | prompt eval time =    1067.99 ms /   130 tokens (    8.22 ms per token,   121.72 tokens per second)
+matched.log:0.12.772.926 I slot print_timing: id  0 | task 33 |        eval time =    1389.15 ms /    60 tokens (   23.54 ms per token,    42.47 tokens per second)
+matched.log:0.12.772.937 I slot print_timing: id  0 | task 33 | draft acceptance = 0.81250 (   52 accepted /    64 generated), mean len = 14.00
+matched.log:0.12.772.954 I spec common_specu: statistics     ngram-simple: #calls(b,g,a) =    3     26     19, #gen drafts =     19, #acc drafts =    19, #gen tokens =    304, #acc tokens =   211, #mean acc len = 12.11, #acc rate/pos = (1.000, 0.947, 0.895, 0.842, 0.789, 0.684, 0.684, 0.684, 0.632, 0.632, 0.579, 0.579, 0.579, 0.526, 0.526, 0.526), dur(b,g,a) = 0.002, 0.150, 0.012 ms
+matched.log:0.13.378.429 D slot handle_last_: id  0 | task 44 | slot decode token, id=2014, n_ctx = 4096, n_tokens = 52, truncated = 0
+matched.log:0.13.453.315 D slot handle_last_: id  0 | task 44 | slot decode token, id=9830, n_ctx = 4096, n_tokens = 53, truncated = 0
+matched.log:0.13.536.003 D slot handle_last_: id  0 | task 44 | slot decode token, id=9345, n_ctx = 4096, n_tokens = 54, truncated = 0
+matched.log:0.13.619.578 D slot handle_last_: id  0 | task 44 | slot decode token, id=13273, n_ctx = 4096, n_tokens = 55, truncated = 0
+matched.log:0.13.703.930 D slot handle_last_: id  0 | task 44 | slot decode token, id=948, n_ctx = 4096, n_tokens = 56, truncated = 0
+matched.log:0.13.786.927 D slot handle_last_: id  0 | task 44 | slot decode token, id=279, n_ctx = 4096, n_tokens = 57, truncated = 0
+matched.log:0.13.867.462 D slot handle_last_: id  0 | task 44 | slot decode token, id=2849, n_ctx = 4096, n_tokens = 58, truncated = 0
+matched.log:0.13.955.822 D slot handle_last_: id  0 | task 44 | slot decode token, id=17397, n_ctx = 4096, n_tokens = 59, truncated = 0
+matched.log:0.14.089.660 D slot handle_last_: id  0 | task 44 | slot decode token, id=11955, n_ctx = 4096, n_tokens = 60, truncated = 0
+matched.log:0.14.199.929 D slot handle_last_: id  0 | task 44 | slot decode token, id=795, n_ctx = 4096, n_tokens = 61, truncated = 0
+matched.log:0.14.311.927 D slot handle_last_: id  0 | task 44 | slot decode token, id=494, n_ctx = 4096, n_tokens = 62, truncated = 0
+matched.log:0.14.420.819 D slot handle_last_: id  0 | task 44 | slot decode token, id=279, n_ctx = 4096, n_tokens = 63, truncated = 0
+matched.log:0.14.530.983 D slot handle_last_: id  0 | task 44 | slot decode token, id=3421, n_ctx = 4096, n_tokens = 64, truncated = 0
+matched.log:0.14.639.995 D slot handle_last_: id  0 | task 44 | slot decode token, id=1518, n_ctx = 4096, n_tokens = 65, truncated = 0
+matched.log:0.14.750.879 D slot handle_last_: id  0 | task 44 | slot decode token, id=279, n_ctx = 4096, n_tokens = 66, truncated = 0
+matched.log:0.14.858.488 D slot handle_last_: id  0 | task 44 | slot decode token, id=1965, n_ctx = 4096, n_tokens = 67, truncated = 0
+matched.log:0.14.958.534 D slot handle_last_: id  0 | task 44 | slot decode token, id=369, n_ctx = 4096, n_tokens = 68, truncated = 0
+matched.log:0.15.037.573 D slot handle_last_: id  0 | task 44 | slot decode token, id=6999, n_ctx = 4096, n_tokens = 69, truncated = 0
+matched.log:0.15.116.873 D slot handle_last_: id  0 | task 44 | slot decode token, id=3106, n_ctx = 4096, n_tokens = 70, truncated = 0
+matched.log:0.15.205.417 D slot handle_last_: id  0 | task 44 | slot decode token, id=11, n_ctx = 4096, n_tokens = 71, truncated = 0
+matched.log:0.15.273.325 D slot handle_last_: id  0 | task 44 | slot decode token, id=1442, n_ctx = 4096, n_tokens = 72, truncated = 0
+matched.log:0.15.350.291 D slot handle_last_: id  0 | task 44 | slot decode token, id=413, n_ctx = 4096, n_tokens = 73, truncated = 0
+matched.log:0.15.436.805 D slot handle_last_: id  0 | task 44 | slot decode token, id=279, n_ctx = 4096, n_tokens = 74, truncated = 0
+matched.log:0.15.508.422 D slot handle_last_: id  0 | task 44 | slot decode token, id=3421, n_ctx = 4096, n_tokens = 75, truncated = 0
+matched.log:0.15.589.736 D slot handle_last_: id  0 | task 44 | slot decode token, id=682, n_ctx = 4096, n_tokens = 76, truncated = 0
+matched.log:0.15.670.923 D slot handle_last_: id  0 | task 44 | slot decode token, id=2582, n_ctx = 4096, n_tokens = 77, truncated = 0
+matched.log:0.15.751.976 D slot handle_last_: id  0 | task 44 | slot decode token, id=7888, n_ctx = 4096, n_tokens = 78, truncated = 0
+matched.log:0.15.834.104 D slot handle_last_: id  0 | task 44 | slot decode token, id=279, n_ctx = 4096, n_tokens = 79, truncated = 0
+matched.log:0.15.916.646 D slot handle_last_: id  0 | task 44 | slot decode token, id=3274, n_ctx = 4096, n_tokens = 80, truncated = 0
+matched.log:0.16.005.213 D slot handle_last_: id  0 | task 44 | slot decode token, id=31972, n_ctx = 4096, n_tokens = 81, truncated = 0
+matched.log:0.16.088.860 D slot handle_last_: id  0 | task 44 | slot decode token, id=13, n_ctx = 4096, n_tokens = 82, truncated = 0
+matched.log:0.16.172.050 D slot handle_last_: id  0 | task 44 | slot decode token, id=1946, n_ctx = 4096, n_tokens = 83, truncated = 0
+matched.log:0.16.259.064 D slot handle_last_: id  0 | task 44 | slot decode token, id=5190, n_ctx = 4096, n_tokens = 84, truncated = 0
+matched.log:0.16.342.799 D slot handle_last_: id  0 | task 44 | slot decode token, id=1923, n_ctx = 4096, n_tokens = 85, truncated = 0
+matched.log:0.16.425.552 D slot handle_last_: id  0 | task 44 | slot decode token, id=21938, n_ctx = 4096, n_tokens = 86, truncated = 0
+matched.log:0.16.507.847 D slot handle_last_: id  0 | task 44 | slot decode token, id=11, n_ctx = 4096, n_tokens = 87, truncated = 0
+matched.log:0.16.593.172 D slot handle_last_: id  0 | task 44 | slot decode token, id=4072, n_ctx = 4096, n_tokens = 88, truncated = 0
+matched.log:0.16.674.013 D slot handle_last_: id  0 | task 44 | slot decode token, id=449, n_ctx = 4096, n_tokens = 89, truncated = 0
+matched.log:0.16.757.671 D slot handle_last_: id  0 | task 44 | slot decode token, id=850, n_ctx = 4096, n_tokens = 90, truncated = 0
+matched.log:0.16.839.061 D slot handle_last_: id  0 | task 44 | slot decode token, id=3157, n_ctx = 4096, n_tokens = 91, truncated = 0
+matched.log:0.16.921.717 D slot handle_last_: id  0 | task 44 | slot decode token, id=349, n_ctx = 4096, n_tokens = 92, truncated = 0
+matched.log:0.17.003.774 D slot handle_last_: id  0 | task 44 | slot decode token, id=2179, n_ctx = 4096, n_tokens = 93, truncated = 0
+matched.log:0.17.085.914 D slot handle_last_: id  0 | task 44 | slot decode token, id=1328, n_ctx = 4096, n_tokens = 94, truncated = 0
+matched.log:0.17.170.310 D slot handle_last_: id  0 | task 44 | slot decode token, id=303, n_ctx = 4096, n_tokens = 95, truncated = 0
+matched.log:0.17.248.220 D slot handle_last_: id  0 | task 44 | slot decode token, id=279, n_ctx = 4096, n_tokens = 96, truncated = 0
+matched.log:0.17.330.618 D slot handle_last_: id  0 | task 44 | slot decode token, id=1622, n_ctx = 4096, n_tokens = 97, truncated = 0
+matched.log:0.17.408.766 D slot handle_last_: id  0 | task 44 | slot decode token, id=4108, n_ctx = 4096, n_tokens = 98, truncated = 0
+matched.log:0.17.488.051 D slot handle_last_: id  0 | task 44 | slot decode token, id=748, n_ctx = 4096, n_tokens = 99, truncated = 0
+matched.log:0.17.569.701 D slot handle_last_: id  0 | task 44 | slot decode token, id=279, n_ctx = 4096, n_tokens = 100, truncated = 0
+matched.log:0.17.651.165 D slot handle_last_: id  0 | task 44 | slot decode token, id=3421, n_ctx = 4096, n_tokens = 101, truncated = 0
+matched.log:0.17.731.992 D slot handle_last_: id  0 | task 44 | slot decode token, id=628, n_ctx = 4096, n_tokens = 102, truncated = 0
+matched.log:0.17.811.793 D slot handle_last_: id  0 | task 44 | slot decode token, id=14838, n_ctx = 4096, n_tokens = 103, truncated = 0
+matched.log:0.17.890.393 D slot handle_last_: id  0 | task 44 | slot decode token, id=321, n_ctx = 4096, n_tokens = 104, truncated = 0
+matched.log:0.17.971.832 D slot handle_last_: id  0 | task 44 | slot decode token, id=9738, n_ctx = 4096, n_tokens = 105, truncated = 0
+matched.log:0.18.053.258 D slot handle_last_: id  0 | task 44 | slot decode token, id=21814, n_ctx = 4096, n_tokens = 106, truncated = 0
+matched.log:0.18.134.995 D slot handle_last_: id  0 | task 44 | slot decode token, id=7154, n_ctx = 4096, n_tokens = 107, truncated = 0
+matched.log:0.18.215.065 D slot handle_last_: id  0 | task 44 | slot decode token, id=494, n_ctx = 4096, n_tokens = 108, truncated = 0
+matched.log:0.18.293.454 D slot handle_last_: id  0 | task 44 | slot decode token, id=279, n_ctx = 4096, n_tokens = 109, truncated = 0
+matched.log:0.18.373.565 D slot handle_last_: id  0 | task 44 | slot decode token, id=1788, n_ctx = 4096, n_tokens = 110, truncated = 0
+matched.log:0.18.454.488 D slot handle_last_: id  0 | task 44 | slot decode token, id=2849, n_ctx = 4096, n_tokens = 111, truncated = 0
+matched.log:0.18.535.814 D slot handle_last_: id  0 | task 44 | slot decode token, id=13, n_ctx = 4096, n_tokens = 112, truncated = 0
+matched.log:0.18.617.439 D slot handle_last_: id  0 | task 44 | slot decode token, id=1061, n_ctx = 4096, n_tokens = 113, truncated = 0
+matched.log:0.18.698.969 D slot handle_last_: id  0 | task 44 | slot decode token, id=24546, n_ctx = 4096, n_tokens = 114, truncated = 0
+matched.log:0.18.774.295 D slot handle_last_: id  0 | task 44 | slot decode token, id=421, n_ctx = 4096, n_tokens = 115, truncated = 0
+matched.log:0.18.855.064 D slot handle_last_: id  0 | task 44 | slot decode token, id=264, n_ctx = 4096, n_tokens = 116, truncated = 0
+matched.log:0.18.946.189 D slot handle_last_: id  0 | task 44 | slot decode token, id=5813, n_ctx = 4096, n_tokens = 117, truncated = 0
+matched.log:0.19.034.918 D slot handle_last_: id  0 | task 44 | slot decode token, id=579, n_ctx = 4096, n_tokens = 118, truncated = 0
+matched.log:0.19.118.432 D slot handle_last_: id  0 | task 44 | slot decode token, id=21979, n_ctx = 4096, n_tokens = 119, truncated = 0
+matched.log:0.19.246.807 D slot handle_last_: id  0 | task 44 | slot decode token, id=1238, n_ctx = 4096, n_tokens = 120, truncated = 0
+matched.log:0.19.330.131 D slot handle_last_: id  0 | task 44 | slot decode token, id=264, n_ctx = 4096, n_tokens = 121, truncated = 0
+matched.log:0.19.490.221 D slot handle_last_: id  0 | task 44 | slot decode token, id=9345, n_ctx = 4096, n_tokens = 122, truncated = 0
+matched.log:0.19.635.129 D slot handle_last_: id  0 | task 44 | slot decode token, id=2961, n_ctx = 4096, n_tokens = 123, truncated = 0
+matched.log:0.19.787.285 D slot handle_last_: id  0 | task 44 | slot decode token, id=303, n_ctx = 4096, n_tokens = 124, truncated = 0
+matched.log:0.19.893.022 D slot handle_last_: id  0 | task 44 | slot decode token, id=264, n_ctx = 4096, n_tokens = 125, truncated = 0
+matched.log:0.19.973.864 D slot handle_last_: id  0 | task 44 | slot decode token, id=3074, n_ctx = 4096, n_tokens = 126, truncated = 0
+matched.log:0.20.045.074 D slot handle_last_: id  0 | task 44 | slot decode token, id=6545, n_ctx = 4096, n_tokens = 127, truncated = 0
+matched.log:0.20.114.146 D slot handle_last_: id  0 | task 44 | slot decode token, id=4598, n_ctx = 4096, n_tokens = 128, truncated = 0
+matched.log:0.20.200.685 D slot handle_last_: id  0 | task 44 | slot decode token, id=1056, n_ctx = 4096, n_tokens = 129, truncated = 0
+matched.log:0.20.274.363 D slot handle_last_: id  0 | task 44 | slot decode token, id=1330, n_ctx = 4096, n_tokens = 130, truncated = 0
+matched.log:0.20.360.950 D slot handle_last_: id  0 | task 44 | slot decode token, id=13, n_ctx = 4096, n_tokens = 131, truncated = 0
+matched.log:0.20.448.208 I slot print_timing: id  0 | task 44 | prompt eval time =     554.21 ms /    52 tokens (   10.66 ms per token,    93.83 tokens per second)
+matched.log:0.20.448.211 I slot print_timing: id  0 | task 44 |        eval time =    7069.80 ms /    81 tokens (   88.37 ms per token,    11.32 tokens per second)
+matched.log:0.20.448.258 I spec common_specu: statistics     ngram-simple: #calls(b,g,a) =    4    106     19, #gen drafts =     19, #acc drafts =    19, #gen tokens =    304, #acc tokens =   211, #mean acc len = 12.11, #acc rate/pos = (1.000, 0.947, 0.895, 0.842, 0.789, 0.684, 0.684, 0.684, 0.632, 0.632, 0.579, 0.579, 0.579, 0.526, 0.526, 0.526), dur(b,g,a) = 0.002, 0.221, 0.012 ms

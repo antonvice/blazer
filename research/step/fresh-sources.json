@@ -1,0 +1,49 @@
+{
+  "dataset": "https://huggingface.co/datasets/OpenAssistant/oasst1",
+  "split": "validation",
+  "sha256": "daec01cf5fc5491136aaf52710aed6cf2b6f46c10cf523daa88316da3ceb0dff",
+  "ids": {
+    "language": 1497,
+    "variance": 1461,
+    "monologue": 1471,
+    "friend": 1403,
+    "bears": 1522,
+    "quantum": 1511,
+    "cooking": 1729,
+    "trails": 1719
+  },
+  "sources": {
+    "language": [
+      "08a3decf-06cd-4065-84ed-26570921ed51"
+    ],
+    "variance": [
+      "012069b9-79e2-45ad-8b56-dcf1d1caa854",
+      "42cb082d-6dbc-4b3e-8db1-660f3fff9d96",
+      "5b51d3f1-6126-4516-9ab4-4a941c6ebd68"
+    ],
+    "monologue": [
+      "48d9d271-8bcd-4ea7-97b1-4aa0c90babff"
+    ],
+    "friend": [
+      "d31d4f9e-9664-4361-b537-ccff081b9529",
+      "abae057c-a3c5-4e02-90f8-c636c718b7fd",
+      "eca41e6d-4e02-4670-881f-df1a2ecb51e0"
+    ],
+    "bears": [
+      "2bc1bd5f-fc62-4d1a-a1e8-e2f17442143d"
+    ],
+    "quantum": [
+      "7a40206c-e1f5-4299-9144-f1b4424436bb",
+      "1aa568ec-494f-4ac4-857b-396f7051128b",
+      "77be1d8a-72b3-436c-94fc-aaf8d10aa404"
+    ],
+    "cooking": [
+      "00353343-a4a5-4fb0-96fd-02f529a55181"
+    ],
+    "trails": [
+      "92a293cd-3fd1-4a11-8e30-d0871c1a0fe0",
+      "339f86db-8263-4812-9cfc-28a68b3d55ab",
+      "be8dd839-c78c-4d02-804f-5944d04fb6fd"
+    ]
+  }
+}

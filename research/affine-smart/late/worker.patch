@@ -1,0 +1,11 @@
+--- worker.mm
++++ worker.mm
+@@ -950,7 +950,7 @@
+                     int left=cap-int(tokens.size());
+                     if(!left)break;
+                     if(left==1||budget.stopped){next=run.step(&next,1,true);continue;}
+-                    if(budget.probes<3){
++                    if(run.attempts>=16&&budget.probes<3){
+                         // Prime the draft keys for the committed prefix while measuring real target steps.
+                         run.propose(shifted.data(),shifted.size(),false);
+                         auto begin=Clock::now();

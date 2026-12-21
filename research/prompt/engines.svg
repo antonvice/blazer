@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="687"><g font-family="Helvetica Neue,Arial,sans-serif">
+<rect x="0" y="0" width="1120" height="687" fill="white"/>
+<text x="42" y="38" text-anchor="start" font-size="14" fill="#00756e" font-weight="700">QWEN3.5-4B    /    APPLE M4    /    BF16</text>
+<text x="42" y="80" text-anchor="start" font-size="30" fill="#152f45" font-weight="700">How does deeper MTP compare with MAX?</text>
+<text x="42" y="113" text-anchor="start" font-size="17" fill="#546b7d" font-weight="400">BF16 targets · four different conversations, forward and reverse order · 24 output tokens each</text>
+<text x="42" y="156" text-anchor="start" font-size="15" fill="#546b7d" font-weight="700">Engine</text>
+<text x="271" y="156" text-anchor="start" font-size="15" fill="#546b7d" font-weight="700">First text and complete time</text>
+<text x="722" y="156" text-anchor="end" font-size="15" fill="#546b7d" font-weight="700">First</text>
+<text x="865" y="156" text-anchor="end" font-size="15" fill="#546b7d" font-weight="700">Total</text>
+<text x="1060" y="156" text-anchor="end" font-size="15" fill="#546b7d" font-weight="700">Decode</text>
+<rect x="42" y="178" width="1035" height="1" fill="#d7e3eb"/>
+<text x="42" y="210" text-anchor="start" font-size="19" fill="#152f45" font-weight="700">llama.cpp</text>
+<text x="42" y="234" text-anchor="start" font-size="15" fill="#546b7d" font-weight="400">Reference text</text>
+<rect x="271" y="199" width="286.90560467295495" height="23" fill="#d8e3eb"/>
+<rect x="271" y="199" width="37.41061704031125" height="23" fill="#152f45"/>
+<rect x="614.0731250795546" y="195" width="2" height="31" fill="#152f45"/>
+<rect x="498.88160668893624" y="195" width="2" height="31" fill="#152f45"/>
+<text x="722" y="216" text-anchor="end" font-size="17" fill="#152f45" font-weight="700">939 ms</text>
+<text x="865" y="216" text-anchor="end" font-size="17" fill="#152f45" font-weight="700">7.20 s</text>
+<text x="1060" y="216" text-anchor="end" font-size="17" fill="#152f45" font-weight="700">3.84 tok/s</text>
+<rect x="893" y="229" width="85.78510004141104" height="4" fill="#152f45"/>
+<rect x="42" y="273" width="1035" height="1" fill="#d7e3eb"/>
+<text x="42" y="305" text-anchor="start" font-size="19" fill="#6551aa" font-weight="700">Modular MAX</text>
+<text x="42" y="329" text-anchor="start" font-size="15" fill="#546b7d" font-weight="400">4 / 8 match stock text</text>
+<rect x="271" y="294" width="286.35752642901593" height="23" fill="#d8e3eb"/>
+<rect x="271" y="294" width="51.425791736183726" height="23" fill="#6551aa"/>
+<rect x="544.634452489952" y="290" width="2" height="31" fill="#152f45"/>
+<rect x="560.924988271935" y="290" width="2" height="31" fill="#152f45"/>
+<text x="722" y="311" text-anchor="end" font-size="17" fill="#6551aa" font-weight="700">1290 ms</text>
+<text x="865" y="311" text-anchor="end" font-size="17" fill="#6551aa" font-weight="700">7.19 s</text>
+<text x="1060" y="311" text-anchor="end" font-size="17" fill="#6551aa" font-weight="700">3.97 tok/s</text>
+<rect x="893" y="324" width="88.61107485611758" height="4" fill="#6551aa"/>
+<rect x="42" y="368" width="1035" height="1" fill="#d7e3eb"/>
+<text x="42" y="400" text-anchor="start" font-size="19" fill="#546b7d" font-weight="700">Native Mojo graph</text>
+<text x="42" y="424" text-anchor="start" font-size="15" fill="#546b7d" font-weight="400">8 / 8 match stock text</text>
+<rect x="271" y="389" width="253.79292382528877" height="23" fill="#d8e3eb"/>
+<rect x="271" y="389" width="26.471358005935144" height="23" fill="#546b7d"/>
+<rect x="524.1965401476521" y="385" width="2" height="31" fill="#152f45"/>
+<rect x="510.95427440151514" y="385" width="2" height="31" fill="#152f45"/>
+<text x="722" y="406" text-anchor="end" font-size="17" fill="#546b7d" font-weight="700">664 ms</text>
+<text x="865" y="406" text-anchor="end" font-size="17" fill="#546b7d" font-weight="700">6.37 s</text>
+<text x="1060" y="406" text-anchor="end" font-size="17" fill="#546b7d" font-weight="700">4.13 tok/s</text>
+<rect x="893" y="419" width="92.09976120458518" height="4" fill="#546b7d"/>
+<rect x="42" y="463" width="1035" height="1" fill="#d7e3eb"/>
+<text x="42" y="495" text-anchor="start" font-size="19" fill="#00756e" font-weight="700">Native + MTP 3</text>
+<text x="42" y="519" text-anchor="start" font-size="15" fill="#546b7d" font-weight="400">8 / 8 match stock text</text>
+<rect x="271" y="484" width="208.58002849803086" height="23" fill="#d8e3eb"/>
+<rect x="271" y="484" width="38.290723266822965" height="23" fill="#00756e"/>
+<rect x="462.1272242037369" y="480" width="2" height="31" fill="#152f45"/>
+<rect x="485.7700506335482" y="480" width="2" height="31" fill="#152f45"/>
+<text x="722" y="501" text-anchor="end" font-size="17" fill="#00756e" font-weight="700">961 ms</text>
+<text x="865" y="501" text-anchor="end" font-size="17" fill="#00756e" font-weight="700">5.23 s</text>
+<text x="1060" y="501" text-anchor="end" font-size="17" fill="#00756e" font-weight="700">6.27 tok/s</text>
+<rect x="893" y="514" width="139.93273882393993" height="4" fill="#00756e"/>
+<rect x="42" y="562" width="1035" height="1" fill="#d7e3eb"/>
+<text x="42" y="596" text-anchor="start" font-size="15" fill="#152f45" font-weight="700">Colored bars end at first visible text. The pale part continues to stream completion. All values are medians.</text>
+<text x="42" y="626" text-anchor="start" font-size="15" fill="#546b7d" font-weight="400">The two markers show the complete-time median for each run order. Only MTP uses the Q4_K_M draft head.</text>
+<text x="42" y="652" text-anchor="start" font-size="15" fill="#546b7d" font-weight="400">Each server ran separately. Comparing BF16 to Q4_K_M directly would conflate engine and precision differences.</text>
+</g></svg>

@@ -1,0 +1,271 @@
+{
+  "named_files": {
+    "Qwen3.5-0.8B-BF16.gguf": {
+      "architecture": "qwen35",
+      "context_train": 262144,
+      "mtp": true
+    },
+    "Qwen3.5-0.8B-IQ4_NL.gguf": {
+      "architecture": "qwen35",
+      "context_train": 262144,
+      "mtp": true
+    },
+    "Qwen3.5-0.8B-IQ4_XS.gguf": {
+      "architecture": "qwen35",
+      "context_train": 262144,
+      "mtp": true
+    },
+    "Qwen3.5-0.8B-Q3_K_M.gguf": {
+      "architecture": "qwen35",
+      "context_train": 262144,
+      "mtp": true
+    },
+    "Qwen3.5-0.8B-Q3_K_S.gguf": {
+      "architecture": "qwen35",
+      "context_train": 262144,
+      "mtp": true
+    },
+    "Qwen3.5-0.8B-Q4_0.gguf": {
+      "architecture": "qwen35",
+      "context_train": 262144,
+      "mtp": true
+    },
+    "Qwen3.5-0.8B-Q4_1.gguf": {
+      "architecture": "qwen35",
+      "context_train": 262144,
+      "mtp": true
+    },
+    "Qwen3.5-0.8B-Q4_K_M.gguf": {
+      "architecture": "qwen35",
+      "context_train": 262144,
+      "mtp": true
+    },
+    "Qwen3.5-0.8B-Q4_K_S.gguf": {
+      "architecture": "qwen35",
+      "context_train": 262144,
+      "mtp": true
+    },
+    "Qwen3.5-0.8B-Q5_K_M.gguf": {
+      "architecture": "qwen35",
+      "context_train": 262144,
+      "mtp": true
+    },
+    "Qwen3.5-0.8B-Q5_K_S.gguf": {
+      "architecture": "qwen35",
+      "context_train": 262144,
+      "mtp": true
+    },
+    "Qwen3.5-0.8B-Q6_K.gguf": {
+      "architecture": "qwen35",
+      "context_train": 262144,
+      "mtp": true
+    },
+    "Qwen3.5-0.8B-Q8_0.gguf": {
+      "architecture": "qwen35",
+      "context_train": 262144,
+      "mtp": true
+    },
+    "Qwen3.5-0.8B-UD-IQ2_M.gguf": {
+      "architecture": "qwen35",
+      "context_train": 262144,
+      "mtp": true
+    },
+    "Qwen3.5-0.8B-UD-IQ3_XXS.gguf": {
+      "architecture": "qwen35",
+      "context_train": 262144,
+      "mtp": true
+    },
+    "Qwen3.5-0.8B-UD-Q2_K_XL.gguf": {
+      "architecture": "qwen35",
+      "context_train": 262144,
+      "mtp": true
+    },
+    "Qwen3.5-0.8B-UD-Q3_K_XL.gguf": {
+      "architecture": "qwen35",
+      "context_train": 262144,
+      "mtp": true
+    },
+    "Qwen3.5-0.8B-UD-Q4_K_XL.gguf": {
+      "architecture": "qwen35",
+      "context_train": 262144,
+      "mtp": true
+    },
+    "Qwen3.5-0.8B-UD-Q5_K_XL.gguf": {
+      "architecture": "qwen35",
+      "context_train": 262144,
+      "mtp": true
+    },
+    "Qwen3.5-0.8B-UD-Q6_K_XL.gguf": {
+      "architecture": "qwen35",
+      "context_train": 262144,
+      "mtp": true
+    },
+    "Qwen3.5-0.8B-UD-Q8_K_XL.gguf": {
+      "architecture": "qwen35",
+      "context_train": 262144,
+      "mtp": true
+    }
+  },
+  "deep": [
+    {
+      "quant": "Q4_K_M",
+      "winner": "MTL0",
+      "alternatives": {
+        "MTL0": {
+          "device": "MTL0",
+          "seconds": 3.027852042,
+          "attention": "on",
+          "mtp": false,
+          "packed": false,
+          "weight_cache": false,
+          "ttft_s": 2.654252333,
+          "decode_tps": 82.97651002720669,
+          "observations": 1
+        },
+        "cpu": {
+          "device": "cpu",
+          "seconds": 13.214094416999998,
+          "attention": "on",
+          "mtp": false,
+          "packed": false,
+          "weight_cache": true,
+          "ttft_s": 12.643037917,
+          "decode_tps": 54.28534654626994,
+          "observations": 1
+        }
+      }
+    },
+    {
+      "quant": "Q5_K_M",
+      "winner": "MTL0",
+      "alternatives": {
+        "MTL0": {
+          "device": "MTL0",
+          "seconds": 2.894745749,
+          "attention": "on",
+          "mtp": false,
+          "packed": false,
+          "weight_cache": false,
+          "ttft_s": 2.487596333,
+          "decode_tps": 76.13912431597348,
+          "observations": 1
+        },
+        "cpu": {
+          "device": "cpu",
+          "seconds": 12.285055166000001,
+          "attention": "on",
+          "mtp": false,
+          "packed": false,
+          "weight_cache": true,
+          "ttft_s": 11.8135255,
+          "decode_tps": 65.7434775270322,
+          "observations": 1
+        }
+      }
+    },
+    {
+      "quant": "Q6_K",
+      "winner": "MTL0",
+      "alternatives": {
+        "MTL0": {
+          "device": "MTL0",
+          "seconds": 2.8329561670000003,
+          "attention": "on",
+          "mtp": false,
+          "packed": false,
+          "weight_cache": false,
+          "ttft_s": 2.518872125,
+          "decode_tps": 98.69969770702326,
+          "observations": 1
+        },
+        "cpu": {
+          "device": "cpu",
+          "seconds": 11.965880458,
+          "attention": "on",
+          "mtp": false,
+          "packed": false,
+          "weight_cache": true,
+          "ttft_s": 11.529276417,
+          "decode_tps": 71.00254942441084,
+          "observations": 1
+        }
+      }
+    },
+    {
+      "quant": "Q8_0",
+      "winner": "MTL0",
+      "alternatives": {
+        "MTL0": {
+          "device": "MTL0",
+          "seconds": 2.839223042,
+          "attention": "on",
+          "mtp": false,
+          "packed": false,
+          "weight_cache": false,
+          "ttft_s": 2.433280459,
+          "decode_tps": 76.36547949935077,
+          "observations": 1
+        },
+        "cpu": {
+          "device": "cpu",
+          "seconds": 8.716947792,
+          "attention": "on",
+          "mtp": false,
+          "packed": false,
+          "weight_cache": true,
+          "ttft_s": 8.221889417,
+          "decode_tps": 62.618878026252965,
+          "observations": 1
+        }
+      }
+    }
+  ],
+  "short_iq4_xs": {
+    "winner": "cpu",
+    "alternatives": {
+      "MTL0": {
+        "device": "MTL0",
+        "seconds": 0.552183417,
+        "attention": "on",
+        "mtp": false,
+        "packed": false,
+        "weight_cache": false,
+        "ttft_s": 0.137091875,
+        "decode_tps": 74.68232152029732,
+        "observations": 1
+      },
+      "cpu": {
+        "device": "cpu",
+        "seconds": 0.486806959,
+        "attention": "on",
+        "mtp": false,
+        "packed": false,
+        "weight_cache": true,
+        "ttft_s": 0.199650375,
+        "decode_tps": 107.95503821705861,
+        "observations": 1
+      }
+    }
+  },
+  "uncached": "MTL0",
+  "unmeasured": "no matching measured configuration; run --calibrate with the same arguments",
+  "over_budget": "input and requested output must fit within the context",
+  "calibration": {
+    "MTL0": {
+      "device": "MTL0",
+      "packed": false,
+      "attention": "on",
+      "mtp": false,
+      "seconds": 0.330043,
+      "parity": true
+    },
+    "cpu": {
+      "device": "cpu",
+      "packed": true,
+      "attention": "on",
+      "mtp": false,
+      "seconds": 0.63826525,
+      "parity": true
+    }
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "architecture": "qwen35",
+  "blocks": 25,
+  "causal": true,
+  "context_train": 262144,
+  "formats": {
+    "f32": 176,
+    "q4_K": 113,
+    "q5_K": 18,
+    "q6_K": 27,
+    "q8_0": 1
+  },
+  "gpu": [
+    {
+      "description": "Apple M4",
+      "free": 26800128000,
+      "id": "MTL0",
+      "total": 26800603136
+    }
+  ],
+  "mtp": true,
+  "graph": "Mojo Qwen3.5",
+  "model": "/Users/antonvice/Documents/programming/qwen-asm-lab/.cache/models/Qwen3.5-0.8B-Q4_K_M.gguf",
+  "input_tokens": 32736,
+  "requested_output_tokens": 32,
+  "cpu_weight_cache": "/Users/antonvice/Documents/programming/qwen-asm-lab/.cache/packed-weights",
+  "device": "MTL0",
+  "device_reason": "lowest measured model time at this exact workload",
+  "mtp_active": false,
+  "mtp_reason": "standard greedy decoding used in the release comparison",
+  "packed_matvec": false,
+  "flash_attention": "on",
+  "threads": 4,
+  "context": 32768,
+  "projector": null,
+  "prompt_batch_size": 512,
+  "excluded_measurements": {},
+  "measured_by_device": {
+    "MTL0": {
+      "device": "MTL0",
+      "seconds": 105.883466458,
+      "attention": "on",
+      "mtp": false,
+      "packed": false,
+      "weight_cache": false,
+      "ttft_s": 104.8715905,
+      "decode_tps": 30.636166177198568,
+      "observations": 3,
+      "ttft_range_s": [
+        86.853200583,
+        123.361112208
+      ]
+    },
+    "cpu": {
+      "device": "cpu",
+      "seconds": 205.430824375,
+      "attention": "on",
+      "mtp": false,
+      "packed": false,
+      "weight_cache": true,
+      "ttft_s": 204.37351625,
+      "decode_tps": 29.31974063852011,
+      "observations": 1
+    }
+  },
+  "workload_measurement": "Mac release measurements from fresh processes, timed from token submission",
+  "measurement_file": "/Users/antonvice/Documents/programming/qwen-asm-lab/results/mac-release/dispatch.json"
+}

@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="940"><g font-family="Helvetica Neue,Arial,sans-serif">
+<rect x="0" y="0" width="1200" height="940" fill="#fff"/>
+<text x="40" y="39" font-size="16" font-weight="700" fill="#007465" text-anchor="start">QWEN3.5-4B    /    APPLE M4    /    BF16   /   MAX   /   16 PUBLIC CHATS</text>
+<text x="40" y="89" font-size="35" font-weight="700" fill="#152d43" text-anchor="start">Our BF16 build vs MAX on 64-token chats</text>
+<text x="40" y="125" font-size="19" font-weight="400" fill="#61778a" text-anchor="start">Paired median time saved   +9.95%      •      16/16 faster      •      7/16 saved at least 10%</text>
+<rect x="40" y="147" width="1120" height="1" fill="#d7e1e7"/>
+<text x="239" y="185" font-size="16" font-weight="600" fill="#b04b28" text-anchor="start">← Slower</text>
+<text x="868" y="185" font-size="16" font-weight="600" fill="#007465" text-anchor="end">Faster →</text>
+<text x="40" y="215" font-size="16" font-weight="600" fill="#61778a" text-anchor="start">Chat topic</text>
+<text x="986" y="215" font-size="16" font-weight="600" fill="#61778a" text-anchor="end">Time saved</text>
+<text x="1158" y="215" font-size="16" font-weight="600" fill="#61778a" text-anchor="end">Decode rate Δ</text>
+<text x="239" y="215" font-size="15" font-weight="600" fill="#61778a" text-anchor="middle">-40%</text>
+<rect x="238.4" y="229" width="1" height="488" fill="#d7e1e7"/>
+<text x="396.25" y="215" font-size="15" font-weight="600" fill="#61778a" text-anchor="middle">-20%</text>
+<rect x="395.65" y="229" width="1" height="488" fill="#d7e1e7"/>
+<text x="553.5" y="215" font-size="15" font-weight="600" fill="#61778a" text-anchor="middle">0%</text>
+<rect x="552.9" y="229" width="2" height="488" fill="#8ba0b2"/>
+<text x="632.125" y="215" font-size="15" font-weight="600" fill="#007465" text-anchor="middle">10%</text>
+<rect x="631.525" y="229" width="1" height="488" fill="#007465"/>
+<text x="868" y="215" font-size="15" font-weight="600" fill="#61778a" text-anchor="middle">40%</text>
+<rect x="867.4" y="229" width="1" height="488" fill="#d7e1e7"/>
+<text x="40" y="250" font-size="17" font-weight="400" fill="#152d43" text-anchor="start">AI forecast</text>
+<circle cx="616.8273221972629" cy="244" r="6.3" fill="#007465"/>
+<text x="986" y="250" font-size="17" font-weight="600" fill="#007465" text-anchor="end">+8.1%</text>
+<text x="1158" y="250" font-size="17" font-weight="400" fill="#152d43" text-anchor="end">+4.2%</text>
+<text x="40" y="280.5" font-size="17" font-weight="400" fill="#152d43" text-anchor="start">PC assembly *</text>
+<circle cx="631.4530303489864" cy="274.5" r="6.3" fill="#007465"/>
+<text x="986" y="280.5" font-size="17" font-weight="600" fill="#007465" text-anchor="end">+9.9%</text>
+<text x="1158" y="280.5" font-size="17" font-weight="400" fill="#152d43" text-anchor="end">+7.7%</text>
+<text x="40" y="311" font-size="17" font-weight="400" fill="#152d43" text-anchor="start">Walking in France</text>
+<circle cx="588.6404183979901" cy="305" r="6.3" fill="#007465"/>
+<text x="986" y="311" font-size="17" font-weight="600" fill="#007465" text-anchor="end">+4.5%</text>
+<text x="1158" y="311" font-size="17" font-weight="400" fill="#152d43" text-anchor="end">+2.0%</text>
+<text x="40" y="341.5" font-size="17" font-weight="400" fill="#152d43" text-anchor="start">ML libraries *</text>
+<circle cx="632.0660382390197" cy="335.5" r="6.3" fill="#007465"/>
+<text x="986" y="341.5" font-size="17" font-weight="600" fill="#007465" text-anchor="end">+9.99%</text>
+<text x="1158" y="341.5" font-size="17" font-weight="400" fill="#152d43" text-anchor="end">+5.9%</text>
+<text x="40" y="372" font-size="17" font-weight="400" fill="#152d43" text-anchor="start">Romeo essay</text>
+<circle cx="595.7254881024239" cy="366" r="6.3" fill="#007465"/>
+<text x="986" y="372" font-size="17" font-weight="600" fill="#007465" text-anchor="end">+5.4%</text>
+<text x="1158" y="372" font-size="17" font-weight="400" fill="#152d43" text-anchor="end">+4.3%</text>
+<text x="40" y="402.5" font-size="17" font-weight="400" fill="#152d43" text-anchor="start">Asking for help *</text>
+<circle cx="804.4956991271625" cy="396.5" r="6.3" fill="#007465"/>
+<text x="986" y="402.5" font-size="17" font-weight="600" fill="#007465" text-anchor="end">+31.9%</text>
+<text x="1158" y="402.5" font-size="17" font-weight="400" fill="#152d43" text-anchor="end">+42.1%</text>
+<text x="40" y="433" font-size="17" font-weight="400" fill="#152d43" text-anchor="start">PyGame demo</text>
+<circle cx="724.9055571290772" cy="427" r="6.3" fill="#007465"/>
+<text x="986" y="433" font-size="17" font-weight="600" fill="#007465" text-anchor="end">+21.8%</text>
+<text x="1158" y="433" font-size="17" font-weight="400" fill="#152d43" text-anchor="end">+22.9%</text>
+<text x="40" y="463.5" font-size="17" font-weight="400" fill="#152d43" text-anchor="start">Image upscaling *</text>
+<circle cx="786.888949804689" cy="457.5" r="6.3" fill="#007465"/>
+<text x="986" y="463.5" font-size="17" font-weight="600" fill="#007465" text-anchor="end">+29.7%</text>
+<text x="1158" y="463.5" font-size="17" font-weight="400" fill="#152d43" text-anchor="end">+32.2%</text>
+<text x="40" y="494" font-size="17" font-weight="400" fill="#152d43" text-anchor="start">Planet table</text>
+<circle cx="599.9618525686692" cy="488" r="6.3" fill="#007465"/>
+<text x="986" y="494" font-size="17" font-weight="600" fill="#007465" text-anchor="end">+5.9%</text>
+<text x="1158" y="494" font-size="17" font-weight="400" fill="#152d43" text-anchor="end">+3.6%</text>
+<text x="40" y="524.5" font-size="17" font-weight="400" fill="#152d43" text-anchor="start">Steel properties *</text>
+<circle cx="659.480761997206" cy="518.5" r="6.3" fill="#007465"/>
+<text x="986" y="524.5" font-size="17" font-weight="600" fill="#007465" text-anchor="end">+13.5%</text>
+<text x="1158" y="524.5" font-size="17" font-weight="400" fill="#152d43" text-anchor="end">+13.4%</text>
+<text x="40" y="555" font-size="17" font-weight="400" fill="#152d43" text-anchor="start">Film photography</text>
+<circle cx="658.3297324667201" cy="549" r="6.3" fill="#007465"/>
+<text x="986" y="555" font-size="17" font-weight="600" fill="#007465" text-anchor="end">+13.3%</text>
+<text x="1158" y="555" font-size="17" font-weight="400" fill="#152d43" text-anchor="end">+13.3%</text>
+<text x="40" y="585.5" font-size="17" font-weight="400" fill="#152d43" text-anchor="start">Memoir *</text>
+<circle cx="673.2114070529936" cy="579.5" r="6.3" fill="#007465"/>
+<text x="986" y="585.5" font-size="17" font-weight="600" fill="#007465" text-anchor="end">+15.2%</text>
+<text x="1158" y="585.5" font-size="17" font-weight="400" fill="#152d43" text-anchor="end">+12.4%</text>
+<text x="40" y="616" font-size="17" font-weight="400" fill="#152d43" text-anchor="start">Teaching a cat</text>
+<circle cx="685.4577889517002" cy="610" r="6.3" fill="#007465"/>
+<text x="986" y="616" font-size="17" font-weight="600" fill="#007465" text-anchor="end">+16.8%</text>
+<text x="1158" y="616" font-size="17" font-weight="400" fill="#152d43" text-anchor="end">+16.0%</text>
+<text x="40" y="646.5" font-size="17" font-weight="400" fill="#152d43" text-anchor="start">Oceans *</text>
+<circle cx="617.5767547118164" cy="640.5" r="6.3" fill="#007465"/>
+<text x="986" y="646.5" font-size="17" font-weight="600" fill="#007465" text-anchor="end">+8.1%</text>
+<text x="1158" y="646.5" font-size="17" font-weight="400" fill="#152d43" text-anchor="end">+1.0%</text>
+<text x="40" y="677" font-size="17" font-weight="400" fill="#152d43" text-anchor="start">Calculus</text>
+<circle cx="596.2631078446182" cy="671" r="6.3" fill="#007465"/>
+<text x="986" y="677" font-size="17" font-weight="600" fill="#007465" text-anchor="end">+5.4%</text>
+<text x="1158" y="677" font-size="17" font-weight="400" fill="#152d43" text-anchor="end">+2.9%</text>
+<text x="40" y="707.5" font-size="17" font-weight="400" fill="#152d43" text-anchor="start">1950s culture *</text>
+<circle cx="604.7563123267648" cy="701.5" r="6.3" fill="#007465"/>
+<text x="986" y="707.5" font-size="17" font-weight="600" fill="#007465" text-anchor="end">+6.5%</text>
+<text x="1158" y="707.5" font-size="17" font-weight="400" fill="#152d43" text-anchor="end">+6.4%</text>
+<rect x="40" y="734" width="1120" height="1" fill="#d7e1e7"/>
+<text x="40" y="770" font-size="18" font-weight="700" fill="#152d43" text-anchor="start">MAX</text>
+<text x="249" y="770" font-size="18" font-weight="400" fill="#152d43" text-anchor="start">1520 ms to first text</text>
+<text x="535" y="770" font-size="18" font-weight="400" fill="#152d43" text-anchor="start">4.28 tok/s after first text</text>
+<text x="886" y="770" font-size="18" font-weight="400" fill="#152d43" text-anchor="start">16.48 s per response</text>
+<text x="40" y="802" font-size="18" font-weight="700" fill="#152d43" text-anchor="start">Our BF16 build</text>
+<text x="249" y="802" font-size="18" font-weight="400" fill="#152d43" text-anchor="start">929 ms to first text</text>
+<text x="535" y="802" font-size="18" font-weight="400" fill="#152d43" text-anchor="start">4.76 tok/s after first text</text>
+<text x="886" y="802" font-size="18" font-weight="400" fill="#152d43" text-anchor="start">14.22 s per response</text>
+<text x="40" y="847" font-size="16" font-weight="400" fill="#61778a" text-anchor="start">* Follow-up with history. Times are medians. Decode pools generated tokens after first text. All requests used the same 64-token cap.</text>
+<text x="40" y="878" font-size="16" font-weight="400" fill="#61778a" text-anchor="start">One run per chat. The engine order reverses halfway. BF16 uses ordinary decoding on both sides.</text>
+<text x="40" y="909" font-size="16" font-weight="400" fill="#61778a" text-anchor="start">8 of 16 pairs returned identical text. OpenAssistant OASST1 validation split. Greedy streaming with prefix caching disabled.</text>
+</g></svg>

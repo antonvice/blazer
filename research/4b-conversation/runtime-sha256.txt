@@ -1,0 +1,17 @@
+SHA2-256(.cache/stock-bin/libggml-metal.dylib)= 7c07e41e206f6336f0952c7250a36a3fa179e4dfd098de07649119066706a538
+SHA2-256(.cache/native/build/bin/libggml-metal.dylib)= fd1bf2cd4d9653036105891ac3a17933b1de7a1a3e8ab0e6075357b12b9471ac
+SHA2-256(.cache/stock-bin/llama-server)= f9d3d3a23f1a1381abb77b4ff24046f1f30b6c41eb564eaaa5192aab31be1557
+SHA2-256(.cache/native/build/bin/llama-server)= 243cffcb7d969b56a4aea498413edce1e2c0134e2ee849c2da46683268b75488
+SHA2-256(.cache/native/qwen)= 9216fc106b2d17275418c31aace10f64cc71b8c9494fc11ac4ca62516e4d7880
+SHA2-256(engine/graph.mojo)= 88f122ce0cff2afa16ebb7f580e03088abdf030d7288d168f65f5c6baa04acb5
+SHA2-256(engine/cli.mojo)= 461056d9eb93300eb19bdd74681d9c586139698e97031a695ac5f17e5a7b0c90
+SHA2-256(experiments/ffn_compare.mojo)= c006d9377bca60d5749739cbd93afebef7ab703783cbb5f34988d630344c8b28
+SHA2-256(experiments/ffn_gpu.mojo)= fa2fb0c4e5cf323ad2b597284b06e1f00fd745cc25433b4f929a073ff2acd8c2
+SHA2-256(experiments/ffn_lane.mojo)= 299c8d8692b1f1967cd114065fed08398ecdf6d23cf3ea3078101d3a0f16bd1b
+SHA2-256(experiments/ffn_pack.mojo)= ce07a655689ddb4b3495320ac901d131f399e5b4db794f8e04c7da1ad7d5957b
+SHA2-256(experiments/ffn_stock.cpp)= c9ed1402de2f0a0a53a3a5a746ca31be0c097c5843a0978541737a382214d3a6
+SHA2-256(experiments/ffn_stock.h)= 686837e352bb8982986584e4e092e6a167c0ec635d29379024eec3c75f8f2493
+SHA2-256(.cache/ffn4/gate.q4k)= 209f78a0fcd1089fe39c30a4a3f096ce6fd7cb39f0fc1b79c07187e761e7070e
+SHA2-256(.cache/ffn4/up.q4k)= c3f69ed1413e43318846d6d2894e1a7b7d463dc4dbf6acb8b4d8d0c89ccdc9eb
+SHA2-256(.cache/ffn4/input.f32)= 95290d1cdf0686043a98169e9b1ef2da8d213a516e40009630a4e1ea054e307e
+SHA2-256(.cache/ffn4/swiglu.f32)= fa08b710621faea34618174f97023346ef6df90275ff074900863308af3cb98b

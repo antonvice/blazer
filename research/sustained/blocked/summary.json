@@ -1,0 +1,710 @@
+{
+  "shared": {
+    "all": {
+      "data": {
+        "mtp3-kv-q4": {
+          "n": 16,
+          "drafts": 92,
+          "accepted": 40,
+          "targetPasses": 40,
+          "totalMs": 17431.85033600001,
+          "pooledTps": 11.6617276803407,
+          "ttft_ms": 533.4741459999987,
+          "decode_tps": 12.080983199447196,
+          "ms": 1012.1268540000001
+        },
+        "mtp3-fused-q4": {
+          "n": 16,
+          "drafts": 92,
+          "accepted": 40,
+          "targetPasses": 40,
+          "totalMs": 18638.291831999995,
+          "pooledTps": 12.515617065196558,
+          "ttft_ms": 589.4390000000003,
+          "decode_tps": 12.117513649110482,
+          "ms": 1082.0446874999998
+        }
+      },
+      "shared": {
+        "n": 16,
+        "matches": 16,
+        "ttft_ms": {
+          "pct": 9.448691797537812,
+          "wins": 2
+        },
+        "decode_tps": {
+          "pct": 6.8309013947946635,
+          "wins": 10
+        },
+        "ms": {
+          "pct": 3.5140068268946556,
+          "wins": 4
+        },
+        "joint": 2,
+        "pairs": [
+          {
+            "block": "shared",
+            "task": "dinner",
+            "budget": 6,
+            "match": true,
+            "ttft_ms": 9.835218340434594,
+            "decode_tps": 6.940889152238383,
+            "ms": 2.1174375382581934
+          },
+          {
+            "block": "shared",
+            "task": "followup",
+            "budget": 6,
+            "match": true,
+            "ttft_ms": 9.302793789781871,
+            "decode_tps": -5.282859527940065,
+            "ms": 8.517196554486528
+          },
+          {
+            "block": "shared",
+            "task": "explain",
+            "budget": 6,
+            "match": true,
+            "ttft_ms": 7.297048524366545,
+            "decode_tps": 9.224688154006566,
+            "ms": 0.016368320541970682
+          },
+          {
+            "block": "shared",
+            "task": "writing",
+            "budget": 6,
+            "match": true,
+            "ttft_ms": 8.085550682285781,
+            "decode_tps": -0.8403187989402539,
+            "ms": 5.652969645160777
+          },
+          {
+            "block": "shared",
+            "task": "followup",
+            "budget": 6,
+            "match": true,
+            "ttft_ms": 7.190278691389507,
+            "decode_tps": 5.9666444511296435,
+            "ms": 4.354926168005457
+          },
+          {
+            "block": "shared",
+            "task": "explain",
+            "budget": 6,
+            "match": true,
+            "ttft_ms": 11.640359805803534,
+            "decode_tps": 19.568646915953416,
+            "ms": -3.062068715228794
+          },
+          {
+            "block": "shared",
+            "task": "writing",
+            "budget": 6,
+            "match": true,
+            "ttft_ms": -18.185114367969856,
+            "decode_tps": 24.93042945711308,
+            "ms": -18.786986060621157
+          },
+          {
+            "block": "shared",
+            "task": "dinner",
+            "budget": 6,
+            "match": true,
+            "ttft_ms": 0.3017704804540333,
+            "decode_tps": -5.626429586261894,
+            "ms": 2.673087485783854
+          },
+          {
+            "block": "shared",
+            "task": "explain",
+            "budget": 6,
+            "match": true,
+            "ttft_ms": 24.007374093865618,
+            "decode_tps": 41.163532750249,
+            "ms": -6.037550507449785
+          },
+          {
+            "block": "shared",
+            "task": "writing",
+            "budget": 6,
+            "match": true,
+            "ttft_ms": 7.911856574109688,
+            "decode_tps": -5.390893173104583,
+            "ms": 7.176850034811699
+          },
+          {
+            "block": "shared",
+            "task": "dinner",
+            "budget": 6,
+            "match": true,
+            "ttft_ms": 51.01201878636827,
+            "decode_tps": -25.493734712665418,
+            "ms": 43.40432565586963
+          },
+          {
+            "block": "shared",
+            "task": "followup",
+            "budget": 6,
+            "match": true,
+            "ttft_ms": 39.81676934223739,
+            "decode_tps": 6.720913637350945,
+            "ms": 22.91470340785251
+          },
+          {
+            "block": "shared",
+            "task": "writing",
+            "budget": 6,
+            "match": true,
+            "ttft_ms": 107.82456505140061,
+            "decode_tps": -45.57691917947497,
+            "ms": 100.14387088162789
+          },
+          {
+            "block": "shared",
+            "task": "dinner",
+            "budget": 6,
+            "match": true,
+            "ttft_ms": -25.839925374274486,
+            "decode_tps": 42.2171101772983,
+            "ms": -27.74395234480217
+          },
+          {
+            "block": "shared",
+            "task": "followup",
+            "budget": 6,
+            "match": true,
+            "ttft_ms": 9.59458980529375,
+            "decode_tps": 45.82597351746869,
+            "ms": 0.058400526133262076
+          },
+          {
+            "block": "shared",
+            "task": "explain",
+            "budget": 6,
+            "match": true,
+            "ttft_ms": 34.55484995796674,
+            "decode_tps": 13.02636592999451,
+            "ms": 7.479649454883264
+          }
+        ]
+      }
+    },
+    "byTask": {
+      "dinner": {
+        "data": {
+          "mtp3-kv-q4": {
+            "n": 4,
+            "drafts": 24,
+            "accepted": 8,
+            "targetPasses": 12,
+            "totalMs": 4385.252917000003,
+            "pooledTps": 9.812071841046368,
+            "ttft_ms": 537.039333499999,
+            "decode_tps": 11.566288638811399,
+            "ms": 952.2105420000007
+          },
+          "mtp3-fused-q4": {
+            "n": 4,
+            "drafts": 24,
+            "accepted": 8,
+            "targetPasses": 12,
+            "totalMs": 4409.712040999999,
+            "pooledTps": 10.247750471075905,
+            "ttft_ms": 570.0072705000002,
+            "decode_tps": 10.512662689749,
+            "ms": 1053.5706869999995
+          }
+        },
+        "shared": {
+          "n": 4,
+          "matches": 4,
+          "ttft_ms": {
+            "pct": 5.0684944104443135,
+            "wins": 1
+          },
+          "decode_tps": {
+            "pct": 0.6572297829882445,
+            "wins": 2
+          },
+          "ms": {
+            "pct": 2.3952625120210236,
+            "wins": 1
+          },
+          "joint": 1,
+          "pairs": [
+            {
+              "block": "shared",
+              "task": "dinner",
+              "budget": 6,
+              "match": true,
+              "ttft_ms": 9.835218340434594,
+              "decode_tps": 6.940889152238383,
+              "ms": 2.1174375382581934
+            },
+            {
+              "block": "shared",
+              "task": "dinner",
+              "budget": 6,
+              "match": true,
+              "ttft_ms": 0.3017704804540333,
+              "decode_tps": -5.626429586261894,
+              "ms": 2.673087485783854
+            },
+            {
+              "block": "shared",
+              "task": "dinner",
+              "budget": 6,
+              "match": true,
+              "ttft_ms": 51.01201878636827,
+              "decode_tps": -25.493734712665418,
+              "ms": 43.40432565586963
+            },
+            {
+              "block": "shared",
+              "task": "dinner",
+              "budget": 6,
+              "match": true,
+              "ttft_ms": -25.839925374274486,
+              "decode_tps": 42.2171101772983,
+              "ms": -27.74395234480217
+            }
+          ]
+        }
+      },
+      "followup": {
+        "data": {
+          "mtp3-fused-q4": {
+            "n": 4,
+            "drafts": 24,
+            "accepted": 12,
+            "targetPasses": 8,
+            "totalMs": 5975.688124,
+            "pooledTps": 15.727586686004905,
+            "ttft_ms": 1147.5616460000006,
+            "decode_tps": 18.651702282106434,
+            "ms": 1493.2929789999998
+          },
+          "mtp3-kv-q4": {
+            "n": 4,
+            "drafts": 24,
+            "accepted": 12,
+            "targetPasses": 8,
+            "totalMs": 5495.845793000002,
+            "pooledTps": 14.016309552999747,
+            "ttft_ms": 946.9641880000004,
+            "decode_tps": 15.836613677904754,
+            "ms": 1311.5138960000004
+          }
+        },
+        "shared": {
+          "n": 4,
+          "matches": 4,
+          "ttft_ms": {
+            "pct": 9.448691797537812,
+            "wins": 0
+          },
+          "decode_tps": {
+            "pct": 6.343779044240295,
+            "wins": 3
+          },
+          "ms": {
+            "pct": 6.436061361245993,
+            "wins": 0
+          },
+          "joint": 0,
+          "pairs": [
+            {
+              "block": "shared",
+              "task": "followup",
+              "budget": 6,
+              "match": true,
+              "ttft_ms": 9.302793789781871,
+              "decode_tps": -5.282859527940065,
+              "ms": 8.517196554486528
+            },
+            {
+              "block": "shared",
+              "task": "followup",
+              "budget": 6,
+              "match": true,
+              "ttft_ms": 7.190278691389507,
+              "decode_tps": 5.9666444511296435,
+              "ms": 4.354926168005457
+            },
+            {
+              "block": "shared",
+              "task": "followup",
+              "budget": 6,
+              "match": true,
+              "ttft_ms": 39.81676934223739,
+              "decode_tps": 6.720913637350945,
+              "ms": 22.91470340785251
+            },
+            {
+              "block": "shared",
+              "task": "followup",
+              "budget": 6,
+              "match": true,
+              "ttft_ms": 9.59458980529375,
+              "decode_tps": 45.82597351746869,
+              "ms": 0.058400526133262076
+            }
+          ]
+        }
+      },
+      "explain": {
+        "data": {
+          "mtp3-kv-q4": {
+            "n": 4,
+            "drafts": 28,
+            "accepted": 8,
+            "targetPasses": 12,
+            "totalMs": 4277.357000000002,
+            "pooledTps": 8.667398024023221,
+            "ttft_ms": 495.0576040000001,
+            "decode_tps": 8.655149207837928,
+            "ms": 1063.7475000000013
+          },
+          "mtp3-fused-q4": {
+            "n": 4,
+            "drafts": 28,
+            "accepted": 8,
+            "targetPasses": 12,
+            "totalMs": 4270.743875999999,
+            "pooledTps": 10.420842461066487,
+            "ttft_ms": 569.0675210000009,
+            "decode_tps": 11.218711201354164,
+            "ms": 1014.8352295000013
+          }
+        },
+        "shared": {
+          "n": 4,
+          "matches": 4,
+          "ttft_ms": {
+            "pct": 17.823866949834574,
+            "wins": 0
+          },
+          "decode_tps": {
+            "pct": 16.297506422973964,
+            "wins": 4
+          },
+          "ms": {
+            "pct": -1.5228501973434116,
+            "wins": 2
+          },
+          "joint": 0,
+          "pairs": [
+            {
+              "block": "shared",
+              "task": "explain",
+              "budget": 6,
+              "match": true,
+              "ttft_ms": 7.297048524366545,
+              "decode_tps": 9.224688154006566,
+              "ms": 0.016368320541970682
+            },
+            {
+              "block": "shared",
+              "task": "explain",
+              "budget": 6,
+              "match": true,
+              "ttft_ms": 11.640359805803534,
+              "decode_tps": 19.568646915953416,
+              "ms": -3.062068715228794
+            },
+            {
+              "block": "shared",
+              "task": "explain",
+              "budget": 6,
+              "match": true,
+              "ttft_ms": 24.007374093865618,
+              "decode_tps": 41.163532750249,
+              "ms": -6.037550507449785
+            },
+            {
+              "block": "shared",
+              "task": "explain",
+              "budget": 6,
+              "match": true,
+              "ttft_ms": 34.55484995796674,
+              "decode_tps": 13.02636592999451,
+              "ms": 7.479649454883264
+            }
+          ]
+        }
+      },
+      "writing": {
+        "data": {
+          "mtp3-fused-q4": {
+            "n": 4,
+            "drafts": 16,
+            "accepted": 12,
+            "targetPasses": 8,
+            "totalMs": 3982.1477909999994,
+            "pooledTps": 16.006598995749496,
+            "ttft_ms": 535.6120625000003,
+            "decode_tps": 18.93040981135568,
+            "ms": 797.7011664999991
+          },
+          "mtp3-kv-q4": {
+            "n": 4,
+            "drafts": 16,
+            "accepted": 12,
+            "targetPasses": 8,
+            "totalMs": 3273.394626000001,
+            "pooledTps": 18.393598868673045,
+            "ttft_ms": 519.3096875000001,
+            "decode_tps": 19.797912080922465,
+            "ms": 771.8869169999998
+          }
+        },
+        "shared": {
+          "n": 4,
+          "matches": 4,
+          "ttft_ms": {
+            "pct": 7.998703628197735,
+            "wins": 1
+          },
+          "decode_tps": {
+            "pct": -3.115605986022419,
+            "wins": 1
+          },
+          "ms": {
+            "pct": 6.4149098399862385,
+            "wins": 1
+          },
+          "joint": 1,
+          "pairs": [
+            {
+              "block": "shared",
+              "task": "writing",
+              "budget": 6,
+              "match": true,
+              "ttft_ms": 8.085550682285781,
+              "decode_tps": -0.8403187989402539,
+              "ms": 5.652969645160777
+            },
+            {
+              "block": "shared",
+              "task": "writing",
+              "budget": 6,
+              "match": true,
+              "ttft_ms": -18.185114367969856,
+              "decode_tps": 24.93042945711308,
+              "ms": -18.786986060621157
+            },
+            {
+              "block": "shared",
+              "task": "writing",
+              "budget": 6,
+              "match": true,
+              "ttft_ms": 7.911856574109688,
+              "decode_tps": -5.390893173104583,
+              "ms": 7.176850034811699
+            },
+            {
+              "block": "shared",
+              "task": "writing",
+              "budget": 6,
+              "match": true,
+              "ttft_ms": 107.82456505140061,
+              "decode_tps": -45.57691917947497,
+              "ms": 100.14387088162789
+            }
+          ]
+        }
+      }
+    },
+    "byLength": {
+      "6": {
+        "data": {
+          "mtp3-kv-q4": {
+            "n": 16,
+            "drafts": 92,
+            "accepted": 40,
+            "targetPasses": 40,
+            "totalMs": 17431.85033600001,
+            "pooledTps": 11.6617276803407,
+            "ttft_ms": 533.4741459999987,
+            "decode_tps": 12.080983199447196,
+            "ms": 1012.1268540000001
+          },
+          "mtp3-fused-q4": {
+            "n": 16,
+            "drafts": 92,
+            "accepted": 40,
+            "targetPasses": 40,
+            "totalMs": 18638.291831999995,
+            "pooledTps": 12.515617065196558,
+            "ttft_ms": 589.4390000000003,
+            "decode_tps": 12.117513649110482,
+            "ms": 1082.0446874999998
+          }
+        },
+        "shared": {
+          "n": 16,
+          "matches": 16,
+          "ttft_ms": {
+            "pct": 9.448691797537812,
+            "wins": 2
+          },
+          "decode_tps": {
+            "pct": 6.8309013947946635,
+            "wins": 10
+          },
+          "ms": {
+            "pct": 3.5140068268946556,
+            "wins": 4
+          },
+          "joint": 2,
+          "pairs": [
+            {
+              "block": "shared",
+              "task": "dinner",
+              "budget": 6,
+              "match": true,
+              "ttft_ms": 9.835218340434594,
+              "decode_tps": 6.940889152238383,
+              "ms": 2.1174375382581934
+            },
+            {
+              "block": "shared",
+              "task": "followup",
+              "budget": 6,
+              "match": true,
+              "ttft_ms": 9.302793789781871,
+              "decode_tps": -5.282859527940065,
+              "ms": 8.517196554486528
+            },
+            {
+              "block": "shared",
+              "task": "explain",
+              "budget": 6,
+              "match": true,
+              "ttft_ms": 7.297048524366545,
+              "decode_tps": 9.224688154006566,
+              "ms": 0.016368320541970682
+            },
+            {
+              "block": "shared",
+              "task": "writing",
+              "budget": 6,
+              "match": true,
+              "ttft_ms": 8.085550682285781,
+              "decode_tps": -0.8403187989402539,
+              "ms": 5.652969645160777
+            },
+            {
+              "block": "shared",
+              "task": "followup",
+              "budget": 6,
+              "match": true,
+              "ttft_ms": 7.190278691389507,
+              "decode_tps": 5.9666444511296435,
+              "ms": 4.354926168005457
+            },
+            {
+              "block": "shared",
+              "task": "explain",
+              "budget": 6,
+              "match": true,
+              "ttft_ms": 11.640359805803534,
+              "decode_tps": 19.568646915953416,
+              "ms": -3.062068715228794
+            },
+            {
+              "block": "shared",
+              "task": "writing",
+              "budget": 6,
+              "match": true,
+              "ttft_ms": -18.185114367969856,
+              "decode_tps": 24.93042945711308,
+              "ms": -18.786986060621157
+            },
+            {
+              "block": "shared",
+              "task": "dinner",
+              "budget": 6,
+              "match": true,
+              "ttft_ms": 0.3017704804540333,
+              "decode_tps": -5.626429586261894,
+              "ms": 2.673087485783854
+            },
+            {
+              "block": "shared",
+              "task": "explain",
+              "budget": 6,
+              "match": true,
+              "ttft_ms": 24.007374093865618,
+              "decode_tps": 41.163532750249,
+              "ms": -6.037550507449785
+            },
+            {
+              "block": "shared",
+              "task": "writing",
+              "budget": 6,
+              "match": true,
+              "ttft_ms": 7.911856574109688,
+              "decode_tps": -5.390893173104583,
+              "ms": 7.176850034811699
+            },
+            {
+              "block": "shared",
+              "task": "dinner",
+              "budget": 6,
+              "match": true,
+              "ttft_ms": 51.01201878636827,
+              "decode_tps": -25.493734712665418,
+              "ms": 43.40432565586963
+            },
+            {
+              "block": "shared",
+              "task": "followup",
+              "budget": 6,
+              "match": true,
+              "ttft_ms": 39.81676934223739,
+              "decode_tps": 6.720913637350945,
+              "ms": 22.91470340785251
+            },
+            {
+              "block": "shared",
+              "task": "writing",
+              "budget": 6,
+              "match": true,
+              "ttft_ms": 107.82456505140061,
+              "decode_tps": -45.57691917947497,
+              "ms": 100.14387088162789
+            },
+            {
+              "block": "shared",
+              "task": "dinner",
+              "budget": 6,
+              "match": true,
+              "ttft_ms": -25.839925374274486,
+              "decode_tps": 42.2171101772983,
+              "ms": -27.74395234480217
+            },
+            {
+              "block": "shared",
+              "task": "followup",
+              "budget": 6,
+              "match": true,
+              "ttft_ms": 9.59458980529375,
+              "decode_tps": 45.82597351746869,
+              "ms": 0.058400526133262076
+            },
+            {
+              "block": "shared",
+              "task": "explain",
+              "budget": 6,
+              "match": true,
+              "ttft_ms": 34.55484995796674,
+              "decode_tps": 13.02636592999451,
+              "ms": 7.479649454883264
+            }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="618"><rect width="100%" height="100%" fill="white"/><g font-family="Helvetica Neue,Arial,sans-serif">
+<text x="40" y="39" font-size="14" fill="#00796f" font-weight="700" text-anchor="start">APPLE M4    /    QWEN3.5-4B</text>
+<text x="40" y="79" font-size="30" fill="#152e44" font-weight="700" text-anchor="start">What a GPU launch costs</text>
+<text x="40" y="109" font-size="17" fill="#496276" font-weight="400" text-anchor="start">Median microseconds per operation across six launches of the benchmark. Lower is faster.</text>
+<path d="M262 176 L262 458" stroke="#d8e3e9" stroke-linecap="round" stroke-width="1"/>
+<text x="262" y="483" font-size="14" fill="#496276" font-weight="400" text-anchor="middle">0</text>
+<path d="M361.4 176 L361.4 458" stroke="#d8e3e9" stroke-linecap="round" stroke-width="1"/>
+<text x="361.4" y="483" font-size="14" fill="#496276" font-weight="400" text-anchor="middle">1,400</text>
+<path d="M460.8 176 L460.8 458" stroke="#d8e3e9" stroke-linecap="round" stroke-width="1"/>
+<text x="460.8" y="483" font-size="14" fill="#496276" font-weight="400" text-anchor="middle">2,800</text>
+<path d="M560.2 176 L560.2 458" stroke="#d8e3e9" stroke-linecap="round" stroke-width="1"/>
+<text x="560.2" y="483" font-size="14" fill="#496276" font-weight="400" text-anchor="middle">4,200</text>
+<path d="M659.6 176 L659.6 458" stroke="#d8e3e9" stroke-linecap="round" stroke-width="1"/>
+<text x="659.6" y="483" font-size="14" fill="#496276" font-weight="400" text-anchor="middle">5,600</text>
+<path d="M759 176 L759 458" stroke="#d8e3e9" stroke-linecap="round" stroke-width="1"/>
+<text x="759" y="483" font-size="14" fill="#496276" font-weight="400" text-anchor="middle">7,000</text>
+<circle cx="267" cy="145" r="5" fill="#152e44" stroke="white" stroke-width="1.4"/>
+<text x="282" y="150" font-size="15" fill="#152e44" font-weight="600" text-anchor="start">Wait after each call</text>
+<circle cx="489" cy="145" r="5" fill="#00796f" stroke="white" stroke-width="1.4"/>
+<text x="504" y="150" font-size="15" fill="#00796f" font-weight="600" text-anchor="start">Wait after eight</text>
+<text x="871" y="150" font-size="15" fill="#152e44" font-weight="600" text-anchor="end">One · µs</text>
+<text x="1029" y="150" font-size="15" fill="#00796f" font-weight="600" text-anchor="end">Eight · µs/call</text>
+<text x="40" y="207" font-size="18" fill="#152e44" font-weight="600" text-anchor="start">One scalar write</text>
+<path d="M362.962 201 L282.2128125 201" stroke="#b4c8d1" stroke-linecap="round" stroke-width="4"/>
+<circle cx="362.962" cy="201" r="7" fill="#152e44" stroke="white" stroke-width="1.4"/>
+<circle cx="282.2128125" cy="201" r="7" fill="#00796f" stroke="white" stroke-width="1.4"/>
+<text x="871" y="207" font-size="18" fill="#152e44" font-weight="600" text-anchor="end">1,422</text>
+<text x="1029" y="207" font-size="18" fill="#00796f" font-weight="600" text-anchor="end">285</text>
+<text x="40" y="265" font-size="18" fill="#152e44" font-weight="600" text-anchor="start">64 MiB buffer copy</text>
+<path d="M710.6134999999999 259 L546.4060312500001 259" stroke="#b4c8d1" stroke-linecap="round" stroke-width="4"/>
+<circle cx="710.6134999999999" cy="259" r="7" fill="#152e44" stroke="white" stroke-width="1.4"/>
+<circle cx="546.4060312500001" cy="259" r="7" fill="#00796f" stroke="white" stroke-width="1.4"/>
+<text x="871" y="265" font-size="18" fill="#152e44" font-weight="600" text-anchor="end">6,319</text>
+<text x="1029" y="265" font-size="18" fill="#00796f" font-weight="600" text-anchor="end">4,006</text>
+<text x="40" y="323" font-size="18" fill="#152e44" font-weight="600" text-anchor="start">Stock Metal FFN</text>
+<path d="M451.69425 317 L379.33859375 317" stroke="#b4c8d1" stroke-linecap="round" stroke-width="4"/>
+<circle cx="451.69425" cy="317" r="7" fill="#152e44" stroke="white" stroke-width="1.4"/>
+<circle cx="379.33859375" cy="317" r="7" fill="#00796f" stroke="white" stroke-width="1.4"/>
+<text x="871" y="323" font-size="18" fill="#152e44" font-weight="600" text-anchor="end">2,672</text>
+<text x="1029" y="323" font-size="18" fill="#00796f" font-weight="600" text-anchor="end">1,653</text>
+<text x="40" y="381" font-size="18" fill="#152e44" font-weight="600" text-anchor="start">Mojo FFN</text>
+<path d="M515.84275 375 L413.90671875 375" stroke="#b4c8d1" stroke-linecap="round" stroke-width="4"/>
+<circle cx="515.84275" cy="375" r="7" fill="#152e44" stroke="white" stroke-width="1.4"/>
+<circle cx="413.90671875" cy="375" r="7" fill="#00796f" stroke="white" stroke-width="1.4"/>
+<text x="871" y="381" font-size="18" fill="#152e44" font-weight="600" text-anchor="end">3,575</text>
+<text x="1029" y="381" font-size="18" fill="#00796f" font-weight="600" text-anchor="end">2,140</text>
+<text x="40" y="439" font-size="18" fill="#152e44" font-weight="600" text-anchor="start">Mojo FFN · striped</text>
+<path d="M453.629 433 L408.3443125 433" stroke="#b4c8d1" stroke-linecap="round" stroke-width="4"/>
+<circle cx="453.629" cy="433" r="7" fill="#152e44" stroke="white" stroke-width="1.4"/>
+<circle cx="408.3443125" cy="433" r="7" fill="#00796f" stroke="white" stroke-width="1.4"/>
+<text x="871" y="439" font-size="18" fill="#152e44" font-weight="600" text-anchor="end">2,699</text>
+<text x="1029" y="439" font-size="18" fill="#00796f" font-weight="600" text-anchor="end">2,061</text>
+<path d="M40 505 L1040 505" stroke="#d8e3e9" stroke-linecap="round" stroke-width="1"/>
+<text x="40" y="534" font-size="17" fill="#152e44" font-weight="600" text-anchor="start">Copy throughput reached a median 41.7 GB/s with eight calls queued, counting both reads and writes.</text>
+<text x="40" y="562" font-size="16" fill="#496276" font-weight="400" text-anchor="start">FFN covers the two projections and SwiGLU for one captured layer. Times include submission and waiting.</text>
+<text x="40" y="587" font-size="16" fill="#496276" font-weight="400" text-anchor="start">Queued calls reuse resident data. A chat request has token dependencies and cannot assume this reduction.</text>
+</g></svg>

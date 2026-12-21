@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="620"><g font-family="Helvetica Neue,Arial,sans-serif">
+<rect x="0" y="0" width="1120" height="620" fill="white"/>
+<text x="40" y="40" font-size="14" font-weight="700" text-anchor="start" fill="#007569">QWEN3.5-4B    /    APPLE M4    /    BF16 TARGET</text>
+<text x="40" y="84" font-size="31" font-weight="700" text-anchor="start" fill="#142f44">How does our BF16 target compare with MAX?</text>
+<text x="40" y="116" font-size="17" font-weight="400" text-anchor="start" fill="#687f90">Twelve prompts, two engine orders and a 24-token budget. One BF16 target resident at a time.</text>
+<text x="333" y="162" font-size="16" font-weight="700" text-anchor="start" fill="#142f44">First text · ms</text>
+<text x="603" y="162" font-size="16" font-weight="700" text-anchor="start" fill="#142f44">Decode · tok/s</text>
+<text x="866" y="162" font-size="16" font-weight="700" text-anchor="start" fill="#142f44">Complete · seconds</text>
+<rect x="40" y="177" width="1040" height="1" fill="#dce6ed"/>
+<text x="40" y="218" font-size="18" font-weight="700" text-anchor="start" fill="#687f90">llama.cpp</text>
+<rect x="333" y="205" width="110.82120213440169" height="13" fill="#687f90"/>
+<rect x="442.4501997220565" y="201" width="2" height="21" fill="#142f44"/>
+<rect x="443.03808730058427" y="201" width="2" height="21" fill="#142f44"/>
+<text x="544" y="218" font-size="17" font-weight="700" text-anchor="end" fill="#142f44">1029</text>
+<rect x="603" y="205" width="64.14081501308665" height="13" fill="#687f90"/>
+<rect x="665.9178950848716" y="201" width="2" height="21" fill="#142f44"/>
+<rect x="666.1408150130867" y="201" width="2" height="21" fill="#142f44"/>
+<text x="814" y="218" font-size="17" font-weight="700" text-anchor="end" fill="#142f44">2.43</text>
+<rect x="866" y="205" width="123.07535274027633" height="13" fill="#687f90"/>
+<rect x="989" y="201" width="2" height="21" fill="#142f44"/>
+<rect x="987.5231537659415" y="201" width="2" height="21" fill="#142f44"/>
+<text x="1077" y="218" font-size="17" font-weight="700" text-anchor="end" fill="#142f44">10.49</text>
+<text x="40" y="276" font-size="18" font-weight="700" text-anchor="start" fill="#6254a5">MAX</text>
+<rect x="333" y="263" width="115.86213111639096" height="13" fill="#6254a5"/>
+<rect x="447.86213111639097" y="259" width="2" height="21" fill="#142f44"/>
+<rect x="448.40594771904506" y="259" width="2" height="21" fill="#142f44"/>
+<text x="544" y="276" font-size="17" font-weight="700" text-anchor="end" fill="#142f44">1075</text>
+<rect x="603" y="263" width="100.45678399798778" height="13" fill="#6254a5"/>
+<rect x="702.4567839979878" y="259" width="2" height="21" fill="#142f44"/>
+<rect x="702.6278634596246" y="259" width="2" height="21" fill="#142f44"/>
+<text x="814" y="276" font-size="17" font-weight="700" text-anchor="end" fill="#142f44">3.80</text>
+<rect x="866" y="263" width="85.22912819755736" height="13" fill="#6254a5"/>
+<rect x="950.0099157757436" y="259" width="2" height="21" fill="#142f44"/>
+<rect x="950.4460447470053" y="259" width="2" height="21" fill="#142f44"/>
+<text x="1077" y="276" font-size="17" font-weight="700" text-anchor="end" fill="#142f44">7.26</text>
+<text x="40" y="334" font-size="18" font-weight="700" text-anchor="start" fill="#007569">Adaptive</text>
+<rect x="333" y="321" width="116.91941167092196" height="13" fill="#007569"/>
+<rect x="442.5833690280543" y="317" width="2" height="21" fill="#142f44"/>
+<rect x="456" y="317" width="2" height="21" fill="#142f44"/>
+<text x="544" y="334" font-size="17" font-weight="700" text-anchor="end" fill="#142f44">1085</text>
+<rect x="603" y="321" width="123.407050613655" height="13" fill="#007569"/>
+<rect x="726" y="317" width="2" height="21" fill="#142f44"/>
+<rect x="714.3127919263952" y="317" width="2" height="21" fill="#142f44"/>
+<text x="814" y="334" font-size="17" font-weight="700" text-anchor="end" fill="#142f44">4.67</text>
+<rect x="866" y="321" width="70.87250275928407" height="13" fill="#007569"/>
+<rect x="935.1369717873579" y="317" width="2" height="21" fill="#142f44"/>
+<rect x="940.6488243368881" y="317" width="2" height="21" fill="#142f44"/>
+<text x="1077" y="334" font-size="17" font-weight="700" text-anchor="end" fill="#142f44">6.04</text>
+<rect x="40" y="357" width="1040" height="1" fill="#dce6ed"/>
+<text x="333" y="390" font-size="16" font-weight="700" text-anchor="start" fill="#142f44">Earlier first text</text>
+<text x="603" y="390" font-size="16" font-weight="700" text-anchor="start" fill="#142f44">Faster generation</text>
+<text x="866" y="390" font-size="16" font-weight="700" text-anchor="start" fill="#142f44">Less total time</text>
+<text x="40" y="390" font-size="16" font-weight="700" text-anchor="start" fill="#142f44">Paired improvement</text>
+<text x="40" y="428" font-size="16" font-weight="700" text-anchor="start" fill="#142f44">MAX vs llama.cpp</text>
+<text x="333" y="428" font-size="18" font-weight="700" text-anchor="start" fill="#ae472b">-12.3%</text>
+<text x="425" y="428" font-size="15" font-weight="400" text-anchor="start" fill="#687f90">7/24 wins</text>
+<text x="603" y="428" font-size="18" font-weight="700" text-anchor="start" fill="#007569">+56.6%</text>
+<text x="695" y="428" font-size="15" font-weight="400" text-anchor="start" fill="#687f90">21/24 wins</text>
+<text x="866" y="428" font-size="18" font-weight="700" text-anchor="start" fill="#007569">+30.9%</text>
+<text x="958" y="428" font-size="15" font-weight="400" text-anchor="start" fill="#687f90">21/24 wins</text>
+<text x="40" y="466" font-size="16" font-weight="700" text-anchor="start" fill="#142f44">Adaptive vs llama.cpp</text>
+<text x="333" y="466" font-size="18" font-weight="700" text-anchor="start" fill="#ae472b">-2.3%</text>
+<text x="425" y="466" font-size="15" font-weight="400" text-anchor="start" fill="#687f90">10/24 wins</text>
+<text x="603" y="466" font-size="18" font-weight="700" text-anchor="start" fill="#007569">+95.1%</text>
+<text x="695" y="466" font-size="15" font-weight="400" text-anchor="start" fill="#687f90">24/24 wins</text>
+<text x="866" y="466" font-size="18" font-weight="700" text-anchor="start" fill="#007569">+43.7%</text>
+<text x="958" y="466" font-size="15" font-weight="400" text-anchor="start" fill="#687f90">24/24 wins</text>
+<text x="40" y="504" font-size="16" font-weight="700" text-anchor="start" fill="#142f44">Adaptive vs MAX</text>
+<text x="333" y="504" font-size="18" font-weight="700" text-anchor="start" fill="#007569">+8.7%</text>
+<text x="425" y="504" font-size="15" font-weight="400" text-anchor="start" fill="#687f90">16/24 wins</text>
+<text x="603" y="504" font-size="18" font-weight="700" text-anchor="start" fill="#007569">+30.5%</text>
+<text x="695" y="504" font-size="15" font-weight="400" text-anchor="start" fill="#687f90">19/24 wins</text>
+<text x="866" y="504" font-size="18" font-weight="700" text-anchor="start" fill="#007569">+19.4%</text>
+<text x="958" y="504" font-size="15" font-weight="400" text-anchor="start" fill="#687f90">20/24 wins</text>
+<rect x="40" y="531" width="1040" height="1" fill="#dce6ed"/>
+<text x="40" y="563" font-size="16" font-weight="700" text-anchor="start" fill="#142f44">Bars show medians. Thin markers show the two run orders. Only our engine adds a Q4_K_M draft head.</text>
+<text x="40" y="593" font-size="16" font-weight="400" text-anchor="start" fill="#687f90">Percentages use the median change within pairs. Positive values indicate an improvement.</text>
+</g></svg>

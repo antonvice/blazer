@@ -1,0 +1,73 @@
+LAB_SNAPSHOT inputs owned by Metal
+LAB_EMPTY_VIEW zero-byte recurrent input skipped
+LAB_GPU_GREEDY first=332
+0.01.715.697 I slot      release: id  0 | task 0 | stop processing: n_tokens = 48, truncated = 0
+LAB_GPU_GREEDY first=332
+0.02.364.013 I slot      release: id  0 | task 3 | stop processing: n_tokens = 49, truncated = 0
+LAB_GPU_GREEDY first=332
+LAB_PIPE_PAIR pos=49 first=23554 early=1
+LAB_PIPE_PAIR pos=51 first=60031 early=1
+LAB_PIPE_PAIR pos=53 first=64 early=1
+0.03.451.854 I slot      release: id  0 | task 7 | stop processing: n_tokens = 54, truncated = 0
+LAB_GPU_GREEDY first=332
+LAB_PIPE_PAIR pos=49 first=23554 early=1
+0.04.175.674 I slot      release: id  0 | task 13 | stop processing: n_tokens = 0, truncated = 0
+LAB_GPU_GREEDY first=4639
+LAB_PIPE_PAIR pos=45 first=579 early=1
+LAB_PIPE_PAIR pos=47 first=2172 early=1
+LAB_PIPE_PAIR pos=49 first=0 early=1
+LAB_PIPE_PAIR pos=51 first=314 early=1
+LAB_PIPE_PAIR pos=53 first=4475 early=1
+LAB_PIPE_PAIR pos=55 first=1040 early=1
+LAB_PIPE_PAIR pos=57 first=2972 early=1
+LAB_PIPE_PAIR pos=59 first=2121 early=1
+LAB_PIPE_PAIR pos=61 first=318 early=1
+LAB_PIPE_PAIR pos=63 first=449 early=1
+LAB_PIPE_PAIR pos=65 first=303 early=1
+0.06.764.660 I slot      release: id  0 | task 17 | stop processing: n_tokens = 67, truncated = 0
+0.07.696.871 I slot      release: id  0 | task 32 | stop processing: n_tokens = 51, truncated = 0
+0.08.611.870 I slot      release: id  0 | task 38 | stop processing: n_tokens = 51, truncated = 0
+LAB_GPU_GREEDY first=332
+LAB_PIPE_PAIR pos=49 first=23554 early=1
+0.10.472.260 W srv          stop: cancel task, id_task = 44
+LAB_PIPE_PAIR pos=51 first=60031 early=1
+0.10.936.641 I slot      release: id  0 | task 44 | stop processing: n_tokens = 52, truncated = 0
+LAB_GPU_GREEDY first=332
+LAB_PIPE_PAIR pos=49 first=23554 early=1
+LAB_PIPE_PAIR pos=51 first=60031 early=1
+LAB_PIPE_PAIR pos=53 first=64 early=1
+LAB_PIPE_PAIR pos=55 first=39851 early=1
+LAB_PIPE_PAIR pos=57 first=332 early=1
+LAB_PIPE_PAIR pos=59 first=16 early=1
+LAB_PIPE_PAIR pos=61 first=220 early=1
+LAB_PIPE_PAIR pos=63 first=50 early=1
+LAB_PIPE_PAIR pos=65 first=64700 early=1
+LAB_PIPE_PAIR pos=67 first=264 early=1
+LAB_PIPE_PAIR pos=69 first=5415 early=1
+0.14.942.909 I slot      release: id  0 | task 50 | stop processing: n_tokens = 71, truncated = 0
+LAB_GPU_GREEDY first=12189
+LAB_PIPE_PAIR pos=98 first=424 early=1
+LAB_PIPE_PAIR pos=100 first=2019 early=1
+LAB_PIPE_PAIR pos=102 first=10849 early=1
+LAB_PIPE_PAIR pos=104 first=488 early=1
+LAB_PIPE_PAIR pos=106 first=310 early=1
+LAB_PIPE_PAIR pos=108 first=685 early=1
+LAB_PIPE_PAIR pos=110 first=220 early=1
+LAB_PIPE_PAIR pos=112 first=11 early=1
+LAB_PIPE_PAIR pos=114 first=579 early=1
+LAB_PIPE_PAIR pos=116 first=29378 early=1
+LAB_PIPE_PAIR pos=118 first=28557 early=1
+0.18.794.943 I slot      release: id  0 | task 65 | stop processing: n_tokens = 120, truncated = 0
+LAB_GPU_GREEDY first=12189
+LAB_PIPE_PAIR pos=98 first=424 early=1
+LAB_PIPE_PAIR pos=100 first=2019 early=1
+LAB_PIPE_PAIR pos=102 first=10849 early=1
+LAB_PIPE_PAIR pos=104 first=488 early=1
+LAB_PIPE_PAIR pos=106 first=310 early=1
+LAB_PIPE_PAIR pos=108 first=685 early=1
+LAB_PIPE_PAIR pos=110 first=220 early=1
+LAB_PIPE_PAIR pos=112 first=11 early=1
+LAB_PIPE_PAIR pos=114 first=579 early=1
+LAB_PIPE_PAIR pos=116 first=29378 early=1
+LAB_PIPE_PAIR pos=118 first=28557 early=1
+0.22.871.052 I slot      release: id  0 | task 80 | stop processing: n_tokens = 120, truncated = 0

@@ -1,0 +1,10 @@
+{
+  "requested_base": "HuggingFaceTB/SmolLM-135M-Instruct",
+  "resolved_repo": "HuggingFaceTB/smollm-135M-instruct-v0.2-Q8_0-GGUF",
+  "resolved_revision": "53066c72a815622e28d006aefbe32df6dd4b1835",
+  "file": "smollm-135m-instruct-add-basics-q8_0.gguf",
+  "architecture": "llama",
+  "device": "cpu",
+  "prompt": "What is the capital of France? Answer in one word.",
+  "response": "The capital of France is Paris, which is the largest city in France and the second-largest city in the world. It is located in the north-central"
+}

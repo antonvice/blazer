@@ -1,0 +1,4406 @@
+{
+  "rows": [
+    {
+      "arm": "mtp3-kv-q4",
+      "round": 1,
+      "task": "rivers",
+      "ms": 7461.089375,
+      "ttft_ms": 894.7525000000005,
+      "output_tokens": 64,
+      "input": "ids",
+      "decode_tps": 9.594390479699538,
+      "prompt_tokens": 69,
+      "prompt_length_match": true,
+      "prompt_ids_match": null,
+      "finish": "length",
+      "sha256": "8988bf54afade04de721436141bd11656b974a4a0373134596cf381acb5347f7",
+      "text": "# 一滴水的奇幻漂流：从雪山到大海的冒险\n\n你好呀，我是小水滴“滴滴”。今天，我要带你开启一场惊心动魄的旅程。我的家在高耸入云的雪山之巅，那里终年积雪，阳光一照，我就变成了水蒸气，飞上了蓝天。后来，我又变成了",
+      "ids": [],
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 69,
+        "prompt_ms": 878.068,
+        "prompt_per_token_ms": 12.725623188405796,
+        "prompt_per_second": 78.58161326913178,
+        "predicted_n": 64,
+        "predicted_ms": 6565.993,
+        "predicted_per_token_ms": 104.22211111111112,
+        "predicted_per_second": 9.594892958308057,
+        "draft_n": 98,
+        "draft_n_accepted": 29
+      },
+      "order": 1,
+      "full": true,
+      "draft_ms": 1746.672,
+      "target_ms": 4786.122,
+      "passes": 34
+    },
+    {
+      "arm": "mtp3-smart-q4",
+      "round": 1,
+      "task": "rivers",
+      "ms": 6394.423375,
+      "ttft_ms": 727.1936249999999,
+      "output_tokens": 64,
+      "input": "ids",
+      "decode_tps": 11.116542434158417,
+      "prompt_tokens": 69,
+      "prompt_length_match": true,
+      "prompt_ids_match": null,
+      "finish": "length",
+      "sha256": "8988bf54afade04de721436141bd11656b974a4a0373134596cf381acb5347f7",
+      "text": "# 一滴水的奇幻漂流：从雪山到大海的冒险\n\n你好呀，我是小水滴“滴滴”。今天，我要带你开启一场惊心动魄的旅程。我的家在高耸入云的雪山之巅，那里终年积雪，阳光一照，我就变成了水蒸气，飞上了蓝天。后来，我又变成了",
+      "ids": [],
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 69,
+        "prompt_ms": 713.372,
+        "prompt_per_token_ms": 10.338724637681159,
+        "prompt_per_second": 96.72372899412929,
+        "predicted_n": 64,
+        "predicted_ms": 5666.807,
+        "predicted_per_token_ms": 89.94931746031746,
+        "predicted_per_second": 11.117371740382193,
+        "draft_n": 24,
+        "draft_n_accepted": 7
+      },
+      "order": 2,
+      "full": false,
+      "draft_ms": 237.992,
+      "target_ms": 5384.869,
+      "passes": 56,
+      "selected": 16384,
+      "refresh": 0,
+      "head_ms": 19.758,
+      "initial_solo_ms": 51.738,
+      "stopped": true,
+      "solo_after": 45,
+      "later_solo_ms": 84.033
+    },
+    {
+      "arm": "mtp3-keep-q4",
+      "round": 1,
+      "task": "rivers",
+      "ms": 6453.8921249999985,
+      "ttft_ms": 729.177291,
+      "output_tokens": 64,
+      "input": "ids",
+      "decode_tps": 11.004914974250404,
+      "prompt_tokens": 69,
+      "prompt_length_match": true,
+      "prompt_ids_match": null,
+      "finish": "length",
+      "sha256": "8988bf54afade04de721436141bd11656b974a4a0373134596cf381acb5347f7",
+      "text": "# 一滴水的奇幻漂流：从雪山到大海的冒险\n\n你好呀，我是小水滴“滴滴”。今天，我要带你开启一场惊心动魄的旅程。我的家在高耸入云的雪山之巅，那里终年积雪，阳光一照，我就变成了水蒸气，飞上了蓝天。后来，我又变成了",
+      "ids": [],
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 69,
+        "prompt_ms": 713.671,
+        "prompt_per_token_ms": 10.343057971014494,
+        "prompt_per_second": 96.6832055667107,
+        "predicted_n": 64,
+        "predicted_ms": 5724.062,
+        "predicted_per_token_ms": 90.85812698412698,
+        "predicted_per_second": 11.00617009389486,
+        "draft_n": 101,
+        "draft_n_accepted": 28
+      },
+      "order": 3,
+      "full": true,
+      "draft_ms": 1411.742,
+      "target_ms": 4257.455,
+      "passes": 35,
+      "selected": 16384,
+      "refresh": 0,
+      "head_ms": 21.445
+    },
+    {
+      "arm": "mtp3-kv-q4",
+      "round": 1,
+      "task": "dinner",
+      "ms": 4485.661165999998,
+      "ttft_ms": 487.05170799999905,
+      "output_tokens": 64,
+      "input": "ids",
+      "decode_tps": 15.755477163181364,
+      "prompt_tokens": 48,
+      "prompt_length_match": true,
+      "prompt_ids_match": null,
+      "finish": "length",
+      "sha256": "3f8e3cf7e8d47e4831293a8671c30799b34bd81f860acff4d3350c8c83ef72ab",
+      "text": "**Quick Lemon Chickpea & Egg Rice**\n\n1.  **Sauté:** Heat a little oil in a pan over medium heat. Add the rinsed chickpeas and cook for 3–4 minutes until they start to brown slightly.\n2.  **Cook Rice:** Add the rice to the",
+      "ids": [],
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 48,
+        "prompt_ms": 471.144,
+        "prompt_per_token_ms": 9.8155,
+        "prompt_per_second": 101.8796800978045,
+        "predicted_n": 64,
+        "predicted_ms": 3997.759,
+        "predicted_per_token_ms": 63.456492063492064,
+        "predicted_per_second": 15.758828883882197,
+        "draft_n": 75,
+        "draft_n_accepted": 37
+      },
+      "order": 1,
+      "full": false,
+      "draft_ms": 725.324,
+      "target_ms": 3248.896,
+      "passes": 26
+    },
+    {
+      "arm": "mtp3-keep-q4",
+      "round": 1,
+      "task": "dinner",
+      "ms": 5626.598500000004,
+      "ttft_ms": 674.6303340000013,
+      "output_tokens": 64,
+      "input": "ids",
+      "decode_tps": 12.722214256657637,
+      "prompt_tokens": 48,
+      "prompt_length_match": true,
+      "prompt_ids_match": null,
+      "finish": "length",
+      "sha256": "3f8e3cf7e8d47e4831293a8671c30799b34bd81f860acff4d3350c8c83ef72ab",
+      "text": "**Quick Lemon Chickpea & Egg Rice**\n\n1.  **Sauté:** Heat a little oil in a pan over medium heat. Add the rinsed chickpeas and cook for 3–4 minutes until they start to brown slightly.\n2.  **Cook Rice:** Add the rice to the",
+      "ids": [],
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 48,
+        "prompt_ms": 657.341,
+        "prompt_per_token_ms": 13.694604166666666,
+        "prompt_per_second": 73.02146070304454,
+        "predicted_n": 64,
+        "predicted_ms": 4951.052,
+        "predicted_per_token_ms": 78.58812698412697,
+        "predicted_per_second": 12.724568435152772,
+        "draft_n": 75,
+        "draft_n_accepted": 37
+      },
+      "order": 2,
+      "full": false,
+      "draft_ms": 1010.489,
+      "target_ms": 3901.727,
+      "passes": 26,
+      "selected": 1,
+      "refresh": 0,
+      "head_ms": 8.973
+    },
+    {
+      "arm": "mtp3-smart-q4",
+      "round": 1,
+      "task": "dinner",
+      "ms": 5339.275916999999,
+      "ttft_ms": 493.34433400000125,
+      "output_tokens": 64,
+      "input": "ids",
+      "decode_tps": 13.000596257076795,
+      "prompt_tokens": 48,
+      "prompt_length_match": true,
+      "prompt_ids_match": null,
+      "finish": "length",
+      "sha256": "3f8e3cf7e8d47e4831293a8671c30799b34bd81f860acff4d3350c8c83ef72ab",
+      "text": "**Quick Lemon Chickpea & Egg Rice**\n\n1.  **Sauté:** Heat a little oil in a pan over medium heat. Add the rinsed chickpeas and cook for 3–4 minutes until they start to brown slightly.\n2.  **Cook Rice:** Add the rice to the",
+      "ids": [],
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 48,
+        "prompt_ms": 490.618,
+        "prompt_per_token_ms": 10.221208333333333,
+        "prompt_per_second": 97.83579077816142,
+        "predicted_n": 64,
+        "predicted_ms": 4844.973,
+        "predicted_per_token_ms": 76.90433333333333,
+        "predicted_per_second": 13.003168438709567,
+        "draft_n": 69,
+        "draft_n_accepted": 36
+      },
+      "order": 3,
+      "full": false,
+      "draft_ms": 809.028,
+      "target_ms": 4004.097,
+      "passes": 27,
+      "selected": 1,
+      "refresh": 0,
+      "head_ms": 7.027,
+      "initial_solo_ms": 89.14,
+      "stopped": false
+    },
+    {
+      "arm": "mtp3-keep-q4",
+      "round": 1,
+      "task": "journal",
+      "ms": 15661.425959,
+      "ttft_ms": 8905.360042,
+      "output_tokens": 64,
+      "input": "ids",
+      "decode_tps": 9.324953423186088,
+      "prompt_tokens": 878,
+      "prompt_length_match": true,
+      "prompt_ids_match": null,
+      "finish": "length",
+      "sha256": "53df89b2cd4e63a442b0eebe112c69d2b38855f63db69924772551df7fdb7f85",
+      "text": "亲爱的新朋友：\n\n你好！非常欢迎你加入我们的运河历史之旅大家庭。看到你对我们充满热情，我们真的感到无比高兴。为了让你更直观地了解我们工作的日常，我想结合最近三天的记录，和你聊聊两个站点（锁屋与石桥）的不同之处，以及那些数字背后真正想告诉我们的",
+      "ids": [],
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 878,
+        "prompt_ms": 8888.531,
+        "prompt_per_token_ms": 10.123611617312074,
+        "prompt_per_second": 98.77897708856501,
+        "predicted_n": 64,
+        "predicted_ms": 6754.707,
+        "predicted_per_token_ms": 107.21757142857143,
+        "predicted_per_second": 9.326829424281467,
+        "draft_n": 99,
+        "draft_n_accepted": 30
+      },
+      "order": 1,
+      "full": true,
+      "draft_ms": 1630.017,
+      "target_ms": 5025.297,
+      "passes": 33,
+      "selected": 16384,
+      "refresh": 0,
+      "head_ms": 60.371
+    },
+    {
+      "arm": "mtp3-kv-q4",
+      "round": 1,
+      "task": "journal",
+      "ms": 13899.254292000005,
+      "ttft_ms": 7416.37225,
+      "output_tokens": 64,
+      "input": "ids",
+      "decode_tps": 9.717900093175867,
+      "prompt_tokens": 878,
+      "prompt_length_match": true,
+      "prompt_ids_match": null,
+      "finish": "length",
+      "sha256": "53df89b2cd4e63a442b0eebe112c69d2b38855f63db69924772551df7fdb7f85",
+      "text": "亲爱的新朋友：\n\n你好！非常欢迎你加入我们的运河历史之旅大家庭。看到你对我们充满热情，我们真的感到无比高兴。为了让你更直观地了解我们工作的日常，我想结合最近三天的记录，和你聊聊两个站点（锁屋与石桥）的不同之处，以及那些数字背后真正想告诉我们的",
+      "ids": [],
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 878,
+        "prompt_ms": 7400.88,
+        "prompt_per_token_ms": 8.429248291571755,
+        "prompt_per_second": 118.63454075731535,
+        "predicted_n": 64,
+        "predicted_ms": 6482.48,
+        "predicted_per_token_ms": 102.89650793650793,
+        "predicted_per_second": 9.718502795226518,
+        "draft_n": 108,
+        "draft_n_accepted": 27
+      },
+      "order": 2,
+      "full": true,
+      "draft_ms": 1648.13,
+      "target_ms": 4797.782,
+      "passes": 36
+    },
+    {
+      "arm": "mtp3-smart-q4",
+      "round": 1,
+      "task": "journal",
+      "ms": 14443.017582999993,
+      "ttft_ms": 7076.368332999991,
+      "output_tokens": 64,
+      "input": "ids",
+      "decode_tps": 8.55205641832343,
+      "prompt_tokens": 878,
+      "prompt_length_match": true,
+      "prompt_ids_match": null,
+      "finish": "length",
+      "sha256": "53df89b2cd4e63a442b0eebe112c69d2b38855f63db69924772551df7fdb7f85",
+      "text": "亲爱的新朋友：\n\n你好！非常欢迎你加入我们的运河历史之旅大家庭。看到你对我们充满热情，我们真的感到无比高兴。为了让你更直观地了解我们工作的日常，我想结合最近三天的记录，和你聊聊两个站点（锁屋与石桥）的不同之处，以及那些数字背后真正想告诉我们的",
+      "ids": [],
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 878,
+        "prompt_ms": 7061.587,
+        "prompt_per_token_ms": 8.04280979498861,
+        "prompt_per_second": 124.33465735110252,
+        "predicted_n": 64,
+        "predicted_ms": 7365.81,
+        "predicted_per_token_ms": 116.91761904761906,
+        "predicted_per_second": 8.553030827566825,
+        "draft_n": 72,
+        "draft_n_accepted": 20
+      },
+      "order": 3,
+      "full": true,
+      "draft_ms": 1274.18,
+      "target_ms": 6032.515,
+      "passes": 43,
+      "selected": 16384,
+      "refresh": 0,
+      "head_ms": 38.713,
+      "initial_solo_ms": 95.151,
+      "stopped": true,
+      "solo_after": 16,
+      "later_solo_ms": 107.9095
+    },
+    {
+      "arm": "mtp3-keep-q4",
+      "round": 1,
+      "task": "extract",
+      "ms": 9353.706875000003,
+      "ttft_ms": 6544.557625000001,
+      "output_tokens": 64,
+      "input": "ids",
+      "decode_tps": 22.426718694280822,
+      "prompt_tokens": 737,
+      "prompt_length_match": true,
+      "prompt_ids_match": null,
+      "finish": "length",
+      "sha256": "fe7fdd54732e395949166be69cfbb4c8d53066643189d40136e59dbc3faa1b1a",
+      "text": "[\n  {\n    \"day\": 1,\n    \"place\": \"roof garden\",\n    \"expected\": 26,\n    \"arrived\": 20,\n    \"returned\": 9,\n    \"observation\": \"Two groups traded places. The sign-in sheet moved",
+      "ids": [],
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 737,
+        "prompt_ms": 6521.626,
+        "prompt_per_token_ms": 8.848881953867028,
+        "prompt_per_second": 113.00862698964951,
+        "predicted_n": 64,
+        "predicted_ms": 2809.21,
+        "predicted_per_token_ms": 44.59063492063492,
+        "predicted_per_second": 22.42623370983301,
+        "draft_n": 51,
+        "draft_n_accepted": 46
+      },
+      "order": 1,
+      "full": false,
+      "draft_ms": 477.675,
+      "target_ms": 2272.813,
+      "passes": 17,
+      "selected": 11,
+      "refresh": 0,
+      "head_ms": 38.89
+    },
+    {
+      "arm": "mtp3-smart-q4",
+      "round": 1,
+      "task": "extract",
+      "ms": 9551.2935,
+      "ttft_ms": 6320.297250000003,
+      "output_tokens": 64,
+      "input": "ids",
+      "decode_tps": 19.49862987306162,
+      "prompt_tokens": 737,
+      "prompt_length_match": true,
+      "prompt_ids_match": null,
+      "finish": "length",
+      "sha256": "fe7fdd54732e395949166be69cfbb4c8d53066643189d40136e59dbc3faa1b1a",
+      "text": "[\n  {\n    \"day\": 1,\n    \"place\": \"roof garden\",\n    \"expected\": 26,\n    \"arrived\": 20,\n    \"returned\": 9,\n    \"observation\": \"Two groups traded places. The sign-in sheet moved",
+      "ids": [],
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 737,
+        "prompt_ms": 6317.81,
+        "prompt_per_token_ms": 8.572333785617369,
+        "prompt_per_second": 116.65434699682326,
+        "predicted_n": 64,
+        "predicted_ms": 3229.894,
+        "predicted_per_token_ms": 51.268158730158724,
+        "predicted_per_second": 19.505284074338046,
+        "draft_n": 51,
+        "draft_n_accepted": 43
+      },
+      "order": 2,
+      "full": false,
+      "draft_ms": 526.031,
+      "target_ms": 2642.051,
+      "passes": 20,
+      "selected": 11,
+      "refresh": 0,
+      "head_ms": 33.386,
+      "initial_solo_ms": 53.136,
+      "stopped": false
+    },
+    {
+      "arm": "mtp3-kv-q4",
+      "round": 1,
+      "task": "extract",
+      "ms": 10331.359499999991,
+      "ttft_ms": 7644.537624999997,
+      "output_tokens": 64,
+      "input": "ids",
+      "decode_tps": 23.44777693906491,
+      "prompt_tokens": 737,
+      "prompt_length_match": true,
+      "prompt_ids_match": null,
+      "finish": "length",
+      "sha256": "fe7fdd54732e395949166be69cfbb4c8d53066643189d40136e59dbc3faa1b1a",
+      "text": "[\n  {\n    \"day\": 1,\n    \"place\": \"roof garden\",\n    \"expected\": 26,\n    \"arrived\": 20,\n    \"returned\": 9,\n    \"observation\": \"Two groups traded places. The sign-in sheet moved",
+      "ids": [],
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 737,
+        "prompt_ms": 7624.89,
+        "prompt_per_token_ms": 10.34584803256445,
+        "prompt_per_second": 96.65713210288935,
+        "predicted_n": 64,
+        "predicted_ms": 2686.453,
+        "predicted_per_token_ms": 42.64211111111111,
+        "predicted_per_second": 23.450996537069514,
+        "draft_n": 51,
+        "draft_n_accepted": 46
+      },
+      "order": 3,
+      "full": false,
+      "draft_ms": 524.784,
+      "target_ms": 2140.638,
+      "passes": 17
+    }
+  ],
+  "data": {
+    "mtp3-kv-q4": {
+      "n": 4,
+      "ms": 8896.224437499995,
+      "ttft_ms": 4155.562375,
+      "decode_tps": 12.736688628178616,
+      "pooled": 12.769418094957118,
+      "total": 36177.36433299999,
+      "drafts": 332,
+      "accepted": 139,
+      "full": 2,
+      "draft_ms": 1186.727,
+      "target_ms": 4017.509,
+      "passes": 113
+    },
+    "mtp3-smart-q4": {
+      "n": 4,
+      "ms": 7972.8584375,
+      "ttft_ms": 3523.7454375000016,
+      "decode_tps": 12.058569345617606,
+      "pooled": 11.937014155521455,
+      "total": 35728.01037499999,
+      "drafts": 216,
+      "accepted": 106,
+      "full": 1,
+      "draft_ms": 667.5295,
+      "target_ms": 4694.483,
+      "passes": 146,
+      "selected": 8197.5,
+      "head_ms": 26.572000000000003,
+      "refresh": 0,
+      "shutdowns": 2,
+      "solo_after": 61
+    },
+    "mtp3-keep-q4": {
+      "n": 4,
+      "ms": 7903.799500000001,
+      "ttft_ms": 3636.8674580000006,
+      "decode_tps": 11.86356461545402,
+      "pooled": 12.449425341484575,
+      "total": 37095.62345900001,
+      "drafts": 326,
+      "accepted": 141,
+      "full": 2,
+      "draft_ms": 1211.1154999999999,
+      "target_ms": 4079.591,
+      "passes": 111,
+      "selected": 8197.5,
+      "head_ms": 30.1675,
+      "refresh": 0,
+      "shutdowns": 0,
+      "solo_after": 0
+    }
+  },
+  "pairs": [
+    {
+      "a": "mtp3-smart-q4",
+      "b": "mtp3-kv-q4",
+      "n": 4,
+      "matches": 4,
+      "both": 1,
+      "ms": {
+        "pct": -1.8191460323443764,
+        "wins": 2
+      },
+      "ttft_ms": {
+        "pct": -10.95360259807891,
+        "wins": 3
+      },
+      "decode_tps": {
+        "pct": -14.4195886888967,
+        "wins": 1
+      },
+      "pairs": [
+        {
+          "task": "rivers",
+          "match": true,
+          "full": false,
+          "stopped": true,
+          "ms": -14.296384165750586,
+          "ttft_ms": -18.726840662641408,
+          "decode_tps": 15.865019853835971
+        },
+        {
+          "task": "dinner",
+          "match": true,
+          "full": false,
+          "stopped": false,
+          "ms": 19.029853558047407,
+          "ttft_ms": 1.2919831501755574,
+          "decode_tps": -17.48522674097355
+        },
+        {
+          "task": "journal",
+          "match": true,
+          "full": true,
+          "stopped": true,
+          "ms": 3.9121760029454444,
+          "ttft_ms": -4.584504465778528,
+          "decode_tps": -11.99686829123835
+        },
+        {
+          "task": "extract",
+          "match": true,
+          "full": false,
+          "stopped": false,
+          "ms": -7.550468067634197,
+          "ttft_ms": -17.322700730379292,
+          "decode_tps": -16.84230908655505
+        }
+      ],
+      "exact": {
+        "n": 4,
+        "matches": 4,
+        "both": 1,
+        "ms": {
+          "pct": -1.8191460323443764,
+          "wins": 2
+        },
+        "ttft_ms": {
+          "pct": -10.95360259807891,
+          "wins": 3
+        },
+        "decode_tps": {
+          "pct": -14.4195886888967,
+          "wins": 1
+        }
+      }
+    },
+    {
+      "a": "mtp3-keep-q4",
+      "b": "mtp3-kv-q4",
+      "n": 4,
+      "matches": 4,
+      "both": 1,
+      "ms": {
+        "pct": 1.6076060763773707,
+        "wins": 2
+      },
+      "ttft_ms": {
+        "pct": 2.8439695101414753,
+        "wins": 2
+      },
+      "decode_tps": {
+        "pct": -4.199070268313825,
+        "wins": 1
+      },
+      "pairs": [
+        {
+          "task": "rivers",
+          "match": true,
+          "full": true,
+          "ms": -13.499332327727288,
+          "ttft_ms": -18.505140695332003,
+          "decode_tps": 14.701553970889037
+        },
+        {
+          "task": "dinner",
+          "match": true,
+          "full": false,
+          "ms": 25.43520992285324,
+          "ttft_ms": 38.513082475424284,
+          "decode_tps": -19.252117058137053
+        },
+        {
+          "task": "journal",
+          "match": true,
+          "full": true,
+          "ms": 12.678174166611566,
+          "ttft_ms": 20.077036882823673,
+          "decode_tps": -4.0435347783181586
+        },
+        {
+          "task": "extract",
+          "match": true,
+          "full": false,
+          "ms": -9.462962013856824,
+          "ttft_ms": -14.389097862540723,
+          "decode_tps": -4.354605758309493
+        }
+      ],
+      "exact": {
+        "n": 4,
+        "matches": 4,
+        "both": 1,
+        "ms": {
+          "pct": 1.6076060763773707,
+          "wins": 2
+        },
+        "ttft_ms": {
+          "pct": 2.8439695101414753,
+          "wins": 2
+        },
+        "decode_tps": {
+          "pct": -4.199070268313825,
+          "wins": 1
+        }
+      }
+    },
+    {
+      "a": "mtp3-smart-q4",
+      "b": "mtp3-keep-q4",
+      "n": 4,
+      "matches": 4,
+      "both": 2,
+      "ms": {
+        "pct": -3.013972987418434,
+        "wins": 3
+      },
+      "ttft_ms": {
+        "pct": -11.982384629637643,
+        "wins": 4
+      },
+      "decode_tps": {
+        "pct": -3.637069631973689,
+        "wins": 2
+      },
+      "pairs": [
+        {
+          "task": "rivers",
+          "match": true,
+          "full": false,
+          "stopped": true,
+          "ms": -0.9214400992176186,
+          "ttft_ms": -0.2720416590702768,
+          "decode_tps": 1.0143418660589543
+        },
+        {
+          "task": "dinner",
+          "match": true,
+          "full": false,
+          "stopped": false,
+          "ms": -5.106505875619249,
+          "ttft_ms": -26.871901671708653,
+          "decode_tps": 2.188156831846144
+        },
+        {
+          "task": "journal",
+          "match": true,
+          "full": true,
+          "stopped": true,
+          "ms": -7.779677145552865,
+          "ttft_ms": -20.538099530777053,
+          "decode_tps": -8.288481130006332
+        },
+        {
+          "task": "extract",
+          "match": true,
+          "full": false,
+          "stopped": false,
+          "ms": 2.1123884641723434,
+          "ttft_ms": -3.426669728498233,
+          "decode_tps": -13.056251612795734
+        }
+      ],
+      "exact": {
+        "n": 4,
+        "matches": 4,
+        "both": 2,
+        "ms": {
+          "pct": -3.013972987418434,
+          "wins": 3
+        },
+        "ttft_ms": {
+          "pct": -11.982384629637643,
+          "wins": 4
+        },
+        "decode_tps": {
+          "pct": -3.637069631973689,
+          "wins": 2
+        }
+      }
+    }
+  ],
+  "traces": [
+    {
+      "task": "rivers",
+      "arm": "mtp3-kv-q4",
+      "heads": [],
+      "refresh": [],
+      "prices": [],
+      "steps": [
+        [
+          1,
+          69,
+          -1,
+          0,
+          877028,
+          0,
+          878087
+        ],
+        [
+          0,
+          4,
+          1,
+          39026,
+          104496,
+          12,
+          144608
+        ],
+        [
+          0,
+          4,
+          1,
+          49089,
+          126529,
+          16,
+          176498
+        ],
+        [
+          0,
+          4,
+          2,
+          48113,
+          106032,
+          17,
+          155133
+        ],
+        [
+          0,
+          4,
+          0,
+          39017,
+          209244,
+          19,
+          249118
+        ],
+        [
+          0,
+          4,
+          1,
+          71796,
+          215549,
+          16,
+          288253
+        ],
+        [
+          0,
+          4,
+          1,
+          67714,
+          199223,
+          14,
+          267661
+        ],
+        [
+          0,
+          4,
+          1,
+          78795,
+          192675,
+          19,
+          272363
+        ],
+        [
+          0,
+          4,
+          0,
+          64049,
+          162216,
+          11,
+          226919
+        ],
+        [
+          0,
+          4,
+          2,
+          48191,
+          117492,
+          13,
+          166520
+        ],
+        [
+          0,
+          4,
+          1,
+          48220,
+          118926,
+          14,
+          167910
+        ],
+        [
+          0,
+          4,
+          0,
+          50755,
+          129162,
+          11,
+          180411
+        ],
+        [
+          0,
+          4,
+          1,
+          48488,
+          120218,
+          17,
+          169471
+        ],
+        [
+          0,
+          4,
+          1,
+          50042,
+          122452,
+          15,
+          173394
+        ],
+        [
+          0,
+          4,
+          1,
+          50197,
+          136373,
+          18,
+          187441
+        ],
+        [
+          0,
+          4,
+          0,
+          51485,
+          122832,
+          20,
+          174992
+        ],
+        [
+          0,
+          4,
+          0,
+          51025,
+          125090,
+          11,
+          176619
+        ],
+        [
+          0,
+          4,
+          3,
+          58158,
+          194203,
+          6,
+          253126
+        ],
+        [
+          0,
+          4,
+          0,
+          52043,
+          292985,
+          13,
+          345642
+        ],
+        [
+          0,
+          4,
+          0,
+          66440,
+          160286,
+          16,
+          227500
+        ],
+        [
+          0,
+          4,
+          0,
+          59545,
+          130205,
+          10,
+          190223
+        ],
+        [
+          0,
+          4,
+          0,
+          50432,
+          134838,
+          11,
+          185805
+        ],
+        [
+          0,
+          4,
+          1,
+          52662,
+          121029,
+          13,
+          174442
+        ],
+        [
+          0,
+          4,
+          3,
+          51071,
+          147029,
+          10,
+          199320
+        ],
+        [
+          0,
+          4,
+          1,
+          42730,
+          114625,
+          12,
+          158051
+        ],
+        [
+          0,
+          4,
+          1,
+          59773,
+          133005,
+          61,
+          193712
+        ],
+        [
+          0,
+          4,
+          0,
+          51206,
+          131322,
+          15,
+          183319
+        ],
+        [
+          0,
+          4,
+          2,
+          49166,
+          122344,
+          14,
+          172282
+        ],
+        [
+          0,
+          4,
+          0,
+          48237,
+          119461,
+          18,
+          168491
+        ],
+        [
+          0,
+          4,
+          0,
+          53637,
+          103677,
+          17,
+          158164
+        ],
+        [
+          0,
+          4,
+          2,
+          51283,
+          134264,
+          25,
+          186596
+        ],
+        [
+          0,
+          4,
+          0,
+          49956,
+          129659,
+          15,
+          180280
+        ],
+        [
+          0,
+          4,
+          2,
+          46412,
+          122598,
+          14,
+          169867
+        ],
+        [
+          0,
+          3,
+          1,
+          47919,
+          104938,
+          16,
+          154101
+        ],
+        [
+          0,
+          1,
+          -1,
+          0,
+          81145,
+          0,
+          81816
+        ]
+      ]
+    },
+    {
+      "task": "dinner",
+      "arm": "mtp3-kv-q4",
+      "heads": [],
+      "refresh": [],
+      "prices": [],
+      "steps": [
+        [
+          1,
+          48,
+          -1,
+          0,
+          469713,
+          0,
+          471173
+        ],
+        [
+          0,
+          4,
+          1,
+          24958,
+          114139,
+          11,
+          139851
+        ],
+        [
+          0,
+          4,
+          0,
+          20635,
+          105390,
+          17,
+          126658
+        ],
+        [
+          0,
+          4,
+          1,
+          36634,
+          124610,
+          9,
+          161793
+        ],
+        [
+          0,
+          4,
+          3,
+          30105,
+          201914,
+          7,
+          232788
+        ],
+        [
+          0,
+          4,
+          1,
+          33713,
+          113614,
+          9,
+          147863
+        ],
+        [
+          0,
+          4,
+          3,
+          28612,
+          120375,
+          7,
+          149606
+        ],
+        [
+          0,
+          4,
+          0,
+          26505,
+          120645,
+          15,
+          147900
+        ],
+        [
+          0,
+          4,
+          0,
+          23875,
+          131750,
+          14,
+          156304
+        ],
+        [
+          0,
+          4,
+          0,
+          33089,
+          132309,
+          15,
+          166076
+        ],
+        [
+          0,
+          4,
+          0,
+          29832,
+          109651,
+          21,
+          140150
+        ],
+        [
+          0,
+          4,
+          0,
+          21789,
+          115128,
+          15,
+          137574
+        ],
+        [
+          0,
+          4,
+          3,
+          28953,
+          122467,
+          5,
+          152165
+        ],
+        [
+          0,
+          4,
+          3,
+          28614,
+          124710,
+          7,
+          154170
+        ],
+        [
+          0,
+          4,
+          1,
+          27573,
+          130345,
+          14,
+          158763
+        ],
+        [
+          0,
+          4,
+          0,
+          23783,
+          127243,
+          13,
+          151667
+        ],
+        [
+          0,
+          4,
+          3,
+          26556,
+          126294,
+          6,
+          153708
+        ],
+        [
+          0,
+          4,
+          2,
+          29531,
+          118249,
+          11,
+          148372
+        ],
+        [
+          0,
+          4,
+          1,
+          27536,
+          121472,
+          11,
+          149718
+        ],
+        [
+          0,
+          4,
+          1,
+          28382,
+          126938,
+          19,
+          156331
+        ],
+        [
+          0,
+          4,
+          3,
+          33233,
+          128061,
+          6,
+          162166
+        ],
+        [
+          0,
+          4,
+          2,
+          23774,
+          99585,
+          16,
+          124186
+        ],
+        [
+          0,
+          4,
+          3,
+          25727,
+          142643,
+          8,
+          169906
+        ],
+        [
+          0,
+          4,
+          2,
+          32210,
+          115250,
+          15,
+          148447
+        ],
+        [
+          0,
+          4,
+          3,
+          25271,
+          112088,
+          6,
+          138199
+        ],
+        [
+          0,
+          3,
+          0,
+          22300,
+          122413,
+          12,
+          145590
+        ],
+        [
+          0,
+          2,
+          1,
+          32134,
+          141613,
+          0,
+          174560
+        ]
+      ]
+    },
+    {
+      "task": "journal",
+      "arm": "mtp3-kv-q4",
+      "heads": [],
+      "refresh": [],
+      "prices": [],
+      "steps": [
+        [
+          1,
+          878,
+          -1,
+          0,
+          7375380,
+          0,
+          7400905
+        ],
+        [
+          0,
+          4,
+          0,
+          28057,
+          82554,
+          18,
+          111615
+        ],
+        [
+          0,
+          4,
+          2,
+          23445,
+          142887,
+          20,
+          168040
+        ],
+        [
+          0,
+          4,
+          1,
+          34800,
+          123248,
+          17,
+          159102
+        ],
+        [
+          0,
+          4,
+          0,
+          29610,
+          131196,
+          17,
+          161447
+        ],
+        [
+          0,
+          4,
+          0,
+          28321,
+          108703,
+          40,
+          138096
+        ],
+        [
+          0,
+          4,
+          0,
+          31870,
+          117840,
+          42,
+          150438
+        ],
+        [
+          0,
+          4,
+          0,
+          32861,
+          151233,
+          25,
+          185122
+        ],
+        [
+          0,
+          4,
+          0,
+          38203,
+          155221,
+          17,
+          194153
+        ],
+        [
+          0,
+          4,
+          0,
+          36712,
+          157468,
+          18,
+          195050
+        ],
+        [
+          0,
+          4,
+          0,
+          32831,
+          140446,
+          23,
+          173890
+        ],
+        [
+          0,
+          4,
+          1,
+          33844,
+          145905,
+          16,
+          180455
+        ],
+        [
+          0,
+          4,
+          0,
+          35846,
+          176374,
+          22,
+          213059
+        ],
+        [
+          0,
+          4,
+          0,
+          68839,
+          160981,
+          15,
+          230801
+        ],
+        [
+          0,
+          4,
+          1,
+          45071,
+          105775,
+          19,
+          151674
+        ],
+        [
+          0,
+          4,
+          1,
+          48348,
+          133430,
+          20,
+          182685
+        ],
+        [
+          0,
+          4,
+          2,
+          58464,
+          136415,
+          20,
+          196392
+        ],
+        [
+          0,
+          4,
+          0,
+          48673,
+          121234,
+          18,
+          170583
+        ],
+        [
+          0,
+          4,
+          3,
+          51104,
+          135308,
+          9,
+          187404
+        ],
+        [
+          0,
+          4,
+          1,
+          49914,
+          132985,
+          16,
+          183629
+        ],
+        [
+          0,
+          4,
+          1,
+          51011,
+          128695,
+          11,
+          180264
+        ],
+        [
+          0,
+          4,
+          2,
+          48623,
+          114054,
+          30,
+          163802
+        ],
+        [
+          0,
+          4,
+          0,
+          55532,
+          140652,
+          21,
+          197020
+        ],
+        [
+          0,
+          4,
+          0,
+          49326,
+          111959,
+          21,
+          162120
+        ],
+        [
+          0,
+          4,
+          0,
+          54815,
+          130648,
+          19,
+          186287
+        ],
+        [
+          0,
+          4,
+          1,
+          49314,
+          129190,
+          14,
+          179008
+        ],
+        [
+          0,
+          4,
+          1,
+          44013,
+          127609,
+          25,
+          172539
+        ],
+        [
+          0,
+          4,
+          1,
+          49372,
+          151751,
+          32,
+          202235
+        ],
+        [
+          0,
+          4,
+          0,
+          56076,
+          128242,
+          13,
+          184866
+        ],
+        [
+          0,
+          4,
+          0,
+          60014,
+          137676,
+          23,
+          198444
+        ],
+        [
+          0,
+          4,
+          0,
+          49695,
+          147342,
+          18,
+          197653
+        ],
+        [
+          0,
+          4,
+          2,
+          57837,
+          131751,
+          13,
+          190303
+        ],
+        [
+          0,
+          4,
+          1,
+          51439,
+          129533,
+          15,
+          181699
+        ],
+        [
+          0,
+          4,
+          0,
+          66018,
+          142590,
+          16,
+          209263
+        ],
+        [
+          0,
+          4,
+          2,
+          49187,
+          125203,
+          14,
+          175038
+        ],
+        [
+          0,
+          4,
+          1,
+          50117,
+          130766,
+          16,
+          181634
+        ],
+        [
+          0,
+          4,
+          3,
+          48928,
+          130918,
+          0,
+          181128
+        ]
+      ]
+    },
+    {
+      "task": "extract",
+      "arm": "mtp3-kv-q4",
+      "heads": [],
+      "refresh": [],
+      "prices": [],
+      "steps": [
+        [
+          1,
+          737,
+          -1,
+          0,
+          7598482,
+          0,
+          7624925
+        ],
+        [
+          0,
+          4,
+          3,
+          32232,
+          109928,
+          10,
+          143443
+        ],
+        [
+          0,
+          4,
+          3,
+          39804,
+          179493,
+          10,
+          220684
+        ],
+        [
+          0,
+          4,
+          3,
+          40565,
+          155136,
+          13,
+          196757
+        ],
+        [
+          0,
+          4,
+          3,
+          32012,
+          128341,
+          9,
+          161374
+        ],
+        [
+          0,
+          4,
+          1,
+          33486,
+          137595,
+          18,
+          171885
+        ],
+        [
+          0,
+          4,
+          3,
+          33010,
+          112311,
+          7,
+          146210
+        ],
+        [
+          0,
+          4,
+          3,
+          29760,
+          119480,
+          7,
+          150135
+        ],
+        [
+          0,
+          4,
+          3,
+          31106,
+          115093,
+          8,
+          147215
+        ],
+        [
+          0,
+          4,
+          3,
+          24388,
+          109745,
+          8,
+          135313
+        ],
+        [
+          0,
+          4,
+          3,
+          28203,
+          123307,
+          16,
+          152744
+        ],
+        [
+          0,
+          4,
+          3,
+          29711,
+          139111,
+          12,
+          170192
+        ],
+        [
+          0,
+          4,
+          0,
+          30226,
+          129282,
+          16,
+          160176
+        ],
+        [
+          0,
+          4,
+          3,
+          27629,
+          108730,
+          11,
+          138098
+        ],
+        [
+          0,
+          4,
+          3,
+          28850,
+          128172,
+          8,
+          157956
+        ],
+        [
+          0,
+          4,
+          3,
+          24195,
+          96705,
+          8,
+          121614
+        ],
+        [
+          0,
+          4,
+          3,
+          25414,
+          125009,
+          17,
+          151571
+        ],
+        [
+          0,
+          4,
+          3,
+          34193,
+          123200,
+          0,
+          158477
+        ]
+      ]
+    },
+    {
+      "task": "rivers",
+      "arm": "mtp3-smart-q4",
+      "heads": [
+        [
+          1,
+          16384,
+          16350,
+          0,
+          19758
+        ]
+      ],
+      "refresh": [],
+      "prices": [
+        [
+          51738,
+          1328065,
+          8,
+          7,
+          1
+        ]
+      ],
+      "steps": [
+        [
+          1,
+          69,
+          -1,
+          0,
+          713205,
+          0,
+          733962
+        ],
+        [
+          0,
+          1,
+          -1,
+          0,
+          50714,
+          0,
+          51041
+        ],
+        [
+          0,
+          1,
+          -1,
+          0,
+          51738,
+          0,
+          52328
+        ],
+        [
+          0,
+          1,
+          -1,
+          0,
+          72076,
+          0,
+          72793
+        ],
+        [
+          0,
+          4,
+          0,
+          29970,
+          200059,
+          17,
+          230826
+        ],
+        [
+          0,
+          4,
+          0,
+          37314,
+          126488,
+          19,
+          164639
+        ],
+        [
+          0,
+          4,
+          2,
+          26659,
+          143485,
+          21,
+          171085
+        ],
+        [
+          0,
+          4,
+          1,
+          37407,
+          137109,
+          23,
+          175451
+        ],
+        [
+          0,
+          4,
+          1,
+          30202,
+          124523,
+          27,
+          155702
+        ],
+        [
+          0,
+          4,
+          1,
+          26963,
+          106780,
+          9,
+          134283
+        ],
+        [
+          0,
+          4,
+          0,
+          22513,
+          110437,
+          22,
+          133639
+        ],
+        [
+          0,
+          4,
+          2,
+          26964,
+          134503,
+          24,
+          162440
+        ],
+        [
+          0,
+          1,
+          -1,
+          0,
+          88836,
+          0,
+          88972
+        ],
+        [
+          0,
+          1,
+          -1,
+          0,
+          77540,
+          0,
+          77733
+        ],
+        [
+          0,
+          1,
+          -1,
+          0,
+          75295,
+          0,
+          75457
+        ],
+        [
+          0,
+          1,
+          -1,
+          0,
+          75239,
+          0,
+          75398
+        ],
+        [
+          0,
+          1,
+          -1,
+          0,
+          76445,
+          0,
+          76606
+        ],
+        [
+          0,
+          1,
+          -1,
+          0,
+          105686,
+          0,
+          105878
+        ],
+        [
+          0,
+          1,
+          -1,
+          0,
+          83603,
+          0,
+          83778
+        ],
+        [
+          0,
+          1,
+          -1,
+          0,
+          83992,
+          0,
+          84177
+        ],
+        [
+          0,
+          1,
+          -1,
+          0,
+          108858,
+          0,
+          109043
+        ],
+        [
+          0,
+          1,
+          -1,
+          0,
+          93696,
+          0,
+          93912
+        ],
+        [
+          0,
+          1,
+          -1,
+          0,
+          78821,
+          0,
+          78926
+        ],
+        [
+          0,
+          1,
+          -1,
+          0,
+          74016,
+          0,
+          74122
+        ],
+        [
+          0,
+          1,
+          -1,
+          0,
+          78760,
+          0,
+          78906
+        ],
+        [
+          0,
+          1,
+          -1,
+          0,
+          84708,
+          0,
+          84868
+        ],
+        [
+          0,
+          1,
+          -1,
+          0,
+          84033,
+          0,
+          84227
+        ],
+        [
+          0,
+          1,
+          -1,
+          0,
+          98176,
+          0,
+          98365
+        ],
+        [
+          0,
+          1,
+          -1,
+          0,
+          89366,
+          0,
+          89553
+        ],
+        [
+          0,
+          1,
+          -1,
+          0,
+          81028,
+          0,
+          81156
+        ],
+        [
+          0,
+          1,
+          -1,
+          0,
+          76594,
+          0,
+          76748
+        ],
+        [
+          0,
+          1,
+          -1,
+          0,
+          190600,
+          0,
+          190752
+        ],
+        [
+          0,
+          1,
+          -1,
+          0,
+          109294,
+          0,
+          109469
+        ],
+        [
+          0,
+          1,
+          -1,
+          0,
+          108772,
+          0,
+          108965
+        ],
+        [
+          0,
+          1,
+          -1,
+          0,
+          117962,
+          0,
+          118122
+        ],
+        [
+          0,
+          1,
+          -1,
+          0,
+          117421,
+          0,
+          117603
+        ],
+        [
+          0,
+          1,
+          -1,
+          0,
+          110842,
+          0,
+          110959
+        ],
+        [
+          0,
+          1,
+          -1,
+          0,
+          120582,
+          0,
+          120921
+        ],
+        [
+          0,
+          1,
+          -1,
+          0,
+          112517,
+          0,
+          112675
+        ],
+        [
+          0,
+          1,
+          -1,
+          0,
+          109098,
+          0,
+          109279
+        ],
+        [
+          0,
+          1,
+          -1,
+          0,
+          80655,
+          0,
+          80842
+        ],
+        [
+          0,
+          1,
+          -1,
+          0,
+          76981,
+          0,
+          77151
+        ],
+        [
+          0,
+          1,
+          -1,
+          0,
+          74694,
+          0,
+          74808
+        ],
+        [
+          0,
+          1,
+          -1,
+          0,
+          73157,
+          0,
+          73260
+        ],
+        [
+          0,
+          1,
+          -1,
+          0,
+          97772,
+          0,
+          97920
+        ],
+        [
+          0,
+          1,
+          -1,
+          0,
+          83788,
+          0,
+          83899
+        ],
+        [
+          0,
+          1,
+          -1,
+          0,
+          68246,
+          0,
+          68388
+        ],
+        [
+          0,
+          1,
+          -1,
+          0,
+          81092,
+          0,
+          81247
+        ],
+        [
+          0,
+          1,
+          -1,
+          0,
+          95348,
+          0,
+          95525
+        ],
+        [
+          0,
+          1,
+          -1,
+          0,
+          82608,
+          0,
+          82791
+        ],
+        [
+          0,
+          1,
+          -1,
+          0,
+          76205,
+          0,
+          76339
+        ],
+        [
+          0,
+          1,
+          -1,
+          0,
+          83455,
+          0,
+          83581
+        ],
+        [
+          0,
+          1,
+          -1,
+          0,
+          96098,
+          0,
+          96217
+        ],
+        [
+          0,
+          1,
+          -1,
+          0,
+          88445,
+          0,
+          88659
+        ],
+        [
+          0,
+          1,
+          -1,
+          0,
+          90227,
+          0,
+          90395
+        ],
+        [
+          0,
+          1,
+          -1,
+          0,
+          85894,
+          0,
+          86010
+        ],
+        [
+          0,
+          1,
+          -1,
+          0,
+          80512,
+          0,
+          80714
+        ]
+      ]
+    },
+    {
+      "task": "dinner",
+      "arm": "mtp3-smart-q4",
+      "heads": [
+        [
+          1,
+          1,
+          16350,
+          0,
+          7027
+        ]
+      ],
+      "refresh": [],
+      "prices": [
+        [
+          89140,
+          1519270,
+          8,
+          8,
+          0
+        ],
+        [
+          89140,
+          1344185,
+          8,
+          13,
+          0
+        ]
+      ],
+      "steps": [
+        [
+          1,
+          48,
+          -1,
+          0,
+          490513,
+          0,
+          498218
+        ],
+        [
+          0,
+          1,
+          -1,
+          0,
+          62223,
+          0,
+          62564
+        ],
+        [
+          0,
+          1,
+          -1,
+          0,
+          89140,
+          0,
+          89520
+        ],
+        [
+          0,
+          1,
+          -1,
+          0,
+          194696,
+          0,
+          195183
+        ],
+        [
+          0,
+          4,
+          1,
+          55363,
+          228687,
+          16,
+          284966
+        ],
+        [
+          0,
+          4,
+          3,
+          36214,
+          165083,
+          11,
+          202410
+        ],
+        [
+          0,
+          4,
+          1,
+          37777,
+          170612,
+          16,
+          209277
+        ],
+        [
+          0,
+          4,
+          3,
+          37349,
+          175009,
+          10,
+          213490
+        ],
+        [
+          0,
+          4,
+          0,
+          36580,
+          156072,
+          13,
+          193333
+        ],
+        [
+          0,
+          4,
+          0,
+          30234,
+          115636,
+          13,
+          146366
+        ],
+        [
+          0,
+          4,
+          0,
+          27622,
+          103277,
+          14,
+          131565
+        ],
+        [
+          0,
+          4,
+          0,
+          22722,
+          114518,
+          15,
+          137863
+        ],
+        [
+          0,
+          4,
+          0,
+          32114,
+          126403,
+          17,
+          159333
+        ],
+        [
+          0,
+          4,
+          3,
+          30730,
+          104559,
+          7,
+          135991
+        ],
+        [
+          0,
+          4,
+          3,
+          26861,
+          112803,
+          7,
+          140237
+        ],
+        [
+          0,
+          4,
+          1,
+          29193,
+          125851,
+          17,
+          155961
+        ],
+        [
+          0,
+          4,
+          0,
+          27274,
+          250104,
+          14,
+          278081
+        ],
+        [
+          0,
+          4,
+          3,
+          35727,
+          110109,
+          5,
+          146364
+        ],
+        [
+          0,
+          4,
+          2,
+          30975,
+          130627,
+          17,
+          162403
+        ],
+        [
+          0,
+          4,
+          1,
+          29371,
+          135423,
+          22,
+          165815
+        ],
+        [
+          0,
+          4,
+          1,
+          37681,
+          146005,
+          8,
+          184164
+        ],
+        [
+          0,
+          4,
+          3,
+          29767,
+          186401,
+          18,
+          217400
+        ],
+        [
+          0,
+          4,
+          2,
+          44664,
+          183833,
+          23,
+          229266
+        ],
+        [
+          0,
+          4,
+          3,
+          36297,
+          142981,
+          12,
+          180406
+        ],
+        [
+          0,
+          4,
+          2,
+          34387,
+          238243,
+          10,
+          273058
+        ],
+        [
+          0,
+          4,
+          3,
+          34567,
+          169418,
+          11,
+          205084
+        ],
+        [
+          0,
+          3,
+          0,
+          34168,
+          145745,
+          12,
+          180581
+        ],
+        [
+          0,
+          2,
+          1,
+          31391,
+          120639,
+          0,
+          153029
+        ]
+      ]
+    },
+    {
+      "task": "journal",
+      "arm": "mtp3-smart-q4",
+      "heads": [
+        [
+          1,
+          16384,
+          16347,
+          0,
+          38713
+        ]
+      ],
+      "refresh": [],
+      "prices": [
+        [
+          95151,
+          1319941,
+          8,
+          6,
+          0
+        ],
+        [
+          95151,
+          1596640,
+          8,
+          11,
+          0
+        ],
+        [
+          95151,
+          2433973,
+          8,
+          3,
+          1
+        ]
+      ],
+      "steps": [
+        [
+          1,
+          878,
+          -1,
+          0,
+          7061181,
+          0,
+          7103049
+        ],
+        [
+          0,
+          1,
+          -1,
+          0,
+          66574,
+          0,
+          66935
+        ],
+        [
+          0,
+          1,
+          -1,
+          0,
+          98063,
+          0,
+          98234
+        ],
+        [
+          0,
+          1,
+          -1,
+          0,
+          95151,
+          0,
+          95333
+        ],
+        [
+          0,
+          4,
+          2,
+          22445,
+          136864,
+          20,
+          159948
+        ],
+        [
+          0,
+          4,
+          0,
+          29967,
+          132188,
+          7,
+          162370
+        ],
+        [
+          0,
+          4,
+          3,
+          31549,
+          133266,
+          6,
+          165229
+        ],
+        [
+          0,
+          4,
+          0,
+          30678,
+          134899,
+          8,
+          165789
+        ],
+        [
+          0,
+          4,
+          0,
+          28930,
+          125665,
+          9,
+          154843
+        ],
+        [
+          0,
+          4,
+          1,
+          29920,
+          131985,
+          7,
+          162134
+        ],
+        [
+          0,
+          4,
+          0,
+          29729,
+          126152,
+          6,
+          156068
+        ],
+        [
+          0,
+          4,
+          0,
+          55868,
+          137403,
+          5,
+          193560
+        ],
+        [
+          0,
+          4,
+          1,
+          49887,
+          175139,
+          14,
+          225350
+        ],
+        [
+          0,
+          4,
+          1,
+          39553,
+          129911,
+          13,
+          169767
+        ],
+        [
+          0,
+          4,
+          2,
+          58171,
+          144570,
+          6,
+          203133
+        ],
+        [
+          0,
+          4,
+          0,
+          49125,
+          146355,
+          6,
+          195670
+        ],
+        [
+          0,
+          4,
+          3,
+          51870,
+          139003,
+          5,
+          191369
+        ],
+        [
+          0,
+          4,
+          1,
+          49661,
+          144689,
+          6,
+          194600
+        ],
+        [
+          0,
+          4,
+          1,
+          50331,
+          166688,
+          11,
+          217344
+        ],
+        [
+          0,
+          4,
+          2,
+          53958,
+          145121,
+          6,
+          199407
+        ],
+        [
+          0,
+          4,
+          0,
+          54078,
+          181195,
+          7,
+          235498
+        ],
+        [
+          0,
+          4,
+          0,
+          46661,
+          253717,
+          13,
+          300728
+        ],
+        [
+          0,
+          4,
+          0,
+          85042,
+          243295,
+          25,
+          329323
+        ],
+        [
+          0,
+          4,
+          1,
+          66916,
+          228697,
+          52,
+          297307
+        ],
+        [
+          0,
+          4,
+          1,
+          73811,
+          232242,
+          14,
+          306556
+        ],
+        [
+          0,
+          4,
+          1,
+          125477,
+          201728,
+          29,
+          328101
+        ],
+        [
+          0,
+          4,
+          0,
+          87667,
+          236621,
+          23,
+          325117
+        ],
+        [
+          0,
+          4,
+          0,
+          72886,
+          237846,
+          17,
+          311343
+        ],
+        [
+          0,
+          1,
+          -1,
+          0,
+          100210,
+          0,
+          100436
+        ],
+        [
+          0,
+          1,
+          -1,
+          0,
+          131367,
+          0,
+          131609
+        ],
+        [
+          0,
+          1,
+          -1,
+          0,
+          120111,
+          0,
+          120228
+        ],
+        [
+          0,
+          1,
+          -1,
+          0,
+          109443,
+          0,
+          109565
+        ],
+        [
+          0,
+          1,
+          -1,
+          0,
+          108370,
+          0,
+          108478
+        ],
+        [
+          0,
+          1,
+          -1,
+          0,
+          115119,
+          0,
+          115260
+        ],
+        [
+          0,
+          1,
+          -1,
+          0,
+          127918,
+          0,
+          128054
+        ],
+        [
+          0,
+          1,
+          -1,
+          0,
+          81187,
+          0,
+          81286
+        ],
+        [
+          0,
+          1,
+          -1,
+          0,
+          100537,
+          0,
+          100727
+        ],
+        [
+          0,
+          1,
+          -1,
+          0,
+          116115,
+          0,
+          116252
+        ],
+        [
+          0,
+          1,
+          -1,
+          0,
+          80145,
+          0,
+          80266
+        ],
+        [
+          0,
+          1,
+          -1,
+          0,
+          90868,
+          0,
+          90975
+        ],
+        [
+          0,
+          1,
+          -1,
+          0,
+          110608,
+          0,
+          110738
+        ],
+        [
+          0,
+          1,
+          -1,
+          0,
+          100940,
+          0,
+          101049
+        ],
+        [
+          0,
+          1,
+          -1,
+          0,
+          107101,
+          0,
+          107190
+        ],
+        [
+          0,
+          1,
+          -1,
+          0,
+          107449,
+          0,
+          107947
+        ]
+      ]
+    },
+    {
+      "task": "extract",
+      "arm": "mtp3-smart-q4",
+      "heads": [
+        [
+          1,
+          11,
+          16347,
+          0,
+          33386
+        ]
+      ],
+      "refresh": [],
+      "prices": [
+        [
+          53136,
+          1512512,
+          8,
+          19,
+          0
+        ],
+        [
+          53136,
+          1335410,
+          8,
+          21,
+          0
+        ]
+      ],
+      "steps": [
+        [
+          1,
+          737,
+          -1,
+          0,
+          6317352,
+          0,
+          6355577
+        ],
+        [
+          0,
+          1,
+          -1,
+          0,
+          53136,
+          0,
+          53981
+        ],
+        [
+          0,
+          1,
+          -1,
+          0,
+          50963,
+          0,
+          51561
+        ],
+        [
+          0,
+          1,
+          -1,
+          0,
+          88762,
+          0,
+          89435
+        ],
+        [
+          0,
+          4,
+          3,
+          35590,
+          128254,
+          9,
+          165455
+        ],
+        [
+          0,
+          4,
+          1,
+          30952,
+          134546,
+          16,
+          166360
+        ],
+        [
+          0,
+          4,
+          3,
+          29516,
+          120725,
+          13,
+          151434
+        ],
+        [
+          0,
+          4,
+          3,
+          31208,
+          111232,
+          9,
+          143087
+        ],
+        [
+          0,
+          4,
+          0,
+          22331,
+          181337,
+          20,
+          204446
+        ],
+        [
+          0,
+          4,
+          3,
+          35538,
+          172848,
+          14,
+          209654
+        ],
+        [
+          0,
+          4,
+          3,
+          37121,
+          165700,
+          12,
+          204438
+        ],
+        [
+          0,
+          4,
+          3,
+          36854,
+          228731,
+          12,
+          267638
+        ],
+        [
+          0,
+          4,
+          3,
+          34271,
+          153503,
+          15,
+          189345
+        ],
+        [
+          0,
+          4,
+          3,
+          32695,
+          138564,
+          9,
+          172145
+        ],
+        [
+          0,
+          4,
+          3,
+          21442,
+          149322,
+          6,
+          171635
+        ],
+        [
+          0,
+          4,
+          0,
+          34018,
+          128411,
+          19,
+          162867
+        ],
+        [
+          0,
+          4,
+          3,
+          26251,
+          132193,
+          15,
+          159657
+        ],
+        [
+          0,
+          4,
+          3,
+          30070,
+          159895,
+          9,
+          191381
+        ],
+        [
+          0,
+          4,
+          3,
+          31625,
+          104605,
+          9,
+          136941
+        ],
+        [
+          0,
+          4,
+          3,
+          25411,
+          124861,
+          8,
+          151439
+        ],
+        [
+          0,
+          4,
+          3,
+          31138,
+          114463,
+          0,
+          146478
+        ]
+      ]
+    },
+    {
+      "task": "rivers",
+      "arm": "mtp3-keep-q4",
+      "heads": [
+        [
+          1,
+          16384,
+          16350,
+          0,
+          21445
+        ]
+      ],
+      "refresh": [],
+      "prices": [],
+      "steps": [
+        [
+          1,
+          69,
+          -1,
+          0,
+          713373,
+          0,
+          736339
+        ],
+        [
+          0,
+          4,
+          1,
+          15101,
+          72017,
+          10,
+          87575
+        ],
+        [
+          0,
+          4,
+          1,
+          21156,
+          127983,
+          19,
+          150048
+        ],
+        [
+          0,
+          4,
+          0,
+          29843,
+          133531,
+          13,
+          164098
+        ],
+        [
+          0,
+          4,
+          2,
+          30100,
+          115053,
+          9,
+          145760
+        ],
+        [
+          0,
+          4,
+          1,
+          27366,
+          105769,
+          8,
+          133646
+        ],
+        [
+          0,
+          4,
+          1,
+          28315,
+          130989,
+          15,
+          160172
+        ],
+        [
+          0,
+          4,
+          1,
+          26213,
+          107008,
+          12,
+          133880
+        ],
+        [
+          0,
+          4,
+          0,
+          29391,
+          133636,
+          16,
+          163859
+        ],
+        [
+          0,
+          4,
+          2,
+          27358,
+          108563,
+          15,
+          137464
+        ],
+        [
+          0,
+          4,
+          1,
+          26097,
+          110673,
+          10,
+          137332
+        ],
+        [
+          0,
+          4,
+          0,
+          28893,
+          130250,
+          19,
+          159970
+        ],
+        [
+          0,
+          4,
+          0,
+          32687,
+          122606,
+          12,
+          155978
+        ],
+        [
+          0,
+          4,
+          0,
+          24587,
+          110416,
+          11,
+          135528
+        ],
+        [
+          0,
+          4,
+          1,
+          41669,
+          141545,
+          11,
+          184012
+        ],
+        [
+          0,
+          4,
+          1,
+          49382,
+          118650,
+          15,
+          168872
+        ],
+        [
+          0,
+          4,
+          0,
+          58346,
+          135583,
+          14,
+          194576
+        ],
+        [
+          0,
+          4,
+          0,
+          56079,
+          130758,
+          14,
+          187513
+        ],
+        [
+          0,
+          4,
+          3,
+          60793,
+          112588,
+          6,
+          174093
+        ],
+        [
+          0,
+          4,
+          0,
+          45163,
+          128560,
+          11,
+          174238
+        ],
+        [
+          0,
+          4,
+          0,
+          59344,
+          129766,
+          17,
+          189896
+        ],
+        [
+          0,
+          4,
+          0,
+          50076,
+          126411,
+          11,
+          177044
+        ],
+        [
+          0,
+          4,
+          0,
+          49549,
+          128331,
+          13,
+          178555
+        ],
+        [
+          0,
+          4,
+          1,
+          49705,
+          128440,
+          14,
+          179018
+        ],
+        [
+          0,
+          4,
+          3,
+          50302,
+          106889,
+          7,
+          158082
+        ],
+        [
+          0,
+          4,
+          1,
+          51048,
+          121670,
+          14,
+          173643
+        ],
+        [
+          0,
+          4,
+          1,
+          55953,
+          128037,
+          15,
+          184899
+        ],
+        [
+          0,
+          4,
+          0,
+          47563,
+          124292,
+          13,
+          172517
+        ],
+        [
+          0,
+          4,
+          2,
+          45047,
+          124617,
+          26,
+          170685
+        ],
+        [
+          0,
+          4,
+          0,
+          51148,
+          119204,
+          11,
+          170950
+        ],
+        [
+          0,
+          4,
+          0,
+          42415,
+          121769,
+          18,
+          164943
+        ],
+        [
+          0,
+          4,
+          2,
+          45746,
+          134232,
+          16,
+          180729
+        ],
+        [
+          0,
+          4,
+          0,
+          47823,
+          141884,
+          18,
+          190501
+        ],
+        [
+          0,
+          4,
+          2,
+          57630,
+          145621,
+          9,
+          203863
+        ],
+        [
+          0,
+          3,
+          1,
+          49854,
+          129457,
+          17,
+          180374
+        ],
+        [
+          0,
+          1,
+          -1,
+          0,
+          70657,
+          0,
+          71594
+        ]
+      ]
+    },
+    {
+      "task": "dinner",
+      "arm": "mtp3-keep-q4",
+      "heads": [
+        [
+          1,
+          1,
+          16350,
+          0,
+          8973
+        ]
+      ],
+      "refresh": [],
+      "prices": [],
+      "steps": [
+        [
+          1,
+          48,
+          -1,
+          0,
+          657192,
+          0,
+          667004
+        ],
+        [
+          0,
+          4,
+          1,
+          20995,
+          170705,
+          15,
+          192392
+        ],
+        [
+          0,
+          4,
+          0,
+          38483,
+          205278,
+          17,
+          244559
+        ],
+        [
+          0,
+          4,
+          1,
+          32967,
+          124930,
+          9,
+          158415
+        ],
+        [
+          0,
+          4,
+          3,
+          30506,
+          140107,
+          6,
+          172178
+        ],
+        [
+          0,
+          4,
+          1,
+          27057,
+          105537,
+          14,
+          133302
+        ],
+        [
+          0,
+          4,
+          3,
+          24820,
+          117076,
+          5,
+          142670
+        ],
+        [
+          0,
+          4,
+          0,
+          25919,
+          120887,
+          12,
+          147421
+        ],
+        [
+          0,
+          4,
+          0,
+          33088,
+          114751,
+          15,
+          148456
+        ],
+        [
+          0,
+          4,
+          0,
+          24638,
+          121312,
+          13,
+          146608
+        ],
+        [
+          0,
+          4,
+          0,
+          25490,
+          212174,
+          27,
+          238762
+        ],
+        [
+          0,
+          4,
+          0,
+          43505,
+          135142,
+          9,
+          179106
+        ],
+        [
+          0,
+          4,
+          3,
+          28414,
+          129376,
+          9,
+          158973
+        ],
+        [
+          0,
+          4,
+          3,
+          26705,
+          203313,
+          5,
+          231001
+        ],
+        [
+          0,
+          4,
+          1,
+          114067,
+          217073,
+          16,
+          331999
+        ],
+        [
+          0,
+          4,
+          0,
+          35340,
+          137949,
+          11,
+          173881
+        ],
+        [
+          0,
+          4,
+          3,
+          23134,
+          129332,
+          13,
+          153597
+        ],
+        [
+          0,
+          4,
+          2,
+          32356,
+          108859,
+          23,
+          142252
+        ],
+        [
+          0,
+          4,
+          1,
+          27181,
+          111990,
+          12,
+          139705
+        ],
+        [
+          0,
+          4,
+          1,
+          48438,
+          166526,
+          13,
+          215710
+        ],
+        [
+          0,
+          4,
+          3,
+          24268,
+          99030,
+          9,
+          124392
+        ],
+        [
+          0,
+          4,
+          2,
+          23868,
+          137465,
+          17,
+          162338
+        ],
+        [
+          0,
+          4,
+          3,
+          126131,
+          207217,
+          5,
+          334229
+        ],
+        [
+          0,
+          4,
+          2,
+          59484,
+          231065,
+          11,
+          291385
+        ],
+        [
+          0,
+          4,
+          3,
+          60174,
+          161789,
+          5,
+          222588
+        ],
+        [
+          0,
+          3,
+          0,
+          27700,
+          199763,
+          16,
+          228665
+        ],
+        [
+          0,
+          2,
+          1,
+          25761,
+          93081,
+          0,
+          119651
+        ]
+      ]
+    },
+    {
+      "task": "journal",
+      "arm": "mtp3-keep-q4",
+      "heads": [
+        [
+          1,
+          16384,
+          16347,
+          0,
+          60371
+        ]
+      ],
+      "refresh": [],
+      "prices": [],
+      "steps": [
+        [
+          1,
+          878,
+          -1,
+          0,
+          8885658,
+          0,
+          8954287
+        ],
+        [
+          0,
+          4,
+          0,
+          20688,
+          161194,
+          23,
+          182782
+        ],
+        [
+          0,
+          4,
+          2,
+          43520,
+          188166,
+          20,
+          232478
+        ],
+        [
+          0,
+          4,
+          1,
+          38798,
+          151572,
+          19,
+          191135
+        ],
+        [
+          0,
+          4,
+          0,
+          46876,
+          213110,
+          18,
+          260607
+        ],
+        [
+          0,
+          4,
+          3,
+          36310,
+          182010,
+          10,
+          219442
+        ],
+        [
+          0,
+          4,
+          0,
+          42908,
+          164418,
+          22,
+          208143
+        ],
+        [
+          0,
+          4,
+          0,
+          31682,
+          130971,
+          12,
+          163197
+        ],
+        [
+          0,
+          4,
+          1,
+          31266,
+          116068,
+          14,
+          148046
+        ],
+        [
+          0,
+          4,
+          0,
+          31373,
+          134636,
+          15,
+          166690
+        ],
+        [
+          0,
+          4,
+          0,
+          47987,
+          121210,
+          17,
+          170161
+        ],
+        [
+          0,
+          4,
+          1,
+          60100,
+          136161,
+          15,
+          197018
+        ],
+        [
+          0,
+          4,
+          1,
+          48219,
+          131416,
+          15,
+          180227
+        ],
+        [
+          0,
+          4,
+          2,
+          50232,
+          131256,
+          37,
+          182529
+        ],
+        [
+          0,
+          4,
+          0,
+          48464,
+          121097,
+          14,
+          170238
+        ],
+        [
+          0,
+          4,
+          3,
+          51750,
+          136266,
+          10,
+          189459
+        ],
+        [
+          0,
+          4,
+          1,
+          52535,
+          124703,
+          14,
+          178002
+        ],
+        [
+          0,
+          4,
+          1,
+          49510,
+          128799,
+          20,
+          179032
+        ],
+        [
+          0,
+          4,
+          2,
+          53583,
+          138536,
+          16,
+          193607
+        ],
+        [
+          0,
+          4,
+          0,
+          52481,
+          121004,
+          15,
+          174161
+        ],
+        [
+          0,
+          4,
+          0,
+          54077,
+          132279,
+          16,
+          186981
+        ],
+        [
+          0,
+          4,
+          0,
+          51393,
+          144537,
+          16,
+          196611
+        ],
+        [
+          0,
+          4,
+          1,
+          51047,
+          164393,
+          13,
+          216175
+        ],
+        [
+          0,
+          4,
+          1,
+          46203,
+          139068,
+          13,
+          186008
+        ],
+        [
+          0,
+          4,
+          1,
+          57516,
+          122578,
+          16,
+          180815
+        ],
+        [
+          0,
+          4,
+          0,
+          56535,
+          123076,
+          12,
+          180207
+        ],
+        [
+          0,
+          4,
+          0,
+          44146,
+          160313,
+          24,
+          205295
+        ],
+        [
+          0,
+          4,
+          0,
+          76302,
+          202658,
+          23,
+          279827
+        ],
+        [
+          0,
+          4,
+          2,
+          67047,
+          257303,
+          27,
+          325460
+        ],
+        [
+          0,
+          4,
+          1,
+          57993,
+          166904,
+          19,
+          226525
+        ],
+        [
+          0,
+          4,
+          0,
+          65862,
+          178800,
+          49,
+          245501
+        ],
+        [
+          0,
+          4,
+          2,
+          67462,
+          195687,
+          32,
+          264581
+        ],
+        [
+          0,
+          4,
+          1,
+          52101,
+          128671,
+          23,
+          181375
+        ],
+        [
+          0,
+          4,
+          3,
+          44051,
+          176437,
+          0,
+          222228
+        ]
+      ]
+    },
+    {
+      "task": "extract",
+      "arm": "mtp3-keep-q4",
+      "heads": [
+        [
+          1,
+          11,
+          16347,
+          0,
+          38890
+        ]
+      ],
+      "refresh": [],
+      "prices": [],
+      "steps": [
+        [
+          1,
+          737,
+          -1,
+          0,
+          6520932,
+          0,
+          6564927
+        ],
+        [
+          0,
+          4,
+          3,
+          20696,
+          95008,
+          7,
+          117342
+        ],
+        [
+          0,
+          4,
+          3,
+          21941,
+          113232,
+          8,
+          136103
+        ],
+        [
+          0,
+          4,
+          3,
+          31698,
+          133561,
+          7,
+          166188
+        ],
+        [
+          0,
+          4,
+          3,
+          28687,
+          121421,
+          7,
+          151036
+        ],
+        [
+          0,
+          4,
+          1,
+          28314,
+          101839,
+          10,
+          130670
+        ],
+        [
+          0,
+          4,
+          3,
+          29986,
+          134487,
+          6,
+          165565
+        ],
+        [
+          0,
+          4,
+          3,
+          27452,
+          104584,
+          6,
+          132648
+        ],
+        [
+          0,
+          4,
+          3,
+          23051,
+          140183,
+          10,
+          164504
+        ],
+        [
+          0,
+          4,
+          3,
+          30159,
+          107499,
+          7,
+          138522
+        ],
+        [
+          0,
+          4,
+          3,
+          29942,
+          265226,
+          5,
+          295910
+        ],
+        [
+          0,
+          4,
+          3,
+          23725,
+          115067,
+          5,
+          139371
+        ],
+        [
+          0,
+          4,
+          0,
+          32692,
+          150780,
+          10,
+          183846
+        ],
+        [
+          0,
+          4,
+          3,
+          33337,
+          139500,
+          10,
+          173328
+        ],
+        [
+          0,
+          4,
+          3,
+          25795,
+          134789,
+          9,
+          161420
+        ],
+        [
+          0,
+          4,
+          3,
+          30664,
+          130384,
+          5,
+          161674
+        ],
+        [
+          0,
+          4,
+          3,
+          30452,
+          149429,
+          5,
+          180318
+        ],
+        [
+          0,
+          4,
+          3,
+          29084,
+          135824,
+          0,
+          165657
+        ]
+      ]
+    }
+  ]
+}

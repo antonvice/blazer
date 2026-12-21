@@ -1,0 +1,64 @@
+Thu Dec 17 14:28:56 UTC 2026
+ProductName:		macOS
+ProductVersion:		26.6.2
+BuildVersion:		25G83
+hw.model: Mac16,13
+hw.memsize: 34359738368
+machdep.cpu.brand_string: Apple M4
+v26.3.0
+Mojo 1.2.0 (2016d0cd)
+Homebrew LLVM version 22.1.4
+  Optimized build.
+{"repo":"https://github.com/unslothai/llama.cpp","revision":"963971fd8d6e3a8f3c9fb980c1f4a4aea3cf499a","tag":"b13146-mix-b2e591c","archive":"https://github.com/unslothai/llama.cpp/releases/download/b13146-mix-b2e591c/llama.cpp-source-commit-963971fd8d6e3a8f3c9fb980c1f4a4aea3cf499a.tar.gz","archive_sha256":"5d52bd803181897725f57827593b4f49d93a8c6a01d458604cb0faeab4a83eed"}
+Version: 26.7.0
+.cache/fuse/bf1/max-bf16.log
+08:35:08.439 INFO: devices: gpu[0]
+08:35:08.883 INFO:     pipeline             : OverlapTextGenerationPipeline
+08:35:08.883 INFO:     quantization_encoding : bfloat16
+08:35:08.883 INFO:     prefix_caching     : False
+.cache/fuse/bf2/max-bf16.log
+09:25:03.075 INFO: devices: gpu[0]
+09:25:03.509 INFO:     pipeline             : OverlapTextGenerationPipeline
+09:25:03.510 INFO:     quantization_encoding : bfloat16
+09:25:03.510 INFO:     prefix_caching     : False
+.cache/fuse/chats/mojo-q4.log:dyld[91871]: <EE1BF50E-DDDE-33A4-803A-38223F5E3A6D> .cache/fuse/air/libggml-metal.1.2.0.dylib
+.cache/fuse/chats/native-q4.log:dyld[91816]: <DDBD7467-39AC-3B1A-B732-2DF37F758680> .cache/native/build/bin/libggml-metal.1.2.0.dylib
+.cache/fuse/chats/prior-q4.log:dyld[91848]: <DBF89950-D3AD-3AE9-9EAA-FD351E5A76DF> .cache/step/metal/libggml-metal.1.2.0.dylib
+.cache/fuse/chats/stock-q4.log:dyld[91774]: <C8010A98-E226-3C00-AB1B-6FBF8C3B88C1> .cache/stock-build/bin/libggml-metal.1.2.0.dylib
+.cache/fuse/bf.log:Thu Dec 17 13:35:04 UTC 2026
+.cache/fuse/bf.log:Thu Dec 17 13:40:16 UTC 2026
+.cache/fuse/bf.log:Thu Dec 17 14:21:15 UTC 2026
+.cache/fuse/bf.log:Thu Dec 17 14:24:59 UTC 2026
+.cache/fuse/chats.log:Thu Dec 17 14:05:45 UTC 2026
+.cache/fuse/chats.log:vm.swapusage: total = 16384.00M  used = 15676.69M  free = 707.31M  (encrypted)
+.cache/fuse/chats.log:Thu Dec 17 14:19:41 UTC 2026
+.cache/fuse/chats.log:vm.swapusage: total = 16384.00M  used = 15168.50M  free = 1215.50M  (encrypted)
+BF16 block 1 overlapped compilation. Periodic sampling began after block 1.
+SHA-256
+12cad0a6cbe4daea28ff801e1a5f64d1a7a6901df7ded33e72d4a864edf679f2  .cache/max/lib/python3.12/site-packages/max/nn/linear.py
+2d2eaa66567a88257cf8df617928989d012d62eb91f0f5624886020627cb5925  .cache/max/lib/python3.12/site-packages/max/pipelines/architectures/qwen3_5/qwen3_5.py
+27c082cd2ad9b45bcfa27c1fe062924d6c887e2d80933ef50eecafcf55ecf07c  .cache/max/lib/python3.12/site-packages/max/pipelines/architectures/qwen3_5/layers/gated_deltanet.py
+4d25c54e45bdb7fa2a6550819cea684807d1b5225d8c0538cb9fc2e92a5c0cb6  .cache/fuse/air/libggml-metal.dylib
+099a26e2aef115dcf5aa6b6cfbc5f452c64b1a917df3cd0324fa384b1546b956  .cache/fuse/air/heads1.metallib
+dad9c66b92738cde49217adcb705dcafde8405fe7539c469d1b5094caa87c101  .cache/fuse/air/heads4.metallib
+04b63cd50defeda4957e1c422fc89bdd46aae09604b2859bd9bb452d1c7c71aa  .cache/fuse/air/headsAir.metallib
+7b72876f73f356db10ab7ec65b5b9595f6288fc6ff4e036eea3c16e52222779f  .cache/fuse/air/lanes16.metallib
+f2ad532bfe34456d27c33475a49becd7ad36bb46944ae9a30d8eae4588e69926  .cache/fuse/air/lanes8.metallib
+4efb679af87e6764a3ce6d6e4fca0c8c98608240f80c83e04c0b80e37d2ebcdd  .cache/fuse/air/outp1.metallib
+2018ea0d9373508d602e5cbef08aae155bb566995dce7fafd50dde36df1b4f4a  .cache/fuse/air/outp2.metallib
+7eca9ba24053933ba9d58b4f9f5864b76c5ab93a7703cf345d8fe4f662b2711e  .cache/fuse/air/qkv1.metallib
+646446b6f9d1da59637bdade1610a8f1bf6708002b4a1e18b95226031ae339b5  .cache/fuse/air/qkv2.metallib
+c4f30958de6864f1b1ff7eb567f68d119bcb701396a884403d60453cf76a5b3f  .cache/fuse/air/shared16.metallib
+7eb0a9d0a154003698e55425f6e9896bb2987422179b264ffa8f00748abe7cad  .cache/fuse/air/shared32.metallib
+d33387e5e707991e8ff5e36bec6ee03919356dc12de83878caa0faac83c75ad2  .cache/fuse/air/sharedAir.metallib
+aa047930f2728bd852347f35936f6816cfd743be954c14b7bcf5d8e7a0217e42  .cache/fuse/kv/libllama.dylib
+034bc6df0284ab39570c5e9f955fd15e5041f9ee254e74a7a6307aec16c1e337  .cache/fuse/render/prompts.json
+81f13032099a7cce4fb024f441fa6c38978dbb0cb82d46cdd43ba154c7b666ba  .cache/fuse/base/probe
+8a1dfad34e7bc6f2414488f66c08e7701fb5762d0fe7f8456e7321b9ff32bd10  .cache/step/metal/libggml-metal.dylib
+243cffcb7d969b56a4aea498413edce1e2c0134e2ee849c2da46683268b75488  .cache/native/build/bin/llama-server
+fd1bf2cd4d9653036105891ac3a17933b1de7a1a3e8ab0e6075357b12b9471ac  .cache/native/build/bin/libggml-metal.dylib
+47ebba345b2d7b7e7e96e6e7f52415996b89261b2c150a94c0b97cc64f60c485  .cache/native/build/bin/libllama-server-impl.dylib
+f9d3d3a23f1a1381abb77b4ff24046f1f30b6c41eb564eaaa5192aab31be1557  .cache/stock-bin/llama-server
+7c07e41e206f6336f0952c7250a36a3fa179e4dfd098de07649119066706a538  .cache/stock-bin/libggml-metal.dylib
+c017ea9feb1ae0a7a4cea5c3ce29324d1203cfae5919098d67a891867e71cdc9  .cache/stock-bin/libllama-server-impl.dylib
+7c07e41e206f6336f0952c7250a36a3fa179e4dfd098de07649119066706a538  .cache/stock-build/bin/libggml-metal.dylib

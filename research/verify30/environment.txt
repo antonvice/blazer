@@ -1,0 +1,31 @@
+ProductName:		macOS
+ProductVersion:		26.6.2
+BuildVersion:		25G83
+hw.model: Mac16,13
+hw.memsize: 34359738368
+machdep.cpu.brand_string: Apple M4
+v26.3.0
+Mojo 1.2.0 (2016d0cd)
+Version: 26.7.0
+.cache/verify30/bf0/max-bf16.log
+20:13:39.582 INFO: devices: gpu[0]
+20:13:40.093 INFO:     pipeline             : OverlapTextGenerationPipeline
+20:13:40.093 INFO:     quantization_encoding : bfloat16
+20:13:40.093 INFO:     prefix_caching     : False
+.cache/verify30/bf1/max-bf16.log
+20:34:48.358 INFO: devices: gpu[0]
+20:34:48.814 INFO:     pipeline             : OverlapTextGenerationPipeline
+20:34:48.815 INFO:     quantization_encoding : bfloat16
+20:34:48.815 INFO:     prefix_caching     : False
+.cache/verify30/bf.log
+Starting max-bf16 half 0
+vm.swapusage: total = 10240.00M  used = 9386.75M  free = 853.25M  (encrypted)
+Starting mtp3-compact-bf16 half 0
+vm.swapusage: total = 10240.00M  used = 9775.69M  free = 464.31M  (encrypted)
+Starting mtp3-compact-bf16 half 1
+vm.swapusage: total = 10240.00M  used = 9775.69M  free = 464.31M  (encrypted)
+Starting max-bf16 half 1
+vm.swapusage: total = 10240.00M  used = 9759.69M  free = 480.31M  (encrypted)
+.cache/verify30/test.log
+vm.swapusage: total = 10240.00M  used = 9727.69M  free = 512.31M  (encrypted)
+vm.swapusage: total = 14336.00M  used = 13787.25M  free = 548.75M  (encrypted)

@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="717"><g font-family="Helvetica Neue,Arial,sans-serif">
+<rect x="0" y="0" width="1200" height="717" fill="white"/>
+<text x="40" y="42" font-weight="700" fill="#00735e" font-size="16" text-anchor="start">QWEN3.5-4B   /   APPLE M4   /   Q4_K_M   /   TWO RUN ORDERS</text>
+<text x="40" y="96" font-weight="700" fill="#142b40" font-size="35" text-anchor="start">Eight new chats with the Mojo server vs stock llama.cpp</text>
+<text x="40" y="136" font-weight="400" fill="#566b7c" font-size="19" text-anchor="start">+0.1% median time saved   /   1 of 8 faster in both orders   /   16 of 16 pairs returned identical text</text>
+<rect x="40" y="158" width="1120" height="1" fill="#d9e3ea"/>
+<circle cx="46" cy="191" r="6" fill="#4765b3"/>
+<text x="62" y="197" font-weight="400" fill="#142b40" font-size="17" text-anchor="start">Stock first</text>
+<circle cx="210" cy="191" r="6" fill="#00735e"/>
+<text x="226" y="197" font-weight="400" fill="#142b40" font-size="17" text-anchor="start">Mojo first</text>
+<text x="1158" y="197" font-weight="400" fill="#566b7c" font-size="17" text-anchor="end">The green line marks the 10% goal. All requests included.</text>
+<text x="40" y="236" font-weight="700" fill="#566b7c" font-size="16" text-anchor="start">Chat topic</text>
+<text x="1156" y="236" font-weight="700" fill="#566b7c" font-size="16" text-anchor="end">Mean saved</text>
+<text x="240" y="236" font-weight="700" fill="#566b7c" font-size="16" text-anchor="middle">-30%</text>
+<rect x="239.4" y="253" width="1" height="243" fill="#d9e3ea"/>
+<text x="415" y="236" font-weight="700" fill="#566b7c" font-size="16" text-anchor="middle">-15%</text>
+<rect x="414.4" y="253" width="1" height="243" fill="#d9e3ea"/>
+<text x="590" y="236" font-weight="700" fill="#566b7c" font-size="16" text-anchor="middle">0%</text>
+<rect x="589.4" y="253" width="2" height="243" fill="#566b7c"/>
+<text x="706.6666666666666" y="236" font-weight="700" fill="#00735e" font-size="16" text-anchor="middle">10%</text>
+<rect x="706.0666666666666" y="253" width="1" height="243" fill="#00735e"/>
+<text x="765" y="236" font-weight="700" fill="#566b7c" font-size="16" text-anchor="middle">15%</text>
+<rect x="764.4" y="253" width="1" height="243" fill="#d9e3ea"/>
+<text x="940" y="236" font-weight="700" fill="#566b7c" font-size="16" text-anchor="middle">30%</text>
+<rect x="939.4" y="253" width="1" height="243" fill="#d9e3ea"/>
+<text x="40" y="273" font-weight="400" fill="#142b40" font-size="17" text-anchor="start">Learning a language</text>
+<rect x="491.4809587041593" y="265.3" width="216.75856913530356" height="3.4" fill="#bcced9"/>
+<circle cx="708.2395278394629" cy="267" r="6" fill="#4765b3"/>
+<circle cx="491.4809587041593" cy="267" r="6" fill="#00735e"/>
+<text x="1156" y="273" font-weight="700" fill="#00735e" font-size="18" text-anchor="end">+0.8%</text>
+<text x="40" y="303.4" font-weight="400" fill="#142b40" font-size="17" text-anchor="start">Variance *</text>
+<rect x="666.8782712065663" y="295.7" width="24.23583084961149" height="3.4" fill="#bcced9"/>
+<circle cx="666.8782712065663" cy="297.4" r="6" fill="#4765b3"/>
+<circle cx="691.1141020561778" cy="297.4" r="6" fill="#00735e"/>
+<text x="1156" y="303.4" font-weight="700" fill="#00735e" font-size="18" text-anchor="end">+7.6%</text>
+<text x="40" y="333.8" font-weight="400" fill="#142b40" font-size="17" text-anchor="start">Monologue</text>
+<rect x="559.5065550955247" y="326.1" width="47.192641818645825" height="3.4" fill="#bcced9"/>
+<circle cx="606.6991969141706" cy="327.8" r="6" fill="#4765b3"/>
+<circle cx="559.5065550955247" cy="327.8" r="6" fill="#00735e"/>
+<text x="1156" y="333.8" font-weight="700" fill="#b04422" font-size="18" text-anchor="end">−0.6%</text>
+<text x="40" y="364.2" font-weight="400" fill="#142b40" font-size="17" text-anchor="start">Friendship *</text>
+<rect x="353.6865212582379" y="356.5" width="75.61971994737814" height="3.4" fill="#bcced9"/>
+<circle cx="353.6865212582379" cy="358.2" r="6" fill="#4765b3"/>
+<circle cx="429.30624120561606" cy="358.2" r="6" fill="#00735e"/>
+<text x="1156" y="364.2" font-weight="700" fill="#b04422" font-size="18" text-anchor="end">−17.0%</text>
+<text x="40" y="394.6" font-weight="400" fill="#142b40" font-size="17" text-anchor="start">Polar bears</text>
+<rect x="500.80450022111415" y="386.90000000000003" width="150.95171168266677" height="3.4" fill="#bcced9"/>
+<circle cx="651.7562119037809" cy="388.6" r="6" fill="#4765b3"/>
+<circle cx="500.80450022111415" cy="388.6" r="6" fill="#00735e"/>
+<text x="1156" y="394.6" font-weight="700" fill="#b04422" font-size="18" text-anchor="end">−1.2%</text>
+<text x="40" y="425" font-weight="400" fill="#142b40" font-size="17" text-anchor="start">Quantum mechanics *</text>
+<rect x="581.5529257493689" y="417.3" width="95.80017375094224" height="3.4" fill="#bcced9"/>
+<circle cx="581.5529257493689" cy="419" r="6" fill="#4765b3"/>
+<circle cx="677.3530995003111" cy="419" r="6" fill="#00735e"/>
+<text x="1156" y="425" font-weight="700" fill="#00735e" font-size="18" text-anchor="end">+3.4%</text>
+<text x="40" y="455.4" font-weight="400" fill="#142b40" font-size="17" text-anchor="start">Mayonnaise</text>
+<rect x="558.3695391208979" y="447.7" width="12.91513274226918" height="3.4" fill="#bcced9"/>
+<circle cx="571.2846718631671" cy="449.4" r="6" fill="#4765b3"/>
+<circle cx="558.3695391208979" cy="449.4" r="6" fill="#00735e"/>
+<text x="1156" y="455.4" font-weight="700" fill="#b04422" font-size="18" text-anchor="end">−2.2%</text>
+<text x="40" y="485.79999999999995" font-weight="400" fill="#142b40" font-size="17" text-anchor="start">Hiking trail *</text>
+<rect x="578.903286383335" y="478.09999999999997" width="155.24728925581155" height="3.4" fill="#bcced9"/>
+<circle cx="734.1505756391465" cy="479.79999999999995" r="6" fill="#4765b3"/>
+<circle cx="578.903286383335" cy="479.79999999999995" r="6" fill="#00735e"/>
+<text x="1156" y="485.79999999999995" font-weight="700" fill="#00735e" font-size="18" text-anchor="end">+5.7%</text>
+<rect x="40" y="511" width="1120" height="1" fill="#d9e3ea"/>
+<text x="40" y="549" font-weight="700" fill="#142b40" font-size="18" text-anchor="start">Stock</text>
+<text x="209" y="549" font-weight="400" fill="#142b40" font-size="18" text-anchor="start">736 ms to first text</text>
+<text x="500" y="549" font-weight="400" fill="#142b40" font-size="18" text-anchor="start">11.10 tok/s decode</text>
+<text x="754" y="549" font-weight="400" fill="#142b40" font-size="18" text-anchor="start">11.87 s per request</text>
+<text x="1156" y="549" font-weight="400" fill="#142b40" font-size="18" text-anchor="end">194.21 s total</text>
+<text x="40" y="581" font-weight="700" fill="#142b40" font-size="18" text-anchor="start">Mojo</text>
+<text x="209" y="581" font-weight="400" fill="#142b40" font-size="18" text-anchor="start">781 ms to first text</text>
+<text x="500" y="581" font-weight="400" fill="#142b40" font-size="18" text-anchor="start">11.20 tok/s decode</text>
+<text x="754" y="581" font-weight="400" fill="#142b40" font-size="18" text-anchor="start">11.91 s per request</text>
+<text x="1156" y="581" font-weight="400" fill="#142b40" font-size="18" text-anchor="end">193.80 s total</text>
+<text x="40" y="654" font-weight="400" fill="#566b7c" font-size="16" text-anchor="start">* Follow-up with history. OpenAssistant validation chats. Greedy streaming, 128-token cap, no prefix reuse.</text>
+<text x="40" y="685" font-weight="400" fill="#566b7c" font-size="16" text-anchor="start">Positive values indicate shorter requests. Engine times are medians. Decode rates pool tokens after first text.</text>
+</g></svg>

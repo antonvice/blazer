@@ -1,0 +1,73 @@
+{
+  "n": 8,
+  "native_wins": 6,
+  "time_pct": -9.20911534962151,
+  "decode_pct": 16.239322733678563,
+  "first_text_pct": 13.539033709044901,
+  "pairs": [
+    {
+      "task": "dinner",
+      "round": 1,
+      "first": "stock-q4",
+      "time_pct": -3.317136679802213,
+      "decode_pct": 10.000745540680755,
+      "first_text_pct": 63.24573308660053
+    },
+    {
+      "task": "followup",
+      "round": 1,
+      "first": "native-q4",
+      "time_pct": -19.232519965552875,
+      "decode_pct": 21.90493594283529,
+      "first_text_pct": -27.292658876009813
+    },
+    {
+      "task": "explain",
+      "round": 1,
+      "first": "stock-q4",
+      "time_pct": -8.126909145826932,
+      "decode_pct": 10.573709524521835,
+      "first_text_pct": 7.7074105807728
+    },
+    {
+      "task": "writing",
+      "round": 1,
+      "first": "native-q4",
+      "time_pct": -15.44126227361825,
+      "decode_pct": 22.71013304461271,
+      "first_text_pct": 20.91228750389369
+    },
+    {
+      "task": "followup",
+      "round": 2,
+      "first": "stock-q4",
+      "time_pct": -10.291321553416088,
+      "decode_pct": 22.359650113827367,
+      "first_text_pct": 52.64572412288837
+    },
+    {
+      "task": "explain",
+      "round": 2,
+      "first": "native-q4",
+      "time_pct": 17.702654179313715,
+      "decode_pct": -14.853362964597427,
+      "first_text_pct": 19.370656837317
+    },
+    {
+      "task": "writing",
+      "round": 2,
+      "first": "stock-q4",
+      "time_pct": 13.86195594918529,
+      "decode_pct": -12.808744641459146,
+      "first_text_pct": 6.41606703786497
+    },
+    {
+      "task": "dinner",
+      "round": 2,
+      "first": "native-q4",
+      "time_pct": -23.954743958465762,
+      "decode_pct": 36.07571312417559,
+      "first_text_pct": 4.900226989287915
+    }
+  ]
+}

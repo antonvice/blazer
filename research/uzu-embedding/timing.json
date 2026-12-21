@@ -1,0 +1,253 @@
+{
+  "summary": {
+    "n": 30,
+    "wins": 13,
+    "median": -1.9333728701040886,
+    "ci95": [
+      -7.981093033366105,
+      1.3197806792051792
+    ]
+  },
+  "rows": [
+    {
+      "index": 339,
+      "mappedFirst": true,
+      "n": 26,
+      "mapped": 195.275541,
+      "gpu": 231.414916,
+      "saved": -18.506862054987216
+    },
+    {
+      "index": 131,
+      "mappedFirst": false,
+      "n": 76,
+      "mapped": 773.133666,
+      "gpu": 728.778459,
+      "saved": 5.737068368718523
+    },
+    {
+      "index": 37,
+      "mappedFirst": true,
+      "n": 32,
+      "mapped": 289.844958,
+      "gpu": 387.67625,
+      "saved": -33.752973546636596
+    },
+    {
+      "index": 295,
+      "mappedFirst": false,
+      "n": 59,
+      "mapped": 472.241,
+      "gpu": 620.955708,
+      "saved": -31.49127415874522
+    },
+    {
+      "index": 1185,
+      "mappedFirst": true,
+      "n": 42,
+      "mapped": 341.973291,
+      "gpu": 336.557,
+      "saved": 1.583834510631421
+    },
+    {
+      "index": 1792,
+      "mappedFirst": false,
+      "n": 92,
+      "mapped": 624.591625,
+      "gpu": 668.382708,
+      "saved": -7.011154368264227
+    },
+    {
+      "index": 1972,
+      "mappedFirst": true,
+      "n": 29,
+      "mapped": 234.162584,
+      "gpu": 396.509334,
+      "saved": -69.33078172728058
+    },
+    {
+      "index": 463,
+      "mappedFirst": false,
+      "n": 48,
+      "mapped": 398.827792,
+      "gpu": 505.797625,
+      "saved": -26.821057896587106
+    },
+    {
+      "index": 1805,
+      "mappedFirst": true,
+      "n": 61,
+      "mapped": 418.508,
+      "gpu": 434.929791,
+      "saved": -3.9238893880164882
+    },
+    {
+      "index": 1768,
+      "mappedFirst": false,
+      "n": 29,
+      "mapped": 226.564667,
+      "gpu": 269.905208,
+      "saved": -19.129435129441454
+    },
+    {
+      "index": 527,
+      "mappedFirst": true,
+      "n": 38,
+      "mapped": 311.272167,
+      "gpu": 315.626958,
+      "saved": -1.3990300006489154
+    },
+    {
+      "index": 391,
+      "mappedFirst": false,
+      "n": 39,
+      "mapped": 339.776292,
+      "gpu": 346.149917,
+      "saved": -1.8758298180498123
+    },
+    {
+      "index": 508,
+      "mappedFirst": true,
+      "n": 91,
+      "mapped": 624.123042,
+      "gpu": 749.760042,
+      "saved": -20.13016529519509
+    },
+    {
+      "index": 644,
+      "mappedFirst": false,
+      "n": 40,
+      "mapped": 361.414167,
+      "gpu": 452.497375,
+      "saved": -25.201891988921375
+    },
+    {
+      "index": 1069,
+      "mappedFirst": true,
+      "n": 52,
+      "mapped": 469.844958,
+      "gpu": 452.6025,
+      "saved": 3.6698186723970294
+    },
+    {
+      "index": 1557,
+      "mappedFirst": false,
+      "n": 59,
+      "mapped": 408.458666,
+      "gpu": 426.208375,
+      "saved": -4.345533704504634
+    },
+    {
+      "index": 201,
+      "mappedFirst": true,
+      "n": 39,
+      "mapped": 305.974708,
+      "gpu": 337.348,
+      "saved": -10.253557297291383
+    },
+    {
+      "index": 1984,
+      "mappedFirst": false,
+      "n": 39,
+      "mapped": 322.332375,
+      "gpu": 332.74325,
+      "saved": -3.2298570691200235
+    },
+    {
+      "index": 1425,
+      "mappedFirst": true,
+      "n": 136,
+      "mapped": 1231.41425,
+      "gpu": 1142.971916,
+      "saved": 7.182175616369557
+    },
+    {
+      "index": 1691,
+      "mappedFirst": false,
+      "n": 25,
+      "mapped": 240.674208,
+      "gpu": 239.373375,
+      "saved": 0.540495390349427
+    },
+    {
+      "index": 379,
+      "mappedFirst": true,
+      "n": 64,
+      "mapped": 457.206541,
+      "gpu": 452.42125,
+      "saved": 1.0466366009404982
+    },
+    {
+      "index": 24,
+      "mappedFirst": false,
+      "n": 33,
+      "mapped": 323.519042,
+      "gpu": 352.477334,
+      "saved": -8.951031698467983
+    },
+    {
+      "index": 929,
+      "mappedFirst": true,
+      "n": 57,
+      "mapped": 441.134917,
+      "gpu": 413.809458,
+      "saved": 6.194354141320435
+    },
+    {
+      "index": 1341,
+      "mappedFirst": false,
+      "n": 52,
+      "mapped": 571.7855,
+      "gpu": 410.634333,
+      "saved": 28.183849887763845
+    },
+    {
+      "index": 904,
+      "mappedFirst": true,
+      "n": 30,
+      "mapped": 349.905417,
+      "gpu": 300.995708,
+      "saved": 13.977979940790686
+    },
+    {
+      "index": 1257,
+      "mappedFirst": false,
+      "n": 81,
+      "mapped": 646.42775,
+      "gpu": 659.297583,
+      "saved": -1.990915922158365
+    },
+    {
+      "index": 443,
+      "mappedFirst": true,
+      "n": 39,
+      "mapped": 308.32625,
+      "gpu": 305.071167,
+      "saved": 1.0557268477789372
+    },
+    {
+      "index": 1780,
+      "mappedFirst": false,
+      "n": 27,
+      "mapped": 235.667042,
+      "gpu": 226.174875,
+      "saved": 4.027787220242707
+    },
+    {
+      "index": 805,
+      "mappedFirst": true,
+      "n": 27,
+      "mapped": 250.752334,
+      "gpu": 241.698583,
+      "saved": 3.610634786753364
+    },
+    {
+      "index": 1907,
+      "mappedFirst": false,
+      "n": 24,
+      "mapped": 211.669166,
+      "gpu": 186.111292,
+      "saved": 12.074443568223813
+    }
+  ]
+}

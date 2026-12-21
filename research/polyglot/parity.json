@@ -1,0 +1,98 @@
+{
+  "replies": [
+    [
+      [
+        "rivers",
+        64,
+        "8988bf54afade04de721436141bd11656b974a4a0373134596cf381acb5347f7",
+        7
+      ],
+      [
+        "dinner",
+        64,
+        "3f8e3cf7e8d47e4831293a8671c30799b34bd81f860acff4d3350c8c83ef72ab",
+        8
+      ]
+    ],
+    [
+      [
+        "rivers",
+        64,
+        "8988bf54afade04de721436141bd11656b974a4a0373134596cf381acb5347f7",
+        7
+      ],
+      [
+        "dinner",
+        64,
+        "3f8e3cf7e8d47e4831293a8671c30799b34bd81f860acff4d3350c8c83ef72ab",
+        8
+      ]
+    ]
+  ],
+  "positions": [
+    [
+      [
+        1,
+        87,
+        86
+      ],
+      [
+        12,
+        98,
+        97
+      ]
+    ],
+    [
+      [
+        1,
+        87,
+        86
+      ],
+      [
+        12,
+        98,
+        86
+      ]
+    ]
+  ],
+  "snapshots": [
+    {
+      "i": 1,
+      "position": 87,
+      "logits": {
+        "count": 248320,
+        "peak": 0,
+        "relative_l2": 0,
+        "greedy": [
+          122840,
+          122840
+        ]
+      },
+      "recurrent": {
+        "count": 14555136,
+        "peak": 0,
+        "relative_l2": 0
+      },
+      "hash": "c38b809905cf0ae479db35b0d81ead21a139d4747413926f3fdd6b7234e77f0c"
+    },
+    {
+      "i": 12,
+      "position": 98,
+      "logits": {
+        "count": 248320,
+        "peak": 0,
+        "relative_l2": 0,
+        "greedy": [
+          95726,
+          95726
+        ]
+      },
+      "recurrent": {
+        "count": 14555136,
+        "peak": 0,
+        "relative_l2": 0
+      },
+      "hash": "57bc6816a91f749f7c1acec664a55b461c5af80f3ca3601bc22273588ad5abc9"
+    }
+  ]
+}

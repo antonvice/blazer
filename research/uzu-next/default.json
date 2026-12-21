@@ -1,0 +1,154 @@
+{
+  "task": "guitar",
+  "layer": 0,
+  "ids": [
+    248045,
+    846,
+    198,
+    4199,
+    310,
+    1151,
+    6618,
+    16488,
+    321,
+    3512,
+    264,
+    7110,
+    506,
+    424,
+    30,
+    248046,
+    198,
+    248045,
+    74455,
+    198,
+    248068,
+    271,
+    248069,
+    271
+  ],
+  "traceReplyMatchesRelease": true,
+  "labReplyMatchesRelease": null,
+  "matchedScales": 16,
+  "matchedSums": 64,
+  "state": null,
+  "trace": [
+    {
+      "name": "embedding",
+      "id": 1,
+      "n": 40960,
+      "count": 0,
+      "first": null,
+      "ours": "743e83a979896e2046fac0dca5430ca1aadfa2d212c437f6addef7114da0560b",
+      "uzu": "743e83a979896e2046fac0dca5430ca1aadfa2d212c437f6addef7114da0560b"
+    },
+    {
+      "name": "pre",
+      "id": 2,
+      "n": 40960,
+      "count": 0,
+      "first": null,
+      "ours": "687d5a23d5b1b85c788d6050d5f65e3c69b5d077f8b4dea109230964f0b375b7",
+      "uzu": "687d5a23d5b1b85c788d6050d5f65e3c69b5d077f8b4dea109230964f0b375b7"
+    },
+    {
+      "name": "in.q",
+      "id": 3,
+      "n": 40960,
+      "count": 0,
+      "first": null,
+      "ours": "765e733ca2d31ebd22dfcc51e1c40220f0985b0f9485ac95d03f2de592b9c69f",
+      "uzu": "765e733ca2d31ebd22dfcc51e1c40220f0985b0f9485ac95d03f2de592b9c69f"
+    },
+    {
+      "name": "in",
+      "id": 6,
+      "n": 197632,
+      "count": 0,
+      "first": null,
+      "ours": "4c23428850c5e1b3c83e6174df2f3b8d2d30a722e3f47f8c84718e9f855425ea",
+      "uzu": "4c23428850c5e1b3c83e6174df2f3b8d2d30a722e3f47f8c84718e9f855425ea"
+    },
+    {
+      "name": "conv",
+      "id": 8,
+      "n": 197632,
+      "count": 0,
+      "first": null,
+      "ours": "abc91e5cdc4f2ef6ca321f3ba46d5940e6204b63cdd79bfea91abb7ec8b6d5cf",
+      "uzu": "abc91e5cdc4f2ef6ca321f3ba46d5940e6204b63cdd79bfea91abb7ec8b6d5cf"
+    },
+    {
+      "name": "delta",
+      "id": 16,
+      "n": 65536,
+      "count": 0,
+      "first": null,
+      "ours": "324bbabed90515a4edbe22b49a2f500e0cc4e511c73b64d14c3b738ba43d7538",
+      "uzu": "324bbabed90515a4edbe22b49a2f500e0cc4e511c73b64d14c3b738ba43d7538"
+    },
+    {
+      "name": "out.q",
+      "id": 17,
+      "n": 65536,
+      "count": 0,
+      "first": null,
+      "ours": "1ad172a510219888ff4a4746eb94b729d59d67d771838607ab86758cc2b72f05",
+      "uzu": "1ad172a510219888ff4a4746eb94b729d59d67d771838607ab86758cc2b72f05"
+    },
+    {
+      "name": "out",
+      "id": 21,
+      "n": 40960,
+      "count": 0,
+      "first": null,
+      "ours": "65c74e74776345efcc83cd5d7a5ce4b6e4c6087b28388b2d39db1223d72f3b97",
+      "uzu": "65c74e74776345efcc83cd5d7a5ce4b6e4c6087b28388b2d39db1223d72f3b97"
+    },
+    {
+      "name": "post",
+      "id": 23,
+      "n": 40960,
+      "count": 0,
+      "first": null,
+      "ours": "b183f3e37ac87f957fb9aead40d079c9c4e6280c861f4ea170b3ab5630abf968",
+      "uzu": "b183f3e37ac87f957fb9aead40d079c9c4e6280c861f4ea170b3ab5630abf968"
+    },
+    {
+      "name": "up.q",
+      "id": 24,
+      "n": 40960,
+      "count": 0,
+      "first": null,
+      "ours": "6174080f71cf36cb952fbd41dbba2af154d408ce4b6ffd47398a633ee7e331b0",
+      "uzu": "6174080f71cf36cb952fbd41dbba2af154d408ce4b6ffd47398a633ee7e331b0"
+    },
+    {
+      "name": "up",
+      "id": 27,
+      "n": 294912,
+      "count": 0,
+      "first": null,
+      "ours": "ccefb491c6930ebc38319c20425502fe76b10df2e47c7b628b878ebb314d93bf",
+      "uzu": "ccefb491c6930ebc38319c20425502fe76b10df2e47c7b628b878ebb314d93bf"
+    },
+    {
+      "name": "down.q",
+      "id": 29,
+      "n": 147456,
+      "count": 0,
+      "first": null,
+      "ours": "e084ea790804c10ae8e694cb4e86035938a5ea67ded72b316ac6ad1d40d4a410",
+      "uzu": "e084ea790804c10ae8e694cb4e86035938a5ea67ded72b316ac6ad1d40d4a410"
+    },
+    {
+      "name": "down",
+      "id": 33,
+      "n": 40960,
+      "count": 0,
+      "first": null,
+      "ours": "e16f9a7e4192b54f0b299156954d9da0f8de58855ab098d8cf2d0444ec850c1a",
+      "uzu": "e16f9a7e4192b54f0b299156954d9da0f8de58855ab098d8cf2d0444ec850c1a"
+    }
+  ]
+}

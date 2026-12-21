@@ -1,0 +1,240 @@
+--- worker.mm
++++ worker.mm
+@@ -146,8 +146,13 @@
+ 
+ #include "trellis_profile.h"
+ #include "affine.h"
++#include "affine_mtp.h"
+ struct Run {
+     std::unique_ptr<Affine> affine;
++    std::unique_ptr<Draft> mtp;
++    bool verifying=false;
++    int accepted=0,attempts=0;
++    double draftMs=0,verifyMs=0;
+     const bool tiled=!getenv("LAB_AFFINE_GEMV");
+     StageTimer stages;
+     const char *projection=nullptr;
+@@ -160,7 +165,7 @@
+     Buffer table,lastNorm,lut;
+     const uint16_t *embeddings;
+     Buffer x=alloc(B*K*4),norm=alloc(B*K*4),temp=alloc(B*18432*4),mix=alloc(B*9216*4),proj=alloc(B*K*4);
+-    Buffer q=alloc(B*9216),meta=alloc(B*8),query=alloc(B*16*headBytes()),logits=alloc(N*4),winner=alloc(4);
++    Buffer q=alloc(B*9216),meta=alloc(B*8),query=alloc(B*16*headBytes()),logits=alloc(N*8),winner=alloc(8);
+     int pos=0,count=0,rows=2,promptSize=0;
+     Buffer partial;
+     const bool scan=layered&&getenv("LAB_SCAN")&&[gpu.name isEqualToString:@"Apple M4"];
+@@ -309,13 +314,24 @@
+             if(q.at("mode")!="affine"||q.at("group_size")!=64||(bits!=2&&bits!=4)||
+                 !cfg.at("tie_word_embeddings").get<bool>()||cfg.at("model_type")!="qwen3_5")
+                 throw std::runtime_error("expected Qwen3.5 affine 2 or 4-bit group 64");
++            if(bits!=4||kv8||plan||trace||stages.buffer)throw std::runtime_error("MTP requires plain 4-bit affine GPU mode");
++            mtp.reset(new Draft(getenv("LAB_MTP_HEAD")?:".cache/models/Qwen3.5-4B-MTP-BF16.gguf"));
++            for(auto op:{"draft","verify2","join","forkstate"})
++                pipes[op]=pipeline([NSString stringWithFormat:@".cache/affine-mtp/%s.metallib",op]);
+             affine.reset(new Affine{t,bits});
+             for(auto op:{"a","short","shared"})
+                 pipes[op]=pipeline([NSString stringWithFormat:@".cache/affine-tile/%s%d.metallib",op,bits]);
+             lastNorm=affine->vector("norm.weight",K,true);
+             affine->matrix(head,K,{"embed_tokens"});
+             if(head.n!=N)throw std::runtime_error("vocab size mismatch");
+-            for(int i=0;i<32;i++)affine->load(layers[i],i);
++            for(int i=0;i<32;i++){
++                auto &l=layers[i];
++                affine->load(l,i);
++                if(l.recurrent){
++                    mtp->alternateH[i]=alloc(l.history.length);
++                    mtp->alternateS[i]=alloc(l.ssm.length);
++                }
++            }
+             return;
+         }
+         lastNorm=alloc(K*4,t.get<float>("decoder.transformer.output_norm.scales",K));
+@@ -354,6 +370,14 @@
+         if(stages.buffer)projection=final?"head":&m==&layer->in?"in":&m==&layer->out?"out":&m==&layer->up?"up":"down";
+         int batch=final?1:count;
+         if(affine){
++            if(m.levels){
++                bind("draft",{m.levels,input,output},true,2);
++                arg(3,m.k);arg(4,m.n);launch(m.n*8,64,batch);return;
++            }
++            if(verifying){
++                bind("verify2",{m.tape,m.scales,m.biases,input,output},true);
++                arg(5,m.k);arg(6,m.n);launch(m.n*8,64);return;
++            }
+             const int tile=tiled&&batch>=16&&m.n%64==0 ? (batch==16?16:32) : 0;
+             bind(tile==32?"shared":tile?"short":"a",{m.tape,m.scales,m.biases,input,output},true);
+             arg(5,m.k);arg(6,m.n);arg(7,tile?batch:final?count-1:0);
+@@ -585,7 +609,8 @@
+             sample(op==0?"pre":"post",norm,count*K*4);break;
+         case 1:case 2:
+             linear(l.in,norm,temp);
+-            if(op==1){
++            if(verifying&&op==1)pairState(l);
++            else if(op==1){
+                 bind("conv",{temp,l.a,l.history});arg(3,count);launch(8192);
+                 sample("conv",temp,count*12352*4);
+                 if(scan&&prompt()){
+@@ -629,6 +654,95 @@
+         default:throw std::runtime_error("unsupported graph node");
+         }
+     }
++    void beginGPU(){
++        cmd=[queue commandBuffer];enc=[cmd computeCommandEncoder];
++    }
++    void finishGPU(){
++        [enc endEncoding];enc=nil;[cmd commit];[cmd waitUntilCompleted];
++        if(cmd.error)throw std::runtime_error(cmd.error.localizedDescription.UTF8String);
++        gpuMs+=1000*(cmd.GPUEndTime-cmd.GPUStartTime);
++    }
++    // Pair each target hidden row with the actual token at the next position.
++    // After rejection only the first hidden row and its correction are valid.
++    int propose(const int *shifted,int n,bool predict){
++        @autoreleasepool{
++            auto start=Clock::now();
++            auto &d=*mtp;
++            layer=&d.block;count=n;pos-=n;
++            for(int i=0;i<n;i++)affine->lookup(head,shifted[i],ptr(d.embedding)+i*K);
++            beginGPU();
++            if(!predict){bind("rms",{x,lastNorm,norm});launch(n*1024,1024);}
++            bind("rms",{d.embedding,d.enorm,mix});launch(n*1024,1024);
++            bind("rms",{norm,d.hnorm,proj});launch(n*1024,1024);
++            bind("join",{mix,proj,temp},true,2);launch(n*K/4);
++            linear(d.eh,temp,x);
++            node(0);
++            linear(layer->in,norm,temp);
++            bind("prepare",{temp,layer->a,layer->b,query,layer->history});arg(5,pos);launch(n*20*32);
++            pos+=n;
++            if(predict){
++                // Prime the entire KV prefix, but finish only the last row.
++                count=1;
++                bind("attention",{temp,query,layer->history,mix});
++                [enc setBufferOffset:(n-1)*10240*4 atIndex:0];
++                [enc setBufferOffset:(n-1)*4096*4 atIndex:1];
++                arg(4,pos-1);launch(512);
++                linear(layer->out,mix,proj);
++                for(auto weight:{layer->post,d.outnorm}){
++                    bind("residual",{x,proj});[enc setBufferOffset:(n-1)*K*4 atIndex:0];launch(K);
++                    bind("rms",{x,weight,norm});[enc setBufferOffset:(n-1)*K*4 atIndex:0];launch(1024,1024);
++                    if(weight==layer->post)node(6);
++                }
++                linear(head,norm,logits,true);
++                bind("best",{logits,winner});launch(512,512);
++            }
++            finishGPU();
++            draftMs+=Ms(Clock::now()-start).count();
++            return predict?*(int*)winner.contents:-1;
++        }
++    }
++    void pairState(Layer &l){
++        int i=&l-layers.data();
++        auto h=mtp->alternateH[i],s=mtp->alternateS[i];
++        // Keep row one committed. Fork only the mutable recurrent buffers.
++        for(int j=0;j<2;j++){
++            if(j){
++                bind("forkstate",{l.history,l.ssm,h,s},true,2,3);launch(32*128*128/4);
++            }
++            bind("conv",{temp,l.a,j?h:l.history});
++            [enc setBufferOffset:j*12352*4 atIndex:0];arg(3,1);launch(8192);
++            bind("delta",{temp,l.b,l.c,l.d,j?s:l.ssm,mix});
++            [enc setBufferOffset:j*12352*4 atIndex:0];
++            [enc setBufferOffset:j*4096*4 atIndex:5];
++            arg(6,1);arg(7,0);launch(32*512,512);
++        }
++    }
++    bool matched=false;
++    int verify(int token,int draft){
++        @autoreleasepool{
++            auto start=Clock::now();
++            count=2;verifying=true;
++            affine->lookup(head,token,ptr(x));affine->lookup(head,draft,ptr(x)+K);
++            beginGPU();blocks();
++            bind("rms",{x,lastNorm,norm});launch(2048,1024);
++            linear(head,norm,logits);
++            for(int j=0;j<2;j++){
++                bind("best",{logits,winner});
++                [enc setBufferOffset:j*N*4 atIndex:0];[enc setBufferOffset:j*4 atIndex:1];launch(512,512);
++            }
++            finishGPU();
++            verifying=false;
++            auto ids=(int*)winner.contents;
++            matched=ids[0]==draft;
++            if(matched)for(int i=0;i<32;i++)if(layers[i].recurrent){
++                std::swap(layers[i].history,mtp->alternateH[i]);
++                std::swap(layers[i].ssm,mtp->alternateS[i]);
++            }
++            pos+=1+matched;attempts++;accepted+=matched;
++            verifyMs+=Ms(Clock::now()-start).count();
++            return ids[matched];
++        }
++    }
+     int step(const int *ids,int n,bool output){
+         @autoreleasepool{
+             reserve(n);
+@@ -716,6 +830,7 @@
+         if(!model)throw std::runtime_error("missing tokenizer");
+         auto vocab=llama_model_get_vocab(model);
+         auto dir=getenv("LAB_MLX");
++        if(!dir)throw std::runtime_error("set LAB_MLX for 4-bit MTP");
+         Tape t(dir?(string(dir)+"/model.safetensors").c_str():".cache/uzu/split/model.safetensors");
+         // The one-shot M4 CLI uses the measured preset. Research workers select modes explicitly.
+         const bool packed=!dir&&cli&&[gpu.name isEqualToString:@"Apple M4"];
+@@ -785,7 +900,17 @@
+                 if(!reused)for(auto &l:run.layers)if(l.recurrent){
+                     memset(l.history.contents,0,l.history.length);memset(l.ssm.contents,0,l.ssm.length);
+                 }
+-                for(int i=reused;i<n;i+=batch)next=run.step(ids+i,std::min(batch,n-i),i+batch>=n);
++                run.attempts=run.accepted=0;
++                run.draftMs=run.verifyMs=0;
++                for(int i=0;i<n;i+=batch){
++                    int take=std::min(batch,n-i);
++                    bool last=i+take==n;
++                    next=run.step(ids+i,take,last);
++                    if(!last&&cap>2){
++                        // No vocabulary projection needed for known prompt continuations.
++                        run.propose(ids+i+1,take,false);
++                    }
++                }
+                 if(cache&&reused<n)cache->save(run,ids,next);
+                 auto first=Clock::now();
+                 Json audit;
+@@ -798,7 +923,8 @@
+                 std::vector<int> tokens;
+                 string text;
+                 size_t printed=0;
+-                while(next!=248046&&next!=248044){
++                auto stopped=[](int id){return id==248046||id==248044;};
++                auto emit=[&](int next){
+                     if(next<0||next>=N)throw std::runtime_error("invalid argmax");
+                     char buf[512];
+                     int len=llama_token_to_piece(vocab,next,buf,sizeof buf,0,true);
+@@ -810,13 +936,28 @@
+                         printed=end;
+                     }
+                     tokens.push_back(next);
+-                    if((int)tokens.size()==cap)break;
+-                    next=run.step(&next,1,true);
++                };
++                std::vector<int> shifted(ids+(n-1)/batch*batch+1,ids+n);
++                shifted.push_back(next);
++                while(!stopped(next)){
++                    emit(next);
++                    int left=cap-int(tokens.size());
++                    if(!left)break;
++                    if(left==1){next=run.step(&next,1,true);continue;}
++                    int draft=run.propose(shifted.data(),shifted.size(),true);
++                    next=run.verify(next,draft);
++                    if(run.matched){
++                        if(stopped(draft))break;
++                        emit(draft);
++                        shifted={draft,next};
++                    }else shifted={next};
+                 }
+                 if((int)tokens.size()==cap)text.resize(completeBytes(text));
+                 double ms=Ms(Clock::now()-start).count();
+                 Json result={{"text",text},{"tokens",tokens},{"prompt_tokens",n},{"ms",ms},
+                     {"ttft_ms",Ms(first-start).count()},{"gpu_ms",run.gpuMs},{"ids",std::vector<int>(ids,ids+n)}};
++                result["mtp"]={{"accepted",run.accepted},{"attempts",run.attempts},
++                    {"draft_ms",run.draftMs},{"verify_ms",run.verifyMs}};
+                 if(dir&&getenv("LAB_FIRST_LOGITS")){
+                     std::ofstream f(getenv("LAB_FIRST_LOGITS"),std::ios::app|std::ios::binary);
+                     f.write((char*)run.logits.contents,N*4);

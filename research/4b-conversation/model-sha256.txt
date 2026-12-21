@@ -1,0 +1,11 @@
+SHA2-256(.cache/models/Qwen3.5-4B-BF16.gguf)= 3a3974a19287f50638c990be3dbb9eb86be351b45fbe459fef8c0711651bd641
+SHA2-256(.cache/models/Qwen3.5-4B-MTP-BF16.gguf)= 27e50d1a38a116d24cb6dfc483c2a9436fbd6de2cac39757810f2c9e78c73b96
+SHA2-256(.cache/models/Qwen3.5-4B-MTP-Q4_K_M.gguf)= db313217c9ef8dd4d8bd378fe34ca886702ab3c3d473ef5f22a93d156baaf3f0
+SHA2-256(.cache/models/Qwen3.5-4B-Q4_K_M.gguf)= 00fe7986ff5f6b463e62455821146049db6f9313603938a70800d1fb69ef11a4
+SHA2-256(.cache/models/max-Qwen3.5-4B/config.json)= ddc63e1c717afa86c865bb5e01313d89d72bb53b97ad4a8a03ba8510c0621670
+SHA2-256(.cache/models/max-Qwen3.5-4B/model.safetensors.index.json)= cf3f798ee02ba45f9622aa8892a47369ab667d0afbf154ee7c2212de42e6302d
+SHA2-256(.cache/models/max-Qwen3.5-4B/preprocessor_config.json)= 27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516
+SHA2-256(.cache/models/max-Qwen3.5-4B/tokenizer.json)= 5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42
+SHA2-256(.cache/models/max-Qwen3.5-4B/tokenizer_config.json)= 316230d6a809701f4db5ea8f8fc862bc3a6f3229c937c174e674ff3ca0a64ac8
+SHA2-256(.cache/models/max-Qwen3.5-4B/video_preprocessor_config.json)= 7768af27c1fafa9cc9011c1dc20067e03f8915e03b63504550e11d5066986d13
+SHA2-256(.cache/models/max-Qwen3.5-4B/vocab.json)= ce99b4cb2983d118806ce0a8b777a35b093e2000a503ebde25853284c9dfa003

@@ -1,0 +1,8 @@
+Sat Dec 12 18:59:14 UTC 2026
+Darwin arm64
+Apple clang version 21.0.0 (clang-2100.1.1.101)
+Target: arm64-apple-darwin25.6.0
+Thread model: posix
+InstalledDir: /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin
+Apple M4
+vm.swapusage: total = 13312.00M  used = 11585.50M  free = 1726.50M  (encrypted)

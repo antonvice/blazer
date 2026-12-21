@@ -1,0 +1,47 @@
+--- experiments/trellis.metal
++++ experiments/trellis.metal
+@@ -146,6 +146,13 @@
+ template<bool prefill> inline void update(device const float *p,device const float *logA,device const float *bias,
+     device const float *norm,device float *state,device float *y,constant uint &count,uint t,uint i,threadgroup float *o,threadgroup float *partial){
+     uint l=i%32;
++    // Hold each lane's eight state fragments across the entire prompt tile.
++    float4 history[8];
++    device float4 *row=(device float4 *)state+(t*128+i/32)*32+l;
++    if(prefill){
++        #pragma unroll
++        for(uint j=0;j<8;j++)history[j]=row[j*512];
++    }
+     for(uint u=0;u<count;u++){
+         device const float *v=p+u*12352;
+         float4 q,k;
+@@ -169,14 +176,15 @@
+         float beta=1/(1+fast::exp(-bf(v[12288+t])));
+         float raw=bf(v[12320+t])+bias[t];
+         float decay=fast::exp(-fast::exp(logA[t])*(raw>20.f?raw:fast::log(1+fast::exp(raw))));
+-        for(uint b=i/32;b<128;b+=16){
++        #pragma unroll
++        for(uint j=0;j<8;j++){
++            uint b=i/32+j*16;
+             uint base=(t*128+b)*128;
+             float v0=v[4096+t*128+b];
+             if(prefill){
+-                device float4 *p4=(device float4 *)(state+base);
+-                float4 s=p4[l]*decay;
++                float4 s=history[j]*decay;
+                 s+=k*(beta*(v0-simd_sum(dot(s,k))));
+-                p4[l]=s;
++                history[j]=s;
+                 float value=simd_sum(dot(s,q));
+                 if(!l)o[b]=bf(value);
+             }else{
+@@ -212,6 +220,10 @@
+         }
+         SYNC;
+     }
++    if(prefill){
++        #pragma unroll
++        for(uint j=0;j<8;j++)row[j*512]=history[j];
++    }
+ }
+ kernel void delta(device const float *p,device const float *logA,device const float *bias,
+     device const float *norm,device float *state,device float *y,constant uint &count,constant uint &prefill,TG){

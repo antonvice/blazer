@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="643"><rect width="100%" height="100%" fill="white"/><g font-family="Helvetica Neue,Arial,sans-serif">
+<text x="40" y="39" font-size="14" fill="#00796f" font-weight="700" text-anchor="start">APPLE M4    /    QWEN3.5-4B</text>
+<text x="40" y="79" font-size="30" fill="#152e44" font-weight="700" text-anchor="start">Two-token verification on the GPU</text>
+<text x="40" y="109" font-size="17" fill="#496276" font-weight="400" text-anchor="start">Time relative to stock Metal for one Q4_K gate, up and SwiGLU operation. Left of zero is faster.</text>
+<circle cx="275" cy="149" r="6" fill="#152e44" stroke="white" stroke-width="1.4"/>
+<text x="289" y="154" font-size="15" fill="#152e44" font-weight="600" text-anchor="start">Wait after each call</text>
+<circle cx="478" cy="149" r="6" fill="#00796f" stroke="white" stroke-width="1.4"/>
+<text x="492" y="154" font-size="15" fill="#00796f" font-weight="600" text-anchor="start">Wait after eight</text>
+<text x="919" y="154" font-size="15" fill="#496276" font-weight="600" text-anchor="end">Paired time</text>
+<text x="1031" y="154" font-size="15" fill="#496276" font-weight="600" text-anchor="end">Wins</text>
+<path d="M284 179 L284 496" stroke="#d8e3e9" stroke-linecap="round" stroke-width="1"/>
+<text x="284" y="520" font-size="13" fill="#496276" font-weight="500" text-anchor="middle">-10%</text>
+<path d="M328.9090909090909 179 L328.9090909090909 496" stroke="#276aa1" stroke-linecap="round" stroke-width="2"/>
+<text x="328.9090909090909" y="520" font-size="13" fill="#276aa1" font-weight="500" text-anchor="middle">0%</text>
+<path d="M373.8181818181818 179 L373.8181818181818 496" stroke="#d8e3e9" stroke-linecap="round" stroke-width="1"/>
+<text x="373.8181818181818" y="520" font-size="13" fill="#496276" font-weight="500" text-anchor="middle">10%</text>
+<path d="M418.72727272727275 179 L418.72727272727275 496" stroke="#d8e3e9" stroke-linecap="round" stroke-width="1"/>
+<text x="418.72727272727275" y="520" font-size="13" fill="#496276" font-weight="500" text-anchor="middle">20%</text>
+<path d="M463.6363636363636 179 L463.6363636363636 496" stroke="#d8e3e9" stroke-linecap="round" stroke-width="1"/>
+<text x="463.6363636363636" y="520" font-size="13" fill="#496276" font-weight="500" text-anchor="middle">30%</text>
+<path d="M508.5454545454545 179 L508.5454545454545 496" stroke="#d8e3e9" stroke-linecap="round" stroke-width="1"/>
+<text x="508.5454545454545" y="520" font-size="13" fill="#496276" font-weight="500" text-anchor="middle">40%</text>
+<path d="M553.4545454545455 179 L553.4545454545455 496" stroke="#d8e3e9" stroke-linecap="round" stroke-width="1"/>
+<text x="553.4545454545455" y="520" font-size="13" fill="#496276" font-weight="500" text-anchor="middle">50%</text>
+<path d="M598.3636363636364 179 L598.3636363636364 496" stroke="#d8e3e9" stroke-linecap="round" stroke-width="1"/>
+<text x="598.3636363636364" y="520" font-size="13" fill="#496276" font-weight="500" text-anchor="middle">60%</text>
+<path d="M643.2727272727273 179 L643.2727272727273 496" stroke="#d8e3e9" stroke-linecap="round" stroke-width="1"/>
+<text x="643.2727272727273" y="520" font-size="13" fill="#496276" font-weight="500" text-anchor="middle">70%</text>
+<path d="M688.1818181818182 179 L688.1818181818182 496" stroke="#d8e3e9" stroke-linecap="round" stroke-width="1"/>
+<text x="688.1818181818182" y="520" font-size="13" fill="#496276" font-weight="500" text-anchor="middle">80%</text>
+<path d="M733.090909090909 179 L733.090909090909 496" stroke="#d8e3e9" stroke-linecap="round" stroke-width="1"/>
+<text x="733.090909090909" y="520" font-size="13" fill="#496276" font-weight="500" text-anchor="middle">90%</text>
+<path d="M778 179 L778 496" stroke="#d8e3e9" stroke-linecap="round" stroke-width="1"/>
+<text x="778" y="520" font-size="13" fill="#496276" font-weight="500" text-anchor="middle">100%</text>
+<text x="40" y="221" font-size="17" fill="#152e44" font-weight="600" text-anchor="start">Separate token work</text>
+<path d="M576.0994165841079 203 L629.648890800804 203" stroke="#152e44" stroke-linecap="round" stroke-width="1.6"/>
+<circle cx="607.3915823868143" cy="203" r="3.8" fill="#152e44" stroke="white" stroke-width="1.4"/>
+<circle cx="576.0994165841079" cy="203" r="3.8" fill="#152e44" stroke="white" stroke-width="1.4"/>
+<circle cx="591.2249685120739" cy="203" r="3.8" fill="#152e44" stroke="white" stroke-width="1.4"/>
+<circle cx="629.648890800804" cy="203" r="3.8" fill="#152e44" stroke="white" stroke-width="1.4"/>
+<circle cx="608.7293598877136" cy="203" r="3.8" fill="#152e44" stroke="white" stroke-width="1.4"/>
+<circle cx="590.9128352418402" cy="203" r="3.8" fill="#152e44" stroke="white" stroke-width="1.4"/>
+<path d="M599.3082754494442 196 L599.3082754494442 210" stroke="#152e44" stroke-linecap="round" stroke-width="3"/>
+<text x="919" y="209" font-size="17" fill="#152e44" font-weight="700" text-anchor="end">+60.2%</text>
+<text x="1031" y="209" font-size="17" fill="#152e44" font-weight="500" text-anchor="end">0 / 6</text>
+<path d="M667.364693425902 229 L749.8736081082203 229" stroke="#00796f" stroke-linecap="round" stroke-width="1.6"/>
+<circle cx="710.8090264094357" cy="229" r="3.8" fill="#00796f" stroke="white" stroke-width="1.4"/>
+<circle cx="684.3847898547042" cy="229" r="3.8" fill="#00796f" stroke="white" stroke-width="1.4"/>
+<circle cx="667.364693425902" cy="229" r="3.8" fill="#00796f" stroke="white" stroke-width="1.4"/>
+<circle cx="725.5731485511437" cy="229" r="3.8" fill="#00796f" stroke="white" stroke-width="1.4"/>
+<circle cx="714.1723984782249" cy="229" r="3.8" fill="#00796f" stroke="white" stroke-width="1.4"/>
+<circle cx="749.8736081082203" cy="229" r="3.8" fill="#00796f" stroke="white" stroke-width="1.4"/>
+<path d="M712.4907124438303 222 L712.4907124438303 236" stroke="#00796f" stroke-linecap="round" stroke-width="3"/>
+<text x="919" y="235" font-size="17" fill="#00796f" font-weight="700" text-anchor="end">+85.4%</text>
+<text x="1031" y="235" font-size="17" fill="#00796f" font-weight="500" text-anchor="end">0 / 6</text>
+<text x="40" y="301" font-size="17" fill="#152e44" font-weight="600" text-anchor="start">Reuse packed bytes</text>
+<path d="M347.0185991159799 283 L373.4342840365588 283" stroke="#152e44" stroke-linecap="round" stroke-width="1.6"/>
+<circle cx="370.6758362189307" cy="283" r="3.8" fill="#152e44" stroke="white" stroke-width="1.4"/>
+<circle cx="352.1726727810144" cy="283" r="3.8" fill="#152e44" stroke="white" stroke-width="1.4"/>
+<circle cx="347.0185991159799" cy="283" r="3.8" fill="#152e44" stroke="white" stroke-width="1.4"/>
+<circle cx="363.47423651826557" cy="283" r="3.8" fill="#152e44" stroke="white" stroke-width="1.4"/>
+<circle cx="373.4342840365588" cy="283" r="3.8" fill="#152e44" stroke="white" stroke-width="1.4"/>
+<circle cx="370.13419417115574" cy="283" r="3.8" fill="#152e44" stroke="white" stroke-width="1.4"/>
+<path d="M366.8042153447106 276 L366.8042153447106 290" stroke="#152e44" stroke-linecap="round" stroke-width="3"/>
+<text x="919" y="289" font-size="17" fill="#152e44" font-weight="700" text-anchor="end">+8.4%</text>
+<text x="1031" y="289" font-size="17" fill="#152e44" font-weight="500" text-anchor="end">0 / 6</text>
+<path d="M314.66550539290466 309 L381.0797053298546 309" stroke="#00796f" stroke-linecap="round" stroke-width="1.6"/>
+<circle cx="356.69536466935966" cy="309" r="3.8" fill="#00796f" stroke="white" stroke-width="1.4"/>
+<circle cx="318.0176682235272" cy="309" r="3.8" fill="#00796f" stroke="white" stroke-width="1.4"/>
+<circle cx="314.66550539290466" cy="309" r="3.8" fill="#00796f" stroke="white" stroke-width="1.4"/>
+<circle cx="333.2446343712392" cy="309" r="3.8" fill="#00796f" stroke="white" stroke-width="1.4"/>
+<circle cx="376.46068983984304" cy="309" r="3.8" fill="#00796f" stroke="white" stroke-width="1.4"/>
+<circle cx="381.0797053298546" cy="309" r="3.8" fill="#00796f" stroke="white" stroke-width="1.4"/>
+<path d="M344.96999952029944 302 L344.96999952029944 316" stroke="#00796f" stroke-linecap="round" stroke-width="3"/>
+<text x="919" y="315" font-size="17" fill="#00796f" font-weight="700" text-anchor="end">+3.6%</text>
+<text x="1031" y="315" font-size="17" fill="#00796f" font-weight="500" text-anchor="end">2 / 6</text>
+<text x="40" y="381" font-size="17" fill="#152e44" font-weight="600" text-anchor="start">Reuse decoded weights</text>
+<path d="M350.53825360099836 363 L365.8754303714014 363" stroke="#152e44" stroke-linecap="round" stroke-width="1.6"/>
+<circle cx="359.00555568710695" cy="363" r="3.8" fill="#152e44" stroke="white" stroke-width="1.4"/>
+<circle cx="350.53825360099836" cy="363" r="3.8" fill="#152e44" stroke="white" stroke-width="1.4"/>
+<circle cx="356.9857801704244" cy="363" r="3.8" fill="#152e44" stroke="white" stroke-width="1.4"/>
+<circle cx="365.8754303714014" cy="363" r="3.8" fill="#152e44" stroke="white" stroke-width="1.4"/>
+<circle cx="365.5164169374862" cy="363" r="3.8" fill="#152e44" stroke="white" stroke-width="1.4"/>
+<circle cx="359.0001474804108" cy="363" r="3.8" fill="#152e44" stroke="white" stroke-width="1.4"/>
+<path d="M359.0028515837589 356 L359.0028515837589 370" stroke="#152e44" stroke-linecap="round" stroke-width="3"/>
+<text x="919" y="369" font-size="17" fill="#152e44" font-weight="700" text-anchor="end">+6.7%</text>
+<text x="1031" y="369" font-size="17" fill="#152e44" font-weight="500" text-anchor="end">0 / 6</text>
+<path d="M340.4561083218291 389 L363.0199414385428 389" stroke="#00796f" stroke-linecap="round" stroke-width="1.6"/>
+<circle cx="357.0689047645684" cy="389" r="3.8" fill="#00796f" stroke="white" stroke-width="1.4"/>
+<circle cx="340.4561083218291" cy="389" r="3.8" fill="#00796f" stroke="white" stroke-width="1.4"/>
+<circle cx="352.0728087300005" cy="389" r="3.8" fill="#00796f" stroke="white" stroke-width="1.4"/>
+<circle cx="351.8566430316214" cy="389" r="3.8" fill="#00796f" stroke="white" stroke-width="1.4"/>
+<circle cx="363.0199414385428" cy="389" r="3.8" fill="#00796f" stroke="white" stroke-width="1.4"/>
+<circle cx="359.82273269905374" cy="389" r="3.8" fill="#00796f" stroke="white" stroke-width="1.4"/>
+<path d="M354.57085674728444 382 L354.57085674728444 396" stroke="#00796f" stroke-linecap="round" stroke-width="3"/>
+<text x="919" y="395" font-size="17" fill="#00796f" font-weight="700" text-anchor="end">+5.7%</text>
+<text x="1031" y="395" font-size="17" fill="#00796f" font-weight="500" text-anchor="end">0 / 6</text>
+<text x="40" y="461" font-size="17" fill="#152e44" font-weight="600" text-anchor="start">Sum at the end</text>
+<path d="M362.145394614766 443 L403.7787502729754 443" stroke="#152e44" stroke-linecap="round" stroke-width="1.6"/>
+<circle cx="399.04080753369857" cy="443" r="3.8" fill="#152e44" stroke="white" stroke-width="1.4"/>
+<circle cx="362.145394614766" cy="443" r="3.8" fill="#152e44" stroke="white" stroke-width="1.4"/>
+<circle cx="376.30382892887445" cy="443" r="3.8" fill="#152e44" stroke="white" stroke-width="1.4"/>
+<circle cx="401.45650089996127" cy="443" r="3.8" fill="#152e44" stroke="white" stroke-width="1.4"/>
+<circle cx="388.8882737798271" cy="443" r="3.8" fill="#152e44" stroke="white" stroke-width="1.4"/>
+<circle cx="403.7787502729754" cy="443" r="3.8" fill="#152e44" stroke="white" stroke-width="1.4"/>
+<path d="M393.9645406567628 436 L393.9645406567628 450" stroke="#152e44" stroke-linecap="round" stroke-width="3"/>
+<text x="919" y="449" font-size="17" fill="#152e44" font-weight="700" text-anchor="end">+14.5%</text>
+<text x="1031" y="449" font-size="17" fill="#152e44" font-weight="500" text-anchor="end">0 / 6</text>
+<path d="M364.9728299455013 469 L429.7720910983654 469" stroke="#00796f" stroke-linecap="round" stroke-width="1.6"/>
+<circle cx="415.71351567258245" cy="469" r="3.8" fill="#00796f" stroke="white" stroke-width="1.4"/>
+<circle cx="408.5046059226834" cy="469" r="3.8" fill="#00796f" stroke="white" stroke-width="1.4"/>
+<circle cx="364.9728299455013" cy="469" r="3.8" fill="#00796f" stroke="white" stroke-width="1.4"/>
+<circle cx="398.9593499417646" cy="469" r="3.8" fill="#00796f" stroke="white" stroke-width="1.4"/>
+<circle cx="429.29547746219663" cy="469" r="3.8" fill="#00796f" stroke="white" stroke-width="1.4"/>
+<circle cx="429.7720910983654" cy="469" r="3.8" fill="#00796f" stroke="white" stroke-width="1.4"/>
+<path d="M412.1090607976329 462 L412.1090607976329 476" stroke="#00796f" stroke-linecap="round" stroke-width="3"/>
+<text x="919" y="475" font-size="17" fill="#00796f" font-weight="700" text-anchor="end">+18.5%</text>
+<text x="1031" y="475" font-size="17" fill="#00796f" font-weight="500" text-anchor="end">0 / 6</text>
+<path d="M40 543 L1040 543" stroke="#d8e3e9" stroke-linecap="round" stroke-width="1"/>
+<text x="40" y="576" font-size="17" fill="#152e44" font-weight="600" text-anchor="start">Each dot is one run of 40 matched sets. Vertical ticks show medians across six runs.</text>
+<text x="40" y="609" font-size="16" fill="#496276" font-weight="400" text-anchor="start">Both token positions come from the same conversation. These timings cover one layer operation, excluding drafting.</text>
+</g></svg>

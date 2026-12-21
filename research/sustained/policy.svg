@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="732"><g font-family="Helvetica Neue,Arial,sans-serif">
+<rect x="0" y="0" width="1120" height="732" fill="white"/>
+<text x="40" y="38" text-anchor="start" font-size="14" fill="#007267" font-weight="700">QWEN3.5-4B    /    Q4_K_M    /    APPLE M4</text>
+<text x="40" y="81" text-anchor="start" font-size="31" fill="#102f43" font-weight="700">How did the draft policy change?</text>
+<text x="40" y="115" text-anchor="start" font-size="17" fill="#596f80" font-weight="400">The pilot timed each depth separately. The revision shares timing estimates across depths and periodically retries the cap.</text>
+<text x="40" y="164" text-anchor="start" font-size="20" fill="#102f43" font-weight="700">Draft widths over nine requests</text>
+<rect x="570" y="149" width="18" height="14" fill="#c5d4e0"/>
+<text x="598" y="162" text-anchor="start" font-size="15" fill="#102f43" font-weight="400">1 token</text>
+<rect x="736" y="149" width="18" height="14" fill="#4265ac"/>
+<text x="764" y="162" text-anchor="start" font-size="15" fill="#102f43" font-weight="400">2 tokens</text>
+<rect x="902" y="149" width="18" height="14" fill="#007267"/>
+<text x="930" y="162" text-anchor="start" font-size="15" fill="#102f43" font-weight="400">3 tokens</text>
+<text x="40" y="212" text-anchor="start" font-size="17" fill="#102f43" font-weight="700">Pilot</text>
+<rect x="181" y="191" width="518.427706792199" height="31" fill="#c5d4e0"/>
+<text x="440.2138533960995" y="212" text-anchor="middle" font-size="15" fill="#102f43" font-weight="700">70.3%</text>
+<rect x="699.427706792199" y="191" width="90.70006724949563" height="31" fill="#4265ac"/>
+<text x="744.7777404169468" y="212" text-anchor="middle" font-size="15" fill="white" font-weight="700">12.3%</text>
+<rect x="790.1277740416947" y="191" width="127.87222595830531" height="31" fill="#007267"/>
+<text x="854.0638870208473" y="212" text-anchor="middle" font-size="15" fill="white" font-weight="700">17.4%</text>
+<text x="1075" y="212" text-anchor="end" font-size="16" fill="#596f80" font-weight="700">1487 passes</text>
+<text x="40" y="264" text-anchor="start" font-size="17" fill="#102f43" font-weight="700">Revised</text>
+<rect x="181" y="243" width="266.69856115107916" height="31" fill="#c5d4e0"/>
+<text x="314.3492805755396" y="264" text-anchor="middle" font-size="15" fill="#102f43" font-weight="700">36.2%</text>
+<rect x="447.69856115107916" y="243" width="197.24028776978417" height="31" fill="#4265ac"/>
+<text x="546.3187050359712" y="264" text-anchor="middle" font-size="15" fill="white" font-weight="700">26.8%</text>
+<rect x="644.9388489208634" y="243" width="273.06115107913666" height="31" fill="#007267"/>
+<text x="781.4694244604317" y="264" text-anchor="middle" font-size="15" fill="white" font-weight="700">37.1%</text>
+<text x="1075" y="264" text-anchor="end" font-size="16" fill="#596f80" font-weight="700">1390 passes</text>
+<rect x="40" y="302" width="1040" height="1" fill="#dae5ec"/>
+<text x="40" y="342" text-anchor="start" font-size="22" fill="#102f43" font-weight="700">Does the first draft score predict acceptance?</text>
+<text x="40" y="375" text-anchor="start" font-size="16" fill="#596f80" font-weight="400">Scores use the top ten draft candidates. The bars show the fraction the target actually accepted.</text>
+<text x="40" y="421" text-anchor="start" font-size="16" fill="#102f43" font-weight="700">Under 40%</text>
+<rect x="190" y="404" width="625" height="19" fill="#ecf1f5"/>
+<rect x="190" y="404" width="153.71621621621622" height="19" fill="#007267"/>
+<text x="900" y="420" text-anchor="end" font-size="17" fill="#007267" font-weight="700">24.6%</text>
+<text x="1076" y="420" text-anchor="end" font-size="16" fill="#596f80" font-weight="400">91 / 370</text>
+<text x="40" y="466" text-anchor="start" font-size="16" fill="#102f43" font-weight="700">40 to 70%</text>
+<rect x="190" y="449" width="625" height="19" fill="#ecf1f5"/>
+<rect x="190" y="449" width="352.46331236897277" height="19" fill="#007267"/>
+<text x="900" y="465" text-anchor="end" font-size="17" fill="#007267" font-weight="700">56.4%</text>
+<text x="1076" y="465" text-anchor="end" font-size="16" fill="#596f80" font-weight="400">269 / 477</text>
+<text x="40" y="511" text-anchor="start" font-size="16" fill="#102f43" font-weight="700">70 to 90%</text>
+<rect x="190" y="494" width="625" height="19" fill="#ecf1f5"/>
+<rect x="190" y="494" width="513.2113821138212" height="19" fill="#007267"/>
+<text x="900" y="510" text-anchor="end" font-size="17" fill="#007267" font-weight="700">82.1%</text>
+<text x="1076" y="510" text-anchor="end" font-size="16" fill="#596f80" font-weight="400">202 / 246</text>
+<text x="40" y="556" text-anchor="start" font-size="16" fill="#102f43" font-weight="700">90% or more</text>
+<rect x="190" y="539" width="625" height="19" fill="#ecf1f5"/>
+<rect x="190" y="539" width="625" height="19" fill="#007267"/>
+<text x="900" y="555" text-anchor="end" font-size="17" fill="#007267" font-weight="700">100.0%</text>
+<text x="1076" y="555" text-anchor="end" font-size="16" fill="#596f80" font-weight="400">297 / 297</text>
+<rect x="40" y="591" width="1040" height="1" fill="#dae5ec"/>
+<text x="40" y="630" text-anchor="start" font-size="20" fill="#102f43" font-weight="700">Revised policy compared with fixed depth three</text>
+<text x="40" y="664" text-anchor="start" font-size="16" fill="#596f80" font-weight="400">Proposals</text>
+<text x="40" y="695" text-anchor="start" font-size="19" fill="#102f43" font-weight="700">2792 vs 3966</text>
+<text x="365" y="664" text-anchor="start" font-size="16" fill="#596f80" font-weight="400">Accepted drafts</text>
+<text x="365" y="695" text-anchor="start" font-size="19" fill="#102f43" font-weight="700">1287 vs 1349</text>
+<text x="728" y="664" text-anchor="start" font-size="16" fill="#596f80" font-weight="400">Target calls after prefill</text>
+<text x="728" y="695" text-anchor="start" font-size="19" fill="#102f43" font-weight="700">1392 vs 1330</text>
+</g></svg>

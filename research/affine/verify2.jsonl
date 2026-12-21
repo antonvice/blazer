@@ -1,0 +1,13 @@
+{"bits": 2, "role": "gate", "n": 294912, "cosine": 1.0, "relative_l2": 0.0, "identical": 294912, "max_abs": 0.0}
+{"bits": 2, "role": "down", "n": 81920, "cosine": 1.0, "relative_l2": 0.0, "identical": 81920, "max_abs": 0.0}
+{"bits": 2, "role": "head", "n": 248320, "cosine": 1.0, "relative_l2": 0.0, "identical": 248320, "max_abs": 0.0}
+{"index": 837, "bits": 2, "role": "logits", "same": true, "n": 248320, "cosine": 0.9983871803293408, "relative_l2": 0.05696110370559861, "identical": 8486, "max_abs": 0.78125}
+{"index": 169, "bits": 2, "role": "logits", "same": true, "n": 248320, "cosine": 0.9982407727947008, "relative_l2": 0.06068368449793769, "identical": 8083, "max_abs": 0.96875}
+{"index": 54, "bits": 2, "role": "logits", "same": true, "n": 248320, "cosine": 0.9940784895605367, "relative_l2": 0.10990373156045413, "identical": 4308, "max_abs": 1.5703125}
+{"index": 222, "bits": 2, "role": "logits", "same": true, "n": 248320, "cosine": 0.99492256612773, "relative_l2": 0.10406124617615262, "identical": 4488, "max_abs": 1.4296875}
+{"index": 1573, "bits": 2, "role": "logits", "same": true, "n": 248320, "cosine": 0.9989471222734195, "relative_l2": 0.04643362253429038, "identical": 10453, "max_abs": 0.65625}
+{"index": 1116, "bits": 2, "role": "logits", "same": true, "n": 248320, "cosine": 0.9985543817856546, "relative_l2": 0.05392768120343862, "identical": 8733, "max_abs": 0.775390625}
+{"index": 1829, "bits": 2, "role": "logits", "same": true, "n": 248320, "cosine": 0.9980287493260107, "relative_l2": 0.06871362499928894, "identical": 6878, "max_abs": 0.9375}
+{"index": 668, "bits": 2, "role": "logits", "same": false, "n": 248320, "cosine": 0.9991185693496987, "relative_l2": 0.04240302188745975, "identical": 11303, "max_abs": 0.634765625}
+{"index": 1393, "bits": 2, "role": "logits", "same": true, "n": 248320, "cosine": 0.9982192065185906, "relative_l2": 0.05992129834468778, "identical": 7682, "max_abs": 0.890625}
+{"index": 957, "bits": 2, "role": "logits", "same": true, "n": 248320, "cosine": 0.9986499543331061, "relative_l2": 0.05206439021438929, "identical": 8960, "max_abs": 0.64453125}

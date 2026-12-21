@@ -1,0 +1,2 @@
+Ready in 0.84 s, 1.40 GB allocated on Apple M4
+The capital of France is Paris.

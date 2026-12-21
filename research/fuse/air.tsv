@@ -1,0 +1,12 @@
+function	shuffle_xor	simd_sum	sqrt	fast_rsqrt
+heads1	5	0	1	0
+heads4	5	0	1	0
+headsAir	0	1	0	1
+lanes8	4	0	0	0
+lanes16	5	0	0	0
+shared16	40	0	0	0
+shared32	20	0	0	0
+sharedAir	0	4	0	0
+outp1	5	0	0	0
+outp2	10	0	0	0
+qkv2	20	0	0	0

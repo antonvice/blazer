@@ -1,0 +1,143 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="915"><rect width="100%" height="100%" fill="white"/><g font-family="Helvetica Neue,Arial,sans-serif">
+<text x="42" y="38" font-size="14" fill="#00796f" font-weight="700" text-anchor="start">QWEN3.5-4B    /    APPLE M4    /    Q4_K_M</text>
+<text x="42" y="78" font-size="30" fill="#142e44" font-weight="700" text-anchor="start">Two-token Mojo kernel versus stock Metal</text>
+<text x="42" y="109" font-size="17" fill="#50697c" font-weight="400" text-anchor="start">One captured gate, up and SwiGLU operation. Each dot is one process with 40 interleaved timing sets.</text>
+<text x="43" y="156" font-size="15" fill="#50697c" font-weight="700" text-anchor="start">Comparison</text>
+<text x="955" y="156" font-size="15" fill="#50697c" font-weight="700" text-anchor="end">Time</text>
+<text x="1074" y="156" font-size="15" fill="#50697c" font-weight="700" text-anchor="end">Wins</text>
+<path d="M345 173 L345 789" stroke="#dae4eb" stroke-width="1"/>
+<text x="345" y="814" font-size="13" fill="#50697c" font-weight="400" text-anchor="middle">-10%</text>
+<path d="M447 173 L447 789" stroke="#dae4eb" stroke-width="1"/>
+<text x="447" y="814" font-size="13" fill="#50697c" font-weight="400" text-anchor="middle">-5%</text>
+<path d="M549 173 L549 789" stroke="#142e44" stroke-width="1.7"/>
+<text x="549" y="814" font-size="13" fill="#142e44" font-weight="400" text-anchor="middle">0%</text>
+<path d="M651 173 L651 789" stroke="#dae4eb" stroke-width="1"/>
+<text x="651" y="814" font-size="13" fill="#50697c" font-weight="400" text-anchor="middle">5%</text>
+<path d="M753 173 L753 789" stroke="#dae4eb" stroke-width="1"/>
+<text x="753" y="814" font-size="13" fill="#50697c" font-weight="400" text-anchor="middle">10%</text>
+<path d="M855 173 L855 789" stroke="#dae4eb" stroke-width="1"/>
+<text x="855" y="814" font-size="13" fill="#50697c" font-weight="400" text-anchor="middle">15%</text>
+<text x="42" y="202" font-size="17" fill="#142e44" font-weight="700" text-anchor="start">Previous Mojo kernel</text>
+<text x="42" y="223" font-size="14" fill="#50697c" font-weight="400" text-anchor="start">One operation per wait</text>
+<path d="M601.2012838721499 205 L790.4617240642472 205" stroke="#142e44" stroke-width="1.5"/>
+<circle cx="713.7780290354547" cy="199" r="4.3" fill="#142e44" stroke="white" stroke-width="1.1"/>
+<circle cx="630.3944117469196" cy="205" r="4.3" fill="#142e44" stroke="white" stroke-width="1.1"/>
+<circle cx="601.2012838721499" cy="211" r="4.3" fill="#142e44" stroke="white" stroke-width="1.1"/>
+<circle cx="790.4617240642472" cy="199" r="4.3" fill="#142e44" stroke="white" stroke-width="1.1"/>
+<circle cx="654.0359346642467" cy="205" r="4.3" fill="#142e44" stroke="white" stroke-width="1.1"/>
+<circle cx="640.759635713124" cy="211" r="4.3" fill="#142e44" stroke="white" stroke-width="1.1"/>
+<path d="M647.3977851886856 191 L647.3977851886856 219" stroke="#142e44" stroke-width="3.5"/>
+<text x="955" y="211" font-size="18" fill="#142e44" font-weight="700" text-anchor="end">+4.8%</text>
+<text x="1074" y="211" font-size="17" fill="#142e44" font-weight="400" text-anchor="end">0 / 6</text>
+<text x="42" y="263" font-size="17" fill="#00796f" font-weight="700" text-anchor="start">Previous Mojo kernel</text>
+<text x="42" y="284" font-size="14" fill="#50697c" font-weight="400" text-anchor="start">Eight queued per wait</text>
+<path d="M616.7628193063246 266 L816.8002451146351 266" stroke="#00796f" stroke-width="1.5"/>
+<circle cx="730.0026892057805" cy="260" r="4.3" fill="#00796f" stroke="white" stroke-width="1.1"/>
+<circle cx="716.075954823869" cy="266" r="4.3" fill="#00796f" stroke="white" stroke-width="1.1"/>
+<circle cx="662.3224654349842" cy="272" r="4.3" fill="#00796f" stroke="white" stroke-width="1.1"/>
+<circle cx="616.7628193063246" cy="260" r="4.3" fill="#00796f" stroke="white" stroke-width="1.1"/>
+<circle cx="816.8002451146351" cy="266" r="4.3" fill="#00796f" stroke="white" stroke-width="1.1"/>
+<circle cx="625.022143438594" cy="272" r="4.3" fill="#00796f" stroke="white" stroke-width="1.1"/>
+<path d="M689.1992101294268 252 L689.1992101294268 280" stroke="#00796f" stroke-width="3.5"/>
+<text x="955" y="272" font-size="18" fill="#00796f" font-weight="700" text-anchor="end">+6.9%</text>
+<text x="1074" y="272" font-size="17" fill="#142e44" font-weight="400" text-anchor="end">0 / 6</text>
+<text x="42" y="324" font-size="17" fill="#142e44" font-weight="700" text-anchor="start">Two rows per SIMD group</text>
+<text x="42" y="345" font-size="14" fill="#50697c" font-weight="400" text-anchor="start">One operation per wait</text>
+<path d="M522.7536239005454 327 L709.7359292012585 327" stroke="#142e44" stroke-width="1.5"/>
+<circle cx="553.9167083344299" cy="321" r="4.3" fill="#142e44" stroke="white" stroke-width="1.1"/>
+<circle cx="568.1264951803865" cy="327" r="4.3" fill="#142e44" stroke="white" stroke-width="1.1"/>
+<circle cx="663.3362484712834" cy="333" r="4.3" fill="#142e44" stroke="white" stroke-width="1.1"/>
+<circle cx="709.7359292012585" cy="321" r="4.3" fill="#142e44" stroke="white" stroke-width="1.1"/>
+<circle cx="522.7536239005454" cy="327" r="4.3" fill="#142e44" stroke="white" stroke-width="1.1"/>
+<circle cx="580.1383325533931" cy="333" r="4.3" fill="#142e44" stroke="white" stroke-width="1.1"/>
+<path d="M574.1324138668898 313 L574.1324138668898 341" stroke="#142e44" stroke-width="3.5"/>
+<text x="955" y="333" font-size="18" fill="#142e44" font-weight="700" text-anchor="end">+1.2%</text>
+<text x="1074" y="333" font-size="17" fill="#142e44" font-weight="400" text-anchor="end">1 / 6</text>
+<text x="42" y="385" font-size="17" fill="#00796f" font-weight="700" text-anchor="start">Two rows per SIMD group</text>
+<text x="42" y="406" font-size="14" fill="#50697c" font-weight="400" text-anchor="start">Eight queued per wait</text>
+<path d="M522.0509937428476 388 L619.972997472487 388" stroke="#00796f" stroke-width="1.5"/>
+<circle cx="586.0058660691719" cy="382" r="4.3" fill="#00796f" stroke="white" stroke-width="1.1"/>
+<circle cx="619.972997472487" cy="388" r="4.3" fill="#00796f" stroke="white" stroke-width="1.1"/>
+<circle cx="588.2197890298762" cy="394" r="4.3" fill="#00796f" stroke="white" stroke-width="1.1"/>
+<circle cx="550.9763435059284" cy="382" r="4.3" fill="#00796f" stroke="white" stroke-width="1.1"/>
+<circle cx="609.9389023988062" cy="388" r="4.3" fill="#00796f" stroke="white" stroke-width="1.1"/>
+<circle cx="522.0509937428476" cy="394" r="4.3" fill="#00796f" stroke="white" stroke-width="1.1"/>
+<path d="M587.112827549524 374 L587.112827549524 402" stroke="#00796f" stroke-width="3.5"/>
+<text x="955" y="394" font-size="18" fill="#00796f" font-weight="700" text-anchor="end">+1.9%</text>
+<text x="1074" y="394" font-size="17" fill="#142e44" font-weight="400" text-anchor="end">1 / 6</text>
+<text x="42" y="446" font-size="17" fill="#142e44" font-weight="700" text-anchor="start">Scaled high nibble</text>
+<text x="42" y="467" font-size="14" fill="#50697c" font-weight="400" text-anchor="start">One operation per wait</text>
+<path d="M515.902056483388 449 L726.9806134969326 449" stroke="#142e44" stroke-width="1.5"/>
+<circle cx="571.8439746512038" cy="443" r="4.3" fill="#142e44" stroke="white" stroke-width="1.1"/>
+<circle cx="515.902056483388" cy="449" r="4.3" fill="#142e44" stroke="white" stroke-width="1.1"/>
+<circle cx="549.4193120648132" cy="455" r="4.3" fill="#142e44" stroke="white" stroke-width="1.1"/>
+<circle cx="726.9806134969326" cy="443" r="4.3" fill="#142e44" stroke="white" stroke-width="1.1"/>
+<circle cx="603.39076935197" cy="449" r="4.3" fill="#142e44" stroke="white" stroke-width="1.1"/>
+<circle cx="569.4196270352791" cy="455" r="4.3" fill="#142e44" stroke="white" stroke-width="1.1"/>
+<path d="M570.6318008432411 435 L570.6318008432411 463" stroke="#142e44" stroke-width="3.5"/>
+<text x="955" y="455" font-size="18" fill="#142e44" font-weight="700" text-anchor="end">+1.1%</text>
+<text x="1074" y="455" font-size="17" fill="#142e44" font-weight="400" text-anchor="end">1 / 6</text>
+<text x="42" y="507" font-size="17" fill="#00796f" font-weight="700" text-anchor="start">Scaled high nibble</text>
+<text x="42" y="528" font-size="14" fill="#50697c" font-weight="400" text-anchor="start">Eight queued per wait</text>
+<path d="M512.5309924485474 510 L562.2644496478798 510" stroke="#00796f" stroke-width="1.5"/>
+<circle cx="512.5309924485474" cy="504" r="4.3" fill="#00796f" stroke="white" stroke-width="1.1"/>
+<circle cx="522.2934118686501" cy="510" r="4.3" fill="#00796f" stroke="white" stroke-width="1.1"/>
+<circle cx="562.2644496478798" cy="516" r="4.3" fill="#00796f" stroke="white" stroke-width="1.1"/>
+<circle cx="545.5750528541228" cy="504" r="4.3" fill="#00796f" stroke="white" stroke-width="1.1"/>
+<circle cx="544.4321863008729" cy="510" r="4.3" fill="#00796f" stroke="white" stroke-width="1.1"/>
+<circle cx="535.366522807344" cy="516" r="4.3" fill="#00796f" stroke="white" stroke-width="1.1"/>
+<path d="M539.8993545541084 496 L539.8993545541084 524" stroke="#00796f" stroke-width="3.5"/>
+<text x="955" y="516" font-size="18" fill="#00796f" font-weight="700" text-anchor="end">-0.4%</text>
+<text x="1074" y="516" font-size="17" fill="#142e44" font-weight="400" text-anchor="end">5 / 6</text>
+<text x="42" y="568" font-size="17" fill="#142e44" font-weight="700" text-anchor="start">Two rows + scaled nibble</text>
+<text x="42" y="589" font-size="14" fill="#50697c" font-weight="400" text-anchor="start">One operation per wait</text>
+<path d="M530.8021459006166 571 L682.4929849623826 571" stroke="#142e44" stroke-width="1.5"/>
+<circle cx="604.5340990824087" cy="565" r="4.3" fill="#142e44" stroke="white" stroke-width="1.1"/>
+<circle cx="542.3861671469742" cy="571" r="4.3" fill="#142e44" stroke="white" stroke-width="1.1"/>
+<circle cx="530.8021459006166" cy="577" r="4.3" fill="#142e44" stroke="white" stroke-width="1.1"/>
+<circle cx="682.4929849623826" cy="565" r="4.3" fill="#142e44" stroke="white" stroke-width="1.1"/>
+<circle cx="543.8521989906271" cy="571" r="4.3" fill="#142e44" stroke="white" stroke-width="1.1"/>
+<circle cx="583.6331791884193" cy="577" r="4.3" fill="#142e44" stroke="white" stroke-width="1.1"/>
+<path d="M563.7426890895233 557 L563.7426890895233 585" stroke="#142e44" stroke-width="3.5"/>
+<text x="955" y="577" font-size="18" fill="#142e44" font-weight="700" text-anchor="end">+0.7%</text>
+<text x="1074" y="577" font-size="17" fill="#142e44" font-weight="400" text-anchor="end">3 / 6</text>
+<text x="42" y="629" font-size="17" fill="#00796f" font-weight="700" text-anchor="start">Two rows + scaled nibble</text>
+<text x="42" y="650" font-size="14" fill="#50697c" font-weight="400" text-anchor="start">Eight queued per wait</text>
+<path d="M402.9499094000547 632 L607.9025858068632 632" stroke="#00796f" stroke-width="1.5"/>
+<circle cx="438.5001734559361" cy="626" r="4.3" fill="#00796f" stroke="white" stroke-width="1.1"/>
+<circle cx="402.9499094000547" cy="632" r="4.3" fill="#00796f" stroke="white" stroke-width="1.1"/>
+<circle cx="403.5809268811341" cy="638" r="4.3" fill="#00796f" stroke="white" stroke-width="1.1"/>
+<circle cx="440.9591585888041" cy="626" r="4.3" fill="#00796f" stroke="white" stroke-width="1.1"/>
+<circle cx="607.9025858068632" cy="632" r="4.3" fill="#00796f" stroke="white" stroke-width="1.1"/>
+<circle cx="455.1533693332857" cy="638" r="4.3" fill="#00796f" stroke="white" stroke-width="1.1"/>
+<path d="M439.72966602237005 618 L439.72966602237005 646" stroke="#00796f" stroke-width="3.5"/>
+<text x="955" y="638" font-size="18" fill="#00796f" font-weight="700" text-anchor="end">-5.4%</text>
+<text x="1074" y="638" font-size="17" fill="#142e44" font-weight="400" text-anchor="end">5 / 6</text>
+<text x="42" y="690" font-size="17" fill="#142e44" font-weight="700" text-anchor="start">Combined changes · repeat</text>
+<text x="42" y="711" font-size="14" fill="#50697c" font-weight="400" text-anchor="start">One operation per wait</text>
+<path d="M490.12404625372085 693 L698.7733444493256 693" stroke="#142e44" stroke-width="1.5"/>
+<circle cx="534.403345474167" cy="687" r="4.3" fill="#142e44" stroke="white" stroke-width="1.1"/>
+<circle cx="527.6321176416652" cy="693" r="4.3" fill="#142e44" stroke="white" stroke-width="1.1"/>
+<circle cx="575.6619576349055" cy="699" r="4.3" fill="#142e44" stroke="white" stroke-width="1.1"/>
+<circle cx="651.4034677816037" cy="687" r="4.3" fill="#142e44" stroke="white" stroke-width="1.1"/>
+<circle cx="698.7733444493256" cy="693" r="4.3" fill="#142e44" stroke="white" stroke-width="1.1"/>
+<circle cx="490.12404625372085" cy="699" r="4.3" fill="#142e44" stroke="white" stroke-width="1.1"/>
+<path d="M555.0326515545363 679 L555.0326515545363 707" stroke="#142e44" stroke-width="3.5"/>
+<text x="955" y="699" font-size="18" fill="#142e44" font-weight="700" text-anchor="end">+0.3%</text>
+<text x="1074" y="699" font-size="17" fill="#142e44" font-weight="400" text-anchor="end">3 / 6</text>
+<text x="42" y="751" font-size="17" fill="#00796f" font-weight="700" text-anchor="start">Combined changes · repeat</text>
+<text x="42" y="772" font-size="14" fill="#50697c" font-weight="400" text-anchor="start">Eight queued per wait</text>
+<path d="M347.2900439942174 754 L560.9267016418476 754" stroke="#00796f" stroke-width="1.5"/>
+<circle cx="461.8567772160743" cy="748" r="4.3" fill="#00796f" stroke="white" stroke-width="1.1"/>
+<circle cx="560.9267016418476" cy="754" r="4.3" fill="#00796f" stroke="white" stroke-width="1.1"/>
+<circle cx="455.1814147842725" cy="760" r="4.3" fill="#00796f" stroke="white" stroke-width="1.1"/>
+<circle cx="463.58652727991387" cy="748" r="4.3" fill="#00796f" stroke="white" stroke-width="1.1"/>
+<circle cx="347.2900439942174" cy="754" r="4.3" fill="#00796f" stroke="white" stroke-width="1.1"/>
+<circle cx="406.95174795100377" cy="760" r="4.3" fill="#00796f" stroke="white" stroke-width="1.1"/>
+<path d="M458.51909600017325 740 L458.51909600017325 768" stroke="#00796f" stroke-width="3.5"/>
+<text x="955" y="760" font-size="18" fill="#00796f" font-weight="700" text-anchor="end">-4.4%</text>
+<text x="1074" y="760" font-size="17" fill="#142e44" font-weight="400" text-anchor="end">5 / 6</text>
+<path d="M42 836 L1078 836" stroke="#dae4eb" stroke-width="1"/>
+<text x="42" y="866" font-size="16" fill="#142e44" font-weight="700" text-anchor="start">All versions read the same original Q4_K blocks. The comparison excludes drafting and other model layers.</text>
+<text x="42" y="892" font-size="15" fill="#50697c" font-weight="400" text-anchor="start">Dots are matched observations. The short vertical marks are medians. Negative time changes are faster.</text>
+</g></svg>

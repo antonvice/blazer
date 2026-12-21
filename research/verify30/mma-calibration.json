@@ -1,0 +1,7053 @@
+{
+  "choice": "mma2",
+  "data": {
+    "mtp3-kv-q4": {
+      "n": 12,
+      "ttft_ms": 751.1045000000047,
+      "decode_tps": 12.836461752234007,
+      "ms": 3262.0163749999965,
+      "four_ms": 129.48375,
+      "draft_ms": 421.6735,
+      "verify_ms": 1977.4715,
+      "total_ms": 39331.14062599999,
+      "pooled": 12.460933184881105,
+      "drafts": 474,
+      "accepted": 201,
+      "passes": 153,
+      "fallbacks": 0
+    },
+    "mtp3-head4-q4": {
+      "n": 12,
+      "ttft_ms": 528.0467705000046,
+      "decode_tps": 13.34384768101145,
+      "ms": 2864.0588750000034,
+      "four_ms": 127.51050000000001,
+      "draft_ms": 408.20799999999997,
+      "verify_ms": 1917.9725,
+      "total_ms": 38421.352541000015,
+      "pooled": 12.637405581769501,
+      "drafts": 474,
+      "accepted": 201,
+      "passes": 153,
+      "fallbacks": 0
+    },
+    "mtp3-ffn4-q4": {
+      "n": 12,
+      "ttft_ms": 638.0958334999996,
+      "decode_tps": 11.372660988843752,
+      "ms": 3416.4362089999995,
+      "four_ms": 155.701,
+      "draft_ms": 371.251,
+      "verify_ms": 2302.0455,
+      "total_ms": 41723.692708999995,
+      "pooled": 11.444679052413912,
+      "drafts": 474,
+      "accepted": 201,
+      "passes": 153,
+      "fallbacks": 0
+    }
+  },
+  "scores": {
+    "mtp3-head4-q4": {
+      "n": 12,
+      "matches": 12,
+      "both": 4,
+      "ttft_ms": {
+        "pct": -3.725169384820104,
+        "wins": 7
+      },
+      "decode_tps": {
+        "pct": 0.8013607073973916,
+        "wins": 7
+      },
+      "ms": {
+        "pct": -4.637936719480623,
+        "wins": 8
+      },
+      "four_ms": {
+        "pct": 0.6060186577157234,
+        "wins": 6
+      },
+      "draft_ms": {
+        "pct": -4.671234326741736,
+        "wins": 7
+      },
+      "verify_ms": {
+        "pct": 0.5410652621423373,
+        "wins": 5
+      },
+      "pairs": [
+        {
+          "task": "dinner",
+          "round": 1,
+          "match": true,
+          "sameSteps": true,
+          "ttft_ms": -19.92102339064723,
+          "decode_tps": 0.508045987750938,
+          "ms": -5.080137849866739,
+          "four_ms": 7.7062518795736334,
+          "draft_ms": -6.184113784448442,
+          "verify_ms": 1.0108193388397746
+        },
+        {
+          "task": "followup",
+          "round": 1,
+          "match": true,
+          "sameSteps": true,
+          "ttft_ms": 32.5111876511339,
+          "decode_tps": -8.880865831179442,
+          "ms": 17.180733227219225,
+          "four_ms": 9.347580017179524,
+          "draft_ms": -3.5504051115727187,
+          "verify_ms": 12.883455857445703
+        },
+        {
+          "task": "explain",
+          "round": 1,
+          "match": true,
+          "sameSteps": true,
+          "ttft_ms": -15.645983586818557,
+          "decode_tps": 1.0946754270438452,
+          "ms": -4.195735589094507,
+          "four_ms": -2.3312854682294493,
+          "draft_ms": -5.7920635419107525,
+          "verify_ms": 0.0713111854449
+        },
+        {
+          "task": "writing",
+          "round": 1,
+          "match": true,
+          "sameSteps": true,
+          "ttft_ms": -1.7972400404703048,
+          "decode_tps": 32.869535688071274,
+          "ms": -21.169549517690978,
+          "four_ms": -19.319876387311297,
+          "draft_ms": -23.70802289589522,
+          "verify_ms": -25.105513596812035
+        },
+        {
+          "task": "followup",
+          "round": 2,
+          "match": true,
+          "sameSteps": true,
+          "ttft_ms": 44.78151362603946,
+          "decode_tps": -18.562349821665357,
+          "ms": 29.452728810372776,
+          "four_ms": 37.40065518762519,
+          "draft_ms": 21.53622337954473,
+          "verify_ms": 23.618028167331452
+        },
+        {
+          "task": "explain",
+          "round": 2,
+          "match": true,
+          "sameSteps": true,
+          "ttft_ms": -42.16375161050669,
+          "decode_tps": 1.9959449230196658,
+          "ms": -14.101110212902801,
+          "four_ms": -8.748091716195583,
+          "draft_ms": 5.429394493936912,
+          "verify_ms": -3.595574120302858
+        },
+        {
+          "task": "writing",
+          "round": 2,
+          "match": true,
+          "sameSteps": true,
+          "ttft_ms": 7.076858887629989,
+          "decode_tps": 19.812350940396193,
+          "ms": -12.905456883812816,
+          "four_ms": -9.801610248654413,
+          "draft_ms": -15.616004990420173,
+          "verify_ms": -16.853397095090074
+        },
+        {
+          "task": "dinner",
+          "round": 2,
+          "match": true,
+          "sameSteps": true,
+          "ttft_ms": -38.40926643546516,
+          "decode_tps": -9.52208448413272,
+          "ms": -1.81528013520591,
+          "four_ms": -1.5945260714176568,
+          "draft_ms": 8.297002217129656,
+          "verify_ms": 11.036268897544744
+        },
+        {
+          "task": "explain",
+          "round": 3,
+          "match": true,
+          "sameSteps": true,
+          "ttft_ms": -5.653098729169903,
+          "decode_tps": -14.587416073084547,
+          "ms": 12.087319748296622,
+          "four_ms": 4.101108557006339,
+          "draft_ms": 11.060862419717022,
+          "verify_ms": 18.57053707550971
+        },
+        {
+          "task": "writing",
+          "round": 3,
+          "match": true,
+          "sameSteps": true,
+          "ttft_ms": 2.169883467799605,
+          "decode_tps": 20.655478780967627,
+          "ms": -14.245131694884384,
+          "four_ms": 3.1198478123018347,
+          "draft_ms": -22.699111103841464,
+          "verify_ms": -15.883170534783064
+        },
+        {
+          "task": "dinner",
+          "round": 3,
+          "match": true,
+          "sameSteps": true,
+          "ttft_ms": -54.404249355163145,
+          "decode_tps": -5.5395477093997165,
+          "ms": -11.280664856243783,
+          "four_ms": -2.0658042016614697,
+          "draft_ms": 24.46830642498461,
+          "verify_ms": 1.5422512345502737
+        },
+        {
+          "task": "followup",
+          "round": 3,
+          "match": true,
+          "sameSteps": true,
+          "ttft_ms": 20.65513761941311,
+          "decode_tps": 6.566617335818403,
+          "ms": 1.1876186692103996,
+          "four_ms": 2.8065633868491036,
+          "draft_ms": -13.758879373298816,
+          "verify_ms": -4.393377697922296
+        }
+      ],
+      "exactOnly": {
+        "n": 12,
+        "matches": 12,
+        "both": 4,
+        "ttft_ms": {
+          "pct": -3.725169384820104,
+          "wins": 7
+        },
+        "decode_tps": {
+          "pct": 0.8013607073973916,
+          "wins": 7
+        },
+        "ms": {
+          "pct": -4.637936719480623,
+          "wins": 8
+        },
+        "four_ms": {
+          "pct": 0.6060186577157234,
+          "wins": 6
+        },
+        "draft_ms": {
+          "pct": -4.671234326741736,
+          "wins": 7
+        },
+        "verify_ms": {
+          "pct": 0.5410652621423373,
+          "wins": 5
+        }
+      },
+      "sameSteps": {
+        "n": 12,
+        "matches": 12,
+        "both": 4,
+        "ttft_ms": {
+          "pct": -3.725169384820104,
+          "wins": 7
+        },
+        "decode_tps": {
+          "pct": 0.8013607073973916,
+          "wins": 7
+        },
+        "ms": {
+          "pct": -4.637936719480623,
+          "wins": 8
+        },
+        "four_ms": {
+          "pct": 0.6060186577157234,
+          "wins": 6
+        },
+        "draft_ms": {
+          "pct": -4.671234326741736,
+          "wins": 7
+        },
+        "verify_ms": {
+          "pct": 0.5410652621423373,
+          "wins": 5
+        }
+      }
+    },
+    "mtp3-ffn4-q4": {
+      "n": 12,
+      "matches": 12,
+      "both": 2,
+      "ttft_ms": {
+        "pct": -4.702184804396875,
+        "wins": 7
+      },
+      "decode_tps": {
+        "pct": -6.238169234591078,
+        "wins": 3
+      },
+      "ms": {
+        "pct": 7.320164469594648,
+        "wins": 4
+      },
+      "four_ms": {
+        "pct": 21.30640759261978,
+        "wins": 0
+      },
+      "draft_ms": {
+        "pct": -13.009632208653542,
+        "wins": 10
+      },
+      "verify_ms": {
+        "pct": 11.584740848914777,
+        "wins": 1
+      },
+      "pairs": [
+        {
+          "task": "dinner",
+          "round": 1,
+          "match": true,
+          "sameSteps": true,
+          "ttft_ms": -7.420141577981044,
+          "decode_tps": -11.543933811562756,
+          "ms": 8.227218314834861,
+          "four_ms": 30.41651351622281,
+          "draft_ms": -11.360951246101969,
+          "verify_ms": 18.163885034003325
+        },
+        {
+          "task": "followup",
+          "round": 1,
+          "match": true,
+          "sameSteps": true,
+          "ttft_ms": -9.907373565161882,
+          "decode_tps": -4.1450415712625865,
+          "ms": -0.3233564736616179,
+          "four_ms": 18.11153836890991,
+          "draft_ms": -24.331474800481022,
+          "verify_ms": 10.910567036855268
+        },
+        {
+          "task": "explain",
+          "round": 1,
+          "match": true,
+          "sameSteps": true,
+          "ttft_ms": -16.65209112542555,
+          "decode_tps": -28.094212524910123,
+          "ms": 27.15993793043079,
+          "four_ms": 52.25805443701936,
+          "draft_ms": 13.313750262704627,
+          "verify_ms": 45.411679361624934
+        },
+        {
+          "task": "writing",
+          "round": 1,
+          "match": true,
+          "sameSteps": true,
+          "ttft_ms": -11.72126610378501,
+          "decode_tps": 0.3288714622698752,
+          "ms": -2.1001409066438326,
+          "four_ms": 3.294646199925122,
+          "draft_ms": -22.27780715807811,
+          "verify_ms": 4.497788171869255
+        },
+        {
+          "task": "followup",
+          "round": 2,
+          "match": true,
+          "sameSteps": true,
+          "ttft_ms": 20.951014730620933,
+          "decode_tps": -6.293625041214057,
+          "ms": 11.02748203100299,
+          "four_ms": 14.228997476153626,
+          "draft_ms": -17.62463629917602,
+          "verify_ms": 12.089761528938636
+        },
+        {
+          "task": "explain",
+          "round": 2,
+          "match": true,
+          "sameSteps": true,
+          "ttft_ms": -48.127726477742506,
+          "decode_tps": 3.0905566960349073,
+          "ms": -16.629075652056848,
+          "four_ms": 8.682506039810889,
+          "draft_ms": -24.314255836869304,
+          "verify_ms": 1.6285897108458292
+        },
+        {
+          "task": "writing",
+          "round": 2,
+          "match": true,
+          "sameSteps": true,
+          "ttft_ms": 3.0623012582498,
+          "decode_tps": 8.171111806155839,
+          "ms": -5.9215518186834455,
+          "four_ms": 10.492564091158464,
+          "draft_ms": -25.117185759479565,
+          "verify_ms": -3.8936210811705174
+        },
+        {
+          "task": "dinner",
+          "round": 2,
+          "match": true,
+          "sameSteps": true,
+          "ttft_ms": -37.14178034494685,
+          "decode_tps": -17.42349114050664,
+          "ms": 6.4131106243544345,
+          "four_ms": 27.535357546507,
+          "draft_ms": -8.500782516349014,
+          "verify_ms": 27.73131828038766
+        },
+        {
+          "task": "explain",
+          "round": 3,
+          "match": true,
+          "sameSteps": true,
+          "ttft_ms": 19.21342272567548,
+          "decode_tps": -16.050494460643282,
+          "ms": 19.139908508172443,
+          "four_ms": 24.501276816329653,
+          "draft_ms": -13.89555436987665,
+          "verify_ms": 26.95975817514924
+        },
+        {
+          "task": "writing",
+          "round": 3,
+          "match": true,
+          "sameSteps": true,
+          "ttft_ms": 35.725262466560004,
+          "decode_tps": -11.52539891856299,
+          "ms": 16.40904247246995,
+          "four_ms": 34.46882265905729,
+          "draft_ms": 0.47634365805033774,
+          "verify_ms": 16.16475027680395
+        },
+        {
+          "task": "dinner",
+          "round": 3,
+          "match": true,
+          "sameSteps": true,
+          "ttft_ms": -1.984228030812707,
+          "decode_tps": -2.7142255615532407,
+          "ms": 1.4318048192913047,
+          "four_ms": 12.225784099475344,
+          "draft_ms": -6.223434407440553,
+          "verify_ms": 4.9142058915879305
+        },
+        {
+          "task": "followup",
+          "round": 3,
+          "match": true,
+          "sameSteps": true,
+          "ttft_ms": 30.44235865248592,
+          "decode_tps": -6.182713427968101,
+          "ms": 13.127187420608832,
+          "four_ms": 24.83860853626181,
+          "draft_ms": -12.123710047430436,
+          "verify_ms": 11.079720168890915
+        }
+      ],
+      "exactOnly": {
+        "n": 12,
+        "matches": 12,
+        "both": 2,
+        "ttft_ms": {
+          "pct": -4.702184804396875,
+          "wins": 7
+        },
+        "decode_tps": {
+          "pct": -6.238169234591078,
+          "wins": 3
+        },
+        "ms": {
+          "pct": 7.320164469594648,
+          "wins": 4
+        },
+        "four_ms": {
+          "pct": 21.30640759261978,
+          "wins": 0
+        },
+        "draft_ms": {
+          "pct": -13.009632208653542,
+          "wins": 10
+        },
+        "verify_ms": {
+          "pct": 11.584740848914777,
+          "wins": 1
+        }
+      },
+      "sameSteps": {
+        "n": 12,
+        "matches": 12,
+        "both": 2,
+        "ttft_ms": {
+          "pct": -4.702184804396875,
+          "wins": 7
+        },
+        "decode_tps": {
+          "pct": -6.238169234591078,
+          "wins": 3
+        },
+        "ms": {
+          "pct": 7.320164469594648,
+          "wins": 4
+        },
+        "four_ms": {
+          "pct": 21.30640759261978,
+          "wins": 0
+        },
+        "draft_ms": {
+          "pct": -13.009632208653542,
+          "wins": 10
+        },
+        "verify_ms": {
+          "pct": 11.584740848914777,
+          "wins": 1
+        }
+      }
+    }
+  },
+  "rows": [
+    {
+      "arm": "mtp3-kv-q4",
+      "round": 1,
+      "task": "dinner",
+      "ms": 2955.352875,
+      "ttft_ms": 696.3355409999999,
+      "output_tokens": 32,
+      "decode_tps": 13.722780933738509,
+      "prompt_tokens": 48,
+      "prompt_length_match": true,
+      "prompt_ids_match": null,
+      "finish": "length",
+      "sha256": "af31b03a40cf88afb58cd96faa40f8381c161412566521d2b87adcd34d90011b",
+      "text": "**Quick Lemon Chickpea & Egg Rice**\n\n1.  **Sauté:** Heat a little oil in a pan over medium heat. Add the rins",
+      "ids": [],
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 48,
+        "prompt_ms": 680.446,
+        "prompt_per_token_ms": 14.175958333333334,
+        "prompt_per_second": 70.54196806212396,
+        "predicted_n": 32,
+        "predicted_ms": 2258.949,
+        "predicted_per_token_ms": 72.86932258064516,
+        "predicted_per_second": 13.723196052677594,
+        "draft_n": 41,
+        "draft_n_accepted": 16
+      },
+      "position": 1,
+      "four_ms": 119.708,
+      "full": 13,
+      "draft_ms": 394.43,
+      "verify_ms": 1853.348,
+      "fullHead": null,
+      "pattern": "45fa26ade7ef3889da0947601f18193699045661710d1b10813bf0e6becb3820"
+    },
+    {
+      "arm": "mtp3-head4-q4",
+      "round": 1,
+      "task": "dinner",
+      "ms": 2805.216875,
+      "ttft_ms": 557.618375,
+      "output_tokens": 32,
+      "decode_tps": 13.792498971680217,
+      "prompt_tokens": 48,
+      "prompt_length_match": true,
+      "prompt_ids_match": null,
+      "finish": "length",
+      "sha256": "af31b03a40cf88afb58cd96faa40f8381c161412566521d2b87adcd34d90011b",
+      "text": "**Quick Lemon Chickpea & Egg Rice**\n\n1.  **Sauté:** Heat a little oil in a pan over medium heat. Add the rins",
+      "ids": [],
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 48,
+        "prompt_ms": 546.969,
+        "prompt_per_token_ms": 11.3951875,
+        "prompt_per_second": 87.75634450946944,
+        "predicted_n": 32,
+        "predicted_ms": 2247.522,
+        "predicted_per_token_ms": 72.50070967741935,
+        "predicted_per_second": 13.792968433679404,
+        "draft_n": 41,
+        "draft_n_accepted": 16
+      },
+      "position": 2,
+      "four_ms": 128.933,
+      "full": 13,
+      "draft_ms": 370.038,
+      "verify_ms": 1872.082,
+      "fullHead": null,
+      "pattern": "45fa26ade7ef3889da0947601f18193699045661710d1b10813bf0e6becb3820"
+    },
+    {
+      "arm": "mtp3-ffn4-q4",
+      "round": 1,
+      "task": "dinner",
+      "ms": 3198.4962079999987,
+      "ttft_ms": 644.6664579999997,
+      "output_tokens": 32,
+      "decode_tps": 12.138632185641981,
+      "prompt_tokens": 48,
+      "prompt_length_match": true,
+      "prompt_ids_match": null,
+      "finish": "length",
+      "sha256": "af31b03a40cf88afb58cd96faa40f8381c161412566521d2b87adcd34d90011b",
+      "text": "**Quick Lemon Chickpea & Egg Rice**\n\n1.  **Sauté:** Heat a little oil in a pan over medium heat. Add the rins",
+      "ids": [],
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 48,
+        "prompt_ms": 634.787,
+        "prompt_per_token_ms": 13.224729166666668,
+        "prompt_per_second": 75.6159152597643,
+        "predicted_n": 32,
+        "predicted_ms": 2553.846,
+        "predicted_per_token_ms": 82.38212903225806,
+        "predicted_per_second": 12.138554948105721,
+        "draft_n": 41,
+        "draft_n_accepted": 16
+      },
+      "position": 3,
+      "four_ms": 156.119,
+      "full": 13,
+      "draft_ms": 349.619,
+      "verify_ms": 2189.988,
+      "fullHead": null,
+      "pattern": "45fa26ade7ef3889da0947601f18193699045661710d1b10813bf0e6becb3820"
+    },
+    {
+      "arm": "mtp3-kv-q4",
+      "round": 1,
+      "task": "followup",
+      "ms": 3327.235999999999,
+      "ttft_ms": 1086.5774999999994,
+      "output_tokens": 32,
+      "decode_tps": 13.835218530623925,
+      "prompt_tokens": 97,
+      "prompt_length_match": true,
+      "prompt_ids_match": null,
+      "finish": "length",
+      "sha256": "582c5c575dbafe0c3b8fdb58931c61e3d18928f80f01696a6b53b5fe809be7a9",
+      "text": "Since it's going to rain and you need to wrap up by 4, here's a relaxed, indoor-friendly plan that keeps the \"bookstore and quiet",
+      "ids": [],
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 97,
+        "prompt_ms": 1071.794,
+        "prompt_per_token_ms": 11.049422680412372,
+        "prompt_per_second": 90.50246595894359,
+        "predicted_n": 32,
+        "predicted_ms": 2240.469,
+        "predicted_per_token_ms": 72.2731935483871,
+        "predicted_per_second": 13.83638872039738,
+        "draft_n": 39,
+        "draft_n_accepted": 17
+      },
+      "position": 1,
+      "four_ms": 124.567,
+      "full": 13,
+      "draft_ms": 411.615,
+      "verify_ms": 1815.561,
+      "fullHead": null,
+      "pattern": "2b96b1b516f20561f5a8d93cf86fae579c8d4bc381bd9cdbe2fe25465d93b508"
+    },
+    {
+      "arm": "mtp3-ffn4-q4",
+      "round": 1,
+      "task": "followup",
+      "ms": 3316.477166999999,
+      "ttft_ms": 978.9262080000026,
+      "output_tokens": 32,
+      "decode_tps": 13.261742971054538,
+      "prompt_tokens": 97,
+      "prompt_length_match": true,
+      "prompt_ids_match": null,
+      "finish": "length",
+      "sha256": "582c5c575dbafe0c3b8fdb58931c61e3d18928f80f01696a6b53b5fe809be7a9",
+      "text": "Since it's going to rain and you need to wrap up by 4, here's a relaxed, indoor-friendly plan that keeps the \"bookstore and quiet",
+      "ids": [],
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 97,
+        "prompt_ms": 962.917,
+        "prompt_per_token_ms": 9.9269793814433,
+        "prompt_per_second": 100.73557741736826,
+        "predicted_n": 32,
+        "predicted_ms": 2337.332,
+        "predicted_per_token_ms": 75.3978064516129,
+        "predicted_per_second": 13.262985318303091,
+        "draft_n": 39,
+        "draft_n_accepted": 17
+      },
+      "position": 2,
+      "four_ms": 147.128,
+      "full": 13,
+      "draft_ms": 311.463,
+      "verify_ms": 2013.649,
+      "fullHead": null,
+      "pattern": "2b96b1b516f20561f5a8d93cf86fae579c8d4bc381bd9cdbe2fe25465d93b508"
+    },
+    {
+      "arm": "mtp3-head4-q4",
+      "round": 1,
+      "task": "followup",
+      "ms": 3898.8795409999984,
+      "ttft_ms": 1439.8367499999986,
+      "output_tokens": 32,
+      "decode_tps": 12.606531335468738,
+      "prompt_tokens": 97,
+      "prompt_length_match": true,
+      "prompt_ids_match": null,
+      "finish": "length",
+      "sha256": "582c5c575dbafe0c3b8fdb58931c61e3d18928f80f01696a6b53b5fe809be7a9",
+      "text": "Since it's going to rain and you need to wrap up by 4, here's a relaxed, indoor-friendly plan that keeps the \"bookstore and quiet",
+      "ids": [],
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 97,
+        "prompt_ms": 1424.665,
+        "prompt_per_token_ms": 14.687268041237113,
+        "prompt_per_second": 68.08618166375955,
+        "predicted_n": 32,
+        "predicted_ms": 2459.308,
+        "predicted_per_token_ms": 79.33251612903226,
+        "predicted_per_second": 12.605171861352868,
+        "draft_n": 39,
+        "draft_n_accepted": 17
+      },
+      "position": 3,
+      "four_ms": 136.211,
+      "full": 13,
+      "draft_ms": 397.001,
+      "verify_ms": 2049.468,
+      "fullHead": null,
+      "pattern": "2b96b1b516f20561f5a8d93cf86fae579c8d4bc381bd9cdbe2fe25465d93b508"
+    },
+    {
+      "arm": "mtp3-ffn4-q4",
+      "round": 1,
+      "task": "explain",
+      "ms": 3578.905749999998,
+      "ttft_ms": 501.42508299999827,
+      "output_tokens": 32,
+      "decode_tps": 10.073174571790089,
+      "prompt_tokens": 44,
+      "prompt_length_match": true,
+      "prompt_ids_match": null,
+      "finish": "length",
+      "sha256": "4c14574b13510856fcf202539c59a38b04e10b41fd9c976ec3c6de6fa2e3a099",
+      "text": "That's a great analogy! Think of a database index like a **phonebook** (or an index in a book), while the main database table is the",
+      "ids": [],
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 44,
+        "prompt_ms": 484.083,
+        "prompt_per_token_ms": 11.001886363636364,
+        "prompt_per_second": 90.89350379996817,
+        "predicted_n": 32,
+        "predicted_ms": 3077.266,
+        "predicted_per_token_ms": 99.26664516129033,
+        "predicted_per_second": 10.073877266378663,
+        "draft_n": 38,
+        "draft_n_accepted": 18
+      },
+      "position": 1,
+      "four_ms": 194.92,
+      "full": 12,
+      "draft_ms": 469.077,
+      "verify_ms": 2597.832,
+      "fullHead": null,
+      "pattern": "a5af7ca5aa5cb416bc75a75b11b736e96f04ce7fd306329bec4232ce6ab884ef"
+    },
+    {
+      "arm": "mtp3-kv-q4",
+      "round": 1,
+      "task": "explain",
+      "ms": 2814.491582999999,
+      "ttft_ms": 601.6048750000009,
+      "output_tokens": 32,
+      "decode_tps": 14.008850922159375,
+      "prompt_tokens": 44,
+      "prompt_length_match": true,
+      "prompt_ids_match": null,
+      "finish": "length",
+      "sha256": "4c14574b13510856fcf202539c59a38b04e10b41fd9c976ec3c6de6fa2e3a099",
+      "text": "That's a great analogy! Think of a database index like a **phonebook** (or an index in a book), while the main database table is the",
+      "ids": [],
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 44,
+        "prompt_ms": 590.25,
+        "prompt_per_token_ms": 13.414772727272727,
+        "prompt_per_second": 74.54468445573909,
+        "predicted_n": 32,
+        "predicted_ms": 2211.994,
+        "predicted_per_token_ms": 71.35464516129032,
+        "predicted_per_second": 14.014504560138949,
+        "draft_n": 38,
+        "draft_n_accepted": 18
+      },
+      "position": 2,
+      "four_ms": 128.0195,
+      "full": 12,
+      "draft_ms": 413.963,
+      "verify_ms": 1786.536,
+      "fullHead": null,
+      "pattern": "a5af7ca5aa5cb416bc75a75b11b736e96f04ce7fd306329bec4232ce6ab884ef"
+    },
+    {
+      "arm": "mtp3-head4-q4",
+      "round": 1,
+      "task": "explain",
+      "ms": 2696.4029579999988,
+      "ttft_ms": 507.4778750000005,
+      "output_tokens": 32,
+      "decode_tps": 14.162202370815459,
+      "prompt_tokens": 44,
+      "prompt_length_match": true,
+      "prompt_ids_match": null,
+      "finish": "length",
+      "sha256": "4c14574b13510856fcf202539c59a38b04e10b41fd9c976ec3c6de6fa2e3a099",
+      "text": "That's a great analogy! Think of a database index like a **phonebook** (or an index in a book), while the main database table is the",
+      "ids": [],
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 44,
+        "prompt_ms": 495.174,
+        "prompt_per_token_ms": 11.253954545454546,
+        "prompt_per_second": 88.85765407715267,
+        "predicted_n": 32,
+        "predicted_ms": 2188.552,
+        "predicted_per_token_ms": 70.59845161290323,
+        "predicted_per_second": 14.164616604951583,
+        "draft_n": 38,
+        "draft_n_accepted": 18
+      },
+      "position": 3,
+      "four_ms": 125.035,
+      "full": 12,
+      "draft_ms": 389.986,
+      "verify_ms": 1787.81,
+      "fullHead": null,
+      "pattern": "a5af7ca5aa5cb416bc75a75b11b736e96f04ce7fd306329bec4232ce6ab884ef"
+    },
+    {
+      "arm": "mtp3-ffn4-q4",
+      "round": 1,
+      "task": "writing",
+      "ms": 3432.1523339999985,
+      "ttft_ms": 481.4302090000019,
+      "output_tokens": 32,
+      "decode_tps": 10.50590285589838,
+      "prompt_tokens": 46,
+      "prompt_length_match": true,
+      "prompt_ids_match": null,
+      "finish": "length",
+      "sha256": "c1979ddabc7f7429857beb3fd7371bd3dac212ee28079f08744c6b5adad5a4d2",
+      "text": "Barnaby did not wake up; he woke up *mid-sentence*, his tail acting as a metronome for a chaotic symphony of clattering",
+      "ids": [],
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 46,
+        "prompt_ms": 470.911,
+        "prompt_per_token_ms": 10.237195652173913,
+        "prompt_per_second": 97.68300167122875,
+        "predicted_n": 32,
+        "predicted_ms": 2950.346,
+        "predicted_per_token_ms": 95.17245161290323,
+        "predicted_per_second": 10.507242201423155,
+        "draft_n": 40,
+        "draft_n_accepted": 16
+      },
+      "position": 1,
+      "four_ms": 162.781,
+      "full": 13,
+      "draft_ms": 399.747,
+      "verify_ms": 2541.544,
+      "fullHead": null,
+      "pattern": "fd631b80bc0a27a6b0531e58a3bcbff5f79feeddbc31e5f6cbba10e13d1d17cd"
+    },
+    {
+      "arm": "mtp3-head4-q4",
+      "round": 1,
+      "task": "writing",
+      "ms": 2763.621082999998,
+      "ttft_ms": 535.5511249999981,
+      "output_tokens": 32,
+      "decode_tps": 13.913387184586778,
+      "prompt_tokens": 46,
+      "prompt_length_match": true,
+      "prompt_ids_match": null,
+      "finish": "length",
+      "sha256": "c1979ddabc7f7429857beb3fd7371bd3dac212ee28079f08744c6b5adad5a4d2",
+      "text": "Barnaby did not wake up; he woke up *mid-sentence*, his tail acting as a metronome for a chaotic symphony of clattering",
+      "ids": [],
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 46,
+        "prompt_ms": 523.981,
+        "prompt_per_token_ms": 11.390891304347827,
+        "prompt_per_second": 87.78944274696984,
+        "predicted_n": 32,
+        "predicted_ms": 2227.132,
+        "predicted_per_token_ms": 71.84296774193548,
+        "predicted_per_second": 13.919246816084543,
+        "draft_n": 40,
+        "draft_n_accepted": 16
+      },
+      "position": 2,
+      "four_ms": 127.143,
+      "full": 13,
+      "draft_ms": 392.391,
+      "verify_ms": 1821.547,
+      "fullHead": null,
+      "pattern": "fd631b80bc0a27a6b0531e58a3bcbff5f79feeddbc31e5f6cbba10e13d1d17cd"
+    },
+    {
+      "arm": "mtp3-kv-q4",
+      "round": 1,
+      "task": "writing",
+      "ms": 3505.778624999999,
+      "ttft_ms": 545.3524169999946,
+      "output_tokens": 32,
+      "decode_tps": 10.471465195189879,
+      "prompt_tokens": 46,
+      "prompt_length_match": true,
+      "prompt_ids_match": null,
+      "finish": "length",
+      "sha256": "c1979ddabc7f7429857beb3fd7371bd3dac212ee28079f08744c6b5adad5a4d2",
+      "text": "Barnaby did not wake up; he woke up *mid-sentence*, his tail acting as a metronome for a chaotic symphony of clattering",
+      "ids": [],
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 46,
+        "prompt_ms": 530.737,
+        "prompt_per_token_ms": 11.537760869565217,
+        "prompt_per_second": 86.67192978820019,
+        "predicted_n": 32,
+        "predicted_ms": 2959.859,
+        "predicted_per_token_ms": 95.47932258064516,
+        "predicted_per_second": 10.473471878221227,
+        "draft_n": 40,
+        "draft_n_accepted": 16
+      },
+      "position": 3,
+      "four_ms": 157.589,
+      "full": 13,
+      "draft_ms": 514.328,
+      "verify_ms": 2432.151,
+      "fullHead": null,
+      "pattern": "fd631b80bc0a27a6b0531e58a3bcbff5f79feeddbc31e5f6cbba10e13d1d17cd"
+    },
+    {
+      "arm": "mtp3-head4-q4",
+      "round": 2,
+      "task": "followup",
+      "ms": 4532.043917000003,
+      "ttft_ms": 1535.1182079999999,
+      "output_tokens": 32,
+      "decode_tps": 10.343933420473043,
+      "prompt_tokens": 97,
+      "prompt_length_match": true,
+      "prompt_ids_match": null,
+      "finish": "length",
+      "sha256": "582c5c575dbafe0c3b8fdb58931c61e3d18928f80f01696a6b53b5fe809be7a9",
+      "text": "Since it's going to rain and you need to wrap up by 4, here's a relaxed, indoor-friendly plan that keeps the \"bookstore and quiet",
+      "ids": [],
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 97,
+        "prompt_ms": 1501.43,
+        "prompt_per_token_ms": 15.478659793814433,
+        "prompt_per_second": 64.60507649374263,
+        "predicted_n": 32,
+        "predicted_ms": 2996.949,
+        "predicted_per_token_ms": 96.67577419354839,
+        "predicted_per_second": 10.343853031866741,
+        "draft_n": 39,
+        "draft_n_accepted": 17
+      },
+      "position": 1,
+      "four_ms": 189.999,
+      "full": 13,
+      "draft_ms": 497.071,
+      "verify_ms": 2483.391,
+      "fullHead": null,
+      "pattern": "2b96b1b516f20561f5a8d93cf86fae579c8d4bc381bd9cdbe2fe25465d93b508"
+    },
+    {
+      "arm": "mtp3-kv-q4",
+      "round": 2,
+      "task": "followup",
+      "ms": 3500.925749999995,
+      "ttft_ms": 1060.299874999997,
+      "output_tokens": 32,
+      "decode_tps": 12.701659978918329,
+      "prompt_tokens": 97,
+      "prompt_length_match": true,
+      "prompt_ids_match": null,
+      "finish": "length",
+      "sha256": "582c5c575dbafe0c3b8fdb58931c61e3d18928f80f01696a6b53b5fe809be7a9",
+      "text": "Since it's going to rain and you need to wrap up by 4, here's a relaxed, indoor-friendly plan that keeps the \"bookstore and quiet",
+      "ids": [],
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 97,
+        "prompt_ms": 1039.305,
+        "prompt_per_token_ms": 10.714484536082475,
+        "prompt_per_second": 93.33160140670928,
+        "predicted_n": 32,
+        "predicted_ms": 2440.488,
+        "predicted_per_token_ms": 78.7254193548387,
+        "predicted_per_second": 12.702377557275431,
+        "draft_n": 39,
+        "draft_n_accepted": 17
+      },
+      "position": 2,
+      "four_ms": 138.281,
+      "full": 13,
+      "draft_ms": 408.99,
+      "verify_ms": 2008.923,
+      "fullHead": null,
+      "pattern": "2b96b1b516f20561f5a8d93cf86fae579c8d4bc381bd9cdbe2fe25465d93b508"
+    },
+    {
+      "arm": "mtp3-ffn4-q4",
+      "round": 2,
+      "task": "followup",
+      "ms": 3886.989708000001,
+      "ttft_ms": 1282.4434580000016,
+      "output_tokens": 32,
+      "decode_tps": 11.90226512583526,
+      "prompt_tokens": 97,
+      "prompt_length_match": true,
+      "prompt_ids_match": null,
+      "finish": "length",
+      "sha256": "582c5c575dbafe0c3b8fdb58931c61e3d18928f80f01696a6b53b5fe809be7a9",
+      "text": "Since it's going to rain and you need to wrap up by 4, here's a relaxed, indoor-friendly plan that keeps the \"bookstore and quiet",
+      "ids": [],
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 97,
+        "prompt_ms": 1260.698,
+        "prompt_per_token_ms": 12.996886597938145,
+        "prompt_per_second": 76.94150383359059,
+        "predicted_n": 32,
+        "predicted_ms": 2602.977,
+        "predicted_per_token_ms": 83.967,
+        "predicted_per_second": 11.90944061357438,
+        "draft_n": 39,
+        "draft_n_accepted": 17
+      },
+      "position": 3,
+      "four_ms": 157.957,
+      "full": 13,
+      "draft_ms": 336.907,
+      "verify_ms": 2251.797,
+      "fullHead": null,
+      "pattern": "2b96b1b516f20561f5a8d93cf86fae579c8d4bc381bd9cdbe2fe25465d93b508"
+    },
+    {
+      "arm": "mtp3-kv-q4",
+      "round": 2,
+      "task": "explain",
+      "ms": 3196.796749999994,
+      "ttft_ms": 965.5717919999952,
+      "output_tokens": 32,
+      "decode_tps": 13.893713356356251,
+      "prompt_tokens": 44,
+      "prompt_length_match": true,
+      "prompt_ids_match": null,
+      "finish": "length",
+      "sha256": "4c14574b13510856fcf202539c59a38b04e10b41fd9c976ec3c6de6fa2e3a099",
+      "text": "That's a great analogy! Think of a database index like a **phonebook** (or an index in a book), while the main database table is the",
+      "ids": [],
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 44,
+        "prompt_ms": 936.538,
+        "prompt_per_token_ms": 21.284954545454546,
+        "prompt_per_second": 46.9815426603085,
+        "predicted_n": 32,
+        "predicted_ms": 2230.803,
+        "predicted_per_token_ms": 71.96138709677419,
+        "predicted_per_second": 13.896341362280758,
+        "draft_n": 38,
+        "draft_n_accepted": 18
+      },
+      "position": 1,
+      "four_ms": 134.938,
+      "full": 12,
+      "draft_ms": 397.816,
+      "verify_ms": 1820.655,
+      "fullHead": null,
+      "pattern": "a5af7ca5aa5cb416bc75a75b11b736e96f04ce7fd306329bec4232ce6ab884ef"
+    },
+    {
+      "arm": "mtp3-head4-q4",
+      "round": 2,
+      "task": "explain",
+      "ms": 2746.012917,
+      "ttft_ms": 558.450499999999,
+      "output_tokens": 32,
+      "decode_tps": 14.171024222711349,
+      "prompt_tokens": 44,
+      "prompt_length_match": true,
+      "prompt_ids_match": null,
+      "finish": "length",
+      "sha256": "4c14574b13510856fcf202539c59a38b04e10b41fd9c976ec3c6de6fa2e3a099",
+      "text": "That's a great analogy! Think of a database index like a **phonebook** (or an index in a book), while the main database table is the",
+      "ids": [],
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 44,
+        "prompt_ms": 531.331,
+        "prompt_per_token_ms": 12.075704545454546,
+        "prompt_per_second": 82.81090318464385,
+        "predicted_n": 32,
+        "predicted_ms": 2186.81,
+        "predicted_per_token_ms": 70.54225806451613,
+        "predicted_per_second": 14.17590005533174,
+        "draft_n": 38,
+        "draft_n_accepted": 18
+      },
+      "position": 2,
+      "four_ms": 123.1335,
+      "full": 12,
+      "draft_ms": 419.415,
+      "verify_ms": 1755.192,
+      "fullHead": null,
+      "pattern": "a5af7ca5aa5cb416bc75a75b11b736e96f04ce7fd306329bec4232ce6ab884ef"
+    },
+    {
+      "arm": "mtp3-ffn4-q4",
+      "round": 2,
+      "task": "explain",
+      "ms": 2665.1990000000005,
+      "ttft_ms": 500.8640410000007,
+      "output_tokens": 32,
+      "decode_tps": 14.323106444819016,
+      "prompt_tokens": 44,
+      "prompt_length_match": true,
+      "prompt_ids_match": null,
+      "finish": "length",
+      "sha256": "4c14574b13510856fcf202539c59a38b04e10b41fd9c976ec3c6de6fa2e3a099",
+      "text": "That's a great analogy! Think of a database index like a **phonebook** (or an index in a book), while the main database table is the",
+      "ids": [],
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 44,
+        "prompt_ms": 472.722,
+        "prompt_per_token_ms": 10.743681818181818,
+        "prompt_per_second": 93.07796125418324,
+        "predicted_n": 32,
+        "predicted_ms": 2163.49,
+        "predicted_per_token_ms": 69.78999999999999,
+        "predicted_per_second": 14.328700386874912,
+        "draft_n": 38,
+        "draft_n_accepted": 18
+      },
+      "position": 3,
+      "four_ms": 146.654,
+      "full": 12,
+      "draft_ms": 301.09,
+      "verify_ms": 1850.306,
+      "fullHead": null,
+      "pattern": "a5af7ca5aa5cb416bc75a75b11b736e96f04ce7fd306329bec4232ce6ab884ef"
+    },
+    {
+      "arm": "mtp3-kv-q4",
+      "round": 2,
+      "task": "writing",
+      "ms": 3161.7113339999996,
+      "ttft_ms": 486.13904199999524,
+      "output_tokens": 32,
+      "decode_tps": 11.586306261539036,
+      "prompt_tokens": 46,
+      "prompt_length_match": true,
+      "prompt_ids_match": null,
+      "finish": "length",
+      "sha256": "c1979ddabc7f7429857beb3fd7371bd3dac212ee28079f08744c6b5adad5a4d2",
+      "text": "Barnaby did not wake up; he woke up *mid-sentence*, his tail acting as a metronome for a chaotic symphony of clattering",
+      "ids": [],
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 46,
+        "prompt_ms": 463.981,
+        "prompt_per_token_ms": 10.08654347826087,
+        "prompt_per_second": 99.14199072806862,
+        "predicted_n": 32,
+        "predicted_ms": 2674.83,
+        "predicted_per_token_ms": 86.28483870967742,
+        "predicted_per_second": 11.589521577072189,
+        "draft_n": 40,
+        "draft_n_accepted": 16
+      },
+      "position": 1,
+      "four_ms": 134.886,
+      "full": 13,
+      "draft_ms": 448.86,
+      "verify_ms": 2211.566,
+      "fullHead": null,
+      "pattern": "fd631b80bc0a27a6b0531e58a3bcbff5f79feeddbc31e5f6cbba10e13d1d17cd"
+    },
+    {
+      "arm": "mtp3-ffn4-q4",
+      "round": 2,
+      "task": "writing",
+      "ms": 2974.488959000002,
+      "ttft_ms": 501.02608400000463,
+      "output_tokens": 32,
+      "decode_tps": 12.533036300373027,
+      "prompt_tokens": 46,
+      "prompt_length_match": true,
+      "prompt_ids_match": null,
+      "finish": "length",
+      "sha256": "c1979ddabc7f7429857beb3fd7371bd3dac212ee28079f08744c6b5adad5a4d2",
+      "text": "Barnaby did not wake up; he woke up *mid-sentence*, his tail acting as a metronome for a chaotic symphony of clattering",
+      "ids": [],
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 46,
+        "prompt_ms": 479.872,
+        "prompt_per_token_ms": 10.432,
+        "prompt_per_second": 95.85889570552146,
+        "predicted_n": 32,
+        "predicted_ms": 2473.244,
+        "predicted_per_token_ms": 79.78206451612904,
+        "predicted_per_second": 12.534145438137118,
+        "draft_n": 40,
+        "draft_n_accepted": 16
+      },
+      "position": 2,
+      "four_ms": 149.039,
+      "full": 13,
+      "draft_ms": 336.119,
+      "verify_ms": 2125.456,
+      "fullHead": null,
+      "pattern": "fd631b80bc0a27a6b0531e58a3bcbff5f79feeddbc31e5f6cbba10e13d1d17cd"
+    },
+    {
+      "arm": "mtp3-head4-q4",
+      "round": 2,
+      "task": "writing",
+      "ms": 2753.6780410000065,
+      "ttft_ms": 520.5424160000111,
+      "output_tokens": 32,
+      "decode_tps": 13.881825919104248,
+      "prompt_tokens": 46,
+      "prompt_length_match": true,
+      "prompt_ids_match": null,
+      "finish": "length",
+      "sha256": "c1979ddabc7f7429857beb3fd7371bd3dac212ee28079f08744c6b5adad5a4d2",
+      "text": "Barnaby did not wake up; he woke up *mid-sentence*, his tail acting as a metronome for a chaotic symphony of clattering",
+      "ids": [],
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 46,
+        "prompt_ms": 491.191,
+        "prompt_per_token_ms": 10.678065217391303,
+        "prompt_per_second": 93.64992436750673,
+        "predicted_n": 32,
+        "predicted_ms": 2232.064,
+        "predicted_per_token_ms": 72.00206451612902,
+        "predicted_per_second": 13.888490652597776,
+        "draft_n": 40,
+        "draft_n_accepted": 16
+      },
+      "position": 3,
+      "four_ms": 121.665,
+      "full": 13,
+      "draft_ms": 378.766,
+      "verify_ms": 1838.842,
+      "fullHead": null,
+      "pattern": "fd631b80bc0a27a6b0531e58a3bcbff5f79feeddbc31e5f6cbba10e13d1d17cd"
+    },
+    {
+      "arm": "mtp3-head4-q4",
+      "round": 2,
+      "task": "dinner",
+      "ms": 3137.7595,
+      "ttft_ms": 496.34337499999674,
+      "output_tokens": 32,
+      "decode_tps": 11.736128853987351,
+      "prompt_tokens": 48,
+      "prompt_length_match": true,
+      "prompt_ids_match": null,
+      "finish": "length",
+      "sha256": "af31b03a40cf88afb58cd96faa40f8381c161412566521d2b87adcd34d90011b",
+      "text": "**Quick Lemon Chickpea & Egg Rice**\n\n1.  **Sauté:** Heat a little oil in a pan over medium heat. Add the rins",
+      "ids": [],
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 48,
+        "prompt_ms": 475.427,
+        "prompt_per_token_ms": 9.904729166666668,
+        "prompt_per_second": 100.96187216964958,
+        "predicted_n": 32,
+        "predicted_ms": 2640.727,
+        "predicted_per_token_ms": 85.18474193548387,
+        "predicted_per_second": 11.739191518093314,
+        "draft_n": 41,
+        "draft_n_accepted": 16
+      },
+      "position": 1,
+      "four_ms": 128.86,
+      "full": 13,
+      "draft_ms": 465.01,
+      "verify_ms": 2160.788,
+      "fullHead": null,
+      "pattern": "45fa26ade7ef3889da0947601f18193699045661710d1b10813bf0e6becb3820"
+    },
+    {
+      "arm": "mtp3-ffn4-q4",
+      "round": 2,
+      "task": "dinner",
+      "ms": 3400.7200840000005,
+      "ttft_ms": 506.5577090000006,
+      "output_tokens": 32,
+      "decode_tps": 10.711216574363766,
+      "prompt_tokens": 48,
+      "prompt_length_match": true,
+      "prompt_ids_match": null,
+      "finish": "length",
+      "sha256": "af31b03a40cf88afb58cd96faa40f8381c161412566521d2b87adcd34d90011b",
+      "text": "**Quick Lemon Chickpea & Egg Rice**\n\n1.  **Sauté:** Heat a little oil in a pan over medium heat. Add the rins",
+      "ids": [],
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 48,
+        "prompt_ms": 485.229,
+        "prompt_per_token_ms": 10.1089375,
+        "prompt_per_second": 98.92236449181726,
+        "predicted_n": 32,
+        "predicted_ms": 2893.477,
+        "predicted_per_token_ms": 93.33796774193549,
+        "predicted_per_second": 10.713753729509515,
+        "draft_n": 41,
+        "draft_n_accepted": 16
+      },
+      "position": 2,
+      "four_ms": 167.005,
+      "full": 13,
+      "draft_ms": 392.883,
+      "verify_ms": 2485.677,
+      "fullHead": null,
+      "pattern": "45fa26ade7ef3889da0947601f18193699045661710d1b10813bf0e6becb3820"
+    },
+    {
+      "arm": "mtp3-kv-q4",
+      "round": 2,
+      "task": "dinner",
+      "ms": 3195.771709000008,
+      "ttft_ms": 805.8734590000095,
+      "output_tokens": 32,
+      "decode_tps": 12.971263525549684,
+      "prompt_tokens": 48,
+      "prompt_length_match": true,
+      "prompt_ids_match": null,
+      "finish": "length",
+      "sha256": "af31b03a40cf88afb58cd96faa40f8381c161412566521d2b87adcd34d90011b",
+      "text": "**Quick Lemon Chickpea & Egg Rice**\n\n1.  **Sauté:** Heat a little oil in a pan over medium heat. Add the rins",
+      "ids": [],
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 48,
+        "prompt_ms": 785.242,
+        "prompt_per_token_ms": 16.35920833333333,
+        "prompt_per_second": 61.12765236704099,
+        "predicted_n": 32,
+        "predicted_ms": 2389.015,
+        "predicted_per_token_ms": 77.065,
+        "predicted_per_second": 12.97605917082982,
+        "draft_n": 41,
+        "draft_n_accepted": 16
+      },
+      "position": 3,
+      "four_ms": 130.948,
+      "full": 13,
+      "draft_ms": 429.384,
+      "verify_ms": 1946.02,
+      "fullHead": null,
+      "pattern": "45fa26ade7ef3889da0947601f18193699045661710d1b10813bf0e6becb3820"
+    },
+    {
+      "arm": "mtp3-head4-q4",
+      "round": 3,
+      "task": "explain",
+      "ms": 2704.1490420000046,
+      "ttft_ms": 499.7964590000047,
+      "output_tokens": 32,
+      "decode_tps": 14.063086023112847,
+      "prompt_tokens": 44,
+      "prompt_length_match": true,
+      "prompt_ids_match": null,
+      "finish": "length",
+      "sha256": "4c14574b13510856fcf202539c59a38b04e10b41fd9c976ec3c6de6fa2e3a099",
+      "text": "That's a great analogy! Think of a database index like a **phonebook** (or an index in a book), while the main database table is the",
+      "ids": [],
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 44,
+        "prompt_ms": 472.135,
+        "prompt_per_token_ms": 10.73034090909091,
+        "prompt_per_second": 93.19368400987005,
+        "predicted_n": 32,
+        "predicted_ms": 2203.109,
+        "predicted_per_token_ms": 71.06803225806452,
+        "predicted_per_second": 14.071024175381245,
+        "draft_n": 38,
+        "draft_n_accepted": 18
+      },
+      "position": 1,
+      "four_ms": 122.5015,
+      "full": 12,
+      "draft_ms": 389.245,
+      "verify_ms": 1801.224,
+      "fullHead": null,
+      "pattern": "a5af7ca5aa5cb416bc75a75b11b736e96f04ce7fd306329bec4232ce6ab884ef"
+    },
+    {
+      "arm": "mtp3-ffn4-q4",
+      "round": 3,
+      "task": "explain",
+      "ms": 2874.295417000001,
+      "ttft_ms": 631.5252089999994,
+      "output_tokens": 32,
+      "decode_tps": 13.82219180967468,
+      "prompt_tokens": 44,
+      "prompt_length_match": true,
+      "prompt_ids_match": null,
+      "finish": "length",
+      "sha256": "4c14574b13510856fcf202539c59a38b04e10b41fd9c976ec3c6de6fa2e3a099",
+      "text": "That's a great analogy! Think of a database index like a **phonebook** (or an index in a book), while the main database table is the",
+      "ids": [],
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 44,
+        "prompt_ms": 601.398,
+        "prompt_per_token_ms": 13.668136363636364,
+        "prompt_per_second": 73.16286386053827,
+        "predicted_n": 32,
+        "predicted_ms": 2242.056,
+        "predicted_per_token_ms": 72.32438709677419,
+        "predicted_per_second": 13.826594875417921,
+        "draft_n": 38,
+        "draft_n_accepted": 18
+      },
+      "position": 2,
+      "four_ms": 146.5075,
+      "full": 12,
+      "draft_ms": 301.778,
+      "verify_ms": 1928.666,
+      "fullHead": null,
+      "pattern": "a5af7ca5aa5cb416bc75a75b11b736e96f04ce7fd306329bec4232ce6ab884ef"
+    },
+    {
+      "arm": "mtp3-kv-q4",
+      "round": 3,
+      "task": "explain",
+      "ms": 2412.5378749999945,
+      "ttft_ms": 529.7433749999909,
+      "output_tokens": 32,
+      "decode_tps": 16.46488769751555,
+      "prompt_tokens": 44,
+      "prompt_length_match": true,
+      "prompt_ids_match": null,
+      "finish": "length",
+      "sha256": "4c14574b13510856fcf202539c59a38b04e10b41fd9c976ec3c6de6fa2e3a099",
+      "text": "That's a great analogy! Think of a database index like a **phonebook** (or an index in a book), while the main database table is the",
+      "ids": [],
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 44,
+        "prompt_ms": 504.119,
+        "prompt_per_token_ms": 11.45725,
+        "prompt_per_second": 87.28097929258766,
+        "predicted_n": 32,
+        "predicted_ms": 1882.23,
+        "predicted_per_token_ms": 60.71709677419355,
+        "predicted_per_second": 16.469825685490083,
+        "draft_n": 38,
+        "draft_n_accepted": 18
+      },
+      "position": 3,
+      "four_ms": 117.6755,
+      "full": 12,
+      "draft_ms": 350.479,
+      "verify_ms": 1519.116,
+      "fullHead": null,
+      "pattern": "a5af7ca5aa5cb416bc75a75b11b736e96f04ce7fd306329bec4232ce6ab884ef"
+    },
+    {
+      "arm": "mtp3-head4-q4",
+      "round": 3,
+      "task": "writing",
+      "ms": 2922.9008750000066,
+      "ttft_ms": 518.9049170000071,
+      "output_tokens": 32,
+      "decode_tps": 12.895196390342685,
+      "prompt_tokens": 46,
+      "prompt_length_match": true,
+      "prompt_ids_match": null,
+      "finish": "length",
+      "sha256": "c1979ddabc7f7429857beb3fd7371bd3dac212ee28079f08744c6b5adad5a4d2",
+      "text": "Barnaby did not wake up; he woke up *mid-sentence*, his tail acting as a metronome for a chaotic symphony of clattering",
+      "ids": [],
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 46,
+        "prompt_ms": 496.91,
+        "prompt_per_token_ms": 10.802391304347827,
+        "prompt_per_second": 92.57209555050211,
+        "predicted_n": 32,
+        "predicted_ms": 2403.462,
+        "predicted_per_token_ms": 77.53103225806451,
+        "predicted_per_second": 12.898061213366386,
+        "draft_n": 40,
+        "draft_n_accepted": 16
+      },
+      "position": 1,
+      "four_ms": 121.965,
+      "full": 13,
+      "draft_ms": 425.335,
+      "verify_ms": 1963.863,
+      "fullHead": null,
+      "pattern": "fd631b80bc0a27a6b0531e58a3bcbff5f79feeddbc31e5f6cbba10e13d1d17cd"
+    },
+    {
+      "arm": "mtp3-kv-q4",
+      "round": 3,
+      "task": "writing",
+      "ms": 3408.4372500000027,
+      "ttft_ms": 507.88441699999385,
+      "output_tokens": 32,
+      "decode_tps": 10.687617769726005,
+      "prompt_tokens": 46,
+      "prompt_length_match": true,
+      "prompt_ids_match": null,
+      "finish": "length",
+      "sha256": "c1979ddabc7f7429857beb3fd7371bd3dac212ee28079f08744c6b5adad5a4d2",
+      "text": "Barnaby did not wake up; he woke up *mid-sentence*, his tail acting as a metronome for a chaotic symphony of clattering",
+      "ids": [],
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 46,
+        "prompt_ms": 485.354,
+        "prompt_per_token_ms": 10.551173913043478,
+        "prompt_per_second": 94.77618398117662,
+        "predicted_n": 32,
+        "predicted_ms": 2899.968,
+        "predicted_per_token_ms": 93.54735483870967,
+        "predicted_per_second": 10.689773128531074,
+        "draft_n": 40,
+        "draft_n_accepted": 16
+      },
+      "position": 2,
+      "four_ms": 118.275,
+      "full": 13,
+      "draft_ms": 550.233,
+      "verify_ms": 2334.685,
+      "fullHead": null,
+      "pattern": "fd631b80bc0a27a6b0531e58a3bcbff5f79feeddbc31e5f6cbba10e13d1d17cd"
+    },
+    {
+      "arm": "mtp3-ffn4-q4",
+      "round": 3,
+      "task": "writing",
+      "ms": 3967.72916599999,
+      "ttft_ms": 689.3274579999998,
+      "output_tokens": 32,
+      "decode_tps": 9.455827186873858,
+      "prompt_tokens": 46,
+      "prompt_length_match": true,
+      "prompt_ids_match": null,
+      "finish": "length",
+      "sha256": "c1979ddabc7f7429857beb3fd7371bd3dac212ee28079f08744c6b5adad5a4d2",
+      "text": "Barnaby did not wake up; he woke up *mid-sentence*, his tail acting as a metronome for a chaotic symphony of clattering",
+      "ids": [],
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 46,
+        "prompt_ms": 667.794,
+        "prompt_per_token_ms": 14.517260869565217,
+        "prompt_per_second": 68.88351797111085,
+        "predicted_n": 32,
+        "predicted_ms": 3277.659,
+        "predicted_per_token_ms": 105.73093548387097,
+        "predicted_per_second": 9.457969849822693,
+        "draft_n": 40,
+        "draft_n_accepted": 16
+      },
+      "position": 3,
+      "four_ms": 159.043,
+      "full": 13,
+      "draft_ms": 552.854,
+      "verify_ms": 2712.081,
+      "fullHead": null,
+      "pattern": "fd631b80bc0a27a6b0531e58a3bcbff5f79feeddbc31e5f6cbba10e13d1d17cd"
+    },
+    {
+      "arm": "mtp3-ffn4-q4",
+      "round": 3,
+      "task": "dinner",
+      "ms": 3942.8488329999964,
+      "ttft_ms": 1083.8764579999988,
+      "output_tokens": 32,
+      "decode_tps": 10.843056851852241,
+      "prompt_tokens": 48,
+      "prompt_length_match": true,
+      "prompt_ids_match": null,
+      "finish": "length",
+      "sha256": "af31b03a40cf88afb58cd96faa40f8381c161412566521d2b87adcd34d90011b",
+      "text": "**Quick Lemon Chickpea & Egg Rice**\n\n1.  **Sauté:** Heat a little oil in a pan over medium heat. Add the rins",
+      "ids": [],
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 48,
+        "prompt_ms": 1054.518,
+        "prompt_per_token_ms": 21.969125000000002,
+        "prompt_per_second": 45.518426427998385,
+        "predicted_n": 32,
+        "predicted_ms": 2858.185,
+        "predicted_per_token_ms": 92.19951612903226,
+        "predicted_per_second": 10.846043905485475,
+        "draft_n": 41,
+        "draft_n_accepted": 16
+      },
+      "position": 1,
+      "four_ms": 147.385,
+      "full": 13,
+      "draft_ms": 491.332,
+      "verify_ms": 2352.294,
+      "fullHead": null,
+      "pattern": "45fa26ade7ef3889da0947601f18193699045661710d1b10813bf0e6becb3820"
+    },
+    {
+      "arm": "mtp3-kv-q4",
+      "round": 3,
+      "task": "dinner",
+      "ms": 3887.1918330000044,
+      "ttft_ms": 1105.8184170000022,
+      "output_tokens": 32,
+      "decode_tps": 11.145572838825169,
+      "prompt_tokens": 48,
+      "prompt_length_match": true,
+      "prompt_ids_match": null,
+      "finish": "length",
+      "sha256": "af31b03a40cf88afb58cd96faa40f8381c161412566521d2b87adcd34d90011b",
+      "text": "**Quick Lemon Chickpea & Egg Rice**\n\n1.  **Sauté:** Heat a little oil in a pan over medium heat. Add the rins",
+      "ids": [],
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 48,
+        "prompt_ms": 1074.973,
+        "prompt_per_token_ms": 22.39527083333333,
+        "prompt_per_second": 44.652284289931,
+        "predicted_n": 32,
+        "predicted_ms": 2780.828,
+        "predicted_per_token_ms": 89.70412903225807,
+        "predicted_per_second": 11.147758868941194,
+        "draft_n": 41,
+        "draft_n_accepted": 16
+      },
+      "position": 2,
+      "four_ms": 131.329,
+      "full": 13,
+      "draft_ms": 523.939,
+      "verify_ms": 2242.112,
+      "fullHead": null,
+      "pattern": "45fa26ade7ef3889da0947601f18193699045661710d1b10813bf0e6becb3820"
+    },
+    {
+      "arm": "mtp3-head4-q4",
+      "round": 3,
+      "task": "dinner",
+      "ms": 3448.6907499999943,
+      "ttft_ms": 504.20620800000324,
+      "output_tokens": 32,
+      "decode_tps": 10.528158513932553,
+      "prompt_tokens": 48,
+      "prompt_length_match": true,
+      "prompt_ids_match": null,
+      "finish": "length",
+      "sha256": "af31b03a40cf88afb58cd96faa40f8381c161412566521d2b87adcd34d90011b",
+      "text": "**Quick Lemon Chickpea & Egg Rice**\n\n1.  **Sauté:** Heat a little oil in a pan over medium heat. Add the rins",
+      "ids": [],
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 48,
+        "prompt_ms": 474.575,
+        "prompt_per_token_ms": 9.886979166666666,
+        "prompt_per_second": 101.14312806195016,
+        "predicted_n": 32,
+        "predicted_ms": 2944.035,
+        "predicted_per_token_ms": 94.96887096774194,
+        "predicted_per_second": 10.529766120307674,
+        "draft_n": 41,
+        "draft_n_accepted": 16
+      },
+      "position": 3,
+      "four_ms": 128.616,
+      "full": 13,
+      "draft_ms": 652.138,
+      "verify_ms": 2276.691,
+      "fullHead": null,
+      "pattern": "45fa26ade7ef3889da0947601f18193699045661710d1b10813bf0e6becb3820"
+    },
+    {
+      "arm": "mtp3-ffn4-q4",
+      "round": 3,
+      "task": "followup",
+      "ms": 4485.390083000006,
+      "ttft_ms": 1417.4362919999985,
+      "output_tokens": 32,
+      "decode_tps": 10.104454666475101,
+      "prompt_tokens": 97,
+      "prompt_length_match": true,
+      "prompt_ids_match": null,
+      "finish": "length",
+      "sha256": "582c5c575dbafe0c3b8fdb58931c61e3d18928f80f01696a6b53b5fe809be7a9",
+      "text": "Since it's going to rain and you need to wrap up by 4, here's a relaxed, indoor-friendly plan that keeps the \"bookstore and quiet",
+      "ids": [],
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 97,
+        "prompt_ms": 1382.664,
+        "prompt_per_token_ms": 14.254268041237113,
+        "prompt_per_second": 70.15442652734143,
+        "predicted_n": 32,
+        "predicted_ms": 3067.669,
+        "predicted_per_token_ms": 98.95706451612902,
+        "predicted_per_second": 10.105392726529493,
+        "draft_n": 39,
+        "draft_n_accepted": 17
+      },
+      "position": 1,
+      "four_ms": 155.283,
+      "full": 13,
+      "draft_ms": 476.525,
+      "verify_ms": 2579.24,
+      "fullHead": null,
+      "pattern": "2b96b1b516f20561f5a8d93cf86fae579c8d4bc381bd9cdbe2fe25465d93b508"
+    },
+    {
+      "arm": "mtp3-head4-q4",
+      "round": 3,
+      "task": "followup",
+      "ms": 4011.9970420000027,
+      "ttft_ms": 1311.0846250000031,
+      "output_tokens": 32,
+      "decode_tps": 11.477602829651476,
+      "prompt_tokens": 97,
+      "prompt_length_match": true,
+      "prompt_ids_match": null,
+      "finish": "length",
+      "sha256": "582c5c575dbafe0c3b8fdb58931c61e3d18928f80f01696a6b53b5fe809be7a9",
+      "text": "Since it's going to rain and you need to wrap up by 4, here's a relaxed, indoor-friendly plan that keeps the \"bookstore and quiet",
+      "ids": [],
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 97,
+        "prompt_ms": 1282.898,
+        "prompt_per_token_ms": 13.225752577319586,
+        "prompt_per_second": 75.61006408927288,
+        "predicted_n": 32,
+        "predicted_ms": 2700.358,
+        "predicted_per_token_ms": 87.10832258064517,
+        "predicted_per_second": 11.479959323911865,
+        "draft_n": 39,
+        "draft_n_accepted": 17
+      },
+      "position": 2,
+      "four_ms": 127.878,
+      "full": 13,
+      "draft_ms": 467.658,
+      "verify_ms": 2219.959,
+      "fullHead": null,
+      "pattern": "2b96b1b516f20561f5a8d93cf86fae579c8d4bc381bd9cdbe2fe25465d93b508"
+    },
+    {
+      "arm": "mtp3-kv-q4",
+      "round": 3,
+      "task": "followup",
+      "ms": 3964.9090419999993,
+      "ttft_ms": 1086.638042000006,
+      "output_tokens": 32,
+      "decode_tps": 10.770354841500357,
+      "prompt_tokens": 97,
+      "prompt_length_match": true,
+      "prompt_ids_match": null,
+      "finish": "length",
+      "sha256": "582c5c575dbafe0c3b8fdb58931c61e3d18928f80f01696a6b53b5fe809be7a9",
+      "text": "Since it's going to rain and you need to wrap up by 4, here's a relaxed, indoor-friendly plan that keeps the \"bookstore and quiet",
+      "ids": [],
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 97,
+        "prompt_ms": 1060.191,
+        "prompt_per_token_ms": 10.92980412371134,
+        "prompt_per_second": 91.49294796880939,
+        "predicted_n": 32,
+        "predicted_ms": 2877.863,
+        "predicted_per_token_ms": 92.83429032258064,
+        "predicted_per_second": 10.771881774775242,
+        "draft_n": 39,
+        "draft_n_accepted": 17
+      },
+      "position": 3,
+      "four_ms": 124.387,
+      "full": 13,
+      "draft_ms": 542.268,
+      "verify_ms": 2321.972,
+      "fullHead": null,
+      "pattern": "2b96b1b516f20561f5a8d93cf86fae579c8d4bc381bd9cdbe2fe25465d93b508"
+    }
+  ],
+  "traces": {
+    "mtp3-kv-q4": [
+      {
+        "task": "dinner",
+        "round": 1,
+        "mode": null,
+        "dispatchMarkers": 0,
+        "steps": [
+          [
+            1,
+            48,
+            -1,
+            0,
+            679500,
+            0,
+            680465
+          ],
+          [
+            0,
+            4,
+            1,
+            25442,
+            109565,
+            15,
+            135825
+          ],
+          [
+            0,
+            4,
+            0,
+            24716,
+            117594,
+            13,
+            142951
+          ],
+          [
+            0,
+            4,
+            1,
+            31498,
+            137724,
+            9,
+            169749
+          ],
+          [
+            0,
+            4,
+            3,
+            33648,
+            133293,
+            6,
+            167666
+          ],
+          [
+            0,
+            4,
+            1,
+            29272,
+            133878,
+            11,
+            163682
+          ],
+          [
+            0,
+            4,
+            3,
+            27398,
+            103712,
+            6,
+            131942
+          ],
+          [
+            0,
+            4,
+            0,
+            30531,
+            138421,
+            25,
+            169647
+          ],
+          [
+            0,
+            4,
+            0,
+            30139,
+            133892,
+            10,
+            164531
+          ],
+          [
+            0,
+            4,
+            0,
+            28648,
+            119294,
+            13,
+            148576
+          ],
+          [
+            0,
+            4,
+            0,
+            27364,
+            118273,
+            16,
+            146432
+          ],
+          [
+            0,
+            4,
+            0,
+            23141,
+            128679,
+            10,
+            152314
+          ],
+          [
+            0,
+            4,
+            3,
+            28701,
+            119708,
+            7,
+            149128
+          ],
+          [
+            0,
+            4,
+            3,
+            24794,
+            111749,
+            7,
+            137216
+          ],
+          [
+            0,
+            3,
+            1,
+            29138,
+            156984,
+            7,
+            186643
+          ],
+          [
+            0,
+            1,
+            -1,
+            0,
+            90582,
+            0,
+            90972
+          ]
+        ]
+      },
+      {
+        "task": "followup",
+        "round": 1,
+        "mode": null,
+        "dispatchMarkers": 0,
+        "steps": [
+          [
+            1,
+            97,
+            -1,
+            0,
+            1069620,
+            0,
+            1071841
+          ],
+          [
+            0,
+            4,
+            0,
+            31758,
+            169425,
+            20,
+            201923
+          ],
+          [
+            0,
+            4,
+            3,
+            42845,
+            191955,
+            15,
+            235971
+          ],
+          [
+            0,
+            4,
+            1,
+            36946,
+            163339,
+            18,
+            201186
+          ],
+          [
+            0,
+            4,
+            2,
+            27774,
+            116577,
+            23,
+            145098
+          ],
+          [
+            0,
+            4,
+            3,
+            29985,
+            104581,
+            7,
+            135765
+          ],
+          [
+            0,
+            4,
+            0,
+            22886,
+            124567,
+            46,
+            148271
+          ],
+          [
+            0,
+            4,
+            1,
+            36866,
+            126456,
+            19,
+            164198
+          ],
+          [
+            0,
+            4,
+            1,
+            27951,
+            118919,
+            12,
+            147572
+          ],
+          [
+            0,
+            4,
+            1,
+            33481,
+            134715,
+            15,
+            168939
+          ],
+          [
+            0,
+            4,
+            0,
+            31387,
+            115086,
+            13,
+            147110
+          ],
+          [
+            0,
+            4,
+            3,
+            31346,
+            136158,
+            6,
+            168160
+          ],
+          [
+            0,
+            4,
+            0,
+            30083,
+            116785,
+            11,
+            147345
+          ],
+          [
+            0,
+            4,
+            2,
+            28307,
+            121812,
+            14,
+            150930
+          ],
+          [
+            0,
+            1,
+            -1,
+            0,
+            75186,
+            0,
+            75800
+          ]
+        ]
+      },
+      {
+        "task": "explain",
+        "round": 1,
+        "mode": null,
+        "dispatchMarkers": 0,
+        "steps": [
+          [
+            1,
+            44,
+            -1,
+            0,
+            589563,
+            0,
+            590266
+          ],
+          [
+            0,
+            4,
+            0,
+            23484,
+            132179,
+            15,
+            156234
+          ],
+          [
+            0,
+            4,
+            1,
+            38326,
+            133926,
+            12,
+            172725
+          ],
+          [
+            0,
+            4,
+            2,
+            29464,
+            117024,
+            8,
+            146915
+          ],
+          [
+            0,
+            4,
+            1,
+            27899,
+            123860,
+            18,
+            152684
+          ],
+          [
+            0,
+            4,
+            0,
+            40105,
+            159172,
+            21,
+            199876
+          ],
+          [
+            0,
+            4,
+            3,
+            34664,
+            111459,
+            7,
+            146739
+          ],
+          [
+            0,
+            4,
+            1,
+            33300,
+            146253,
+            11,
+            180132
+          ],
+          [
+            0,
+            4,
+            1,
+            24889,
+            116810,
+            21,
+            142582
+          ],
+          [
+            0,
+            4,
+            1,
+            40966,
+            165177,
+            17,
+            207122
+          ],
+          [
+            0,
+            4,
+            1,
+            33128,
+            119363,
+            11,
+            153118
+          ],
+          [
+            0,
+            4,
+            3,
+            32531,
+            119588,
+            10,
+            153197
+          ],
+          [
+            0,
+            4,
+            2,
+            28096,
+            228136,
+            24,
+            257281
+          ],
+          [
+            0,
+            3,
+            2,
+            27111,
+            113589,
+            0,
+            141648
+          ]
+        ]
+      },
+      {
+        "task": "writing",
+        "round": 1,
+        "mode": null,
+        "dispatchMarkers": 0,
+        "steps": [
+          [
+            1,
+            46,
+            -1,
+            0,
+            530020,
+            0,
+            530756
+          ],
+          [
+            0,
+            4,
+            2,
+            21265,
+            157589,
+            27,
+            179922
+          ],
+          [
+            0,
+            4,
+            1,
+            34917,
+            120811,
+            12,
+            156476
+          ],
+          [
+            0,
+            4,
+            3,
+            22074,
+            117729,
+            13,
+            140771
+          ],
+          [
+            0,
+            4,
+            1,
+            31252,
+            109095,
+            12,
+            141128
+          ],
+          [
+            0,
+            4,
+            0,
+            25881,
+            140820,
+            20,
+            167591
+          ],
+          [
+            0,
+            4,
+            0,
+            33299,
+            187786,
+            12,
+            221815
+          ],
+          [
+            0,
+            4,
+            0,
+            64163,
+            195109,
+            16,
+            260204
+          ],
+          [
+            0,
+            4,
+            1,
+            40017,
+            195774,
+            9,
+            236344
+          ],
+          [
+            0,
+            4,
+            1,
+            48366,
+            221936,
+            10,
+            270890
+          ],
+          [
+            0,
+            4,
+            2,
+            48030,
+            184587,
+            13,
+            233389
+          ],
+          [
+            0,
+            4,
+            3,
+            29696,
+            129413,
+            13,
+            160413
+          ],
+          [
+            0,
+            4,
+            1,
+            30463,
+            147952,
+            9,
+            178880
+          ],
+          [
+            0,
+            4,
+            1,
+            40893,
+            278060,
+            11,
+            319482
+          ],
+          [
+            0,
+            2,
+            0,
+            44012,
+            141579,
+            8,
+            186063
+          ],
+          [
+            0,
+            1,
+            -1,
+            0,
+            103911,
+            0,
+            104427
+          ]
+        ]
+      },
+      {
+        "task": "followup",
+        "round": 2,
+        "mode": null,
+        "dispatchMarkers": 0,
+        "steps": [
+          [
+            1,
+            97,
+            -1,
+            0,
+            1037812,
+            0,
+            1039327
+          ],
+          [
+            0,
+            4,
+            0,
+            25622,
+            88766,
+            16,
+            115108
+          ],
+          [
+            0,
+            4,
+            3,
+            21803,
+            140294,
+            7,
+            163577
+          ],
+          [
+            0,
+            4,
+            1,
+            37585,
+            160284,
+            16,
+            198598
+          ],
+          [
+            0,
+            4,
+            2,
+            30247,
+            113274,
+            15,
+            144333
+          ],
+          [
+            0,
+            4,
+            3,
+            29727,
+            125664,
+            7,
+            156858
+          ],
+          [
+            0,
+            4,
+            0,
+            29837,
+            118268,
+            19,
+            148990
+          ],
+          [
+            0,
+            4,
+            1,
+            35440,
+            119533,
+            18,
+            155985
+          ],
+          [
+            0,
+            4,
+            1,
+            31491,
+            133945,
+            18,
+            166041
+          ],
+          [
+            0,
+            4,
+            1,
+            24205,
+            247188,
+            70,
+            274390
+          ],
+          [
+            0,
+            4,
+            0,
+            27303,
+            141737,
+            35,
+            173219
+          ],
+          [
+            0,
+            4,
+            3,
+            37567,
+            138281,
+            6,
+            177510
+          ],
+          [
+            0,
+            4,
+            0,
+            37880,
+            180517,
+            14,
+            218854
+          ],
+          [
+            0,
+            4,
+            2,
+            40283,
+            181689,
+            34,
+            223031
+          ],
+          [
+            0,
+            1,
+            -1,
+            0,
+            119483,
+            0,
+            120152
+          ]
+        ]
+      },
+      {
+        "task": "explain",
+        "round": 2,
+        "mode": null,
+        "dispatchMarkers": 0,
+        "steps": [
+          [
+            1,
+            44,
+            -1,
+            0,
+            935862,
+            0,
+            936555
+          ],
+          [
+            0,
+            4,
+            0,
+            29856,
+            164549,
+            9,
+            194797
+          ],
+          [
+            0,
+            4,
+            1,
+            28943,
+            137785,
+            10,
+            167262
+          ],
+          [
+            0,
+            4,
+            2,
+            29608,
+            132091,
+            11,
+            162366
+          ],
+          [
+            0,
+            4,
+            1,
+            25055,
+            183649,
+            9,
+            209257
+          ],
+          [
+            0,
+            4,
+            0,
+            54478,
+            143129,
+            30,
+            198483
+          ],
+          [
+            0,
+            4,
+            3,
+            28348,
+            125448,
+            7,
+            155121
+          ],
+          [
+            0,
+            4,
+            1,
+            31188,
+            154127,
+            17,
+            186240
+          ],
+          [
+            0,
+            4,
+            1,
+            31325,
+            121620,
+            12,
+            153671
+          ],
+          [
+            0,
+            4,
+            1,
+            27168,
+            116733,
+            17,
+            144745
+          ],
+          [
+            0,
+            4,
+            1,
+            27661,
+            108609,
+            9,
+            136791
+          ],
+          [
+            0,
+            4,
+            3,
+            30500,
+            182086,
+            15,
+            213661
+          ],
+          [
+            0,
+            4,
+            2,
+            27863,
+            120113,
+            16,
+            149183
+          ],
+          [
+            0,
+            3,
+            2,
+            25823,
+            130716,
+            0,
+            157397
+          ]
+        ]
+      },
+      {
+        "task": "writing",
+        "round": 2,
+        "mode": null,
+        "dispatchMarkers": 0,
+        "steps": [
+          [
+            1,
+            46,
+            -1,
+            0,
+            462707,
+            0,
+            464001
+          ],
+          [
+            0,
+            4,
+            2,
+            22206,
+            105552,
+            14,
+            128872
+          ],
+          [
+            0,
+            4,
+            1,
+            22608,
+            126582,
+            15,
+            149977
+          ],
+          [
+            0,
+            4,
+            3,
+            34697,
+            166437,
+            7,
+            202534
+          ],
+          [
+            0,
+            4,
+            1,
+            37847,
+            219864,
+            15,
+            258594
+          ],
+          [
+            0,
+            4,
+            0,
+            36990,
+            172125,
+            17,
+            209797
+          ],
+          [
+            0,
+            4,
+            0,
+            41571,
+            313674,
+            12,
+            355862
+          ],
+          [
+            0,
+            4,
+            0,
+            51695,
+            158452,
+            10,
+            210556
+          ],
+          [
+            0,
+            4,
+            1,
+            32352,
+            103153,
+            18,
+            136369
+          ],
+          [
+            0,
+            4,
+            1,
+            25773,
+            134886,
+            16,
+            161542
+          ],
+          [
+            0,
+            4,
+            2,
+            35070,
+            132329,
+            15,
+            168216
+          ],
+          [
+            0,
+            4,
+            3,
+            29056,
+            125043,
+            7,
+            155402
+          ],
+          [
+            0,
+            4,
+            1,
+            27843,
+            146067,
+            9,
+            174466
+          ],
+          [
+            0,
+            4,
+            1,
+            27782,
+            119233,
+            13,
+            147771
+          ],
+          [
+            0,
+            2,
+            0,
+            23370,
+            106716,
+            13,
+            130737
+          ],
+          [
+            0,
+            1,
+            -1,
+            0,
+            81453,
+            0,
+            82242
+          ]
+        ]
+      },
+      {
+        "task": "dinner",
+        "round": 2,
+        "mode": null,
+        "dispatchMarkers": 0,
+        "steps": [
+          [
+            1,
+            48,
+            -1,
+            0,
+            784636,
+            0,
+            785256
+          ],
+          [
+            0,
+            4,
+            1,
+            30436,
+            161385,
+            14,
+            192682
+          ],
+          [
+            0,
+            4,
+            0,
+            37716,
+            169819,
+            15,
+            208233
+          ],
+          [
+            0,
+            4,
+            1,
+            40610,
+            141227,
+            13,
+            182803
+          ],
+          [
+            0,
+            4,
+            3,
+            30012,
+            131122,
+            6,
+            162384
+          ],
+          [
+            0,
+            4,
+            1,
+            24613,
+            129001,
+            13,
+            154321
+          ],
+          [
+            0,
+            4,
+            3,
+            33331,
+            130948,
+            7,
+            164923
+          ],
+          [
+            0,
+            4,
+            0,
+            27014,
+            110115,
+            21,
+            137951
+          ],
+          [
+            0,
+            4,
+            0,
+            26809,
+            168041,
+            11,
+            195374
+          ],
+          [
+            0,
+            4,
+            0,
+            31572,
+            106761,
+            18,
+            139064
+          ],
+          [
+            0,
+            4,
+            0,
+            31555,
+            129486,
+            13,
+            161679
+          ],
+          [
+            0,
+            4,
+            0,
+            31894,
+            131806,
+            12,
+            164224
+          ],
+          [
+            0,
+            4,
+            3,
+            28735,
+            116889,
+            11,
+            146915
+          ],
+          [
+            0,
+            4,
+            3,
+            31103,
+            122474,
+            6,
+            154214
+          ],
+          [
+            0,
+            3,
+            1,
+            23984,
+            108646,
+            9,
+            133207
+          ],
+          [
+            0,
+            1,
+            -1,
+            0,
+            88300,
+            0,
+            89092
+          ]
+        ]
+      },
+      {
+        "task": "explain",
+        "round": 3,
+        "mode": null,
+        "dispatchMarkers": 0,
+        "steps": [
+          [
+            1,
+            44,
+            -1,
+            0,
+            502946,
+            0,
+            504139
+          ],
+          [
+            0,
+            4,
+            0,
+            22222,
+            91644,
+            12,
+            114532
+          ],
+          [
+            0,
+            4,
+            1,
+            24170,
+            119968,
+            16,
+            144979
+          ],
+          [
+            0,
+            4,
+            2,
+            26243,
+            116053,
+            10,
+            142942
+          ],
+          [
+            0,
+            4,
+            1,
+            29311,
+            119067,
+            12,
+            149094
+          ],
+          [
+            0,
+            4,
+            0,
+            28991,
+            116845,
+            11,
+            146316
+          ],
+          [
+            0,
+            4,
+            3,
+            27234,
+            129848,
+            7,
+            159134
+          ],
+          [
+            0,
+            4,
+            1,
+            26958,
+            116558,
+            11,
+            144072
+          ],
+          [
+            0,
+            4,
+            1,
+            28969,
+            118506,
+            13,
+            148207
+          ],
+          [
+            0,
+            4,
+            1,
+            27861,
+            118967,
+            10,
+            147491
+          ],
+          [
+            0,
+            4,
+            1,
+            27893,
+            105937,
+            10,
+            134380
+          ],
+          [
+            0,
+            4,
+            3,
+            29381,
+            120002,
+            7,
+            150441
+          ],
+          [
+            0,
+            4,
+            2,
+            28984,
+            115093,
+            21,
+            145046
+          ],
+          [
+            0,
+            3,
+            2,
+            22262,
+            130628,
+            0,
+            154055
+          ]
+        ]
+      },
+      {
+        "task": "writing",
+        "round": 3,
+        "mode": null,
+        "dispatchMarkers": 0,
+        "steps": [
+          [
+            1,
+            46,
+            -1,
+            0,
+            484394,
+            0,
+            485370
+          ],
+          [
+            0,
+            4,
+            2,
+            21303,
+            99590,
+            14,
+            121968
+          ],
+          [
+            0,
+            4,
+            1,
+            27838,
+            117162,
+            15,
+            145713
+          ],
+          [
+            0,
+            4,
+            3,
+            30941,
+            130716,
+            8,
+            163225
+          ],
+          [
+            0,
+            4,
+            1,
+            23430,
+            114644,
+            13,
+            138791
+          ],
+          [
+            0,
+            4,
+            0,
+            28411,
+            258112,
+            20,
+            287515
+          ],
+          [
+            0,
+            4,
+            0,
+            144570,
+            337419,
+            12,
+            482583
+          ],
+          [
+            0,
+            4,
+            0,
+            80541,
+            380206,
+            15,
+            461410
+          ],
+          [
+            0,
+            4,
+            1,
+            23344,
+            114171,
+            21,
+            138396
+          ],
+          [
+            0,
+            4,
+            1,
+            28947,
+            112109,
+            14,
+            142027
+          ],
+          [
+            0,
+            4,
+            2,
+            28702,
+            125305,
+            11,
+            154807
+          ],
+          [
+            0,
+            4,
+            3,
+            30097,
+            118879,
+            8,
+            150006
+          ],
+          [
+            0,
+            4,
+            1,
+            30151,
+            117249,
+            15,
+            148195
+          ],
+          [
+            0,
+            4,
+            1,
+            26615,
+            118275,
+            14,
+            145645
+          ],
+          [
+            0,
+            2,
+            0,
+            25343,
+            103846,
+            16,
+            129961
+          ],
+          [
+            0,
+            1,
+            -1,
+            0,
+            87002,
+            0,
+            87617
+          ]
+        ]
+      },
+      {
+        "task": "dinner",
+        "round": 3,
+        "mode": null,
+        "dispatchMarkers": 0,
+        "steps": [
+          [
+            1,
+            48,
+            -1,
+            0,
+            1074384,
+            0,
+            1074987
+          ],
+          [
+            0,
+            4,
+            1,
+            51952,
+            128887,
+            9,
+            181406
+          ],
+          [
+            0,
+            4,
+            0,
+            25105,
+            117020,
+            17,
+            143014
+          ],
+          [
+            0,
+            4,
+            1,
+            27378,
+            118411,
+            16,
+            146894
+          ],
+          [
+            0,
+            4,
+            3,
+            36307,
+            160846,
+            5,
+            197928
+          ],
+          [
+            0,
+            4,
+            1,
+            42286,
+            149092,
+            12,
+            192097
+          ],
+          [
+            0,
+            4,
+            3,
+            25370,
+            131329,
+            7,
+            157666
+          ],
+          [
+            0,
+            4,
+            0,
+            32423,
+            127926,
+            21,
+            161186
+          ],
+          [
+            0,
+            4,
+            0,
+            33287,
+            137009,
+            11,
+            170820
+          ],
+          [
+            0,
+            4,
+            0,
+            30692,
+            349847,
+            12,
+            381047
+          ],
+          [
+            0,
+            4,
+            0,
+            61986,
+            199973,
+            68,
+            262739
+          ],
+          [
+            0,
+            4,
+            0,
+            77143,
+            190437,
+            16,
+            268243
+          ],
+          [
+            0,
+            4,
+            3,
+            26609,
+            120591,
+            7,
+            148728
+          ],
+          [
+            0,
+            4,
+            3,
+            22592,
+            119273,
+            6,
+            143383
+          ],
+          [
+            0,
+            3,
+            1,
+            30809,
+            105441,
+            15,
+            137165
+          ],
+          [
+            0,
+            1,
+            -1,
+            0,
+            86030,
+            0,
+            86668
+          ]
+        ]
+      },
+      {
+        "task": "followup",
+        "round": 3,
+        "mode": null,
+        "dispatchMarkers": 0,
+        "steps": [
+          [
+            1,
+            97,
+            -1,
+            0,
+            1058828,
+            0,
+            1060222
+          ],
+          [
+            0,
+            4,
+            0,
+            71177,
+            267665,
+            15,
+            339542
+          ],
+          [
+            0,
+            4,
+            3,
+            51947,
+            231514,
+            7,
+            285329
+          ],
+          [
+            0,
+            4,
+            1,
+            23468,
+            118579,
+            14,
+            142764
+          ],
+          [
+            0,
+            4,
+            2,
+            25221,
+            108399,
+            13,
+            134460
+          ],
+          [
+            0,
+            4,
+            3,
+            28694,
+            114976,
+            12,
+            144935
+          ],
+          [
+            0,
+            4,
+            0,
+            30954,
+            124387,
+            14,
+            156024
+          ],
+          [
+            0,
+            4,
+            1,
+            28664,
+            121589,
+            8,
+            150622
+          ],
+          [
+            0,
+            4,
+            1,
+            31950,
+            159565,
+            24,
+            192517
+          ],
+          [
+            0,
+            4,
+            1,
+            87806,
+            278553,
+            10,
+            366986
+          ],
+          [
+            0,
+            4,
+            0,
+            46503,
+            288109,
+            16,
+            335353
+          ],
+          [
+            0,
+            4,
+            3,
+            55850,
+            175323,
+            11,
+            232746
+          ],
+          [
+            0,
+            4,
+            0,
+            31086,
+            121370,
+            11,
+            152951
+          ],
+          [
+            0,
+            4,
+            2,
+            28948,
+            123618,
+            11,
+            153244
+          ],
+          [
+            0,
+            1,
+            -1,
+            0,
+            88325,
+            0,
+            88758
+          ]
+        ]
+      }
+    ],
+    "mtp3-head4-q4": [
+      {
+        "task": "dinner",
+        "round": 1,
+        "mode": "mma2",
+        "dispatchMarkers": 13,
+        "steps": [
+          [
+            1,
+            48,
+            -1,
+            0,
+            546459,
+            0,
+            546982
+          ],
+          [
+            0,
+            4,
+            1,
+            18609,
+            94852,
+            7,
+            113712
+          ],
+          [
+            0,
+            4,
+            0,
+            28168,
+            135874,
+            7,
+            164299
+          ],
+          [
+            0,
+            4,
+            1,
+            28056,
+            133444,
+            9,
+            161841
+          ],
+          [
+            0,
+            4,
+            3,
+            24608,
+            130447,
+            3,
+            155366
+          ],
+          [
+            0,
+            4,
+            1,
+            28817,
+            128933,
+            7,
+            158348
+          ],
+          [
+            0,
+            4,
+            3,
+            27766,
+            155665,
+            6,
+            183797
+          ],
+          [
+            0,
+            4,
+            0,
+            21672,
+            121071,
+            8,
+            142995
+          ],
+          [
+            0,
+            4,
+            0,
+            27478,
+            122819,
+            5,
+            150499
+          ],
+          [
+            0,
+            4,
+            0,
+            28008,
+            132792,
+            8,
+            161044
+          ],
+          [
+            0,
+            4,
+            0,
+            24684,
+            128560,
+            4,
+            153462
+          ],
+          [
+            0,
+            4,
+            0,
+            27673,
+            121982,
+            6,
+            149842
+          ],
+          [
+            0,
+            4,
+            3,
+            27800,
+            129106,
+            4,
+            157213
+          ],
+          [
+            0,
+            4,
+            3,
+            26238,
+            122081,
+            4,
+            148768
+          ],
+          [
+            0,
+            3,
+            1,
+            30461,
+            147101,
+            7,
+            177970
+          ],
+          [
+            0,
+            1,
+            -1,
+            0,
+            67355,
+            0,
+            67657
+          ]
+        ]
+      },
+      {
+        "task": "followup",
+        "round": 1,
+        "mode": "mma2",
+        "dispatchMarkers": 13,
+        "steps": [
+          [
+            1,
+            97,
+            -1,
+            0,
+            1423167,
+            0,
+            1424707
+          ],
+          [
+            0,
+            4,
+            0,
+            33753,
+            183114,
+            18,
+            217571
+          ],
+          [
+            0,
+            4,
+            3,
+            34737,
+            198771,
+            5,
+            234157
+          ],
+          [
+            0,
+            4,
+            1,
+            32573,
+            159718,
+            37,
+            193266
+          ],
+          [
+            0,
+            4,
+            2,
+            27739,
+            121225,
+            13,
+            149674
+          ],
+          [
+            0,
+            4,
+            3,
+            25810,
+            127712,
+            6,
+            154410
+          ],
+          [
+            0,
+            4,
+            0,
+            29188,
+            120595,
+            10,
+            150302
+          ],
+          [
+            0,
+            4,
+            1,
+            31196,
+            136211,
+            16,
+            168307
+          ],
+          [
+            0,
+            4,
+            1,
+            31789,
+            264686,
+            13,
+            296985
+          ],
+          [
+            0,
+            4,
+            1,
+            31291,
+            119162,
+            12,
+            151091
+          ],
+          [
+            0,
+            4,
+            0,
+            29041,
+            126262,
+            50,
+            156323
+          ],
+          [
+            0,
+            4,
+            3,
+            28385,
+            137806,
+            8,
+            167312
+          ],
+          [
+            0,
+            4,
+            0,
+            37219,
+            116098,
+            16,
+            153949
+          ],
+          [
+            0,
+            4,
+            2,
+            24280,
+            143489,
+            16,
+            168670
+          ],
+          [
+            0,
+            1,
+            -1,
+            0,
+            94619,
+            0,
+            95115
+          ]
+        ]
+      },
+      {
+        "task": "explain",
+        "round": 1,
+        "mode": "mma2",
+        "dispatchMarkers": 12,
+        "steps": [
+          [
+            1,
+            44,
+            -1,
+            0,
+            494046,
+            0,
+            495195
+          ],
+          [
+            0,
+            4,
+            0,
+            24276,
+            112997,
+            14,
+            137927
+          ],
+          [
+            0,
+            4,
+            1,
+            27034,
+            113483,
+            15,
+            141291
+          ],
+          [
+            0,
+            4,
+            2,
+            22522,
+            124658,
+            16,
+            147925
+          ],
+          [
+            0,
+            4,
+            1,
+            37166,
+            117668,
+            11,
+            155677
+          ],
+          [
+            0,
+            4,
+            0,
+            32640,
+            121906,
+            13,
+            155231
+          ],
+          [
+            0,
+            4,
+            3,
+            29886,
+            119091,
+            7,
+            149601
+          ],
+          [
+            0,
+            4,
+            1,
+            27223,
+            125412,
+            17,
+            153524
+          ],
+          [
+            0,
+            4,
+            1,
+            26766,
+            133793,
+            10,
+            161106
+          ],
+          [
+            0,
+            4,
+            1,
+            28669,
+            127378,
+            20,
+            156830
+          ],
+          [
+            0,
+            4,
+            1,
+            27592,
+            237140,
+            15,
+            265584
+          ],
+          [
+            0,
+            4,
+            3,
+            33104,
+            153459,
+            8,
+            187102
+          ],
+          [
+            0,
+            4,
+            2,
+            31269,
+            156330,
+            13,
+            188230
+          ],
+          [
+            0,
+            3,
+            2,
+            41839,
+            144495,
+            0,
+            186814
+          ]
+        ]
+      },
+      {
+        "task": "writing",
+        "round": 1,
+        "mode": "mma2",
+        "dispatchMarkers": 13,
+        "steps": [
+          [
+            1,
+            46,
+            -1,
+            0,
+            523205,
+            0,
+            523995
+          ],
+          [
+            0,
+            4,
+            2,
+            23361,
+            85336,
+            14,
+            109510
+          ],
+          [
+            0,
+            4,
+            1,
+            20101,
+            131829,
+            14,
+            152712
+          ],
+          [
+            0,
+            4,
+            3,
+            36277,
+            116692,
+            8,
+            153890
+          ],
+          [
+            0,
+            4,
+            1,
+            29847,
+            133697,
+            9,
+            164073
+          ],
+          [
+            0,
+            4,
+            0,
+            29888,
+            127143,
+            16,
+            158029
+          ],
+          [
+            0,
+            4,
+            0,
+            29084,
+            129791,
+            9,
+            159369
+          ],
+          [
+            0,
+            4,
+            0,
+            28562,
+            104674,
+            8,
+            133678
+          ],
+          [
+            0,
+            4,
+            1,
+            28276,
+            143287,
+            15,
+            172567
+          ],
+          [
+            0,
+            4,
+            1,
+            36651,
+            116203,
+            13,
+            153610
+          ],
+          [
+            0,
+            4,
+            2,
+            25085,
+            144545,
+            9,
+            170311
+          ],
+          [
+            0,
+            4,
+            3,
+            30273,
+            123741,
+            7,
+            154959
+          ],
+          [
+            0,
+            4,
+            1,
+            25514,
+            150185,
+            17,
+            176694
+          ],
+          [
+            0,
+            4,
+            1,
+            26777,
+            121907,
+            11,
+            149285
+          ],
+          [
+            0,
+            2,
+            0,
+            22695,
+            102308,
+            16,
+            125725
+          ],
+          [
+            0,
+            1,
+            -1,
+            0,
+            90209,
+            0,
+            91035
+          ]
+        ]
+      },
+      {
+        "task": "followup",
+        "round": 2,
+        "mode": "mma2",
+        "dispatchMarkers": 13,
+        "steps": [
+          [
+            1,
+            97,
+            -1,
+            0,
+            1499982,
+            0,
+            1501463
+          ],
+          [
+            0,
+            4,
+            0,
+            44839,
+            230029,
+            20,
+            277413
+          ],
+          [
+            0,
+            4,
+            3,
+            39107,
+            228902,
+            10,
+            269778
+          ],
+          [
+            0,
+            4,
+            1,
+            36766,
+            209191,
+            17,
+            246838
+          ],
+          [
+            0,
+            4,
+            2,
+            32173,
+            199507,
+            18,
+            232612
+          ],
+          [
+            0,
+            4,
+            3,
+            40902,
+            205032,
+            229,
+            247839
+          ],
+          [
+            0,
+            4,
+            0,
+            36570,
+            197441,
+            23,
+            234829
+          ],
+          [
+            0,
+            4,
+            1,
+            40027,
+            189999,
+            34,
+            230989
+          ],
+          [
+            0,
+            4,
+            1,
+            34932,
+            163624,
+            18,
+            199462
+          ],
+          [
+            0,
+            4,
+            1,
+            33252,
+            169152,
+            12,
+            202989
+          ],
+          [
+            0,
+            4,
+            0,
+            29911,
+            134536,
+            19,
+            165248
+          ],
+          [
+            0,
+            4,
+            3,
+            37445,
+            160602,
+            11,
+            199125
+          ],
+          [
+            0,
+            4,
+            0,
+            68634,
+            164592,
+            10,
+            233600
+          ],
+          [
+            0,
+            4,
+            2,
+            22513,
+            130454,
+            11,
+            153556
+          ],
+          [
+            0,
+            1,
+            -1,
+            0,
+            100330,
+            0,
+            100760
+          ]
+        ]
+      },
+      {
+        "task": "explain",
+        "round": 2,
+        "mode": "mma2",
+        "dispatchMarkers": 12,
+        "steps": [
+          [
+            1,
+            44,
+            -1,
+            0,
+            530183,
+            0,
+            531352
+          ],
+          [
+            0,
+            4,
+            0,
+            22602,
+            119288,
+            16,
+            142487
+          ],
+          [
+            0,
+            4,
+            1,
+            28765,
+            115383,
+            15,
+            144837
+          ],
+          [
+            0,
+            4,
+            2,
+            31337,
+            214746,
+            22,
+            247161
+          ],
+          [
+            0,
+            4,
+            1,
+            28398,
+            115257,
+            17,
+            144525
+          ],
+          [
+            0,
+            4,
+            0,
+            25802,
+            150873,
+            9,
+            177027
+          ],
+          [
+            0,
+            4,
+            3,
+            59839,
+            123164,
+            6,
+            184172
+          ],
+          [
+            0,
+            4,
+            1,
+            25323,
+            126185,
+            21,
+            152380
+          ],
+          [
+            0,
+            4,
+            1,
+            28692,
+            123103,
+            10,
+            152482
+          ],
+          [
+            0,
+            4,
+            1,
+            38726,
+            166690,
+            12,
+            205994
+          ],
+          [
+            0,
+            4,
+            1,
+            32629,
+            137221,
+            13,
+            170596
+          ],
+          [
+            0,
+            4,
+            3,
+            33455,
+            122020,
+            8,
+            156837
+          ],
+          [
+            0,
+            4,
+            2,
+            34395,
+            120579,
+            14,
+            155813
+          ],
+          [
+            0,
+            3,
+            2,
+            29452,
+            120683,
+            0,
+            151000
+          ]
+        ]
+      },
+      {
+        "task": "writing",
+        "round": 2,
+        "mode": "mma2",
+        "dispatchMarkers": 13,
+        "steps": [
+          [
+            1,
+            46,
+            -1,
+            0,
+            490084,
+            0,
+            491215
+          ],
+          [
+            0,
+            4,
+            2,
+            23458,
+            92407,
+            30,
+            116987
+          ],
+          [
+            0,
+            4,
+            1,
+            29984,
+            156828,
+            17,
+            187520
+          ],
+          [
+            0,
+            4,
+            3,
+            26854,
+            124983,
+            7,
+            152872
+          ],
+          [
+            0,
+            4,
+            1,
+            23723,
+            117320,
+            24,
+            142028
+          ],
+          [
+            0,
+            4,
+            0,
+            27211,
+            109369,
+            15,
+            137064
+          ],
+          [
+            0,
+            4,
+            0,
+            22848,
+            206769,
+            18,
+            230442
+          ],
+          [
+            0,
+            4,
+            0,
+            35672,
+            121665,
+            16,
+            158004
+          ],
+          [
+            0,
+            4,
+            1,
+            27719,
+            119775,
+            13,
+            148248
+          ],
+          [
+            0,
+            4,
+            1,
+            27114,
+            107083,
+            10,
+            134763
+          ],
+          [
+            0,
+            4,
+            2,
+            27919,
+            137294,
+            22,
+            166286
+          ],
+          [
+            0,
+            4,
+            3,
+            27483,
+            119101,
+            19,
+            147975
+          ],
+          [
+            0,
+            4,
+            1,
+            23679,
+            128997,
+            11,
+            153238
+          ],
+          [
+            0,
+            4,
+            1,
+            28180,
+            122925,
+            14,
+            151855
+          ],
+          [
+            0,
+            2,
+            0,
+            26922,
+            99891,
+            12,
+            127589
+          ],
+          [
+            0,
+            1,
+            -1,
+            0,
+            74435,
+            0,
+            75234
+          ]
+        ]
+      },
+      {
+        "task": "dinner",
+        "round": 2,
+        "mode": "mma2",
+        "dispatchMarkers": 13,
+        "steps": [
+          [
+            1,
+            48,
+            -1,
+            0,
+            474330,
+            0,
+            475447
+          ],
+          [
+            0,
+            4,
+            1,
+            22766,
+            102711,
+            27,
+            126720
+          ],
+          [
+            0,
+            4,
+            0,
+            31035,
+            128860,
+            19,
+            160680
+          ],
+          [
+            0,
+            4,
+            1,
+            26610,
+            117655,
+            14,
+            145016
+          ],
+          [
+            0,
+            4,
+            3,
+            27111,
+            119314,
+            7,
+            147578
+          ],
+          [
+            0,
+            4,
+            1,
+            26648,
+            110570,
+            17,
+            138023
+          ],
+          [
+            0,
+            4,
+            3,
+            29932,
+            130836,
+            8,
+            161442
+          ],
+          [
+            0,
+            4,
+            0,
+            23316,
+            106276,
+            55,
+            130281
+          ],
+          [
+            0,
+            4,
+            0,
+            25323,
+            124626,
+            14,
+            150720
+          ],
+          [
+            0,
+            4,
+            0,
+            29111,
+            148101,
+            17,
+            177830
+          ],
+          [
+            0,
+            4,
+            0,
+            39926,
+            202462,
+            15,
+            243040
+          ],
+          [
+            0,
+            4,
+            0,
+            36856,
+            184640,
+            19,
+            222308
+          ],
+          [
+            0,
+            4,
+            3,
+            37831,
+            236286,
+            16,
+            274888
+          ],
+          [
+            0,
+            4,
+            3,
+            67784,
+            220809,
+            16,
+            289965
+          ],
+          [
+            0,
+            3,
+            1,
+            40761,
+            148345,
+            16,
+            190045
+          ],
+          [
+            0,
+            1,
+            -1,
+            0,
+            79297,
+            0,
+            79929
+          ]
+        ]
+      },
+      {
+        "task": "explain",
+        "round": 3,
+        "mode": "mma2",
+        "dispatchMarkers": 12,
+        "steps": [
+          [
+            1,
+            44,
+            -1,
+            0,
+            470961,
+            0,
+            472157
+          ],
+          [
+            0,
+            4,
+            0,
+            23739,
+            102643,
+            14,
+            127035
+          ],
+          [
+            0,
+            4,
+            1,
+            26663,
+            111914,
+            16,
+            139418
+          ],
+          [
+            0,
+            4,
+            2,
+            27586,
+            185902,
+            21,
+            214419
+          ],
+          [
+            0,
+            4,
+            1,
+            38012,
+            120885,
+            12,
+            159681
+          ],
+          [
+            0,
+            4,
+            0,
+            27221,
+            123848,
+            13,
+            151732
+          ],
+          [
+            0,
+            4,
+            3,
+            27124,
+            121093,
+            7,
+            149309
+          ],
+          [
+            0,
+            4,
+            1,
+            28055,
+            121847,
+            10,
+            150559
+          ],
+          [
+            0,
+            4,
+            1,
+            26952,
+            123156,
+            13,
+            150773
+          ],
+          [
+            0,
+            4,
+            1,
+            28158,
+            106470,
+            18,
+            135367
+          ],
+          [
+            0,
+            4,
+            1,
+            33313,
+            127722,
+            12,
+            161589
+          ],
+          [
+            0,
+            4,
+            3,
+            27875,
+            190636,
+            13,
+            219555
+          ],
+          [
+            0,
+            4,
+            2,
+            37459,
+            193805,
+            27,
+            232257
+          ],
+          [
+            0,
+            3,
+            2,
+            37088,
+            171303,
+            0,
+            209498
+          ]
+        ]
+      },
+      {
+        "task": "writing",
+        "round": 3,
+        "mode": "mma2",
+        "dispatchMarkers": 13,
+        "steps": [
+          [
+            1,
+            46,
+            -1,
+            0,
+            495771,
+            0,
+            496930
+          ],
+          [
+            0,
+            4,
+            2,
+            25221,
+            104423,
+            12,
+            130513
+          ],
+          [
+            0,
+            4,
+            1,
+            26875,
+            119784,
+            14,
+            147438
+          ],
+          [
+            0,
+            4,
+            3,
+            23217,
+            141422,
+            10,
+            165875
+          ],
+          [
+            0,
+            4,
+            1,
+            25851,
+            112364,
+            13,
+            138946
+          ],
+          [
+            0,
+            4,
+            0,
+            27497,
+            120270,
+            13,
+            148404
+          ],
+          [
+            0,
+            4,
+            0,
+            29385,
+            118411,
+            14,
+            148375
+          ],
+          [
+            0,
+            4,
+            0,
+            28936,
+            121439,
+            10,
+            150790
+          ],
+          [
+            0,
+            4,
+            1,
+            35396,
+            245512,
+            48,
+            282441
+          ],
+          [
+            0,
+            4,
+            1,
+            40696,
+            133961,
+            12,
+            175826
+          ],
+          [
+            0,
+            4,
+            2,
+            38786,
+            144134,
+            25,
+            184137
+          ],
+          [
+            0,
+            4,
+            3,
+            38953,
+            143046,
+            11,
+            183085
+          ],
+          [
+            0,
+            4,
+            1,
+            25934,
+            129031,
+            11,
+            155523
+          ],
+          [
+            0,
+            4,
+            1,
+            29441,
+            121965,
+            10,
+            151936
+          ],
+          [
+            0,
+            2,
+            0,
+            29147,
+            108902,
+            19,
+            138718
+          ],
+          [
+            0,
+            1,
+            -1,
+            0,
+            99199,
+            0,
+            99810
+          ]
+        ]
+      },
+      {
+        "task": "dinner",
+        "round": 3,
+        "mode": "mma2",
+        "dispatchMarkers": 13,
+        "steps": [
+          [
+            1,
+            48,
+            -1,
+            0,
+            473147,
+            0,
+            474608
+          ],
+          [
+            0,
+            4,
+            1,
+            114695,
+            235602,
+            9,
+            350846
+          ],
+          [
+            0,
+            4,
+            0,
+            107528,
+            213803,
+            16,
+            322335
+          ],
+          [
+            0,
+            4,
+            1,
+            27548,
+            128616,
+            11,
+            156895
+          ],
+          [
+            0,
+            4,
+            3,
+            22998,
+            112693,
+            7,
+            136889
+          ],
+          [
+            0,
+            4,
+            1,
+            31914,
+            142480,
+            17,
+            175258
+          ],
+          [
+            0,
+            4,
+            3,
+            27548,
+            126436,
+            6,
+            154710
+          ],
+          [
+            0,
+            4,
+            0,
+            22711,
+            107552,
+            15,
+            130893
+          ],
+          [
+            0,
+            4,
+            0,
+            25790,
+            216021,
+            15,
+            242940
+          ],
+          [
+            0,
+            4,
+            0,
+            59312,
+            276802,
+            15,
+            336935
+          ],
+          [
+            0,
+            4,
+            0,
+            101826,
+            167963,
+            12,
+            270481
+          ],
+          [
+            0,
+            4,
+            0,
+            29939,
+            122151,
+            14,
+            152751
+          ],
+          [
+            0,
+            4,
+            3,
+            26991,
+            117377,
+            9,
+            146136
+          ],
+          [
+            0,
+            4,
+            3,
+            24332,
+            113439,
+            8,
+            138637
+          ],
+          [
+            0,
+            3,
+            1,
+            29006,
+            125269,
+            16,
+            155154
+          ],
+          [
+            0,
+            1,
+            -1,
+            0,
+            70487,
+            0,
+            70973
+          ]
+        ]
+      },
+      {
+        "task": "followup",
+        "round": 3,
+        "mode": "mma2",
+        "dispatchMarkers": 13,
+        "steps": [
+          [
+            1,
+            97,
+            -1,
+            0,
+            1281913,
+            0,
+            1282922
+          ],
+          [
+            0,
+            4,
+            0,
+            33025,
+            139012,
+            9,
+            172353
+          ],
+          [
+            0,
+            4,
+            3,
+            26061,
+            119773,
+            7,
+            147304
+          ],
+          [
+            0,
+            4,
+            1,
+            27162,
+            173708,
+            14,
+            201601
+          ],
+          [
+            0,
+            4,
+            2,
+            29847,
+            120229,
+            19,
+            150883
+          ],
+          [
+            0,
+            4,
+            3,
+            26385,
+            260668,
+            10,
+            288377
+          ],
+          [
+            0,
+            4,
+            0,
+            50483,
+            127878,
+            13,
+            178858
+          ],
+          [
+            0,
+            4,
+            1,
+            28142,
+            128224,
+            23,
+            157299
+          ],
+          [
+            0,
+            4,
+            1,
+            27252,
+            113196,
+            10,
+            140974
+          ],
+          [
+            0,
+            4,
+            1,
+            27565,
+            234140,
+            35,
+            262687
+          ],
+          [
+            0,
+            4,
+            0,
+            25100,
+            116157,
+            11,
+            141826
+          ],
+          [
+            0,
+            4,
+            3,
+            28922,
+            118222,
+            8,
+            148098
+          ],
+          [
+            0,
+            4,
+            0,
+            28623,
+            124849,
+            23,
+            154329
+          ],
+          [
+            0,
+            4,
+            2,
+            109091,
+            220801,
+            10,
+            330487
+          ],
+          [
+            0,
+            1,
+            -1,
+            0,
+            223102,
+            0,
+            223695
+          ]
+        ]
+      }
+    ],
+    "mtp3-ffn4-q4": [
+      {
+        "task": "dinner",
+        "round": 1,
+        "mode": "ffn2",
+        "dispatchMarkers": 13,
+        "steps": [
+          [
+            1,
+            48,
+            -1,
+            0,
+            633575,
+            0,
+            634812
+          ],
+          [
+            0,
+            4,
+            1,
+            33806,
+            157153,
+            20,
+            191880
+          ],
+          [
+            0,
+            4,
+            0,
+            22763,
+            143287,
+            19,
+            166638
+          ],
+          [
+            0,
+            4,
+            1,
+            30891,
+            159050,
+            14,
+            190630
+          ],
+          [
+            0,
+            4,
+            3,
+            25017,
+            175558,
+            8,
+            201545
+          ],
+          [
+            0,
+            4,
+            1,
+            25003,
+            156024,
+            13,
+            181757
+          ],
+          [
+            0,
+            4,
+            3,
+            23304,
+            156119,
+            5,
+            180217
+          ],
+          [
+            0,
+            4,
+            0,
+            21992,
+            133278,
+            13,
+            155906
+          ],
+          [
+            0,
+            4,
+            0,
+            22689,
+            167083,
+            21,
+            190562
+          ],
+          [
+            0,
+            4,
+            0,
+            25140,
+            141710,
+            21,
+            167681
+          ],
+          [
+            0,
+            4,
+            0,
+            25421,
+            159173,
+            14,
+            185257
+          ],
+          [
+            0,
+            4,
+            0,
+            23165,
+            162917,
+            14,
+            186750
+          ],
+          [
+            0,
+            4,
+            3,
+            24561,
+            155250,
+            7,
+            180846
+          ],
+          [
+            0,
+            4,
+            3,
+            23258,
+            144063,
+            8,
+            168278
+          ],
+          [
+            0,
+            3,
+            1,
+            22609,
+            100791,
+            15,
+            124639
+          ],
+          [
+            0,
+            1,
+            -1,
+            0,
+            78532,
+            0,
+            79218
+          ]
+        ]
+      },
+      {
+        "task": "followup",
+        "round": 1,
+        "mode": "ffn2",
+        "dispatchMarkers": 13,
+        "steps": [
+          [
+            1,
+            97,
+            -1,
+            0,
+            961442,
+            0,
+            962945
+          ],
+          [
+            0,
+            4,
+            0,
+            25978,
+            136152,
+            12,
+            162638
+          ],
+          [
+            0,
+            4,
+            3,
+            23664,
+            135645,
+            29,
+            160368
+          ],
+          [
+            0,
+            4,
+            1,
+            23096,
+            170143,
+            17,
+            194173
+          ],
+          [
+            0,
+            4,
+            2,
+            23109,
+            146491,
+            14,
+            170412
+          ],
+          [
+            0,
+            4,
+            3,
+            22488,
+            147865,
+            8,
+            171218
+          ],
+          [
+            0,
+            4,
+            0,
+            24132,
+            133712,
+            15,
+            158511
+          ],
+          [
+            0,
+            4,
+            1,
+            22699,
+            171337,
+            18,
+            194899
+          ],
+          [
+            0,
+            4,
+            1,
+            25566,
+            140214,
+            14,
+            166526
+          ],
+          [
+            0,
+            4,
+            1,
+            23779,
+            155579,
+            10,
+            179999
+          ],
+          [
+            0,
+            4,
+            0,
+            26909,
+            135860,
+            15,
+            163501
+          ],
+          [
+            0,
+            4,
+            3,
+            25881,
+            173016,
+            8,
+            199771
+          ],
+          [
+            0,
+            4,
+            0,
+            22804,
+            152895,
+            15,
+            176350
+          ],
+          [
+            0,
+            4,
+            2,
+            21358,
+            147128,
+            10,
+            169076
+          ],
+          [
+            0,
+            1,
+            -1,
+            0,
+            67612,
+            0,
+            68059
+          ]
+        ]
+      },
+      {
+        "task": "explain",
+        "round": 1,
+        "mode": "ffn2",
+        "dispatchMarkers": 12,
+        "steps": [
+          [
+            1,
+            44,
+            -1,
+            0,
+            482863,
+            0,
+            484112
+          ],
+          [
+            0,
+            4,
+            0,
+            23470,
+            135347,
+            14,
+            159449
+          ],
+          [
+            0,
+            4,
+            1,
+            23986,
+            171488,
+            9,
+            195974
+          ],
+          [
+            0,
+            4,
+            2,
+            31711,
+            158489,
+            14,
+            191035
+          ],
+          [
+            0,
+            4,
+            1,
+            22210,
+            139040,
+            18,
+            162185
+          ],
+          [
+            0,
+            4,
+            0,
+            23574,
+            150169,
+            11,
+            174212
+          ],
+          [
+            0,
+            4,
+            3,
+            86359,
+            279033,
+            7,
+            366091
+          ],
+          [
+            0,
+            4,
+            1,
+            27581,
+            237681,
+            13,
+            266109
+          ],
+          [
+            0,
+            4,
+            1,
+            34822,
+            253231,
+            12,
+            288779
+          ],
+          [
+            0,
+            4,
+            1,
+            51996,
+            232555,
+            9,
+            285058
+          ],
+          [
+            0,
+            4,
+            1,
+            32323,
+            218352,
+            13,
+            251744
+          ],
+          [
+            0,
+            4,
+            3,
+            32268,
+            160075,
+            5,
+            192905
+          ],
+          [
+            0,
+            4,
+            2,
+            29611,
+            247562,
+            12,
+            277638
+          ],
+          [
+            0,
+            3,
+            2,
+            49166,
+            214810,
+            0,
+            264533
+          ]
+        ]
+      },
+      {
+        "task": "writing",
+        "round": 1,
+        "mode": "ffn2",
+        "dispatchMarkers": 13,
+        "steps": [
+          [
+            1,
+            46,
+            -1,
+            0,
+            470442,
+            0,
+            470922
+          ],
+          [
+            0,
+            4,
+            2,
+            18610,
+            132897,
+            7,
+            151823
+          ],
+          [
+            0,
+            4,
+            1,
+            24763,
+            152312,
+            6,
+            177331
+          ],
+          [
+            0,
+            4,
+            3,
+            21339,
+            162781,
+            8,
+            184511
+          ],
+          [
+            0,
+            4,
+            1,
+            34576,
+            235808,
+            7,
+            270713
+          ],
+          [
+            0,
+            4,
+            0,
+            31322,
+            220109,
+            8,
+            251712
+          ],
+          [
+            0,
+            4,
+            0,
+            29973,
+            281209,
+            10,
+            311553
+          ],
+          [
+            0,
+            4,
+            0,
+            69756,
+            231900,
+            13,
+            302173
+          ],
+          [
+            0,
+            4,
+            1,
+            27699,
+            154138,
+            9,
+            182345
+          ],
+          [
+            0,
+            4,
+            1,
+            19880,
+            144832,
+            13,
+            165379
+          ],
+          [
+            0,
+            4,
+            2,
+            24972,
+            175000,
+            15,
+            200743
+          ],
+          [
+            0,
+            4,
+            3,
+            27934,
+            166843,
+            9,
+            195648
+          ],
+          [
+            0,
+            4,
+            1,
+            23132,
+            144811,
+            13,
+            168646
+          ],
+          [
+            0,
+            4,
+            1,
+            23357,
+            149488,
+            20,
+            173528
+          ],
+          [
+            0,
+            2,
+            0,
+            22434,
+            109174,
+            15,
+            132290
+          ],
+          [
+            0,
+            1,
+            -1,
+            0,
+            80242,
+            0,
+            80588
+          ]
+        ]
+      },
+      {
+        "task": "followup",
+        "round": 2,
+        "mode": "ffn2",
+        "dispatchMarkers": 13,
+        "steps": [
+          [
+            1,
+            97,
+            -1,
+            0,
+            1259883,
+            0,
+            1260714
+          ],
+          [
+            0,
+            4,
+            0,
+            24643,
+            125106,
+            16,
+            150536
+          ],
+          [
+            0,
+            4,
+            3,
+            22098,
+            147070,
+            11,
+            171143
+          ],
+          [
+            0,
+            4,
+            1,
+            22707,
+            147044,
+            14,
+            170462
+          ],
+          [
+            0,
+            4,
+            2,
+            23385,
+            160808,
+            19,
+            185328
+          ],
+          [
+            0,
+            4,
+            3,
+            22717,
+            164377,
+            6,
+            188108
+          ],
+          [
+            0,
+            4,
+            0,
+            23435,
+            143422,
+            15,
+            167498
+          ],
+          [
+            0,
+            4,
+            1,
+            23373,
+            157728,
+            11,
+            181663
+          ],
+          [
+            0,
+            4,
+            1,
+            34550,
+            173756,
+            8,
+            208704
+          ],
+          [
+            0,
+            4,
+            1,
+            19469,
+            148914,
+            13,
+            168918
+          ],
+          [
+            0,
+            4,
+            0,
+            23842,
+            170059,
+            15,
+            194831
+          ],
+          [
+            0,
+            4,
+            3,
+            29504,
+            157957,
+            13,
+            188609
+          ],
+          [
+            0,
+            4,
+            0,
+            34254,
+            231442,
+            23,
+            266386
+          ],
+          [
+            0,
+            4,
+            2,
+            32930,
+            220589,
+            17,
+            254380
+          ],
+          [
+            0,
+            1,
+            -1,
+            0,
+            103525,
+            0,
+            104426
+          ]
+        ]
+      },
+      {
+        "task": "explain",
+        "round": 2,
+        "mode": "ffn2",
+        "dispatchMarkers": 12,
+        "steps": [
+          [
+            1,
+            44,
+            -1,
+            0,
+            471830,
+            0,
+            472737
+          ],
+          [
+            0,
+            4,
+            0,
+            22421,
+            127445,
+            14,
+            150683
+          ],
+          [
+            0,
+            4,
+            1,
+            22448,
+            147301,
+            32,
+            170646
+          ],
+          [
+            0,
+            4,
+            2,
+            21908,
+            137549,
+            15,
+            160369
+          ],
+          [
+            0,
+            4,
+            1,
+            22218,
+            147553,
+            22,
+            170703
+          ],
+          [
+            0,
+            4,
+            0,
+            23534,
+            140870,
+            13,
+            165063
+          ],
+          [
+            0,
+            4,
+            3,
+            24686,
+            148584,
+            7,
+            174287
+          ],
+          [
+            0,
+            4,
+            1,
+            22703,
+            133072,
+            10,
+            156320
+          ],
+          [
+            0,
+            4,
+            1,
+            18888,
+            143151,
+            13,
+            162745
+          ],
+          [
+            0,
+            4,
+            1,
+            24158,
+            164737,
+            13,
+            189637
+          ],
+          [
+            0,
+            4,
+            1,
+            26892,
+            146007,
+            12,
+            173487
+          ],
+          [
+            0,
+            4,
+            3,
+            24394,
+            148738,
+            7,
+            174272
+          ],
+          [
+            0,
+            4,
+            2,
+            24157,
+            152174,
+            18,
+            177133
+          ],
+          [
+            0,
+            3,
+            2,
+            22683,
+            113125,
+            0,
+            136677
+          ]
+        ]
+      },
+      {
+        "task": "writing",
+        "round": 2,
+        "mode": "ffn2",
+        "dispatchMarkers": 13,
+        "steps": [
+          [
+            1,
+            46,
+            -1,
+            0,
+            478710,
+            0,
+            479900
+          ],
+          [
+            0,
+            4,
+            2,
+            22774,
+            123575,
+            10,
+            146932
+          ],
+          [
+            0,
+            4,
+            1,
+            17060,
+            138187,
+            10,
+            155802
+          ],
+          [
+            0,
+            4,
+            3,
+            28800,
+            150006,
+            6,
+            179812
+          ],
+          [
+            0,
+            4,
+            1,
+            20385,
+            149039,
+            15,
+            170268
+          ],
+          [
+            0,
+            4,
+            0,
+            28745,
+            165397,
+            14,
+            194849
+          ],
+          [
+            0,
+            4,
+            0,
+            23494,
+            146864,
+            14,
+            171009
+          ],
+          [
+            0,
+            4,
+            0,
+            22177,
+            145428,
+            16,
+            168300
+          ],
+          [
+            0,
+            4,
+            1,
+            20096,
+            144821,
+            11,
+            165508
+          ],
+          [
+            0,
+            4,
+            1,
+            26753,
+            135992,
+            14,
+            163483
+          ],
+          [
+            0,
+            4,
+            2,
+            22457,
+            157243,
+            15,
+            180506
+          ],
+          [
+            0,
+            4,
+            3,
+            20694,
+            151960,
+            7,
+            173296
+          ],
+          [
+            0,
+            4,
+            1,
+            25524,
+            155425,
+            10,
+            181457
+          ],
+          [
+            0,
+            4,
+            1,
+            35659,
+            173007,
+            11,
+            209197
+          ],
+          [
+            0,
+            2,
+            0,
+            21501,
+            105742,
+            13,
+            127902
+          ],
+          [
+            0,
+            1,
+            -1,
+            0,
+            82770,
+            0,
+            83284
+          ]
+        ]
+      },
+      {
+        "task": "dinner",
+        "round": 2,
+        "mode": "ffn2",
+        "dispatchMarkers": 13,
+        "steps": [
+          [
+            1,
+            48,
+            -1,
+            0,
+            484448,
+            0,
+            485248
+          ],
+          [
+            0,
+            4,
+            1,
+            32658,
+            212274,
+            25,
+            246212
+          ],
+          [
+            0,
+            4,
+            0,
+            34101,
+            202447,
+            13,
+            237070
+          ],
+          [
+            0,
+            4,
+            1,
+            35581,
+            210789,
+            14,
+            247130
+          ],
+          [
+            0,
+            4,
+            3,
+            31163,
+            215709,
+            8,
+            248349
+          ],
+          [
+            0,
+            4,
+            1,
+            39015,
+            218031,
+            17,
+            257883
+          ],
+          [
+            0,
+            4,
+            3,
+            24088,
+            144068,
+            7,
+            169124
+          ],
+          [
+            0,
+            4,
+            0,
+            22057,
+            152143,
+            15,
+            174880
+          ],
+          [
+            0,
+            4,
+            0,
+            22670,
+            146200,
+            14,
+            169547
+          ],
+          [
+            0,
+            4,
+            0,
+            23783,
+            135703,
+            16,
+            160183
+          ],
+          [
+            0,
+            4,
+            0,
+            20759,
+            170620,
+            20,
+            192152
+          ],
+          [
+            0,
+            4,
+            0,
+            30212,
+            167005,
+            32,
+            197908
+          ],
+          [
+            0,
+            4,
+            3,
+            26173,
+            153629,
+            7,
+            180853
+          ],
+          [
+            0,
+            4,
+            3,
+            24302,
+            143949,
+            12,
+            169478
+          ],
+          [
+            0,
+            3,
+            1,
+            26321,
+            135639,
+            10,
+            162490
+          ],
+          [
+            0,
+            1,
+            -1,
+            0,
+            77471,
+            0,
+            78061
+          ]
+        ]
+      },
+      {
+        "task": "explain",
+        "round": 3,
+        "mode": "ffn2",
+        "dispatchMarkers": 12,
+        "steps": [
+          [
+            1,
+            44,
+            -1,
+            0,
+            600271,
+            0,
+            601416
+          ],
+          [
+            0,
+            4,
+            0,
+            21790,
+            132399,
+            13,
+            154872
+          ],
+          [
+            0,
+            4,
+            1,
+            19877,
+            143765,
+            16,
+            164362
+          ],
+          [
+            0,
+            4,
+            2,
+            21587,
+            143600,
+            13,
+            165993
+          ],
+          [
+            0,
+            4,
+            1,
+            21234,
+            146338,
+            14,
+            168277
+          ],
+          [
+            0,
+            4,
+            0,
+            22824,
+            192571,
+            18,
+            216082
+          ],
+          [
+            0,
+            4,
+            3,
+            27783,
+            147050,
+            9,
+            175817
+          ],
+          [
+            0,
+            4,
+            1,
+            23232,
+            145157,
+            32,
+            169323
+          ],
+          [
+            0,
+            4,
+            1,
+            20258,
+            146677,
+            16,
+            167698
+          ],
+          [
+            0,
+            4,
+            1,
+            21719,
+            135194,
+            10,
+            157463
+          ],
+          [
+            0,
+            4,
+            1,
+            30036,
+            178058,
+            14,
+            208821
+          ],
+          [
+            0,
+            4,
+            3,
+            23170,
+            146959,
+            6,
+            171022
+          ],
+          [
+            0,
+            4,
+            2,
+            25378,
+            157219,
+            10,
+            183171
+          ],
+          [
+            0,
+            3,
+            2,
+            22890,
+            113679,
+            0,
+            137439
+          ]
+        ]
+      },
+      {
+        "task": "writing",
+        "round": 3,
+        "mode": "ffn2",
+        "dispatchMarkers": 13,
+        "steps": [
+          [
+            1,
+            46,
+            -1,
+            0,
+            666604,
+            0,
+            667818
+          ],
+          [
+            0,
+            4,
+            2,
+            86404,
+            286069,
+            19,
+            373617
+          ],
+          [
+            0,
+            4,
+            1,
+            37431,
+            147324,
+            16,
+            185550
+          ],
+          [
+            0,
+            4,
+            3,
+            18594,
+            135324,
+            8,
+            154792
+          ],
+          [
+            0,
+            4,
+            1,
+            27011,
+            176266,
+            11,
+            203890
+          ],
+          [
+            0,
+            4,
+            0,
+            29092,
+            193199,
+            13,
+            222869
+          ],
+          [
+            0,
+            4,
+            0,
+            22369,
+            159043,
+            22,
+            182207
+          ],
+          [
+            0,
+            4,
+            0,
+            27339,
+            238502,
+            15,
+            266507
+          ],
+          [
+            0,
+            4,
+            1,
+            90413,
+            242996,
+            10,
+            333955
+          ],
+          [
+            0,
+            4,
+            1,
+            95816,
+            233407,
+            14,
+            329971
+          ],
+          [
+            0,
+            4,
+            2,
+            21591,
+            132511,
+            11,
+            154741
+          ],
+          [
+            0,
+            4,
+            3,
+            22471,
+            146737,
+            8,
+            170051
+          ],
+          [
+            0,
+            4,
+            1,
+            27487,
+            157143,
+            14,
+            185391
+          ],
+          [
+            0,
+            4,
+            1,
+            25250,
+            150017,
+            10,
+            175795
+          ],
+          [
+            0,
+            2,
+            0,
+            21586,
+            120583,
+            13,
+            142657
+          ],
+          [
+            0,
+            1,
+            -1,
+            0,
+            192960,
+            0,
+            193983
+          ]
+        ]
+      },
+      {
+        "task": "dinner",
+        "round": 3,
+        "mode": "ffn2",
+        "dispatchMarkers": 13,
+        "steps": [
+          [
+            1,
+            48,
+            -1,
+            0,
+            1053755,
+            0,
+            1054538
+          ],
+          [
+            0,
+            4,
+            1,
+            28744,
+            141007,
+            30,
+            170907
+          ],
+          [
+            0,
+            4,
+            0,
+            22823,
+            148261,
+            15,
+            171755
+          ],
+          [
+            0,
+            4,
+            1,
+            22167,
+            147590,
+            13,
+            170457
+          ],
+          [
+            0,
+            4,
+            3,
+            22849,
+            147385,
+            7,
+            171206
+          ],
+          [
+            0,
+            4,
+            1,
+            23993,
+            142216,
+            13,
+            166953
+          ],
+          [
+            0,
+            4,
+            3,
+            24393,
+            141263,
+            9,
+            166401
+          ],
+          [
+            0,
+            4,
+            0,
+            25834,
+            148091,
+            18,
+            174768
+          ],
+          [
+            0,
+            4,
+            0,
+            23012,
+            184637,
+            14,
+            208293
+          ],
+          [
+            0,
+            4,
+            0,
+            115238,
+            274483,
+            14,
+            390373
+          ],
+          [
+            0,
+            4,
+            0,
+            89447,
+            214471,
+            13,
+            304579
+          ],
+          [
+            0,
+            4,
+            0,
+            22901,
+            144518,
+            19,
+            168169
+          ],
+          [
+            0,
+            4,
+            3,
+            23631,
+            142266,
+            7,
+            167236
+          ],
+          [
+            0,
+            4,
+            3,
+            23512,
+            146599,
+            19,
+            171389
+          ],
+          [
+            0,
+            3,
+            1,
+            22788,
+            112024,
+            17,
+            135673
+          ],
+          [
+            0,
+            1,
+            -1,
+            0,
+            117483,
+            0,
+            118115
+          ]
+        ]
+      },
+      {
+        "task": "followup",
+        "round": 3,
+        "mode": "ffn2",
+        "dispatchMarkers": 13,
+        "steps": [
+          [
+            1,
+            97,
+            -1,
+            0,
+            1381186,
+            0,
+            1382691
+          ],
+          [
+            0,
+            4,
+            0,
+            20848,
+            116816,
+            14,
+            138298
+          ],
+          [
+            0,
+            4,
+            3,
+            25658,
+            155283,
+            7,
+            181594
+          ],
+          [
+            0,
+            4,
+            1,
+            24531,
+            134608,
+            11,
+            159771
+          ],
+          [
+            0,
+            4,
+            2,
+            22803,
+            163666,
+            16,
+            187318
+          ],
+          [
+            0,
+            4,
+            3,
+            21166,
+            144102,
+            7,
+            165959
+          ],
+          [
+            0,
+            4,
+            0,
+            21161,
+            228845,
+            15,
+            250718
+          ],
+          [
+            0,
+            4,
+            1,
+            136815,
+            433691,
+            14,
+            571150
+          ],
+          [
+            0,
+            4,
+            1,
+            67515,
+            242182,
+            16,
+            310448
+          ],
+          [
+            0,
+            4,
+            1,
+            35310,
+            196857,
+            14,
+            232760
+          ],
+          [
+            0,
+            4,
+            0,
+            22165,
+            152980,
+            18,
+            175874
+          ],
+          [
+            0,
+            4,
+            3,
+            24305,
+            135555,
+            8,
+            160843
+          ],
+          [
+            0,
+            4,
+            0,
+            28528,
+            172323,
+            11,
+            201329
+          ],
+          [
+            0,
+            4,
+            2,
+            25720,
+            145740,
+            17,
+            172808
+          ],
+          [
+            0,
+            1,
+            -1,
+            0,
+            156592,
+            0,
+            157201
+          ]
+        ]
+      }
+    ]
+  }
+}

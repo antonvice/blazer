@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="710"><g font-family="Helvetica Neue,Arial,sans-serif">
+<rect x="0" y="0" width="1120" height="710" fill="white"/>
+<text x="40" y="40" font-size="14" font-weight="700" text-anchor="start" fill="#007569">QWEN3.5-4B    /    APPLE M4    /    Q4_K_M</text>
+<text x="40" y="84" font-size="31" font-weight="700" text-anchor="start" fill="#142f44">Fused Q4_K matrix multiplication</text>
+<text x="40" y="116" font-size="17" font-weight="400" text-anchor="start" fill="#687f90">Gate projection on a real 9,216 × 2,560 weight matrix. Each bar shows median time over 15 rotations.</text>
+<text x="40" y="164" font-size="16" font-weight="700" text-anchor="start" fill="#142f44">Channels × tokens</text>
+<text x="253" y="164" font-size="16" font-weight="700" text-anchor="start" fill="#142f44">48 prompt tokens</text>
+<text x="40" y="205" font-size="17" font-weight="700" text-anchor="start" fill="#142f44">llama.cpp</text>
+<rect x="253" y="192" width="100.7213130698148" height="14" fill="#687f90"/>
+<text x="495" y="205" font-size="15" font-weight="400" text-anchor="end" fill="#142f44">4.10 ms</text>
+<text x="40" y="244" font-size="17" font-weight="400" text-anchor="start" fill="#142f44">8 × 16</text>
+<rect x="253" y="231" width="164.28327697583137" height="14" fill="#b8c9d6"/>
+<text x="495" y="244" font-size="15" font-weight="400" text-anchor="end" fill="#142f44">6.70 ms</text>
+<text x="40" y="283" font-size="17" font-weight="400" text-anchor="start" fill="#142f44">8 × 32</text>
+<rect x="253" y="270" width="165" height="14" fill="#b8c9d6"/>
+<text x="495" y="283" font-size="15" font-weight="400" text-anchor="end" fill="#142f44">6.72 ms</text>
+<text x="40" y="322" font-size="17" font-weight="700" text-anchor="start" fill="#142f44">16 × 32</text>
+<rect x="253" y="309" width="164.581827731936" height="14" fill="#007569"/>
+<text x="495" y="322" font-size="15" font-weight="400" text-anchor="end" fill="#142f44">6.71 ms</text>
+<text x="40" y="361" font-size="17" font-weight="400" text-anchor="start" fill="#142f44">32 × 32</text>
+<rect x="253" y="348" width="159.91759481310714" height="14" fill="#b8c9d6"/>
+<text x="495" y="361" font-size="15" font-weight="400" text-anchor="end" fill="#142f44">6.52 ms</text>
+<text x="538" y="164" font-size="16" font-weight="700" text-anchor="start" fill="#142f44">112 prompt tokens</text>
+<rect x="538" y="192" width="79.63596375387654" height="14" fill="#687f90"/>
+<text x="780" y="205" font-size="15" font-weight="400" text-anchor="end" fill="#142f44">6.48 ms</text>
+<rect x="538" y="231" width="165" height="14" fill="#b8c9d6"/>
+<text x="780" y="244" font-size="15" font-weight="400" text-anchor="end" fill="#142f44">13.42 ms</text>
+<rect x="538" y="270" width="155.95532562839344" height="14" fill="#b8c9d6"/>
+<text x="780" y="283" font-size="15" font-weight="400" text-anchor="end" fill="#142f44">12.69 ms</text>
+<rect x="538" y="309" width="126.99679223669874" height="14" fill="#007569"/>
+<text x="780" y="322" font-size="15" font-weight="400" text-anchor="end" fill="#142f44">10.33 ms</text>
+<rect x="538" y="348" width="142.63417677901228" height="14" fill="#b8c9d6"/>
+<text x="780" y="361" font-size="15" font-weight="400" text-anchor="end" fill="#142f44">11.60 ms</text>
+<text x="823" y="164" font-size="16" font-weight="700" text-anchor="start" fill="#142f44">512 prompt tokens</text>
+<rect x="823" y="192" width="67.92573527973569" height="14" fill="#687f90"/>
+<text x="1065" y="205" font-size="15" font-weight="400" text-anchor="end" fill="#142f44">27.21 ms</text>
+<rect x="823" y="231" width="148.7693384945462" height="14" fill="#b8c9d6"/>
+<text x="1065" y="244" font-size="15" font-weight="400" text-anchor="end" fill="#142f44">59.60 ms</text>
+<rect x="823" y="270" width="165" height="14" fill="#b8c9d6"/>
+<text x="1065" y="283" font-size="15" font-weight="400" text-anchor="end" fill="#142f44">66.11 ms</text>
+<rect x="823" y="309" width="124.1281411006631" height="14" fill="#007569"/>
+<text x="1065" y="322" font-size="15" font-weight="400" text-anchor="end" fill="#142f44">49.73 ms</text>
+<rect x="823" y="348" width="133.42079801722582" height="14" fill="#b8c9d6"/>
+<text x="1065" y="361" font-size="15" font-weight="400" text-anchor="end" fill="#142f44">53.45 ms</text>
+<rect x="40" y="389" width="1040" height="1" fill="#dce6ed"/>
+<text x="40" y="429" font-size="23" font-weight="700" text-anchor="start" fill="#142f44">Time to first text in the server</text>
+<text x="40" y="460" font-size="16" font-weight="400" text-anchor="start" fill="#687f90">Four previously used prompts, four rotations. Each change is compared with adaptive MTP alone.</text>
+<text x="40" y="505" font-size="17" font-weight="700" text-anchor="start" fill="#142f44">Early stream</text>
+<rect x="295" y="498" width="400" height="1" fill="#dce6ed"/>
+<rect x="495" y="491" width="2.595949184168434" height="15" fill="#007569"/>
+<rect x="495" y="485" width="1" height="27" fill="#687f90"/>
+<text x="733" y="505" font-size="18" font-weight="700" text-anchor="start" fill="#007569">+0.2%</text>
+<text x="880" y="505" font-size="17" font-weight="400" text-anchor="start" fill="#142f44">8/16 earlier</text>
+<text x="40" y="549" font-size="17" font-weight="700" text-anchor="start" fill="#142f44">Fused 16 × 32</text>
+<rect x="295" y="542" width="400" height="1" fill="#dce6ed"/>
+<rect x="310" y="535" width="185" height="15" fill="#ae472b"/>
+<rect x="495" y="529" width="1" height="27" fill="#687f90"/>
+<text x="733" y="549" font-size="18" font-weight="700" text-anchor="start" fill="#ae472b">-15.5%</text>
+<text x="880" y="549" font-size="17" font-weight="400" text-anchor="start" fill="#142f44">3/16 earlier</text>
+<text x="40" y="593" font-size="17" font-weight="700" text-anchor="start" fill="#142f44">Smaller first submission</text>
+<rect x="295" y="586" width="400" height="1" fill="#dce6ed"/>
+<rect x="495" y="579" width="24.33117957635502" height="15" fill="#007569"/>
+<rect x="495" y="573" width="1" height="27" fill="#687f90"/>
+<text x="733" y="593" font-size="18" font-weight="700" text-anchor="start" fill="#007569">+2.0%</text>
+<text x="880" y="593" font-size="17" font-weight="400" text-anchor="start" fill="#142f44">8/16 earlier</text>
+<rect x="40" y="621" width="1040" height="1" fill="#dce6ed"/>
+<text x="40" y="654" font-size="16" font-weight="700" text-anchor="start" fill="#142f44">The teal matrix tile was selected before the server test. All four tiles matched stock exactly in isolation.</text>
+<text x="40" y="681" font-size="16" font-weight="400" text-anchor="start" fill="#687f90">Bottom panel shows paired time savings. Positive means earlier first text. The server generated six tokens.</text>
+</g></svg>

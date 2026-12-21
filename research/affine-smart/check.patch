@@ -1,0 +1,36 @@
+--- worker.mm
++++ worker.mm
+@@ -861,6 +861,7 @@
+             try{
+                 auto start=Clock::now();
+                 Json req=cli?Json{{"user",chat?line:string(argv[2])},{"limit",std::stoi(argv[3])}}:Json::parse(line);
++                string policy=req.value("policy","adaptive");req.erase("policy");
+                 // Preserve the original 16-token control for JSON experiment requests.
+                 if(dir&&!cli&&(req.size()!=2||!req.contains("limit")||!req.contains("prompt")))
+                     throw std::runtime_error("use prompt and limit");
+@@ -904,6 +905,7 @@
+                     memset(l.history.contents,0,l.history.length);memset(l.ssm.contents,0,l.ssm.length);
+                 }
+                 Budget budget;
++                if(policy=="ordinary")budget.stopped=-1;
+                 run.shortlist.reset(ids,n);
+                 run.attempts=run.accepted=0;
+                 run.draftMs=run.verifyMs=0;
+@@ -911,7 +913,7 @@
+                     int take=std::min(batch,n-i);
+                     bool last=i+take==n;
+                     next=run.step(ids+i,take,last);
+-                    if(!last&&cap>2){
++                    if(!last&&cap>2&&!budget.stopped){
+                         // No vocabulary projection needed for known prompt continuations.
+                         run.propose(ids+i+1,take,false);
+                     }
+@@ -967,7 +969,7 @@
+                         emit(draft);
+                         shifted={draft,next};
+                     }else shifted={next};
+-                    if(!stopped(next)&&int(tokens.size())+2<cap)
++                    if(policy=="adaptive"&&!stopped(next)&&int(tokens.size())+2<cap)
+                         budget.observe(run.matched,Ms(Clock::now()-begin).count(),tokens.size()+1);
+                 }
+                 if((int)tokens.size()==cap)text.resize(completeBytes(text));

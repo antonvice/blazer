@@ -1,0 +1,45 @@
+--- research/v0.01/run.mjs
++++ research/v0.01/run.mjs
+@@ -112,15 +112,7 @@
+       await wait(20)
+     }
+     session.ready=performance.now()-start
+-    for(let i=0;;i++){
+-      try{
+-        session.warm=(await request(null,'Why is the sky blue?',8,'warm')).ms
+-        break
+-      }catch(e){
+-        if(e.cause?.code!=='ECONNREFUSED'||i>=50||child.exitCode!==null)throw e
+-        await wait(50)
+-      }
+-    }
++    session.warm=(await request(null,'Why is the sky blue?',8,'warm')).ms
+     for(const {index,hash} of items){
+       assert.equal(sha(prompts[index]),hash)
+       const r=await request(index,prompts[index],test?6:128,'full')
+@@ -139,23 +131,8 @@
+     assert(exit===0||(!pipe&&signal==='SIGTERM'),log.slice(-600))
+   }
+ }
+-const completed=[]
+-if(process.argv[3]==='resume'){
+-  const rows=f=>read(dir+'/'+f+'.jsonl').trim().split('\n').map(JSON.parse)
+-  const ms=rows('measure')
+-  for(const r of rows('sessions')){
+-    if(!r.ok){assert(!r.warm&&r.end);continue}
+-    const g=ms.slice(12*completed.length,12*completed.length+12)
+-    assert(g.length===12&&g.every(t=>t.arm===r.arm&&t.block===r.block))
+-    completed.push(r.block+'-'+r.arm)
+-  }
+-  assert.equal(ms.length,12*completed.length)
+-}else assert(!existsSync(dir+'/measure.jsonl'))
++assert(!existsSync(dir+'/measure.jsonl'))
+ for(let block=0;block<(test?1:6);block++){
+   const items=list.slice(5*block,5*block+(test?1:5))
+-  for(const i of [0,1,5,2,4,3]){
+-    const key=arms[(i+block)%6]
+-    if(completed.length)assert.equal(completed.shift(),block+'-'+key)
+-    else await run(key,block,items)
+-  }
++  for(const i of [0,1,5,2,4,3])await run(arms[(i+block)%6],block,items)
+ }

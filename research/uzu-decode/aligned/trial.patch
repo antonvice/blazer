@@ -1,0 +1,291 @@
+--- experiments/trellis.mm
++++ experiments/trellis.mm
+@@ -20,6 +20,7 @@
+ static constexpr int fusedPreset=Gate|Center|Adaptive;
+ static bool experiment=getenv("LAB_FFN");
+ static bool fusedCLI=false;
++static bool reuse=getenv("LAB_ROW_REUSE");
+ static const bool smeEnabled=getenv("LAB_SME")!=nullptr;
+ static bool kv8=lean||getenv("LAB_KV8")!=nullptr;
+ static size_t headBytes(){return kv8?260:256*sizeof(float);}
+@@ -38,8 +39,8 @@
+     bool check=getenv("LAB_UNPACK_CHECK");
+     bool mojo=check||getenv("LAB_UNPACK");
+     size_t verified=0;
+-    void expand(string op,Buffer tape,Buffer dst,int cols,int stride){
+-        op[0]='u';
++    void expand(string op,Buffer tape,Buffer dst,int cols,int stride,bool align=false){
++        op[0]=align?'z':'u';
+         auto &p=kernels[op];
+         if(!p)p=pipeline([NSString stringWithFormat:@".cache/uzu/air/%s.metallib",op.c_str()]);
+         auto cb=[queue commandBuffer];auto e=[cb computeCommandEncoder];
+@@ -49,7 +50,7 @@
+         auto src=tape.gpuAddress,out=dst.gpuAddress;
+         [e setBytes:&src length:8 atIndex:0];[e setBytes:&out length:8 atIndex:1];
+         [e setBytes:&cols length:4 atIndex:2];[e setBytes:&stride length:4 atIndex:3];
+-        [e dispatchThreads:MTLSizeMake(dst.length/16,1,1) threadsPerThreadgroup:MTLSizeMake(128,1,1)];
++        [e dispatchThreads:MTLSizeMake(dst.length/(align?8:16),1,1) threadsPerThreadgroup:MTLSizeMake(128,1,1)];
+         [e endEncoding];[cb commit];[cb waitUntilCompleted];
+         if(cb.error)throw std::runtime_error(cb.error.localizedDescription.UTF8String);
+     }
+@@ -78,6 +79,12 @@
+         signs=alloc(4*k,t.get<int>(name+".incoherence_signs.signs",k));
+         int d=k/(k&-k);
+         mix=alloc(4*d*d,t.get<float>(name+".incoherence_signs.orthogonal_factor",d*d));
++        if(reuse&&f.width==4){
++            auto states=alloc(size_t(n)*k/2);
++            loader.expand(op,tape,states,k,stride,true);
++            // One 16-bit state supplies four weights for both prefill and decode.
++            tape=states;stride=k/2;op="q40";
++        }
+         if(lean)return;
+         levels=alloc(size_t(n)*k);
+         if(loader.mojo){
+@@ -159,6 +166,10 @@
+     int parts=0;
+     const int preset=fusedCLI?fusedPreset:experiment?std::stoi(getenv("LAB_FFN")):0;
+     int plan=preset;
++    void validatePlan()const{
++        if(plan<0||plan>31||(reuse&&(!lean||plan!=fusedPreset)))
++            throw std::runtime_error("invalid FFN plan");
++    }
+     bool skipAdd()const{return (plan&Residual)&&count==1&&!prompt();}
+     bool fuse()const{return (plan&Gate)&&count==1&&!prompt();}
+     bool useSME=false;
+@@ -192,7 +203,7 @@
+         cmd=[queue commandBuffer];enc=[cmd computeCommandEncoder];
+     }
+     Run(const Tape &t,bool unpack=false){
+-        if(plan<0||plan>31)throw std::runtime_error("invalid FFN plan");
++        validatePlan();
+         if(plan&&!lean)throw std::runtime_error("FFN experiments require packed prefill");
+         if(stages.buffer&&(smeEnabled||trace||getenv("LAB_QTIP_CHECK")))throw std::runtime_error("profile GPU inference alone");
+         if(lean&&(smeEnabled||getenv("LAB_QTIP_CHECK")||getenv("LAB_UNPACK_CHECK")))
+@@ -222,6 +233,8 @@
+                 pipes[op]=pipeline([NSString stringWithFormat:@".cache/uzu/air/%s.metallib",op.c_str()]);
+             }
+         }
++        if(reuse)for(string op:{"w26","x26","w40","x40","y40","e40","g40","j40","m40","n40"})
++            pipes[op]=pipeline([NSString stringWithFormat:@".cache/uzu/air/%s.metallib",op.c_str()]);
+         if(lean&&(experiment||fusedCLI)){
+             lut=alloc(65536*2);
+             auto cb=[queue commandBuffer];auto e=[cb computeCommandEncoder];
+@@ -379,10 +392,13 @@
+             if((plan&Center)&&m.k==K)op[0]='i';
+             if(skipAdd()&&m.n==K)op[0]=(plan&LongCenter)?'o':'r';
+             if(&m==&layer->up&&fuse())op[0]=(plan&Center)?'c':'a';
++            bool eight=reuse&&(m.k==K||op[2]=='0');
++            if(eight)op[0]=m.k!=K?'y':op[0]=='c'?'x':'w';
+             bind(op.c_str(),{m.tape,q,m.scales,meta,output},true);
+             arg(5,m.k);arg(6,m.level);arg(7,m.stride);
+             if(lut)[enc useResource:lut usage:MTLResourceUsageRead];
+             arg(8,lut?lut.gpuAddress:m.tape.gpuAddress);
++            if(eight){launch(m.n*4,op[2]=='0'?64:128);return;}
+             launch(m.n*32/(rows<7?1:rows==7||rows==12?2:4));return;
+         }
+         static const char *names[]={"two","one","two","aligned","four"};
+@@ -594,7 +610,7 @@
+                 run.rows=req.value("rows",packed||lean?14:2);
+                 if(lean){
+                     run.plan=experiment?req.value("plan",run.preset):run.preset;
+-                    if(run.plan<0||run.plan>31)throw std::runtime_error("invalid FFN plan");
++                    run.validatePlan();
+                 }
+                 run.useSME=req.value("sme",smeEnabled);
+                 if(run.useSME&&!smeEnabled)throw std::runtime_error("enable SME weight packing with LAB_SME=1");
+--- experiments/trellis_prefill.mojo
++++ experiments/trellis_prefill.mojo
+@@ -40,6 +40,8 @@
+         var bit: UInt32
+         comptime if v == 2:
+             bit = (UInt32(k) - col - 16) * 3
++        elif bits == 0:
++            bit = col << 2
+         else:
+             bit = (col >> 6) * UInt32(16 + 15 * bits) + (12 - ((col & 63) >> 2)) * UInt32(bits)
+         var off = UInt32(base + local) * (UInt32(stride) >> 1) + (bit >> 4)
+--- experiments/qtip.mojo
++++ experiments/qtip.mojo
+@@ -249,7 +249,11 @@
+     var lo = words[0]
+     var hi = words[1]
+     var result = SIMD[DType.uint32, 4](0)
+-    comptime if v == 4:
++    # A zero transition width means the 16-bit states were aligned at load.
++    comptime if bits == 0:
++        comptime for j in range(4):
++            result[j] = biased(folded(UInt32(p[j])))
++    elif v == 4:
+         lo = (lo >> shift) | ((hi << (31 - shift)) << 1)
+         hi >>= shift
+         comptime for j in range(4):
+@@ -276,6 +280,7 @@
+ def stream[v: Int, bits: Int, rows: Int, half: Bool, fuse: Bool = False, center: Bool = False, residual: Bool = False](
+     w: Codes, x: Input, s: F, m: F, y: Out, k: Int32, level: Float32, stride: Int32, lut: Input,
+ ):
++    comptime pairs = rows // 2
+     var lane = UInt32(global_idx.x) & 31
+     var r = (UInt32(global_idx.x) >> 5) * UInt32(rows)
+     comptime if fuse:
+@@ -287,6 +292,8 @@
+         var bit: UInt32
+         comptime if v == 2:
+             bit = (UInt32(k) - c - 16) * 3
++        elif bits == 0:
++            bit = c << 2
+         else:
+             bit = (c >> 6) * UInt32(16 + 15 * bits) + (12 - ((c & 63) >> 2)) * UInt32(bits)
+         var start_word = r * (UInt32(stride) >> 1) + (bit >> 4)
+@@ -294,8 +301,9 @@
+         comptime if center:
+             correction += a.reduce_add()
+         comptime for j in range(rows):
+-            comptime off = j % 2 + j // 2 * 9216 if fuse else j
+-            var p = w.unsafe_load[width=4](Int(start_word + UInt32(off) * (UInt32(stride) >> 1)))
++            comptime off = j % pairs + j // pairs * 9216 if fuse else j
++            comptime alignment = 8 if bits == 0 else 2
++            var p = w.unsafe_load[width=4, alignment=alignment](Int(start_word + UInt32(off) * (UInt32(stride) >> 1)))
+             var u = window[v, bits](p, bit & 15)
+             comptime if half:
+                 comptime for z in range(2):
+@@ -321,11 +329,11 @@
+         dots[j] = external_call["air.simd_sum.f32", Float32](dots[j])
+     if lane == 0:
+         comptime for j in range(rows):
+-            comptime off = j % 2 + j // 2 * 9216 if fuse else j
++            comptime off = j % pairs + j // pairs * 9216 if fuse else j
+             dots[j] = (dots[j] * level + m.unsafe_load(1)) * s.unsafe_load(Int(r) + off) * m.unsafe_load()
+         comptime if fuse:
+-            comptime for j in range(2):
+-                y.unsafe_store(Int(r) + j, swiglu(dots[j], dots[j + 2], lut))
++            comptime for j in range(pairs):
++                y.unsafe_store(Int(r) + j, swiglu(dots[j], dots[j + pairs], lut))
+         else:
+             comptime for j in range(rows):
+                 comptime if residual:
+--- experiments/build_trellis.sh
++++ experiments/build_trellis.sh
+@@ -6,11 +6,12 @@
+ clang++ -O3 -std=c++20 -I.cache/llama-src/vendor/nlohmann experiments/uzu_table.cpp -o .cache/uzu/convert
+ # Mojo encodes the signature in each filename. Keep stale ABIs out of the link.
+ air=$(mktemp -d "$b/build-XXXXXX")
+-for unit in trellis qtip trellis_prefill; do
++for unit in trellis qtip trellis_prefill trellis_rows; do
+     .cache/max/bin/mojo build --target-accelerator=apple-m4 --emit air -O3 "experiments/$unit.mojo" -o "$air/k.bc"
+     ops=(one two four aligned)
+     if [[ $unit == qtip ]]; then ops=({q,h,d,f,b,l,u,p,s,t,v,a,c,i,r,o}{26,46,47,48}); fi
+     if [[ $unit == trellis_prefill ]]; then ops=({e,g,j,m,n}{26,46,47,48}); fi
++    if [[ $unit == trellis_rows ]]; then ops=(z46 z47 z48 w26 x26 w40 x40 y40 e40 g40 j40 m40 n40); fi
+     for op in "${ops[@]}"; do
+         kernel=("$air"/k_${unit}_${op}_*.air)
+         [[ ${#kernel[@]} == 1 && -s ${kernel[0]} ]] || { echo "Expected one kernel for $op" >&2; exit 1; }
+--- experiments/trellis_limits.mjs
++++ experiments/trellis_limits.mjs
+@@ -17,10 +17,11 @@
+       await assert.rejects(ask({...req,...change}),/packed prefill|invalid|enable SME/)
+     }
+     if(process.env.LAB_FFN)for(const plan of [-1,32])await assert.rejects(ask({...req,plan}),/invalid FFN/)
++    if(process.env.LAB_ROW_REUSE)await assert.rejects(ask({...req,plan:0}),/invalid FFN/)
+     for(const n of [1,16,17,24,25,32,33,48,49,63,64,65]){
+       const input=n===1?{prompt:'Write'}:{user:'Repeat'+' foo'.repeat(n-13)}
+       const q={...input,limit:3}
+-      const ref=await ask({...q,batch:32,plan:0}),wide=await ask({...q,batch:64})
++      const ref=await ask({...q,batch:32,plan:process.env.LAB_ROW_REUSE?7:0}),wide=await ask({...q,batch:64})
+       assert.equal(wide.prompt_tokens,n)
+       assert.equal(wide.tokens.length,3,'output length at '+n)
+       assert.deepEqual(wide.tokens,ref.tokens)
+--- /dev/null
++++ experiments/trellis_rows.mojo
+@@ -0,0 +1,92 @@
++"""M4 row reuse. One activation load feeds eight matrix rows."""
++from max.gpu import global_idx
++from max.gpu.host import DeviceContext
++from qtip import Codes, Input, F, Out, stream, start, extract
++from trellis_prefill import prefill
++
++comptime States = Pointer[UInt16, MutUntrackedOrigin]
++
++
++@always_inline
++def align[bits: Int](w: Codes, dst: States, k: Int32, stride: Int32):
++    var i = global_idx.x * 16
++    var bit = start[4, bits](Int(k), i % Int(k))
++    var p = w.unsafe_load[width=4](i // Int(k) * Int(stride) // 2 + bit // 16)
++    var states = SIMD[DType.uint16, 4](0)
++    comptime for j in range(4):
++        states[j] = UInt16(extract[4, bits, j](p, bit))
++    dst.unsafe_store[width=4, alignment=8](i // 4, states)
++
++
++def z46(w: Codes, dst: States, k: Int32, stride: Int32):
++    align[6](w, dst, k, stride)
++
++
++def z47(w: Codes, dst: States, k: Int32, stride: Int32):
++    align[7](w, dst, k, stride)
++
++
++def z48(w: Codes, dst: States, k: Int32, stride: Int32):
++    align[8](w, dst, k, stride)
++
++
++def w26(w: Codes, x: Input, s: F, m: F, y: Out, k: Int32, level: Float32, stride: Int32, lut: Input):
++    stream[2, 6, 8, True, False, True](w, x, s, m, y, k, level, stride, lut)
++
++
++def x26(w: Codes, x: Input, s: F, m: F, y: Out, k: Int32, level: Float32, stride: Int32, lut: Input):
++    stream[2, 6, 8, True, True, True](w, x, s, m, y, k, level, stride, lut)
++
++
++def w40(w: Codes, x: Input, s: F, m: F, y: Out, k: Int32, level: Float32, stride: Int32, lut: Input):
++    stream[4, 0, 8, True, False, True](w, x, s, m, y, k, level, stride, lut)
++
++
++def x40(w: Codes, x: Input, s: F, m: F, y: Out, k: Int32, level: Float32, stride: Int32, lut: Input):
++    stream[4, 0, 8, True, True, True](w, x, s, m, y, k, level, stride, lut)
++
++
++def y40(w: Codes, x: Input, s: F, m: F, y: Out, k: Int32, level: Float32, stride: Int32, lut: Input):
++    stream[4, 0, 8, True, False, False](w, x, s, m, y, k, level, stride, lut)
++
++
++def e40(w: Codes, x: Input, s: F, m: F, y: Out, k: Int32, scale: Float32,
++        stride: Int32, n: Int32, count: Int32, reduce: Int32, parts: Int32):
++    prefill[4, 0, 1](w, x, s, m, y, k, scale, stride, n, count, reduce, parts)
++
++
++def g40(w: Codes, x: Input, s: F, m: F, y: Out, k: Int32, scale: Float32,
++        stride: Int32, n: Int32, count: Int32, reduce: Int32, parts: Int32):
++    prefill[4, 0, 2](w, x, s, m, y, k, scale, stride, n, count, reduce, parts)
++
++
++def j40(w: Codes, x: Input, s: F, m: F, y: Out, k: Int32, scale: Float32,
++        stride: Int32, n: Int32, count: Int32, reduce: Int32, parts: Int32):
++    prefill[4, 0, 4](w, x, s, m, y, k, scale, stride, n, count, reduce, parts)
++
++
++def m40(w: Codes, x: Input, s: F, m: F, y: Out, k: Int32, scale: Float32,
++        stride: Int32, n: Int32, count: Int32, reduce: Int32, parts: Int32):
++    prefill[4, 0, 3, True](w, x, s, m, y, k, scale, stride, n, count, reduce, parts)
++
++
++def n40(w: Codes, x: Input, s: F, m: F, y: Out, k: Int32, scale: Float32,
++        stride: Int32, n: Int32, count: Int32, reduce: Int32, parts: Int32):
++    prefill[4, 0, 3](w, x, s, m, y, k, scale, stride, n, count, reduce, parts)
++
++
++def main() raises:
++    var ctx = DeviceContext()
++    _ = ctx.compile_function[z46]()
++    _ = ctx.compile_function[z47]()
++    _ = ctx.compile_function[z48]()
++    _ = ctx.compile_function[w26]()
++    _ = ctx.compile_function[x26]()
++    _ = ctx.compile_function[w40]()
++    _ = ctx.compile_function[x40]()
++    _ = ctx.compile_function[y40]()
++    _ = ctx.compile_function[e40]()
++    _ = ctx.compile_function[g40]()
++    _ = ctx.compile_function[j40]()
++    _ = ctx.compile_function[m40]()
++    _ = ctx.compile_function[n40]()

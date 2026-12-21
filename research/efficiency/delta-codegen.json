@@ -1,0 +1,26 @@
+{
+  "register-row": {
+    "object_sha256": "2ca9c41e0703e67a968de57fc13f47cbebddfa3e98d04a1fc33e59b90579724f",
+    "source_sha256": "841354b9c5e4ae495ea61342360bb65af4869bbc7f026de4777c21bfc32fa806",
+    "vector_stack_instructions": 150,
+    "vector_fmla_instructions": 96
+  },
+  "two-rows": {
+    "object_sha256": "fd8323c1108427521bab580635c55f9e4adff7c2962502f9c42a9f4f8a7f015d",
+    "source_sha256": "c2b427778660f6932cc005632e9404762fb1176e10227493396de0dbb212dfe4",
+    "vector_stack_instructions": 0,
+    "vector_fmla_instructions": 24
+  },
+  "four-rows": {
+    "object_sha256": "bf698af9ad8a45434d31ff92ba0040f45253c7d8c2cd4af3e4f0dc353eb7799a",
+    "source_sha256": "7db0fcb1c024f4411c60af98fe85f30c19b6598b4cf2b419cc2401d227883cfe",
+    "vector_stack_instructions": 0,
+    "vector_fmla_instructions": 48
+  },
+  "eight-rows": {
+    "object_sha256": "f80f7cd698d683dd92a34d8d9d7426ed15cd2285d66d493d31098302ca5c4c1b",
+    "source_sha256": "48546fa311b71db3ddc987f6ff05865b2a81e3c481f1f0bff9709e6c9a1eccca",
+    "vector_stack_instructions": 47,
+    "vector_fmla_instructions": 96
+  }
+}

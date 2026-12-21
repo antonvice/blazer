@@ -1,0 +1,34 @@
+{
+  "stats": [
+    {
+      "eager": false,
+      "metalGB": 1.4,
+      "footprint": 1581878104,
+      "rss": 2880585728,
+      "peak": 1582205712
+    },
+    {
+      "eager": true,
+      "metalGB": 2.67,
+      "footprint": 2853196192,
+      "rss": 5420875776,
+      "peak": 2853474720
+    },
+    {
+      "eager": true,
+      "metalGB": 2.67,
+      "footprint": 2854162896,
+      "rss": 5422039040,
+      "peak": 2854261200
+    },
+    {
+      "eager": false,
+      "metalGB": 1.4,
+      "footprint": 1581599576,
+      "rss": 2880274432,
+      "peak": 1581697832
+    }
+  ],
+  "delta": 1271940704,
+  "match": true
+}

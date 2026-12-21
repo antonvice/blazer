@@ -1,0 +1,13 @@
+Mojo 1.2.0 (2016d0cd)
+            air (metal)                                - one optimized Apple AIR bitcode .air file per kernel, plus host LLVM bitcode
+            asm (amdgpu, host, metal, nvptx)           - target assembly; GPU targets also emit one sidecar file per kernel
+            llvm (amdgpu, host, metal, nvptx)          - unoptimized LLVM IR; GPU targets also emit one IR sidecar file per kernel
+        --target-accelerator <ACCELERATOR>
+Metal System Trace
+Time Profiler
+Failed to initialize Crashpad.  Crash reporting will not be available.  Cause: while locating crashpad handler: unable to locate crashpad handler executable
+total 10440
+-rw-r--r--@ 1 antonvice  staff   2.1M Dec 18 08:24 k.s
+-rw-r--r--@ 1 antonvice  staff    60K Dec 18 08:24 k_trellis_prefill_e26_Pointer_F6A6AoA6A6AcB_bec12bf6774ccdf3.ll
+-rw-r--r--@ 1 antonvice  staff    58K Dec 18 08:24 k_trellis_prefill_e46_Pointer_F6A6AoA6A6AcB_a9b2d3a24f5aed09.ll
+-rw-r--r--@ 1 antonvice  staff    58K Dec 18 08:24 k_trellis_prefill_e47_Pointer_F6A6AoA6A6AcB_63845a856ebc8809.ll

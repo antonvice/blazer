@@ -1,0 +1,516 @@
+{
+  "manifest": "9c349d33d859906d58782ab5fa05e70454fa124e5b5ce13e8e77bf5eedf8201a",
+  "launches": 30,
+  "requests": 78,
+  "power": [
+    1
+  ],
+  "selected": [
+    2664,
+    2481,
+    3962,
+    3071,
+    3818,
+    3978,
+    2485,
+    2075,
+    3802,
+    2639,
+    2541,
+    3330,
+    2440,
+    3640,
+    3045,
+    2315,
+    3986,
+    3343,
+    2617,
+    2851,
+    3465,
+    2059,
+    2597,
+    2196,
+    3995,
+    2863,
+    3180,
+    2238,
+    2752,
+    3551
+  ],
+  "afterShutdown": 7826,
+  "load": [
+    0.88,
+    1.7,
+    4.58
+  ],
+  "inputs": [
+    33,
+    45.5,
+    89
+  ],
+  "languages": [
+    "en",
+    "es",
+    "ru",
+    "pl",
+    "fr",
+    "de",
+    "it"
+  ],
+  "main": {
+    "adaptive": {
+      "first": 471.91,
+      "tps": 18.2136,
+      "ms": 14447.2399,
+      "output": 8890,
+      "medianLength": 256,
+      "full": 29
+    },
+    "mlx": {
+      "first": 466.2873,
+      "tps": 17.6096,
+      "ms": 14847.6704,
+      "output": 8800,
+      "medianLength": 256,
+      "full": 28
+    },
+    "decode": {
+      "n": 30,
+      "median": 1.3931,
+      "wins": 21,
+      "over10": 4,
+      "interval": [
+        0.2968,
+        4.6234
+      ]
+    },
+    "first": {
+      "n": 30,
+      "median": -2.8666,
+      "wins": 12,
+      "over10": 7,
+      "interval": [
+        -6.6494,
+        0.8835
+      ]
+    },
+    "equalLength": {
+      "n": 28,
+      "median": 1.5345,
+      "wins": 19,
+      "over10": 4,
+      "interval": [
+        0.4917,
+        5.244
+      ]
+    },
+    "identical": {
+      "n": 3,
+      "median": -2.5328,
+      "wins": 1,
+      "over10": 0
+    },
+    "attempts": 568,
+    "hits": 376,
+    "acceptance": 66.1972,
+    "shutdown": 30,
+    "rows": 32817,
+    "shutdownAt": 31,
+    "draftMs": 6.8294,
+    "verifyMs": 70.2205
+  },
+  "caps": [
+    {
+      "limit": 128,
+      "adaptive": {
+        "first": 505.2705,
+        "tps": 19.1206,
+        "ms": 7238.8377,
+        "output": 1280,
+        "medianLength": 128,
+        "full": 10
+      },
+      "mlx": {
+        "first": 463.6604,
+        "tps": 17.4279,
+        "ms": 7759.4773,
+        "output": 1280,
+        "medianLength": 128,
+        "full": 10
+      },
+      "decode": {
+        "n": 10,
+        "median": 8.5305,
+        "wins": 8,
+        "over10": 4
+      },
+      "first": {
+        "n": 10,
+        "median": -3.6623,
+        "wins": 3,
+        "over10": 2
+      },
+      "equalLength": {
+        "n": 10,
+        "median": 5.4726,
+        "wins": 8,
+        "over10": 4
+      },
+      "identical": {
+        "n": 1,
+        "median": -4.4671,
+        "wins": 0,
+        "over10": 0
+      },
+      "attempts": 160,
+      "hits": 110,
+      "acceptance": 68.75,
+      "shutdown": 10,
+      "rows": 32810,
+      "shutdownAt": 30,
+      "draftMs": 6.5903,
+      "verifyMs": 68.008
+    },
+    {
+      "limit": 256,
+      "adaptive": {
+        "first": 466.1291,
+        "tps": 18.2523,
+        "ms": 14447.2399,
+        "output": 2560,
+        "medianLength": 256,
+        "full": 10
+      },
+      "mlx": {
+        "first": 516.7634,
+        "tps": 17.8672,
+        "ms": 14847.6704,
+        "output": 2560,
+        "medianLength": 256,
+        "full": 10
+      },
+      "decode": {
+        "n": 10,
+        "median": 1.7206,
+        "wins": 8,
+        "over10": 0
+      },
+      "first": {
+        "n": 10,
+        "median": -1.2942,
+        "wins": 5,
+        "over10": 3
+      },
+      "equalLength": {
+        "n": 10,
+        "median": 1.5345,
+        "wins": 8,
+        "over10": 0
+      },
+      "identical": {
+        "n": 0,
+        "median": null,
+        "wins": 0,
+        "over10": 0
+      },
+      "attempts": 176,
+      "hits": 116,
+      "acceptance": 65.9091,
+      "shutdown": 10,
+      "rows": 32832.5,
+      "shutdownAt": 30,
+      "draftMs": 6.7332,
+      "verifyMs": 70.6962
+    },
+    {
+      "limit": 512,
+      "adaptive": {
+        "first": 472.2161,
+        "tps": 17.5096,
+        "ms": 29293.2802,
+        "output": 5050,
+        "medianLength": 512,
+        "full": 9
+      },
+      "mlx": {
+        "first": 461.841,
+        "tps": 17.5904,
+        "ms": 28919.2002,
+        "output": 4960,
+        "medianLength": 512,
+        "full": 8
+      },
+      "decode": {
+        "n": 10,
+        "median": -0.3334,
+        "wins": 5,
+        "over10": 0
+      },
+      "first": {
+        "n": 10,
+        "median": -3.1144,
+        "wins": 4,
+        "over10": 2
+      },
+      "equalLength": {
+        "n": 8,
+        "median": -1.6944,
+        "wins": 3,
+        "over10": 0
+      },
+      "identical": {
+        "n": 2,
+        "median": -0.5473,
+        "wins": 1,
+        "over10": 0
+      },
+      "attempts": 232,
+      "hits": 150,
+      "acceptance": 64.6552,
+      "shutdown": 10,
+      "rows": 32850.5,
+      "shutdownAt": 31.5,
+      "draftMs": 7.0672,
+      "verifyMs": 71.3854
+    }
+  ],
+  "original": {
+    "adaptive": {
+      "first": 565.9163,
+      "tps": 18.0342,
+      "ms": 14630.3476,
+      "output": 8530,
+      "medianLength": 256,
+      "full": 27
+    },
+    "mlx": {
+      "first": 510.2398,
+      "tps": 17.332,
+      "ms": 14979.025,
+      "output": 8440,
+      "medianLength": 256,
+      "full": 26
+    },
+    "decode": {
+      "n": 30,
+      "median": 3.9955,
+      "wins": 22,
+      "over10": 10
+    },
+    "first": {
+      "n": 30,
+      "median": -0.4299,
+      "wins": 15,
+      "over10": 6
+    },
+    "equalLength": {
+      "n": 28,
+      "median": 5.0284,
+      "wins": 20,
+      "over10": 9
+    },
+    "identical": {
+      "n": 6,
+      "median": 7.3952,
+      "wins": 4,
+      "over10": 3
+    },
+    "attempts": 667,
+    "hits": 454,
+    "acceptance": 68.066,
+    "shutdown": 29,
+    "rows": 32823.5,
+    "shutdownAt": 31,
+    "draftMs": 16.5244,
+    "verifyMs": 113.1368
+  },
+  "early": [
+    [
+      2465,
+      256,
+      92,
+      92
+    ],
+    [
+      2063,
+      256,
+      60,
+      60
+    ],
+    [
+      2401,
+      256,
+      49,
+      49
+    ]
+  ],
+  "byOrder": [
+    {
+      "n": 14,
+      "median": 1.0578,
+      "wins": 11,
+      "over10": 2
+    },
+    {
+      "n": 16,
+      "median": 3.0089,
+      "wins": 10,
+      "over10": 2
+    }
+  ],
+  "costs": {
+    "n": 22,
+    "initialMs": 29.5725,
+    "estimatedTailMs": 56.4253
+  },
+  "first30": {
+    "adaptive": {
+      "first": 565.9163,
+      "tps": 17.8623,
+      "ms": 14830.6795,
+      "output": 8890,
+      "medianLength": 256,
+      "full": 29
+    },
+    "mlx": {
+      "first": 529.2787,
+      "tps": 17.4375,
+      "ms": 15048.1044,
+      "output": 8800,
+      "medianLength": 256,
+      "full": 28
+    },
+    "decode": {
+      "n": 30,
+      "median": 1.3931,
+      "wins": 21,
+      "over10": 8,
+      "interval": [
+        0.2968,
+        8.2669
+      ]
+    },
+    "first": {
+      "n": 30,
+      "median": -1.8437,
+      "wins": 14,
+      "over10": 7,
+      "interval": [
+        -6.2224,
+        6.239
+      ]
+    },
+    "equalLength": {
+      "n": 28,
+      "median": 1.5345,
+      "wins": 19,
+      "over10": 7,
+      "interval": [
+        0.4917,
+        8.3737
+      ]
+    },
+    "identical": {
+      "n": 4,
+      "median": -0.5473,
+      "wins": 2,
+      "over10": 1
+    },
+    "attempts": 683,
+    "hits": 457,
+    "acceptance": 66.9107,
+    "shutdown": 29,
+    "rows": 32821,
+    "shutdownAt": 30,
+    "draftMs": 16.2974,
+    "verifyMs": 112.912
+  },
+  "beforePause": {
+    "adaptive": {
+      "first": 1060.8585,
+      "tps": 8.2666,
+      "ms": 39212.1256,
+      "output": 1792,
+      "medianLength": 256,
+      "full": 6
+    },
+    "mlx": {
+      "first": 1410.6867,
+      "tps": 7.1762,
+      "ms": 40514.9804,
+      "output": 1792,
+      "medianLength": 256,
+      "full": 6
+    },
+    "decode": {
+      "n": 6,
+      "median": 14.4569,
+      "wins": 4,
+      "over10": 4
+    },
+    "first": {
+      "n": 6,
+      "median": 6.9979,
+      "wins": 5,
+      "over10": 2
+    },
+    "equalLength": {
+      "n": 6,
+      "median": 11.9326,
+      "wins": 4,
+      "over10": 3
+    },
+    "identical": {
+      "n": 1,
+      "median": 14.4333,
+      "wins": 1,
+      "over10": 1
+    },
+    "attempts": 291,
+    "hits": 201,
+    "acceptance": 69.0722,
+    "shutdown": 5,
+    "rows": 32808,
+    "shutdownAt": 60,
+    "draftMs": 28.9469,
+    "verifyMs": 171.1737
+  },
+  "prePauseLoad": 276.935,
+  "probes": {
+    "state": {
+      "count": 24,
+      "prior": 5.4334,
+      "current": 2.8322,
+      "saved": {
+        "n": 20,
+        "median": 38.1167,
+        "wins": 17,
+        "over10": 17
+      }
+    },
+    "vocab": {
+      "checked": 32774,
+      "count": 32774,
+      "prior": 3.6115,
+      "current": 0.5598,
+      "saved": {
+        "n": 20,
+        "median": 85.3897,
+        "wins": 20,
+        "over10": 20
+      }
+    },
+    "extended": {
+      "checked": 40962,
+      "count": 40962,
+      "prior": 3.5953,
+      "current": 0.6232,
+      "saved": {
+        "n": 20,
+        "median": 82.6898,
+        "wins": 20,
+        "over10": 20
+      }
+    }
+  }
+}

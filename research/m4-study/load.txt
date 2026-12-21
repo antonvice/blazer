@@ -1,0 +1,22 @@
+Tue Dec 15 21:39:21 UTC 2026 stock-bf16
+vm.swapusage: total = 13312.00M  used = 11995.31M  free = 1316.69M  (encrypted)
+Tue Dec 15 21:40:24 UTC 2026 native-bf16
+vm.swapusage: total = 14336.00M  used = 13375.62M  free = 960.38M  (encrypted)
+Tue Dec 15 21:41:26 UTC 2026 max-bf16
+vm.swapusage: total = 14336.00M  used = 12999.56M  free = 1336.44M  (encrypted)
+Tue Dec 15 21:43:14 UTC 2026 max-serial-bf16
+vm.swapusage: total = 16384.00M  used = 15254.06M  free = 1129.94M  (encrypted)
+Tue Dec 15 21:45:22 UTC 2026 native-bf16
+vm.swapusage: total = 21504.00M  used = 20406.00M  free = 1098.00M  (encrypted)
+Tue Dec 15 22:06:01 UTC 2026 max-serial-bf16-repeat
+vm.swapusage: total = 12288.00M  used = 10695.62M  free = 1592.38M  (encrypted)
+Tue Dec 15 22:07:35 UTC 2026 max-bf16-repeat
+vm.swapusage: total = 12288.00M  used = 11186.38M  free = 1101.62M  (encrypted)
+vm.swapusage: total = 21504.00M  used = 19918.00M  free = 1586.00M  (encrypted)
+vm.swapusage: total = 19456.00M  used = 18532.00M  free = 924.00M  (encrypted)
+vm.swapusage: total = 19456.00M  used = 18532.00M  free = 924.00M  (encrypted)
+vm.swapusage: total = 19456.00M  used = 18244.00M  free = 1212.00M  (encrypted)
+vm.swapusage: total = 19456.00M  used = 17907.94M  free = 1548.06M  (encrypted)
+vm.swapusage: total = 18432.00M  used = 17436.69M  free = 995.31M  (encrypted)
+vm.swapusage: total = 18432.00M  used = 17252.56M  free = 1179.44M  (encrypted)
+vm.swapusage: total = 12288.00M  used = 11015.62M  free = 1272.38M  (encrypted)

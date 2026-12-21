@@ -1,0 +1,8 @@
+Ready in 0.69 s, 1.40 GB allocated on Apple M4
+Enter a message, /reset or /exit. Context includes replies (1024 tokens).
+> 66 input, 0 cached, 508 ms to first token
+> 94 input, 66 cached, 342 ms to first token
+> 119 input, 0 cached, 943 ms to first token
+> 145 input, 94 cached, 435 ms to first token
+> > 66 input, 0 cached, 509 ms to first token
+> 

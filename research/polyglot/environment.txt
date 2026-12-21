@@ -1,0 +1,37 @@
+ProductName:		macOS
+ProductVersion:		26.6.2
+BuildVersion:		25G83
+hw.model: Mac16,13
+hw.memsize: 34359738368
+machdep.cpu.brand_string: Apple M4
+v26.3.0
+Mojo 1.2.0 (2016d0cd)
+Version: 26.7.0
+.cache/polyglot/bf0/max-bf16.log
+22:14:51.654 INFO: devices: gpu[0]
+22:14:52.134 INFO:     pipeline             : OverlapTextGenerationPipeline
+22:14:52.134 INFO:     quantization_encoding : bfloat16
+22:14:52.135 INFO:     prefix_caching     : False
+.cache/polyglot/bf1/max-bf16.log
+22:54:51.467 INFO: devices: gpu[0]
+22:54:51.919 INFO:     pipeline             : OverlapTextGenerationPipeline
+22:54:51.920 INFO:     quantization_encoding : bfloat16
+22:54:51.920 INFO:     prefix_caching     : False
+.cache/polyglot/max0.log
+vm.swapusage: total = 14336.00M  used = 12747.19M  free = 1588.81M  (encrypted)
+vm.swapusage: total = 14336.00M  used = 12715.19M  free = 1620.81M  (encrypted)
+.cache/polyglot/test.log
+vm.swapusage: total = 14336.00M  used = 12603.19M  free = 1732.81M  (encrypted)
+vm.swapusage: total = 13312.00M  used = 11617.62M  free = 1694.38M  (encrypted)
+.cache/polyglot/smart0.log
+vm.swapusage: total = 13312.00M  used = 11617.62M  free = 1694.38M  (encrypted)
+vm.swapusage: total = 13312.00M  used = 11585.62M  free = 1726.38M  (encrypted)
+.cache/polyglot/smart1.log
+vm.swapusage: total = 13312.00M  used = 11585.62M  free = 1726.38M  (encrypted)
+vm.swapusage: total = 13312.00M  used = 11585.62M  free = 1726.38M  (encrypted)
+.cache/polyglot/max1.log
+vm.swapusage: total = 13312.00M  used = 11585.62M  free = 1726.38M  (encrypted)
+vm.swapusage: total = 12288.00M  used = 11154.31M  free = 1133.69M  (encrypted)
+.cache/polyglot/followup.log
+vm.swapusage: total = 12288.00M  used = 11154.31M  free = 1133.69M  (encrypted)
+vm.swapusage: total = 12288.00M  used = 11106.31M  free = 1181.69M  (encrypted)

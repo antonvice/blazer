@@ -1,0 +1,41 @@
+--- experiments/trellis_prefix.h
++++ experiments/trellis_prefix.h
+@@ -16,11 +16,9 @@
+         }
+         visit(r.logits,r.logits.length);
+     }
+-    bool matches(const Run &r,const int *input)const{
+-        return !ids.empty()&&ids.size()<=r.promptSize&&std::equal(ids.begin(),ids.end(),input);
+-    }
+     int restore(Run &r,const int *input){
+-        if(mode!=signature(r)||!matches(r,input))return -1;
++        if(ids.empty()||ids.size()>r.promptSize||mode!=signature(r)||
++           !std::equal(ids.begin(),ids.end(),input))return -1;
+         r.pos=ids.size();
+         auto p=bytes.data();
+         buffers(r,[&](Buffer b,size_t size){memcpy(b.contents,p,size);p+=size;});
+@@ -39,20 +37,14 @@
+     }
+ };
+ struct Sessions {
+-    struct Entry {string key; Prefix latest,alternate;};
++    struct Entry {string key; Prefix prefix;};
+     Entry slots[2];
+     int recent=0;
+-    Prefix &get(const string &key,const Run &r,const int *input){
++    Prefix &get(const string &key){
+         if(key.size()>128)throw std::runtime_error("session key too long");
+         if(slots[recent].key!=key)recent=1-recent;
+         auto &e=slots[recent];
+-        if(e.key!=key)e={key,{},{}};
+-        // For this checkpoint the projection scale order alternates at 32-token
+-        // boundaries from 65 through 256. Preserve the last state of each order.
+-        if(!e.latest.matches(r,input))e.alternate={};
+-        else if(e.latest.ids.size()>64&&e.latest.mode!=Prefix::signature(r))
+-            std::swap(e.latest,e.alternate);
+-        if(r.promptSize>256)e.alternate={};
+-        return e.latest;
++        if(e.key!=key)e={key,{}};
++        return e.prefix;
+     }
+ };

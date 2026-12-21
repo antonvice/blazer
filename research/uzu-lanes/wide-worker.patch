@@ -1,0 +1,111 @@
+--- experiments/trellis.mm
++++ experiments/trellis.mm
+@@ -159,8 +159,8 @@
+     Buffer x=alloc(B*K*4),norm=alloc(B*K*4),temp=alloc(B*18432*4),mix=alloc(B*9216*4),proj=alloc(B*K*4);
+     Buffer q=alloc(B*9216),meta=alloc(B*8),query=alloc(B*16*headBytes()),logits=alloc(N*4),winner=alloc(4);
+     int pos=0,count=0,rows=2,promptSize=0;
+-    Buffer partial;
+-    const bool scan=layered&&getenv("LAB_SCAN")&&[gpu.name isEqualToString:@"Apple M4"];
++    Buffer partial,tiles;
++    int layout=0,rec=0;
+     int parts=0,width=0,capacity=B;
+     // M4 sweep in research/uzu-prompt. Charge narrower tiles for extra tape reads.
+     int tileWidth(int n)const{
+@@ -235,6 +235,14 @@
+     }
+     Run(const Tape &t,bool unpack=false){
+         if(layered&&(!lean||!rowMode))throw std::runtime_error("layered prefill needs row reuse");
++        for(auto key:{"SWIZZLE","TRANSPOSE"})for(char c:string("egjmn"))for(string code:{"26","46","47","48"}){
++            auto op=string(key)+c+code;
++            pipes[op]=pipeline([NSString stringWithFormat:@".cache/uzu/lanes/%s.metallib",op.c_str()]);
++        }
++        for(auto op:{"scan1","scan2","scan4","scan8"})
++            pipes[op]=pipeline([NSString stringWithFormat:@".cache/uzu/lanes/%s.metallib",op]);
++        for(NSString *op in @[@"coefficients",@"recurrentRows",@"recurrentGate",@"transposeQ"])
++            pipes[op.UTF8String]=pipeline(@".cache/uzu/lanes/split.metallib",op);
+         if(plan<0||plan>31)throw std::runtime_error("invalid FFN plan");
+         validateRows();
+         if(plan&&!lean)throw std::runtime_error("FFN experiments require packed prefill");
+@@ -253,11 +261,6 @@
+         NSString *state=[NSString stringWithUTF8String:getenv("LAB_STATE")?:path];
+         for(NSString *op in @[@"lookup",@"rotateQ",@"rms",@"residual",@"swiglu",@"prefill",@"splitK",@"combine",@"conv",@"delta",@"best"])
+             pipes[op.UTF8String]=pipeline(state,op);
+-        if(scan){
+-            pipes["scan"]=pipeline(@".cache/uzu/air/scan.metallib");
+-            for(NSString *op in @[@"coefficients",@"recurrentGate"])
+-                pipes[op.UTF8String]=pipeline(state,op);
+-        }
+         for(NSString *op in @[@"prepare",@"attention"])
+             pipes[op.UTF8String]=pipeline(kv8?@".cache/uzu/air/kv8.metallib":state,op);
+         if(kv8)for(NSString *op in @[@"splitAttention",@"matrixAttention"])
+@@ -294,20 +297,18 @@
+         for(int i=0;i<32;i++)layers[i].load(loader,i);
+         if(loader.check)fprintf(stderr,"Verified %zu Mojo unpack bytes against CPU\n",loader.verified);
+     }
+-    void bind(const char *name,std::initializer_list<Buffer> buffers,bool air=false,int dst=4,int update=-1){
++    void bind(const char *name,std::initializer_list<Buffer> buffers,bool air=false){
+         if(stages.buffer){
+             [enc endEncoding];
+-            bool projectionOp=(air&&dst==4)||!strcmp(name,"prefill")||!strcmp(name,"combine");
+-            enc=stages.next(cmd,projectionOp?projection:name);
++            enc=stages.next(cmd,!strncmp(name,"scan",4)?"scan":air||!strcmp(name,"prefill")||!strcmp(name,"combine")?projection:name);
+         }
+         [enc setComputePipelineState:pipes.at(name)];
+         int i=0;
+         for(auto b:buffers){
+             if(air){
+                 auto address=b.gpuAddress;
+-                MTLResourceUsage usage=i==dst?MTLResourceUsageWrite:MTLResourceUsageRead;
+-                if(i==dst&&b==x)usage|=MTLResourceUsageRead;
+-                if(i==update)usage|=MTLResourceUsageWrite;
++                MTLResourceUsage usage=i==4?MTLResourceUsageWrite:MTLResourceUsageRead;
++                if(i==4&&b==x)usage|=MTLResourceUsageRead;
+                 [enc useResource:b usage:usage];
+                 [enc setBytes:&address length:8 atIndex:i++];
+             }else [enc setBuffer:b offset:0 atIndex:i++];
+@@ -404,8 +405,14 @@
+             int groups=(batch+w-1)/w;
+             bool adaptive=layered||(plan&Adaptive);
+             op[0]=w<=16?'e':adaptive&&w<=24?'m':w<=32?'g':adaptive&&w<=48?'n':'j';
+-            if(layered)op="p"+op;
+-            bind(op.c_str(),{m.tape,q,m.scales,meta,splits>1?partial:output},true);
++            if(layout==2){
++                size_t bytes=((batch+7)&~7)*m.k;
++                if(tiles.length<bytes)tiles=alloc(bytes);
++                bind("transposeQ",{q,tiles});arg(2,m.k);arg(3,batch);
++                launch(bytes/8);
++            }
++            if(layered)op=(layout==2?"TRANSPOSE":layout?"SWIZZLE":"p")+op;
++            bind(op.c_str(),{m.tape,layout==2?tiles:q,m.scales,meta,splits>1?partial:output},true);
+             arg(5,m.k);arg(6,m.level);arg(7,m.stride);arg(8,m.n);arg(9,batch);arg(10,reduce);arg(11,splits);
+             launch(m.n*2*splits,128,groups);
+             if(splits>1){
+@@ -536,9 +543,17 @@
+             if(op==1){
+                 bind("conv",{temp,l.a,l.history});arg(3,count);launch(8192);
+                 sample("conv",temp,count*12352*4);
+-                if(scan&&prompt()){
++                if(rec&&prompt()){
+                     bind("coefficients",{temp,l.b,l.c});launch(count*512);
+-                    bind("scan",{temp,l.ssm,mix},true,2,1);arg(3,count);launch(4096*32/4);
++                    if(rec==1){
++                        bind("recurrentRows",{temp,l.ssm,mix});arg(3,count);
++                    }else{
++                        bind(rec==2?"scan1":rec==3?"scan2":rec==4?"scan4":"scan8",{temp,l.ssm,mix},true);
++                        [enc useResource:l.ssm usage:MTLResourceUsageRead|MTLResourceUsageWrite];
++                        [enc useResource:mix usage:MTLResourceUsageWrite];
++                        arg(3,count);
++                    }
++                    launch(4096*32/(rec==1?2:1<<(rec-2)));
+                     bind("recurrentGate",{temp,l.d,mix});launch(4096*count);
+                 }else{
+                     bind("delta",{temp,l.b,l.c,l.d,l.ssm,mix});arg(6,count);arg(7,int(prompt()));launch(32*512,512);
+@@ -698,6 +713,8 @@
+                 if(lean&&(run.rows!=14||run.parts>8))throw std::runtime_error("packed prefill needs rows=14 and at most 8 splits");
+                 if(!lean&&batch>32)throw std::runtime_error("expanded prefill tile limit is 32");
+                 if(run.parts<0||run.parts>16||(run.parts&(run.parts-1)))throw std::runtime_error("invalid split");
++                run.layout=req.value("layout",0);run.rec=req.value("rec",0);
++                if(run.rec<0||run.rec>5)throw std::runtime_error("scan width");
+                 run.width=req.value("width",0);
+                 if(run.width&&(!layered||!(run.width==16||run.width==24||run.width==32||run.width==48||run.width==64)))
+                     throw std::runtime_error("invalid tile width");

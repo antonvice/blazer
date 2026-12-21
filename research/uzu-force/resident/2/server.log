@@ -1,0 +1,21 @@
+🚀 OpenAI-compatible server v0.7.5 for model: split
+🌐 Available at: http://127.0.0.1:18991
+🗄️  Prefix cache: disabled
+📝 Endpoints:
+   POST /v1/chat/completions (or /chat/completions)
+   GET  /v1/models           (or /models)
+
+[d4205f07] received: 1 messages, blocking, 0 tools, reasoning_effort=unspecified
+[d4205f07] completed in 1.45s, finish=length, prompt 18 tok (0 cached, 18 prefilled @ 88.7 tok/s), ttft 0.20s, decode 8 tok @ 10.3 tok/s
+[0aba9294] received: 1 messages, blocking, 0 tools, reasoning_effort=unspecified
+[0aba9294] completed in 2.36s, finish=length, prompt 24 tok (0 cached, 24 prefilled @ 87.9 tok/s), ttft 0.27s, decode 16 tok @ 9.0 tok/s
+[6c935c67] received: 1 messages, blocking, 0 tools, reasoning_effort=unspecified
+[6c935c67] completed in 2.52s, finish=length, prompt 19 tok (0 cached, 19 prefilled @ 33.6 tok/s), ttft 0.57s, decode 16 tok @ 14.1 tok/s
+[4795feda] received: 1 messages, blocking, 0 tools, reasoning_effort=unspecified
+[4795feda] completed in 2.92s, finish=length, prompt 33 tok (0 cached, 33 prefilled @ 67.5 tok/s), ttft 0.49s, decode 16 tok @ 11.2 tok/s
+[fc2bb43d] received: 1 messages, blocking, 0 tools, reasoning_effort=unspecified
+[fc2bb43d] completed in 2.79s, finish=length, prompt 53 tok (0 cached, 53 prefilled @ 115.6 tok/s), ttft 0.46s, decode 16 tok @ 15.6 tok/s
+[0b39e8ed] received: 1 messages, blocking, 0 tools, reasoning_effort=unspecified
+[0b39e8ed] completed in 2.13s, finish=length, prompt 22 tok (0 cached, 22 prefilled @ 61.4 tok/s), ttft 0.36s, decode 16 tok @ 12.9 tok/s
+[254f3d07] received: 1 messages, blocking, 0 tools, reasoning_effort=unspecified
+[254f3d07] completed in 2.93s, finish=length, prompt 83 tok (0 cached, 83 prefilled @ 110.4 tok/s), ttft 0.75s, decode 16 tok @ 15.3 tok/s

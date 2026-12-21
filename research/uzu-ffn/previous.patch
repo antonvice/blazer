@@ -1,0 +1,832 @@
+--- engine/cli.mojo
++++ engine/cli.mojo
+@@ -8,9 +8,8 @@
+   ./qwen run "PROMPT" [options]     Print one answer
+   ./qwen chat [options]             Interactive chat
+   ./qwen serve [--port N] [options] Local OpenAI API on 127.0.0.1 (default 8080)
+-  ./qwen mirai [--packed|--fused] "PROMPT" [N]  Experimental M4 Qwen3.5-4B-S, 1024 total tokens
++  ./qwen mirai [--packed] "PROMPT" [N]  Experimental M4 Qwen3.5-4B-S, 1024 total tokens
+   --packed         Use low-memory Mojo GPU prefill with mirai
+-  --fused          Try fused decode and adaptive packed prefill on the M4
+ 
+ Options
+   --model FILE     Local GGUF (default Qwen3.5-4B Q4_K_M)
+@@ -52,16 +51,16 @@
+     var root = args[1]
+     var mode = args[2]
+     if mode == "mirai":
+-        var packed = len(args) > 3 and (args[3] == "--packed" or args[3] == "--fused")
++        var packed = len(args) > 3 and args[3] == "--packed"
+         var i = 4 if packed else 3
+         if len(args) <= i or len(args) > i + 2 or not args[i]:
+-            raise Error('Usage: ./qwen mirai [--packed|--fused] "PROMPT" [N]')
++            raise Error('Usage: ./qwen mirai [--packed] "PROMPT" [N]')
+         var cap = Int(args[i + 1]) if len(args) == i + 2 else 32
+         if cap < 1 or cap >= 1024:
+             raise Error("Expected 1 to 1023 generated tokens")
+         var worker: List[String] = [root + "/.cache/uzu/qwen-s", root, args[i], String(cap)]
+         if packed:
+-            worker.append(args[3])
++            worker.append("--packed")
+         launch(worker^, "bash experiments/build_trellis.sh")
+         return
+     var serve = mode == "serve"
+--- experiments/build_trellis.sh
++++ experiments/build_trellis.sh
+@@ -9,8 +9,8 @@
+ for unit in trellis qtip trellis_prefill; do
+     .cache/max/bin/mojo build --target-accelerator=apple-m4 --emit air -O3 "experiments/$unit.mojo" -o "$air/k.bc"
+     ops=(one two four aligned)
+-    if [[ $unit == qtip ]]; then ops=({q,h,d,f,b,l,u,p,s,t,v,a,c,i,r,o}{26,46,47,48}); fi
+-    if [[ $unit == trellis_prefill ]]; then ops=({e,g,j,m,n}{26,46,47,48}); fi
++    if [[ $unit == qtip ]]; then ops=({q,h,d,f,b,l,u,p,s,t,v}{26,46,47,48}); fi
++    if [[ $unit == trellis_prefill ]]; then ops=({e,g,j}{26,46,47,48}); fi
+     for op in "${ops[@]}"; do
+         kernel=("$air"/k_${unit}_${op}_*.air)
+         [[ ${#kernel[@]} == 1 && -s ${kernel[0]} ]] || { echo "Expected one kernel for $op" >&2; exit 1; }
+--- experiments/qtip.mojo
++++ experiments/qtip.mojo
+@@ -263,26 +263,15 @@
+         comptime for j in range(4):
+             result[j] = quad[v, bits, j](p, 0)
+     return result
+-
+-
+-@always_inline
+-def swiglu(up: Float32, gate: Float32, table: Input) -> Float32:
+-    var index = bitcast[DType.uint16](BFloat16(gate))
+-    var value = table.unsafe_bitcast[BFloat16]().unsafe_load(Int(index))
+-    return Float32(BFloat16(up) * value)
+ 
+ 
+ @always_inline
+-def stream[v: Int, bits: Int, rows: Int, half: Bool, fuse: Bool = False, center: Bool = False, residual: Bool = False](
+-    w: Codes, x: Input, s: F, m: F, y: Out, k: Int32, level: Float32, stride: Int32, lut: Input,
+-):
++def stream[v: Int, bits: Int, rows: Int, half: Bool](w: Codes, x: Input, s: F, m: F, y: Out,
++                                                     k: Int32, level: Float32, stride: Int32):
+     var lane = UInt32(global_idx.x) & 31
+     var r = (UInt32(global_idx.x) >> 5) * UInt32(rows)
+-    comptime if fuse:
+-        r >>= 1
+     var c = lane << 4
+     var dots = SIMD[DType.float32, rows](0)
+-    var correction = Float32(0)
+     while c < UInt32(k):
+         var bit: UInt32
+         comptime if v == 2:
+@@ -291,177 +280,73 @@
+             bit = (c >> 6) * UInt32(16 + 15 * bits) + (12 - ((c & 63) >> 2)) * UInt32(bits)
+         var start_word = r * (UInt32(stride) >> 1) + (bit >> 4)
+         var a = x.unsafe_load[width=16, alignment=16](Int(c)).cast[DType.float32]()
+-        comptime if center:
+-            correction += a.reduce_add()
+         comptime for j in range(rows):
+-            comptime off = j % 2 + j // 2 * 9216 if fuse else j
+-            var p = w.unsafe_load[width=4](Int(start_word + UInt32(off) * (UInt32(stride) >> 1)))
++            var p = w.unsafe_load[width=4](Int(start_word + UInt32(j) * (UInt32(stride) >> 1)))
+             var u = window[v, bits](p, bit & 15)
+             comptime if half:
+                 comptime for z in range(2):
+                     var raw = ((u >> UInt32(z * 8)) & 0x00ff00ff) | 0x64006400
+-                    var h = bitcast[DType.float16, 8](raw)
+-                    comptime if not center:
+-                        h -= 1078
++                    var h = bitcast[DType.float16, 8](raw) - 1078
+                     comptime for b in range(8):
+                         dots[j] += a[2*b+z] * Float32(h[b])
+             else:
+                 var signed = bitcast[DType.int8, 16](u) - 54
+                 dots[j] += (a * signed.cast[DType.float32]()).reduce_add()
+         c += 512
+-        comptime if residual and center:
+-            # Keep at most six 16-wide windows in the biased partial sum.
+-            if c >> 9 == 6 or c >> 9 == 12:
+-                dots -= correction * 1078
+-                correction = 0
+     comptime for j in range(rows):
+-        # For K=2560 there are 80 integer products per lane, safely below 2**24.
+-        comptime if center:
+-            dots[j] -= correction * 1078
+-        dots[j] = external_call["air.simd_sum.f32", Float32](dots[j])
+-    if lane == 0:
+-        comptime for j in range(rows):
+-            comptime off = j % 2 + j // 2 * 9216 if fuse else j
+-            dots[j] = (dots[j] * level + m.unsafe_load(1)) * s.unsafe_load(Int(r) + off) * m.unsafe_load()
+-        comptime if fuse:
+-            comptime for j in range(2):
+-                y.unsafe_store(Int(r) + j, swiglu(dots[j], dots[j + 2], lut))
+-        else:
+-            comptime for j in range(rows):
+-                comptime if residual:
+-                    var a = y.unsafe_load(Int(r) + j)
+-                    dots[j] = Float32(BFloat16(a + Float32(BFloat16(dots[j]))))
+-                y.unsafe_store(Int(r) + j, dots[j])
++        var dot = external_call["air.simd_sum.f32", Float32](dots[j])
++        if lane == 0:
++            y.unsafe_store(Int(r) + j, (dot * level + m.unsafe_load(1)) * s.unsafe_load(Int(r) + j) * m.unsafe_load())
+ 
+ 
+ def s26(w: Codes, x: Input, s: F, m: F, y: Out, k: Int32, level: Float32, stride: Int32, lut: Input):
+-    stream[2, 6, 2, False](w, x, s, m, y, k, level, stride, lut)
++    stream[2, 6, 2, False](w, x, s, m, y, k, level, stride)
+ 
+ 
+ def s46(w: Codes, x: Input, s: F, m: F, y: Out, k: Int32, level: Float32, stride: Int32, lut: Input):
+-    stream[4, 6, 2, False](w, x, s, m, y, k, level, stride, lut)
++    stream[4, 6, 2, False](w, x, s, m, y, k, level, stride)
+ 
+ 
+ def s47(w: Codes, x: Input, s: F, m: F, y: Out, k: Int32, level: Float32, stride: Int32, lut: Input):
+-    stream[4, 7, 2, False](w, x, s, m, y, k, level, stride, lut)
++    stream[4, 7, 2, False](w, x, s, m, y, k, level, stride)
+ 
+ 
+ def s48(w: Codes, x: Input, s: F, m: F, y: Out, k: Int32, level: Float32, stride: Int32, lut: Input):
+-    stream[4, 8, 2, False](w, x, s, m, y, k, level, stride, lut)
++    stream[4, 8, 2, False](w, x, s, m, y, k, level, stride)
+ 
+ 
+ def t26(w: Codes, x: Input, s: F, m: F, y: Out, k: Int32, level: Float32, stride: Int32, lut: Input):
+-    stream[2, 6, 4, False](w, x, s, m, y, k, level, stride, lut)
++    stream[2, 6, 4, False](w, x, s, m, y, k, level, stride)
+ 
+ 
+ def t46(w: Codes, x: Input, s: F, m: F, y: Out, k: Int32, level: Float32, stride: Int32, lut: Input):
+-    stream[4, 6, 4, False](w, x, s, m, y, k, level, stride, lut)
++    stream[4, 6, 4, False](w, x, s, m, y, k, level, stride)
+ 
+ 
+ def t47(w: Codes, x: Input, s: F, m: F, y: Out, k: Int32, level: Float32, stride: Int32, lut: Input):
+-    stream[4, 7, 4, False](w, x, s, m, y, k, level, stride, lut)
++    stream[4, 7, 4, False](w, x, s, m, y, k, level, stride)
+ 
+ 
+ def t48(w: Codes, x: Input, s: F, m: F, y: Out, k: Int32, level: Float32, stride: Int32, lut: Input):
+-    stream[4, 8, 4, False](w, x, s, m, y, k, level, stride, lut)
++    stream[4, 8, 4, False](w, x, s, m, y, k, level, stride)
+ 
+ 
+ def v26(w: Codes, x: Input, s: F, m: F, y: Out, k: Int32, level: Float32, stride: Int32, lut: Input):
+-    stream[2, 6, 4, True](w, x, s, m, y, k, level, stride, lut)
++    stream[2, 6, 4, True](w, x, s, m, y, k, level, stride)
+ 
+ 
+ def v46(w: Codes, x: Input, s: F, m: F, y: Out, k: Int32, level: Float32, stride: Int32, lut: Input):
+-    stream[4, 6, 4, True](w, x, s, m, y, k, level, stride, lut)
++    stream[4, 6, 4, True](w, x, s, m, y, k, level, stride)
+ 
+ 
+ def v47(w: Codes, x: Input, s: F, m: F, y: Out, k: Int32, level: Float32, stride: Int32, lut: Input):
+-    stream[4, 7, 4, True](w, x, s, m, y, k, level, stride, lut)
++    stream[4, 7, 4, True](w, x, s, m, y, k, level, stride)
+ 
+ 
+ def v48(w: Codes, x: Input, s: F, m: F, y: Out, k: Int32, level: Float32, stride: Int32, lut: Input):
+-    stream[4, 8, 4, True](w, x, s, m, y, k, level, stride, lut)
+-
+-
+-def a26(w: Codes, x: Input, s: F, m: F, y: Out, k: Int32, level: Float32, stride: Int32, lut: Input):
+-    stream[2, 6, 4, True, True](w, x, s, m, y, k, level, stride, lut)
+-
+-
+-def a46(w: Codes, x: Input, s: F, m: F, y: Out, k: Int32, level: Float32, stride: Int32, lut: Input):
+-    stream[4, 6, 4, True, True](w, x, s, m, y, k, level, stride, lut)
+-
+-
+-def a47(w: Codes, x: Input, s: F, m: F, y: Out, k: Int32, level: Float32, stride: Int32, lut: Input):
+-    stream[4, 7, 4, True, True](w, x, s, m, y, k, level, stride, lut)
+-
+-
+-def a48(w: Codes, x: Input, s: F, m: F, y: Out, k: Int32, level: Float32, stride: Int32, lut: Input):
+-    stream[4, 8, 4, True, True](w, x, s, m, y, k, level, stride, lut)
++    stream[4, 8, 4, True](w, x, s, m, y, k, level, stride)
+ 
+ 
+-def c26(w: Codes, x: Input, s: F, m: F, y: Out, k: Int32, level: Float32, stride: Int32, lut: Input):
+-    stream[2, 6, 4, True, True, True](w, x, s, m, y, k, level, stride, lut)
+-
+-
+-def c46(w: Codes, x: Input, s: F, m: F, y: Out, k: Int32, level: Float32, stride: Int32, lut: Input):
+-    stream[4, 6, 4, True, True, True](w, x, s, m, y, k, level, stride, lut)
+-
+-
+-def c47(w: Codes, x: Input, s: F, m: F, y: Out, k: Int32, level: Float32, stride: Int32, lut: Input):
+-    stream[4, 7, 4, True, True, True](w, x, s, m, y, k, level, stride, lut)
+-
+-
+-def c48(w: Codes, x: Input, s: F, m: F, y: Out, k: Int32, level: Float32, stride: Int32, lut: Input):
+-    stream[4, 8, 4, True, True, True](w, x, s, m, y, k, level, stride, lut)
+-
+-
+-def i26(w: Codes, x: Input, s: F, m: F, y: Out, k: Int32, level: Float32, stride: Int32, lut: Input):
+-    stream[2, 6, 4, True, False, True](w, x, s, m, y, k, level, stride, lut)
+-
+-
+-def i46(w: Codes, x: Input, s: F, m: F, y: Out, k: Int32, level: Float32, stride: Int32, lut: Input):
+-    stream[4, 6, 4, True, False, True](w, x, s, m, y, k, level, stride, lut)
+-
+-
+-def i47(w: Codes, x: Input, s: F, m: F, y: Out, k: Int32, level: Float32, stride: Int32, lut: Input):
+-    stream[4, 7, 4, True, False, True](w, x, s, m, y, k, level, stride, lut)
+-
+-
+-def i48(w: Codes, x: Input, s: F, m: F, y: Out, k: Int32, level: Float32, stride: Int32, lut: Input):
+-    stream[4, 8, 4, True, False, True](w, x, s, m, y, k, level, stride, lut)
+-
+-
+-def r26(w: Codes, x: Input, s: F, m: F, y: Out, k: Int32, level: Float32, stride: Int32, lut: Input):
+-    stream[2, 6, 4, True, False, False, True](w, x, s, m, y, k, level, stride, lut)
+-
+-
+-def r46(w: Codes, x: Input, s: F, m: F, y: Out, k: Int32, level: Float32, stride: Int32, lut: Input):
+-    stream[4, 6, 4, True, False, False, True](w, x, s, m, y, k, level, stride, lut)
+-
+-
+-def r47(w: Codes, x: Input, s: F, m: F, y: Out, k: Int32, level: Float32, stride: Int32, lut: Input):
+-    stream[4, 7, 4, True, False, False, True](w, x, s, m, y, k, level, stride, lut)
+-
+-
+-def r48(w: Codes, x: Input, s: F, m: F, y: Out, k: Int32, level: Float32, stride: Int32, lut: Input):
+-    stream[4, 8, 4, True, False, False, True](w, x, s, m, y, k, level, stride, lut)
+-
+-
+-def o26(w: Codes, x: Input, s: F, m: F, y: Out, k: Int32, level: Float32, stride: Int32, lut: Input):
+-    stream[2, 6, 4, True, False, True, True](w, x, s, m, y, k, level, stride, lut)
+-
+-
+-def o46(w: Codes, x: Input, s: F, m: F, y: Out, k: Int32, level: Float32, stride: Int32, lut: Input):
+-    stream[4, 6, 4, True, False, True, True](w, x, s, m, y, k, level, stride, lut)
+-
+-
+-def o47(w: Codes, x: Input, s: F, m: F, y: Out, k: Int32, level: Float32, stride: Int32, lut: Input):
+-    stream[4, 7, 4, True, False, True, True](w, x, s, m, y, k, level, stride, lut)
+-
+-
+-def o48(w: Codes, x: Input, s: F, m: F, y: Out, k: Int32, level: Float32, stride: Int32, lut: Input):
+-    stream[4, 8, 4, True, False, True, True](w, x, s, m, y, k, level, stride, lut)
+-
+-
+ def main() raises:
+     var ctx = DeviceContext()
+     _ = ctx.compile_function[u26]()
+@@ -508,23 +393,3 @@
+     _ = ctx.compile_function[v46]()
+     _ = ctx.compile_function[v47]()
+     _ = ctx.compile_function[v48]()
+-    _ = ctx.compile_function[a26]()
+-    _ = ctx.compile_function[a46]()
+-    _ = ctx.compile_function[a47]()
+-    _ = ctx.compile_function[a48]()
+-    _ = ctx.compile_function[c26]()
+-    _ = ctx.compile_function[c46]()
+-    _ = ctx.compile_function[c47]()
+-    _ = ctx.compile_function[c48]()
+-    _ = ctx.compile_function[i26]()
+-    _ = ctx.compile_function[i46]()
+-    _ = ctx.compile_function[i47]()
+-    _ = ctx.compile_function[i48]()
+-    _ = ctx.compile_function[r26]()
+-    _ = ctx.compile_function[r46]()
+-    _ = ctx.compile_function[r47]()
+-    _ = ctx.compile_function[r48]()
+-    _ = ctx.compile_function[o26]()
+-    _ = ctx.compile_function[o46]()
+-    _ = ctx.compile_function[o47]()
+-    _ = ctx.compile_function[o48]()
+--- experiments/trellis_prefill.mojo
++++ experiments/trellis_prefill.mojo
+@@ -10,15 +10,13 @@
+ 
+ 
+ @always_inline
+-def prefill[v: Int, bits: Int, tiles: Int, narrow: Bool = False](
++def prefill[v: Int, bits: Int, tiles: Int](
+     w: Codes, x: Input, s: F, m: F, y: Out, k: Int32, scale: Float32,
+     stride: Int32, n: Int32, count: Int32, reduce: Int32, parts: Int32,
+ ):
+-    # Arrange four SIMD groups as 4x1 for 24 tokens and 2x2 otherwise.
+-    comptime bands = 2 if narrow else 4
+-    comptime lanes = 4 if tiles == 3 else tiles
++    # Four SIMD groups cover two 32-row bands and two bands of tokens.
+     comptime pitch = 40
+-    comptime tokens = tiles * (8 if narrow else 16)
++    comptime tokens = tiles * 16
+     var stage = stack_allocation[(64 + tokens) * pitch, Float16, address_space=AddressSpace.SHARED]()
+     var id = global_idx.x
+     var tid = id & 127
+@@ -27,12 +25,9 @@
+     var base = Int(group - part) * 64 // Int(parts)
+     var r = ((tid >> 2) & 4) + ((tid >> 1) & 3) + ((tid >> 1) & 32)
+     var c = ((tid >> 1) & 4) + ((tid & 1) << 1) + ((tid >> 5) & 1) * tiles * 8
+-    comptime if narrow:
+-        r = (r & 7) + ((tid >> 5) * 16)
+-        c &= 7
+     var z = (tid & 1) * 16
+     var local = tid >> 1
+-    var acc = SIMD[DType.float32, lanes * bands * 2](0)
++    var acc = SIMD[DType.float32, tiles * 8](0)
+     var width = UInt32(k) // UInt32(parts)
+     var j = Int(part * width)
+     while j < Int((part + 1) * width):
+@@ -46,22 +41,18 @@
+         var u = window[v, bits](w.unsafe_load[width=4](Int(off)), bit & 15)
+         var signed = bitcast[DType.int8, 16](u) - 54
+         stage.unsafe_store[alignment=16](local * pitch + z, signed.cast[DType.float16]())
+-        # Use complete 8- or 16-token loads and mask the last tail.
+-        comptime width_x = 4 if tokens <= 24 else 8 if tokens <= 48 else 16
+-        comptime chunk = width_x * 4
+-        comptime for segment in range((tokens + chunk - 1) // chunk):
+-            var t = tid // (32 // width_x) + segment * chunk
+-            if t < tokens:
+-                var offset = (tid * width_x) & 31
+-                var input = min(t, Int(count) - 1) * Int(k) + j + offset
+-                var a = x.unsafe_load[width=width_x, alignment=width_x](input)
+-                stage.unsafe_store((64 + t) * pitch + offset, a.cast[DType.float16]())
++        comptime width_x = tokens // 4
++        var t = tid // (32 // width_x)
++        var offset = (tid * width_x) & 31
++        var input = min(t, Int(count) - 1) * Int(k) + j + offset
++        var a = x.unsafe_load[width=width_x, alignment=width_x](input)
++        stage.unsafe_store((64 + t) * pitch + offset, a.cast[DType.float16]())
+         barrier()
+         comptime for step in range(4):
+-            var b = SIMD[DType.float16, lanes * 2](0)
++            var b = SIMD[DType.float16, tiles * 2](0)
+             comptime for t in range(tiles * 2):
+                 b[t] = stage.unsafe_load((64 + c + (t // 2) * 8 + (t % 2)) * pitch + step * 8 + (r & 7))
+-            comptime for i in range(bands):
++            comptime for i in range(4):
+                 var weight = stage.unsafe_load[width=2]((r + i * 8) * pitch + step * 8 + (c & 7))
+                 comptime for t in range(tiles):
+                     comptime ix = (i * tiles + t) * 2
+@@ -70,7 +61,7 @@
+                     acc[ix + 1] = out[1]
+         barrier()
+         j += 32
+-    comptime for i in range(bands):
++    comptime for i in range(4):
+         var row = base + r + i * 8
+         var weight_scale = s.unsafe_load(row)
+         comptime for t in range(tiles * 2):
+@@ -144,46 +135,6 @@
+     prefill[4, 8, 1](w, x, s, m, y, k, scale, stride, n, count, reduce, parts)
+ 
+ 
+-def m26(w: Codes, x: Input, s: F, m: F, y: Out, k: Int32, scale: Float32,
+-        stride: Int32, n: Int32, count: Int32, reduce: Int32, parts: Int32):
+-    prefill[2, 6, 3, True](w, x, s, m, y, k, scale, stride, n, count, reduce, parts)
+-
+-
+-def m46(w: Codes, x: Input, s: F, m: F, y: Out, k: Int32, scale: Float32,
+-        stride: Int32, n: Int32, count: Int32, reduce: Int32, parts: Int32):
+-    prefill[4, 6, 3, True](w, x, s, m, y, k, scale, stride, n, count, reduce, parts)
+-
+-
+-def m47(w: Codes, x: Input, s: F, m: F, y: Out, k: Int32, scale: Float32,
+-        stride: Int32, n: Int32, count: Int32, reduce: Int32, parts: Int32):
+-    prefill[4, 7, 3, True](w, x, s, m, y, k, scale, stride, n, count, reduce, parts)
+-
+-
+-def m48(w: Codes, x: Input, s: F, m: F, y: Out, k: Int32, scale: Float32,
+-        stride: Int32, n: Int32, count: Int32, reduce: Int32, parts: Int32):
+-    prefill[4, 8, 3, True](w, x, s, m, y, k, scale, stride, n, count, reduce, parts)
+-
+-
+-def n26(w: Codes, x: Input, s: F, m: F, y: Out, k: Int32, scale: Float32,
+-        stride: Int32, n: Int32, count: Int32, reduce: Int32, parts: Int32):
+-    prefill[2, 6, 3](w, x, s, m, y, k, scale, stride, n, count, reduce, parts)
+-
+-
+-def n46(w: Codes, x: Input, s: F, m: F, y: Out, k: Int32, scale: Float32,
+-        stride: Int32, n: Int32, count: Int32, reduce: Int32, parts: Int32):
+-    prefill[4, 6, 3](w, x, s, m, y, k, scale, stride, n, count, reduce, parts)
+-
+-
+-def n47(w: Codes, x: Input, s: F, m: F, y: Out, k: Int32, scale: Float32,
+-        stride: Int32, n: Int32, count: Int32, reduce: Int32, parts: Int32):
+-    prefill[4, 7, 3](w, x, s, m, y, k, scale, stride, n, count, reduce, parts)
+-
+-
+-def n48(w: Codes, x: Input, s: F, m: F, y: Out, k: Int32, scale: Float32,
+-        stride: Int32, n: Int32, count: Int32, reduce: Int32, parts: Int32):
+-    prefill[4, 8, 3](w, x, s, m, y, k, scale, stride, n, count, reduce, parts)
+-
+-
+ def main() raises:
+     var ctx = DeviceContext()
+     _ = ctx.compile_function[g26]()
+@@ -198,11 +149,3 @@
+     _ = ctx.compile_function[e46]()
+     _ = ctx.compile_function[e47]()
+     _ = ctx.compile_function[e48]()
+-    _ = ctx.compile_function[m26]()
+-    _ = ctx.compile_function[m46]()
+-    _ = ctx.compile_function[m47]()
+-    _ = ctx.compile_function[m48]()
+-    _ = ctx.compile_function[n26]()
+-    _ = ctx.compile_function[n46]()
+-    _ = ctx.compile_function[n47]()
+-    _ = ctx.compile_function[n48]()
+--- experiments/trellis.mm
++++ experiments/trellis.mm
+@@ -16,10 +16,6 @@
+ static id<MTLDevice> gpu;
+ static bool lean=getenv("LAB_PACKED_PREFILL");
+ static bool direct;
+-enum Features { Gate=1, Center=2, Adaptive=4, Residual=8, LongCenter=16 };
+-static constexpr int fusedPreset=Gate|Center|Adaptive;
+-static bool experiment=getenv("LAB_FFN");
+-static bool fusedCLI=false;
+ static const bool smeEnabled=getenv("LAB_SME")!=nullptr;
+ static bool kv8=lean||getenv("LAB_KV8")!=nullptr;
+ static size_t headBytes(){return kv8?260:256*sizeof(float);}
+@@ -157,10 +153,6 @@
+     int pos=0,count=0,rows=2,promptSize=0;
+     Buffer partial;
+     int parts=0;
+-    const int preset=fusedCLI?fusedPreset:experiment?std::stoi(getenv("LAB_FFN")):0;
+-    int plan=preset;
+-    bool skipAdd()const{return (plan&Residual)&&count==1&&!prompt();}
+-    bool fuse()const{return (plan&Gate)&&count==1&&!prompt();}
+     bool useSME=false;
+     int smeCalls=0,cpuRows=0;
+     struct Span{double start,end;id<MTLCommandBuffer> projection;};
+@@ -192,8 +184,6 @@
+         cmd=[queue commandBuffer];enc=[cmd computeCommandEncoder];
+     }
+     Run(const Tape &t,bool unpack=false){
+-        if(plan<0||plan>31)throw std::runtime_error("invalid FFN plan");
+-        if(plan&&!lean)throw std::runtime_error("FFN experiments require packed prefill");
+         if(stages.buffer&&(smeEnabled||trace||getenv("LAB_QTIP_CHECK")))throw std::runtime_error("profile GPU inference alone");
+         if(lean&&(smeEnabled||getenv("LAB_QTIP_CHECK")||getenv("LAB_UNPACK_CHECK")))
+             throw std::runtime_error("packed prefill requires GPU-only projections");
+@@ -216,21 +206,12 @@
+         if(!lean)for(NSString *op in @[@"one",@"two",@"four",@"aligned"])
+             pipes[op.UTF8String]=pipeline([NSString stringWithFormat:@".cache/uzu/air/%@.metallib",op]);
+         if(direct){
+-            const char *ops=lean?(experiment||fusedCLI?"vgjeacimnro":"vgje"):"qhdfblpstv";
+-            for(char prefix:string(ops))for(string code:{"26","46","47","48"}){
++            for(char prefix:string(lean?"vgje":"qhdfblpstv"))for(string code:{"26","46","47","48"}){
+                 string op=prefix+code;
+                 pipes[op]=pipeline([NSString stringWithFormat:@".cache/uzu/air/%s.metallib",op.c_str()]);
+             }
+         }
+-        if(lean&&(experiment||fusedCLI)){
+-            lut=alloc(65536*2);
+-            auto cb=[queue commandBuffer];auto e=[cb computeCommandEncoder];
+-            [e setComputePipelineState:pipeline(state,@"gateTable")];
+-            [e setBuffer:lut offset:0 atIndex:0];
+-            [e dispatchThreads:MTLSizeMake(65536,1,1) threadsPerThreadgroup:MTLSizeMake(128,1,1)];
+-            [e endEncoding];[cb commit];[cb waitUntilCompleted];
+-            if(cb.error)throw std::runtime_error("SiLU table initialization failed");
+-        }else if(direct&&!lean){
++        if(direct&&!lean){
+             lut=alloc(4*65536);
+             auto p=(int8_t*)lut.contents;
+             for(int i=0;i<65536;i++)for(int j=0;j<4;j++)p[4*i+j]=int((levels(i)>>(8*j))&255)-54;
+@@ -254,9 +235,7 @@
+         for(auto b:buffers){
+             if(air){
+                 auto address=b.gpuAddress;
+-                MTLResourceUsage usage=i==4?MTLResourceUsageWrite:MTLResourceUsageRead;
+-                if(i==4&&b==x)usage|=MTLResourceUsageRead;
+-                [enc useResource:b usage:usage];
++                [enc useResource:b usage:i==4?MTLResourceUsageWrite:MTLResourceUsageRead];
+                 [enc setBytes:&address length:8 atIndex:i++];
+             }else [enc setBuffer:b offset:0 atIndex:i++];
+         }
+@@ -276,7 +255,7 @@
+             sample((string(name)+".q").c_str(),q,batch*m.k);
+             sample((string(name)+".meta").c_str(),meta,batch*8);
+             project(m,batch,output);
+-            sample(name,output,batch*m.n*4/((&m==&layer->up&&fuse())?2:1));
++            sample(name,output,batch*m.n*4);
+         }else project(m,batch,output);
+     }
+     // A serial SME queue owns packed and tile. The GPU writes the leading
+@@ -348,10 +327,6 @@
+         if(!air&&lean){
+             auto op=m.op;
+             op[0]=batch<=16?'e':batch<=32?'g':'j';
+-            if(plan&Adaptive){
+-                if(batch>16&&batch<=24)op[0]='m';
+-                if(batch>32&&batch<=48)op[0]='n';
+-            }
+             int splits=std::max(parts,1);
+             bind(op.c_str(),{m.tape,q,m.scales,meta,splits>1?partial:output},true);
+             arg(5,m.k);arg(6,m.level);arg(7,m.stride);arg(8,m.n);arg(9,batch);arg(10,reduce);arg(11,splits);
+@@ -376,9 +351,6 @@
+         if(rows>=5){
+             auto op=m.op;
+             op[0]="qhdfblpstv"[rows-5];
+-            if((plan&Center)&&m.k==K)op[0]='i';
+-            if(skipAdd()&&m.n==K)op[0]=(plan&LongCenter)?'o':'r';
+-            if(&m==&layer->up&&fuse())op[0]=(plan&Center)?'c':'a';
+             bind(op.c_str(),{m.tape,q,m.scales,meta,output},true);
+             arg(5,m.k);arg(6,m.level);arg(7,m.stride);
+             if(lut)[enc useResource:lut usage:MTLResourceUsageRead];
+@@ -499,19 +471,14 @@
+                     bind("attention",{temp,query,l.history,mix});arg(4,pos);launch(512*count);
+                 }
+                 sample("attention",mix,count*4096*4);
+-            }
+-            linear(l.out,mix,skipAdd()?x:proj);break;
+-        case 4:case 7:
+-            if(skipAdd())break;
+-            bind("residual",{x,proj});launch(K*count);break;
+-        case 6:
+-            if(fuse())linear(l.up,norm,mix);
+-            else{
+-                linear(l.up,norm,temp);
+-                bind("swiglu",{temp,mix});launch(9216*count);
+             }
++            linear(l.out,mix,proj);break;
++        case 4:case 7:bind("residual",{x,proj});launch(K*count);break;
++        case 6:
++            linear(l.up,norm,temp);
++            bind("swiglu",{temp,mix});launch(9216*count);
+             sample("swiglu",mix,count*9216*4);
+-            linear(l.down,mix,skipAdd()?x:proj);break;
++            linear(l.down,mix,proj);break;
+         default:throw std::runtime_error("unsupported graph node");
+         }
+     }
+@@ -562,8 +529,7 @@
+ }
+ #ifndef LAB_REPLAY
+ int main(int argc,char **argv)try{
+-    if(argc==5&&!strcmp(argv[4],"--fused")){lean=true;fusedCLI=true;}
+-    else if(argc==5&&!strcmp(argv[4],"--packed"))lean=true;
++    if(argc==5&&!strcmp(argv[4],"--packed"))lean=true;
+     else if(argc!=1&&argc!=4)throw std::runtime_error("invalid worker arguments");
+     bool cli=argc!=1;
+     if(cli&&chdir(argv[1]))throw std::runtime_error("cannot open project root");
+@@ -592,10 +558,6 @@
+                 // Preserve the original 16-token control for JSON experiment requests.
+                 int batch=req.value("batch",lean?B:cli?32:16),cap=req.value("limit",32);
+                 run.rows=req.value("rows",packed||lean?14:2);
+-                if(lean){
+-                    run.plan=experiment?req.value("plan",run.preset):run.preset;
+-                    if(run.plan<0||run.plan>31)throw std::runtime_error("invalid FFN plan");
+-                }
+                 run.useSME=req.value("sme",smeEnabled);
+                 if(run.useSME&&!smeEnabled)throw std::runtime_error("enable SME weight packing with LAB_SME=1");
+                 run.cpuRows=req.value("cpu_rows",0);
+--- experiments/trellis_rotate.h
++++ experiments/trellis_rotate.h
+@@ -72,8 +72,3 @@
+     if(k==4096)rotate<4096,1,1>(x+t*k,signs,mix,q+t*k,meta+t,offset,i,a,partial,groups);
+     if(k==9216)rotate<1024,9,3>(x+t*k,signs,mix,q+t*k,meta+t,offset,i,a,partial,groups);
+ }
+-
+-// Evaluate SiLU once per possible BF16 gate with the same fast math as swiglu.
+-kernel void gateTable(device bfloat *table,ID){
+-    table[i]=bfloat(silu(float(as_type<bfloat>(ushort(i)))));
+-}
+--- experiments/trellis_isolated.mjs
++++ experiments/trellis_isolated.mjs
+@@ -10,12 +10,11 @@
+ import {setTimeout as sleep} from 'node:timers/promises'
+ import assert from 'node:assert/strict'
+ 
+-const dir=process.argv[2],base=resolve('.cache/uzu')
++const dir=process.argv[2],base=resolve('.cache/uzu'),d=base+'/packed'
+ const read=f=>readFileSync(f,'utf8'),sha=t=>createHash('sha256').update(t).digest('hex')
+ const record=(k,r)=>appendFileSync(dir+'/'+k+'.jsonl',JSON.stringify(r)+'\n')
+ const {list,sha256}=JSON.parse(read(dir+'/sources.json'))
+ const config=JSON.parse(read(dir+'/config.json'))
+-const ffn=config.suite==='ffn',d=base+(ffn?'/ffn':'/packed')
+ const data=read(d+'/'+sha256+'.json')
+ assert.equal(sha(data),sha256)
+ const prompts=JSON.parse(data)
+@@ -24,8 +23,7 @@
+ const env=Object.fromEntries(Object.entries(process.env).filter(([k])=>!k.startsWith('LAB_')))
+ async function run(arm,block,items){
+   const stock=arm==='uzu',lab=arm==='lab'
+-  const options=ffn?{LAB_PACKED_PREFILL:'1',...lab&&{LAB_FFN:String(config.lab.plan)},LAB_STATE:d+(lab?'/fused.metallib':'/old/air/packed.metallib')}:
+-    lab?{LAB_PACKED_PREFILL:'1',LAB_STATE:d+'/rot.metallib'}:
++  const options=lab?{LAB_PACKED_PREFILL:'1',LAB_STATE:d+'/rot.metallib'}:
+     {LAB_KV8:'1',LAB_UNPACK:'1',LAB_QTIP:'1',LAB_STATE:d+'/old/air/state.metallib'}
+   const start=performance.now(),begin=now()
+   const child=stock?spawn(base+'/0.7.5/mirai-aarch64-apple-darwin',
+@@ -51,7 +49,7 @@
+         const r=JSON.parse(result.value)
+         assert(!r.error,r.error)
+         res.end(JSON.stringify({choices:[{message:{content:r.text}}],usage:{prompt_tokens:r.prompt_tokens,completion_tokens:r.tokens.length},
+-          ids:sha(JSON.stringify(r.ids)),tokens:sha(JSON.stringify(r.tokens)),ttft:r.ttft_ms,gpu:r.gpu_ms,worker:ffn?r.ms:undefined}))
++          ids:sha(JSON.stringify(r.ids)),tokens:sha(JSON.stringify(r.tokens)),ttft:r.ttft_ms,gpu:r.gpu_ms}))
+       }catch(e){res.writeHead(500);res.end(String(e))}
+     })
+   }
+@@ -76,7 +74,7 @@
+     }
+     const n=r.usage.completion_tokens,input=r.usage.prompt_tokens
+     assert(n>=1&&n<=cap&&input>0&&ttft>0&&(n===1||ttft<ms))
+-    return {index,arm,block,cap,input,n,ms,ttft,tps:n>1?1000*(n-1)/(ms-ttft):null,gpu:r.gpu,worker:r.worker,ids:r.ids,tokens:r.tokens,
++    return {index,arm,block,cap,input,n,ms,ttft,tps:n>1?1000*(n-1)/(ms-ttft):null,gpu:r.gpu,ids:r.ids,tokens:r.tokens,
+       sha:sha(answer),trim:sha(answer.trimEnd()),load:loadavg()[0],end:now()}
+   }
+   try{
+--- experiments/trellis_isolated_inputs.mjs
++++ experiments/trellis_isolated_inputs.mjs
+@@ -3,19 +3,14 @@
+ import {createHash} from 'node:crypto'
+ import assert from 'node:assert/strict'
+ const read=f=>readFileSync(f,'utf8'),sha=s=>createHash('sha256').update(s).digest('hex')
+-const ffn=process.argv.includes('ffn'),suite=ffn?'ffn':'packed'
+ const used=['solo/sources','fuse/sources','step/fresh-sources','uzu-long/sources','uzu-long/final/sources','uzu-force/sources']
+-  .map(f=>read('research/'+f+'.json')).join('')+(ffn?read('research/uzu-packed/sources.json'):'')
+-const sets=ffn?[
+-  [415,1793,945,627,529,2053,1435,350,153,1918],
+-  [49,210,1565,910,610,729,175,133,606,247],
+-  [676,517,218,631,688,774,2091,235,941,709]
+-]:[
++  .map(f=>read('research/'+f+'.json')).join('')
++const sets=[
+   [1385,874,501,1228,1583,1079,1185,1939,2151,1071],
+   [1035,1088,1447,1154,964,1345,399,379,419,435],
+   [1097,1176,1252,2127,0,2131,89,427,567,1534]
+ ]
+-const reserves=ffn?[265,615,1689,589,463,1370,1189,32,374,725,931,513,366,1621,2196,1423,1321,1990,976,1203]:[1968,455,758,1261,1701,459,1044,354,898,849]
++const reserves=[1968,455,758,1261,1701,459,1044,354,898,849]
+ const prompts={},seen=new Set()
+ const orders=['lpu','pul','ulp','upl','plu','lup']
+ const list=[...Array.from({length:30},(_,i)=>sets[i%3][Math.floor(i/3)]),...reserves].map((index,i)=>{
+@@ -32,7 +27,7 @@
+ })
+ const data=JSON.stringify(prompts)
+ const manifest={dataset:'https://huggingface.co/datasets/OpenAssistant/oasst1',split:'validation',sha256:sha(data),list}
+-const file='research/uzu-'+suite+'/sources.json'
++const file='research/uzu-packed/sources.json'
+ if(process.argv[2]==='freeze')writeFileSync(file,JSON.stringify(manifest,null,2)+'\n',{flag:'wx'})
+ else assert.deepEqual(JSON.parse(read(file)),manifest)
+-writeFileSync('.cache/uzu/'+suite+'/'+manifest.sha256+'.json',data)
++writeFileSync('.cache/uzu/packed/'+manifest.sha256+'.json',data)
+--- experiments/trellis_isolated_stats.mjs
++++ experiments/trellis_isolated_stats.mjs
+@@ -7,7 +7,6 @@
+ const read=f=>readFileSync(dir+'/'+f,'utf8')
+ const rows=f=>read(f+'.jsonl').trim().split('\n').map(JSON.parse)
+ const arms=['prior','lab','uzu'],{list}=JSON.parse(read('sources.json'))
+-const ffn=JSON.parse(read('config.json')).suite==='ffn'
+ const sessions=rows('sessions'),all=rows('chats'),one=rows('one')
+ const med=(g,f)=>median(g.map(f)),range=a=>[Math.min(...a),Math.max(...a)]
+ const summary={}
+@@ -70,7 +69,7 @@
+ assert.equal(stock.length,2*triples.length+sessions.length/3)
+ const primary=triples.filter(t=>!t.spare),long=triples.filter(t=>t.long)
+ assert.equal(primary.length,30)
+-if(!ffn||triples.length<list.length)assert.equal(long.length,30)
++assert.equal(long.length,30)
+ assert.deepEqual(Object.values(Object.groupBy(primary,t=>t.order.join())).map(g=>g.length),Array(6).fill(5))
+ function blocked(a){
+   let seed=9047
+@@ -88,8 +87,7 @@
+   const wins=p.filter(t=>t.saved>0).length,paired=med(p,t=>t.saved)
+   if(!ci)return {n:p.length,wins,paired}
+   const ci95=interval(p)
+-  const ten=ffn?p.filter(t=>t.saved>=10).length:undefined
+-  return {n:p.length,wins,ten,paired,ci95,block95:blocked(p),pass:wins>p.length/2&&ci95[0]>0}
++  return {n:p.length,wins,paired,ci95,block95:blocked(p),pass:wins>p.length/2&&ci95[0]>0}
+ }
+ function score(g,ci=false){
+   const r={n:g.length}
+@@ -106,18 +104,12 @@
+   return r
+ }
+ // Sensitivity only. Match stock log lines by chronological order, counts and clock.
+-let at=0
+-const replies=sessions.filter(r=>r.arm==='uzu').flatMap(r=>{
+-  const count=all.filter(t=>t.block===r.block&&t.arm==='uzu').length
+-  const part=stock.slice(at+1,at+1+count)
+-  at+=1+2*count
+-  return part
+-})
++const replies=stock.filter(line=>/decode [1-9][0-9]+ tok/.test(line))
+ assert.equal(replies.length,triples.length)
+ const internal=primary.map((t,i)=>{
+-  const [,input,seconds,n,rate]=replies[i].match(/prompt (\d+) tok .*ttft ([.\d]+)s, decode (\d+) tok @ ([-.\d]+)/)
++  const [,input,seconds,n,rate]=replies[i].match(/prompt (\d+) tok .*ttft ([.\d]+)s, decode (\d+) tok @ ([.\d]+)/)
+   assert(+input===t.uzu.input&&+n===t.uzu.n&&1000*seconds===t.uzu.ttft)
+-  return {...t,uzu:{...t.uzu,tps:n>1?+rate:null,ms:t.uzu.ttft+(n>1?1000*(n-1)/rate:0)}}
++  return {...t,uzu:{...t.uzu,tps:+rate,ms:t.uzu.ttft+1000*(n-1)/rate}}
+ })
+ summary.clocks={
+   remainder:Object.fromEntries(arms.map(k=>[k,med(one.filter(r=>r.arm===k&&r.block<12),r=>r.ms-r.ttft)])),
+@@ -158,28 +150,8 @@
+   const omitting=Object.keys(summary.byBlock).map(b=>change(primary.filter(t=>t.block!==Number(b)),k).paired)
+   summary.sensitivity[k]={dropOneBlockRange:range(omitting),blocksWon:Object.values(summary.byBlock).filter(g=>g['vs_'+k].ms.paired>0).length}
+ }
+-if(ffn){
+-  const core=internal.map(t=>({...t,lab:{...t.lab,ms:t.lab.worker,tps:1000*(t.lab.n-1)/(t.lab.worker-t.lab.ttft)}}))
+-  summary.native={ms:change(core,'uzu','ms',true),tps:change(core,'uzu','tps',true)}
+-}
+-if(ffn){
+-  const {vs_uzu:u,vs_prior:p}=summary.primary
+-  summary.priorVsUzu=change(primary.map(t=>({...t,lab:t.prior})),'uzu','ms',true)
+-  const caps=Object.values(summary.byCap)
+-  summary.byTile=groups(t=>{
+-    const n=(t.lab.input-1)%64+1
+-    return n>=17&&n<=24?'24':n>=33&&n<=48?'48':'unchanged'
+-  })
+-  summary.byWinner=Object.fromEntries(['prior','uzu'].map(k=>[k,{
+-    with10:primary.filter(t=>t.lab.ms<=0.90*t[k].ms).length,
+-    fasterDecode10:primary.filter(t=>t.lab.tps>0&&t[k].tps>0&&t.lab.tps>=1.1*t[k].tps).length,
+-    minmax:range(primary.map(t=>100*(1-t.lab.ms/t[k].ms)))
+-  }]))
+-  summary.consistent10=u.ms.ten>15&&u.ms.ci95[0]>10&&u.ms.block95[0]>10&&caps.every(g=>g.vs_uzu.ms.paired>=10)
+-  summary.promote=!!(p.gate&&u.gate&&!summary.labTokenChanges.length)
+-}
+ summary.stages={}
+-for(const name of ffn?['stages-0','stages-7']:['expanded-stages','lean-stages','wide-compare','reg-compare','rot-stages']){
++for(const name of ['expanded-stages','lean-stages','wide-compare','reg-compare','rot-stages']){
+   const group=rows(name)
+   summary.stages[name]={}
+   for(const n of [1,24,32]){
+--- experiments/trellis_isolated_plot.mjs
++++ experiments/trellis_isolated_plot.mjs
+@@ -8,8 +8,7 @@
+ const questions=JSON.parse(read('sources.json')).list.filter(t=>!t.spare)
+ const raw=read('chats.jsonl').trim().split('\n').map(JSON.parse)
+ const arms=['prior','lab','uzu']
+-const ffn=JSON.parse(read('config.json')).suite==='ffn'
+-const names=ffn?['Prior packed','Fused Mojo','Stock Uzu']:['Previous','Packed Mojo','Stock Uzu']
++const names=['Previous','Packed Mojo','Stock Uzu']
+ const colors=['#697990','#006e6b','#b6521b']
+ const ink='#14283e',note='#506479',rule='#d2dde7',light='#eef3f8',green=colors[1],orange=colors[2]
+ const pairs=questions.map(t=>{
+@@ -43,7 +42,7 @@
+     text(x+32,y,names[i],18,ink,true)
+   })
+ }
+-const pct=n=>(n>0?'+':'')+n.toFixed(Math.abs(n)<.05?2:1)+'%'
++const pct=n=>(n>0?'+':'')+n.toFixed(1)+'%'
+ function bars(x,y,w,label,values,dec=2){
+   text(x,y,label,20,ink,true)
+   const top=Math.max(...values)
+@@ -58,8 +57,8 @@
+ const metrics=[['ttft','First token · ms ↓',1,0],['probe','One-token HTTP · ms ↓',1,0],['tps','Est. decode · tok/s ↑',1,2],['ms','Full request · s ↓',1000,2]]
+ metrics.forEach(([k,label,scale,dec],i)=>bars(40+i*306,215,292,label,arms.map(a=>p[a][k]/scale),dec))
+ rect(40,352,1200,1,rule)
+-text(40,392,'Paired change for '+names[1],24,ink,true)
+-text(40,425,'Each dot is the median across questions. Lines show 95% bootstrap intervals. Positive values favor '+names[1]+'.',18,note)
++text(40,392,'Paired change for packed Mojo',24,ink,true)
++text(40,425,'Each dot is the median across questions. Lines show 95% bootstrap intervals. Positive values favor packed Mojo.',18,note)
+ const all=metrics.flatMap(([k])=>[p.vs_prior[k],p.vs_uzu[k]])
+ const max=Math.max(10,Math.ceil(Math.max(...all.flatMap(r=>r.ci95.map(Math.abs)))/10)*10)
+ for(const [j,arm] of ['prior','uzu'].entries()){
+@@ -85,10 +84,6 @@
+ text(40,757,'First token uses backend clocks. One-token HTTP is separate. Estimated decode includes time through HTTP completion.',17,note)
+ save('overview')
+ 
+-if(ffn){
+-  const {ffnPlots}=await import('./trellis_ffn_plot.mjs')
+-  ffnPlots({page,save,text,rect,circle,read,s,p,pairs,colors,ink,note,light,rule,green,orange,pct})
+-}else{
+ page(839,'Where does the time go?','Process memory after a response, launch through an 8-token answer, then a separate GPU profile on known prompts.')
+ key(165)
+ bars(40,214,382,'Physical footprint · GB',arms.map(k=>p[k].footprint/1e9))
+@@ -144,14 +139,13 @@
+ }
+ text(40,738,'Each bar uses a 0–60% scale. Command-buffer intervals can include stalls. Stage shares are ratios of median timings.',17,note)
+ save('budget')
+-}
+ 
+-page(1140,'Where did each engine win?','Sorted by input length within each answer cap. Bars show time saved by '+names[1]+' per full HTTP request.')
++page(1140,'Where did each engine win?','Sorted by input length within each answer cap. Bars show time saved by packed Mojo per full HTTP request.')
+ const sorted=pairs.toSorted((a,b)=>a.cap-b.cap||a.a[1].input-b.a[1].input)
+ const columns=[['ID',40],['Input',178],['Cap',256],['Actual',345],['First token · ms',502],['Est. decode · tok/s',716],['vs previous',943],['vs Uzu',1160]]
+ columns.forEach(([label,x],i)=>text(x,164,label,17,ink,true,i?'middle':'start'))
+-for(const x of [502,716])text(x,190,ffn?'Prior / Fused / Uzu':'Old / Mojo / Uzu',15,note,false,'middle')
+-text(345,190,ffn?'Fused':'Mojo',15,note,false,'middle')
++for(const x of [502,716])text(x,190,'Old / Mojo / Uzu',15,note,false,'middle')
++text(345,190,'Mojo',15,note,false,'middle')
+ const scale=Math.ceil(Math.max(...pairs.flatMap(t=>[Math.abs(t.prior),Math.abs(t.uzu)]))/10)*10
+ for(const x of [914,1130]){
+   text(x,190,'±'+scale+'%',14,note,false,'middle')
+@@ -170,7 +164,7 @@
+     text(x+128,y,pct(v),15,w>0?green:orange,true,'end')
+   }
+ })
+-text(40,1105,'Right of zero favors '+names[1]+'. Reply comparison with Uzu     * trailing whitespace only     † other difference',17,note)
++text(40,1105,'Right of zero favors Mojo. Reply comparison with Uzu     * trailing whitespace only     † other difference',17,note)
+ save('pairs')
+ 
+ // A length control uses the same frozen HTTP runner, independently from natural questions.
+--- experiments/trellis_limits.mjs
++++ experiments/trellis_limits.mjs
+@@ -16,11 +16,10 @@
+     for(const change of [{rows:2},{parts:16},{parts:3},{batch:65},{sme:true}]){
+       await assert.rejects(ask({...req,...change}),/packed prefill|invalid|enable SME/)
+     }
+-    if(process.env.LAB_FFN)for(const plan of [-1,32])await assert.rejects(ask({...req,plan}),/invalid FFN/)
+-    for(const n of [1,16,17,24,25,32,33,48,49,63,64,65]){
++    for(const n of [1,16,17,32,33,63,64,65]){
+       const input=n===1?{prompt:'Write'}:{user:'Repeat'+' foo'.repeat(n-13)}
+       const q={...input,limit:3}
+-      const ref=await ask({...q,batch:32,plan:0}),wide=await ask({...q,batch:64})
++      const ref=await ask({...q,batch:32}),wide=await ask({...q,batch:64})
+       assert.equal(wide.prompt_tokens,n)
+       assert.equal(wide.tokens.length,3,'output length at '+n)
+       assert.deepEqual(wide.tokens,ref.tokens)

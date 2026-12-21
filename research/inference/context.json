@@ -1,0 +1,218 @@
+[
+  {
+    "engine": "stock",
+    "trial": 0,
+    "prompt": 128,
+    "generated": 128,
+    "pp": 1446.8999039168032,
+    "tg": 45.72592242147203
+  },
+  {
+    "engine": "stock",
+    "trial": 0,
+    "prompt": 1024,
+    "generated": 128,
+    "pp": 514.3893384772267,
+    "tg": 28.554989377319107
+  },
+  {
+    "engine": "stock",
+    "trial": 0,
+    "prompt": 4096,
+    "generated": 128,
+    "pp": 480.9848917196854,
+    "tg": 20.119815879921134
+  },
+  {
+    "engine": "stock",
+    "trial": 1,
+    "prompt": 4096,
+    "generated": 128,
+    "pp": 475.4784414754644,
+    "tg": 44.54783595732949
+  },
+  {
+    "engine": "stock",
+    "trial": 1,
+    "prompt": 1024,
+    "generated": 128,
+    "pp": 543.6877533271673,
+    "tg": 52.652788441925225
+  },
+  {
+    "engine": "stock",
+    "trial": 1,
+    "prompt": 128,
+    "generated": 128,
+    "pp": 648.4690052080167,
+    "tg": 45.65970362178522
+  },
+  {
+    "engine": "stock",
+    "trial": 2,
+    "prompt": 128,
+    "generated": 128,
+    "pp": 628.1468685897121,
+    "tg": 49.78646701901373
+  },
+  {
+    "engine": "stock",
+    "trial": 2,
+    "prompt": 1024,
+    "generated": 128,
+    "pp": 665.1341732817422,
+    "tg": 50.600351254091855
+  },
+  {
+    "engine": "stock",
+    "trial": 2,
+    "prompt": 4096,
+    "generated": 128,
+    "pp": 552.3432176608508,
+    "tg": 37.289439454575884
+  },
+  {
+    "engine": "mojo",
+    "trial": 0,
+    "prompt": 128,
+    "generated": 128,
+    "pp": 1203.663651238457,
+    "tg": 46.71449937137733
+  },
+  {
+    "engine": "mojo",
+    "trial": 0,
+    "prompt": 1024,
+    "generated": 128,
+    "pp": 788.1512542303481,
+    "tg": 20.326741973777864
+  },
+  {
+    "engine": "mojo",
+    "trial": 0,
+    "prompt": 4096,
+    "generated": 128,
+    "pp": 223.33281589475354,
+    "tg": 12.111563329123532
+  },
+  {
+    "engine": "mojo",
+    "trial": 1,
+    "prompt": 4096,
+    "generated": 128,
+    "pp": 478.34077412494054,
+    "tg": 35.06084851670525
+  },
+  {
+    "engine": "mojo",
+    "trial": 1,
+    "prompt": 1024,
+    "generated": 128,
+    "pp": 335.25921856445535,
+    "tg": 43.535269567303985
+  },
+  {
+    "engine": "mojo",
+    "trial": 1,
+    "prompt": 128,
+    "generated": 128,
+    "pp": 535.2065562803144,
+    "tg": 38.77333383809904
+  },
+  {
+    "engine": "mojo",
+    "trial": 2,
+    "prompt": 128,
+    "generated": 128,
+    "pp": 336.1415155780584,
+    "tg": 26.287404959129294
+  },
+  {
+    "engine": "mojo",
+    "trial": 2,
+    "prompt": 1024,
+    "generated": 128,
+    "pp": 355.1630264190653,
+    "tg": 33.94962143498901
+  },
+  {
+    "engine": "mojo",
+    "trial": 2,
+    "prompt": 4096,
+    "generated": 128,
+    "pp": 490.5838091054079,
+    "tg": 39.070623690211185
+  },
+  {
+    "engine": "mlx",
+    "trial": 0,
+    "prompt": 128,
+    "generated": 128,
+    "pp": 367.0023767216438,
+    "tg": 52.779321790274125
+  },
+  {
+    "engine": "mlx",
+    "trial": 0,
+    "prompt": 1024,
+    "generated": 128,
+    "pp": 473.50490917118606,
+    "tg": 70.457396925662
+  },
+  {
+    "engine": "mlx",
+    "trial": 0,
+    "prompt": 4096,
+    "generated": 128,
+    "pp": 708.4613559139412,
+    "tg": 60.85998970086502
+  },
+  {
+    "engine": "mlx",
+    "trial": 1,
+    "prompt": 4096,
+    "generated": 128,
+    "pp": 740.443013290199,
+    "tg": 67.3748645049735
+  },
+  {
+    "engine": "mlx",
+    "trial": 1,
+    "prompt": 1024,
+    "generated": 128,
+    "pp": 942.9380878338869,
+    "tg": 69.71579622987484
+  },
+  {
+    "engine": "mlx",
+    "trial": 1,
+    "prompt": 128,
+    "generated": 128,
+    "pp": 308.85860129607215,
+    "tg": 62.512164885095444
+  },
+  {
+    "engine": "mlx",
+    "trial": 2,
+    "prompt": 128,
+    "generated": 128,
+    "pp": 624.1031813161738,
+    "tg": 58.79298686126512
+  },
+  {
+    "engine": "mlx",
+    "trial": 2,
+    "prompt": 1024,
+    "generated": 128,
+    "pp": 805.4718336639472,
+    "tg": 47.352774140967185
+  },
+  {
+    "engine": "mlx",
+    "trial": 2,
+    "prompt": 4096,
+    "generated": 128,
+    "pp": 647.0186101874875,
+    "tg": 61.956875224246296
+  }
+]

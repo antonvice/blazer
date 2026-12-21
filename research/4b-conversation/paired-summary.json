@@ -1,0 +1,102 @@
+{
+  "native-q4": {
+    "n": 8,
+    "first_text_ms": 1035.786417000003,
+    "total_ms": 8868.396042,
+    "decode_tps": 8.152844954728508,
+    "proposed": 0,
+    "accepted": 0,
+    "rounds": 2,
+    "lengths": [
+      64
+    ],
+    "stable": true,
+    "stock_reference": "stock-q4",
+    "exact_text_matches": 8,
+    "mismatches": [],
+    "tasks": {
+      "dinner": {
+        "n": 2,
+        "first_text_ms": 1018.5203334999951,
+        "total_ms": 8193.838749999999,
+        "decode_tps": 8.80750807761974,
+        "proposed": 0,
+        "accepted": 0
+      },
+      "explain": {
+        "n": 2,
+        "first_text_ms": 1208.577541499999,
+        "total_ms": 10307.408354,
+        "decode_tps": 6.92428657547506,
+        "proposed": 0,
+        "accepted": 0
+      },
+      "followup": {
+        "n": 2,
+        "first_text_ms": 1364.9117499999957,
+        "total_ms": 8756.604271000002,
+        "decode_tps": 8.561264458495378,
+        "proposed": 0,
+        "accepted": 0
+      },
+      "writing": {
+        "n": 2,
+        "first_text_ms": 889.9966670000031,
+        "total_ms": 8751.891833500005,
+        "decode_tps": 8.077841587134799,
+        "proposed": 0,
+        "accepted": 0
+      }
+    }
+  },
+  "stock-q4": {
+    "n": 8,
+    "first_text_ms": 868.4269789999998,
+    "total_ms": 9518.541978999994,
+    "decode_tps": 7.317596673296686,
+    "proposed": 0,
+    "accepted": 0,
+    "rounds": 2,
+    "lengths": [
+      64
+    ],
+    "stable": true,
+    "stock_reference": "stock-q4",
+    "exact_text_matches": 8,
+    "mismatches": [],
+    "tasks": {
+      "dinner": {
+        "n": 2,
+        "first_text_ms": 769.8995205000094,
+        "total_ms": 9546.097249500013,
+        "decode_tps": 7.196842916596095,
+        "proposed": 0,
+        "accepted": 0
+      },
+      "explain": {
+        "n": 2,
+        "first_text_ms": 1056.7191874999953,
+        "total_ms": 9952.986291500001,
+        "decode_tps": 7.1908110755673045,
+        "proposed": 0,
+        "accepted": 0
+      },
+      "followup": {
+        "n": 2,
+        "first_text_ms": 1288.7787914999935,
+        "total_ms": 10315.300041499999,
+        "decode_tps": 7.008981467501441,
+        "proposed": 0,
+        "accepted": 0
+      },
+      "writing": {
+        "n": 2,
+        "first_text_ms": 785.8731039999984,
+        "total_ms": 8912.216499999995,
+        "decode_tps": 7.803867669751298,
+        "proposed": 0,
+        "accepted": 0
+      }
+    }
+  }
+}

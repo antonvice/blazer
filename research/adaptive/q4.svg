@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="620"><g font-family="Helvetica Neue,Arial,sans-serif">
+<rect x="0" y="0" width="1120" height="620" fill="white"/>
+<text x="40" y="40" font-size="14" font-weight="700" text-anchor="start" fill="#007569">QWEN3.5-4B    /    APPLE M4    /    Q4_K_M</text>
+<text x="40" y="84" font-size="31" font-weight="700" text-anchor="start" fill="#142f44">Does adaptive MTP help on new prompts?</text>
+<text x="40" y="116" font-size="17" font-weight="400" text-anchor="start" fill="#687f90">Twelve unseen prompts with 24 output tokens each. One request at a time, with prompt reuse disabled.</text>
+<text x="333" y="162" font-size="16" font-weight="700" text-anchor="start" fill="#142f44">First text · ms</text>
+<text x="603" y="162" font-size="16" font-weight="700" text-anchor="start" fill="#142f44">Decode · tok/s</text>
+<text x="866" y="162" font-size="16" font-weight="700" text-anchor="start" fill="#142f44">Complete · seconds</text>
+<rect x="40" y="177" width="1040" height="1" fill="#dce6ed"/>
+<text x="40" y="218" font-size="18" font-weight="700" text-anchor="start" fill="#687f90">llama.cpp</text>
+<rect x="333" y="205" width="116.47139054140042" height="13" fill="#687f90"/>
+<text x="544" y="218" font-size="17" font-weight="700" text-anchor="end" fill="#142f44">848</text>
+<rect x="603" y="205" width="75.29793576816165" height="13" fill="#687f90"/>
+<text x="814" y="218" font-size="17" font-weight="700" text-anchor="end" fill="#142f44">5.34</text>
+<rect x="866" y="205" width="124" height="13" fill="#687f90"/>
+<text x="1077" y="218" font-size="17" font-weight="700" text-anchor="end" fill="#142f44">5.18</text>
+<text x="40" y="276" font-size="18" font-weight="700" text-anchor="start" fill="#6254a5">Fixed 3</text>
+<rect x="333" y="263" width="124.00000000000001" height="13" fill="#6254a5"/>
+<text x="544" y="276" font-size="17" font-weight="700" text-anchor="end" fill="#142f44">903</text>
+<rect x="603" y="263" width="124" height="13" fill="#6254a5"/>
+<text x="814" y="276" font-size="17" font-weight="700" text-anchor="end" fill="#142f44">8.80</text>
+<rect x="866" y="263" width="85.68616471327552" height="13" fill="#6254a5"/>
+<text x="1077" y="276" font-size="17" font-weight="700" text-anchor="end" fill="#142f44">3.58</text>
+<text x="40" y="334" font-size="18" font-weight="700" text-anchor="start" fill="#007569">Adaptive</text>
+<rect x="333" y="321" width="122.22720586641827" height="13" fill="#007569"/>
+<text x="544" y="334" font-size="17" font-weight="700" text-anchor="end" fill="#142f44">890</text>
+<rect x="603" y="321" width="120.25714634940013" height="13" fill="#007569"/>
+<text x="814" y="334" font-size="17" font-weight="700" text-anchor="end" fill="#142f44">8.54</text>
+<rect x="866" y="321" width="87.86226685070585" height="13" fill="#007569"/>
+<text x="1077" y="334" font-size="17" font-weight="700" text-anchor="end" fill="#142f44">3.67</text>
+<rect x="40" y="357" width="1040" height="1" fill="#dce6ed"/>
+<text x="333" y="390" font-size="16" font-weight="700" text-anchor="start" fill="#142f44">Earlier first text</text>
+<text x="603" y="390" font-size="16" font-weight="700" text-anchor="start" fill="#142f44">Faster generation</text>
+<text x="866" y="390" font-size="16" font-weight="700" text-anchor="start" fill="#142f44">Less total time</text>
+<text x="40" y="390" font-size="16" font-weight="700" text-anchor="start" fill="#142f44">Paired improvement</text>
+<text x="40" y="428" font-size="16" font-weight="700" text-anchor="start" fill="#142f44">Fixed 3 vs llama.cpp</text>
+<text x="333" y="428" font-size="18" font-weight="700" text-anchor="start" fill="#ae472b">-3.0%</text>
+<text x="425" y="428" font-size="15" font-weight="400" text-anchor="start" fill="#687f90">16/36 wins</text>
+<text x="603" y="428" font-size="18" font-weight="700" text-anchor="start" fill="#007569">+42.9%</text>
+<text x="695" y="428" font-size="15" font-weight="400" text-anchor="start" fill="#687f90">31/36 wins</text>
+<text x="866" y="428" font-size="18" font-weight="700" text-anchor="start" fill="#007569">+24.5%</text>
+<text x="958" y="428" font-size="15" font-weight="400" text-anchor="start" fill="#687f90">31/36 wins</text>
+<text x="40" y="466" font-size="16" font-weight="700" text-anchor="start" fill="#142f44">Adaptive vs llama.cpp</text>
+<text x="333" y="466" font-size="18" font-weight="700" text-anchor="start" fill="#ae472b">-6.0%</text>
+<text x="425" y="466" font-size="15" font-weight="400" text-anchor="start" fill="#687f90">11/36 wins</text>
+<text x="603" y="466" font-size="18" font-weight="700" text-anchor="start" fill="#007569">+37.2%</text>
+<text x="695" y="466" font-size="15" font-weight="400" text-anchor="start" fill="#687f90">32/36 wins</text>
+<text x="866" y="466" font-size="18" font-weight="700" text-anchor="start" fill="#007569">+21.3%</text>
+<text x="958" y="466" font-size="15" font-weight="400" text-anchor="start" fill="#687f90">32/36 wins</text>
+<text x="40" y="504" font-size="16" font-weight="700" text-anchor="start" fill="#142f44">Adaptive vs Fixed 3</text>
+<text x="333" y="504" font-size="18" font-weight="700" text-anchor="start" fill="#007569">+0.1%</text>
+<text x="425" y="504" font-size="15" font-weight="400" text-anchor="start" fill="#687f90">19/36 wins</text>
+<text x="603" y="504" font-size="18" font-weight="700" text-anchor="start" fill="#ae472b">-2.2%</text>
+<text x="695" y="504" font-size="15" font-weight="400" text-anchor="start" fill="#687f90">14/36 wins</text>
+<text x="866" y="504" font-size="18" font-weight="700" text-anchor="start" fill="#ae472b">-0.5%</text>
+<text x="958" y="504" font-size="15" font-weight="400" text-anchor="start" fill="#687f90">16/36 wins</text>
+<rect x="40" y="531" width="1040" height="1" fill="#dce6ed"/>
+<text x="40" y="563" font-size="16" font-weight="700" text-anchor="start" fill="#142f44">Bars show medians. Each prompt ran three times with each server in a different order.</text>
+<text x="40" y="593" font-size="16" font-weight="400" text-anchor="start" fill="#687f90">Percentages use the median change within pairs. Positive values indicate an improvement.</text>
+</g></svg>

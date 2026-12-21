@@ -1,0 +1,12 @@
+{
+  "concurrent_writers": 2,
+  "damaged_entry_restored": true,
+  "missing_entry_restored": true,
+  "same_as_reference": [
+    "logits",
+    "tokens",
+    "text",
+    "recurrent_state"
+  ],
+  "warm_hit_verified": true
+}

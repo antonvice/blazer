@@ -1,0 +1,35 @@
+{
+  "version": "26.6",
+  "source": "Xcode GPU Debugger, Performance > Counters, Compute Encoder 0. Manually transcribed after replay.",
+  "probe": "ffn.gputrace, 8 x prefill, 16 tokens, 18432 rows, K=2560, layer 0 up, deterministic signed inputs",
+  "percent": {
+    "kernelOccupancy": 80.38,
+    "occupancyManagerTarget": 100,
+    "aluUtilization": 45.2,
+    "instructionThroughputLimiter": 83,
+    "instructionThroughputUtilization": 26.04,
+    "f32Limiter": 79.6,
+    "f32Utilization": 54.5,
+    "computeShaderLaunchLimiter": 60.66,
+    "computeShaderLaunchUtilization": 0.08,
+    "l1CacheLimiter": 27.28,
+    "l1CacheUtilization": 27.28,
+    "lastLevelCacheLimiter": 11.17,
+    "lastLevelCacheUtilization": 11.13,
+    "lastLevelCacheMissRate": 77.93,
+    "mmuLimiter": 8.65
+  },
+  "GiB_per_second": {
+    "device": 43.5379,
+    "gpuRead": 42.595,
+    "gpuWrite": 0.9429,
+    "lastLevelCache": 56.0206
+  },
+  "MiB": {
+    "deviceRead": 361.45,
+    "deviceWrite": 8
+  },
+  "registers": 35,
+  "spilledBytes": 0,
+  "stallCycles": null
+}

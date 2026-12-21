@@ -1,0 +1,187 @@
+{
+  "dataset": "https://huggingface.co/datasets/OpenAssistant/oasst1",
+  "split": "train",
+  "sha256": "340b8b763cd3cb71fdbf64d2aa5d9f03a0e2555aa439b9097be367cd72ae8725",
+  "list": [
+    {
+      "index": 656,
+      "id": "2975c047-a3c2-4c5b-86e1-6328558537a9",
+      "lang": "en",
+      "hash": "2d7e50ba26b875ec5391fe34001864d1cb5748dbc66843745b37a3bbf11f6d39"
+    },
+    {
+      "index": 1454,
+      "id": "ead78a46-198d-424f-959c-3353eb4ec971",
+      "lang": "es",
+      "hash": "857ef15b42e497a84f1cd7593ce67a0118415b5bdbb28a0960f54dd7dfa4e398"
+    },
+    {
+      "index": 1671,
+      "id": "42713d44-52d3-48a6-8933-1cb850a8289a",
+      "lang": "es",
+      "hash": "fdb31a964b4067bc1a2c58973850e5383d0d281ab004fd6dc18050e5706e3d02"
+    },
+    {
+      "index": 1445,
+      "id": "6fa6bc9a-9d50-44db-b673-1f7e7e8026b6",
+      "lang": "en",
+      "hash": "3bb1b4976c2c075f95632ac85408cb311cabd7f56c996cc02737cc794a429a52"
+    },
+    {
+      "index": 1301,
+      "id": "b2692531-6b26-47f5-b092-159b55f82a98",
+      "lang": "es",
+      "hash": "92246832f9f7cfee5c79a490b80acf6340ac463982cb84a7df9b8b6b4bfdde66"
+    },
+    {
+      "index": 714,
+      "id": "c7d22b58-d482-421a-ad1c-dfae509ec796",
+      "lang": "es",
+      "hash": "3ccf6b63679d7e627c24e065f7760a33da87be5dd918f9e0888543f22f9c89ad"
+    },
+    {
+      "index": 1397,
+      "id": "92ea14e1-d832-4345-adbc-375bebb498e2",
+      "lang": "en",
+      "hash": "a4c271434312a089c10a098a5ea2428282daefd429a186100dc16e2648dddb47"
+    },
+    {
+      "index": 1305,
+      "id": "7f1e8919-8f3d-4154-893b-3db785fb0a1a",
+      "lang": "es",
+      "hash": "47c3703b07deef64ff068644def20c2722fcc5038aea5deef13bd6f4de32b03a"
+    },
+    {
+      "index": 1712,
+      "id": "c46c10c9-d4d1-42a9-8742-d80df86be068",
+      "lang": "en",
+      "hash": "45a593074e741a80da5c1183e754a288b8ac3107867ea084a40c20aa9e089ab3"
+    },
+    {
+      "index": 888,
+      "id": "27ee6599-3346-477e-a8b9-3f6e0e9354d2",
+      "lang": "de",
+      "hash": "8ef705465a2a1f248df57abfa0cf57897dc372db287e86c0711e832c3a5abd8c"
+    },
+    {
+      "index": 239,
+      "id": "70e9e20d-6194-45d4-bc31-0081a3501a21",
+      "lang": "es",
+      "hash": "9dea99984a6b8a82351e5be35a5f07c783b319332fc1d05187c12869263cd852"
+    },
+    {
+      "index": 484,
+      "id": "72115199-6685-4332-a496-0f69b762647a",
+      "lang": "en",
+      "hash": "fa60391a5a9bd5ad3307d18210142d8da046f47d9b0d88d5ff9b31a78cabf10f"
+    },
+    {
+      "index": 1197,
+      "id": "30a61550-e024-419e-8f0d-3c2e2019efc3",
+      "lang": "en",
+      "hash": "2061ef25b5f8555c5e7d6d9857dc6fb3efdbc3606cd67ce222268d7f07df3647"
+    },
+    {
+      "index": 1169,
+      "id": "72855c96-cdc0-4301-847b-8fca359af6f4",
+      "lang": "es",
+      "hash": "27b0a3b9711640bab2f334da73dea329561ae6550cb8eea44ba7c63931441f3b"
+    },
+    {
+      "index": 1924,
+      "id": "094d9f99-ee38-4f25-bc46-f4d4e695951c",
+      "lang": "en",
+      "hash": "cf1acf9a9df1a1b1cb30e5e0e7861a481e34a3883b0dc0e5606511292b883115"
+    },
+    {
+      "index": 674,
+      "id": "ac6a6289-c25e-4659-a995-6c222b1222e0",
+      "lang": "eu",
+      "hash": "6b36f3e61147bfdcdd1b46441b48ce72baed0ff229a768e3f744eb80746f0980"
+    },
+    {
+      "index": 1996,
+      "id": "a55281a3-5d1e-495a-befa-15fbc70f57b4",
+      "lang": "es",
+      "hash": "32ff08a9f0e428cb5c5fc601c4379770cce849c57d0916c8f79f46f5bdbcd0fc"
+    },
+    {
+      "index": 1057,
+      "id": "610b883d-f021-4e80-82e7-7918e012b342",
+      "lang": "en",
+      "hash": "d7311f3f2e3eae38bf40e1bed1069c4a4d7785013db16194b1ebcab125025890"
+    },
+    {
+      "index": 1441,
+      "id": "438eb824-eb83-4949-9929-6d78b4f133d5",
+      "lang": "es",
+      "hash": "a475a72b387846cdcfc866a2554a015f8af9caf644f71a6e5858c4d31d36358e"
+    },
+    {
+      "index": 1475,
+      "id": "46e93858-a2d5-4608-9bc1-9e8f9429060b",
+      "lang": "es",
+      "hash": "f37efb78224173eb8b911588fc690b2807c64a169b47a649df374eabea21f05c"
+    },
+    {
+      "index": 1413,
+      "id": "1bbb579e-f0ee-49d9-9a99-7bd09cb56fc0",
+      "lang": "es",
+      "hash": "3a916da70c58289e0c6e268a6b750ee3df385b3fd29470c9434cae78c4bbdb5b"
+    },
+    {
+      "index": 789,
+      "id": "4a6345b7-5d53-4476-ba19-8497cd7124ae",
+      "lang": "zh",
+      "hash": "69ddaa16b4f7fa353635d8a2b5c3bcafcf9d8376e2eb1898f0b11c0663ea7d12"
+    },
+    {
+      "index": 995,
+      "id": "035e79fe-da00-48dc-9648-e8eef2158e96",
+      "lang": "ru",
+      "hash": "1b80ba2cd5349dc2ac0633f00705028bb33ac26657aba05bcd3450285c0c5623"
+    },
+    {
+      "index": 756,
+      "id": "3082bba6-c0c7-4d79-93d7-8bd5dc689b09",
+      "lang": "en",
+      "hash": "f0ee9716dc34376bb6d1d800b89c2bb53ffc4cc016d74f509588614a55048feb"
+    },
+    {
+      "index": 975,
+      "id": "8a7b34b1-d1e6-4ec9-98d9-392323437247",
+      "lang": "en",
+      "hash": "a868214e2ce13551db5c58f50e2709e0ca401508017e32b1bc83b11c3ab5665d"
+    },
+    {
+      "index": 269,
+      "id": "c4e39302-3ac2-4443-9ad4-c9a784b32fc8",
+      "lang": "en",
+      "hash": "146d2f10b44ad3d92a36114ef261f3f04b475b2178705b16cd92107121e52c95"
+    },
+    {
+      "index": 1621,
+      "id": "b07d3a11-249b-4689-bc10-32895482deab",
+      "lang": "es",
+      "hash": "131b9a9f1a526b86870abbcda51cb30c3b6be705074ddf42da9407922cfc1d5d"
+    },
+    {
+      "index": 773,
+      "id": "b5adfd88-5207-4360-b65b-efd74c6544e2",
+      "lang": "es",
+      "hash": "4dc66a8a8b5d99131847194a6ae46d7f7c40da144acb552b3f50bf70eee07b9a"
+    },
+    {
+      "index": 401,
+      "id": "f8b70fc0-42d3-428c-98fa-ba2bee9d21ce",
+      "lang": "pl",
+      "hash": "e0c3ef45b28ed5f7b775aaf9c1d47828153f16083a750571cb5f5af0982d9b5c"
+    },
+    {
+      "index": 1381,
+      "id": "89b9dc1d-0281-4e07-a2a9-c486aac950c7",
+      "lang": "en",
+      "hash": "7c264df894b3b62ae7126930db2770625c7c0cadce8ecdcd4805b22c36e63d18"
+    }
+  ]
+}

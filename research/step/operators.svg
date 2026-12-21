@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="749"><g font-family="Helvetica Neue,Arial,sans-serif">
+<rect x="0" y="0" width="1200" height="749" fill="white"/>
+<text x="40" y="42" font-weight="700" fill="#00735e" font-size="16" text-anchor="start">QWEN3.5-4B   /   APPLE M4   /   Q4_K_M   /   OPERATOR GROUPS</text>
+<text x="40" y="96" font-weight="700" fill="#142b40" font-size="35" text-anchor="start">Which Mojo speedups held up on different prompts?</text>
+<text x="40" y="136" font-weight="400" fill="#566b7c" font-size="19" text-anchor="start">Median time saved over the native Metal path. Each comparison uses 72 paired decode positions.</text>
+<rect x="40" y="158" width="1120" height="1" fill="#d9e3ea"/>
+<text x="40" y="207" font-weight="700" fill="#566b7c" font-size="17" text-anchor="start">Group</text>
+<text x="320" y="207" font-weight="700" fill="#566b7c" font-size="16" text-anchor="end">Share¹</text>
+<text x="1104" y="207" font-weight="700" fill="#566b7c" font-size="17" text-anchor="end">Repeat</text>
+<rect x="410" y="225" width="1" height="374" fill="#d9e3ea"/>
+<text x="410" y="207" font-weight="400" fill="#566b7c" font-size="16" text-anchor="middle">-5%</text>
+<rect x="540" y="225" width="2" height="374" fill="#566b7c"/>
+<text x="540" y="207" font-weight="400" fill="#566b7c" font-size="16" text-anchor="middle">0%</text>
+<rect x="670" y="225" width="1" height="374" fill="#d9e3ea"/>
+<text x="670" y="207" font-weight="400" fill="#566b7c" font-size="16" text-anchor="middle">5%</text>
+<rect x="800" y="225" width="1" height="374" fill="#d9e3ea"/>
+<text x="800" y="207" font-weight="400" fill="#566b7c" font-size="16" text-anchor="middle">10%</text>
+<rect x="930" y="225" width="1" height="374" fill="#d9e3ea"/>
+<text x="930" y="207" font-weight="400" fill="#566b7c" font-size="16" text-anchor="middle">15%</text>
+<text x="40" y="259" font-weight="700" fill="#00735e" font-size="17" text-anchor="start">Recurrent input · Q5_K</text>
+<text x="320" y="259" font-weight="400" fill="#566b7c" font-size="17" text-anchor="end">15.3%</text>
+<rect x="787.0793147339434" y="251.5" width="127.91894678936809" height="3" fill="#b8c9d3"/>
+<circle cx="914.9982615233115" cy="253" r="6" fill="#4765b3"/>
+<circle cx="787.0793147339434" cy="253" r="7" fill="#00735e"/>
+<text x="1104" y="259" font-weight="700" fill="#00735e" font-size="19" text-anchor="end">+9.5%</text>
+<text x="40" y="312" font-weight="400" fill="#142b40" font-size="17" text-anchor="start">State update</text>
+<text x="320" y="312" font-weight="400" fill="#566b7c" font-size="17" text-anchor="end">7.4%</text>
+<rect x="596.5788795551665" y="304.5" width="71.73317632867864" height="3" fill="#b8c9d3"/>
+<circle cx="668.3120558838452" cy="306" r="6" fill="#4765b3"/>
+<circle cx="596.5788795551665" cy="306" r="7" fill="#00735e"/>
+<text x="1104" y="312" font-weight="700" fill="#00735e" font-size="19" text-anchor="end">+2.2%</text>
+<text x="40" y="365" font-weight="400" fill="#142b40" font-size="17" text-anchor="start">Recurrent output · Q5_K</text>
+<text x="320" y="365" font-weight="400" fill="#566b7c" font-size="17" text-anchor="end">16.5%</text>
+<rect x="545.6779626453083" y="357.5" width="135.53182048148514" height="3" fill="#b8c9d3"/>
+<circle cx="681.2097831267935" cy="359" r="6" fill="#4765b3"/>
+<circle cx="545.6779626453083" cy="359" r="7" fill="#00735e"/>
+<text x="1104" y="365" font-weight="700" fill="#00735e" font-size="19" text-anchor="end">+0.2%</text>
+<text x="40" y="418" font-weight="400" fill="#142b40" font-size="17" text-anchor="start">FFN down · Q6_K</text>
+<text x="320" y="418" font-weight="400" fill="#566b7c" font-size="17" text-anchor="end">8.9%</text>
+<rect x="521.8686192889993" y="410.5" width="101.5433677126858" height="3" fill="#b8c9d3"/>
+<circle cx="623.411987001685" cy="412" r="6" fill="#4765b3"/>
+<circle cx="521.8686192889993" cy="412" r="7" fill="#b04422"/>
+<text x="1104" y="418" font-weight="700" fill="#b04422" font-size="19" text-anchor="end">−0.7%</text>
+<text x="40" y="471" font-weight="400" fill="#142b40" font-size="17" text-anchor="start">Gate and controls · Q4_K</text>
+<text x="320" y="471" font-weight="400" fill="#566b7c" font-size="17" text-anchor="end">9.5%</text>
+<rect x="469.2092945328119" y="463.5" width="176.8012790912164" height="3" fill="#b8c9d3"/>
+<circle cx="646.0105736240283" cy="465" r="6" fill="#4765b3"/>
+<circle cx="469.2092945328119" cy="465" r="7" fill="#b04422"/>
+<text x="1104" y="471" font-weight="700" fill="#b04422" font-size="19" text-anchor="end">−2.7%</text>
+<text x="40" y="524" font-weight="400" fill="#142b40" font-size="17" text-anchor="start">FFN down · Q4_K</text>
+<text x="320" y="524" font-weight="400" fill="#566b7c" font-size="17" text-anchor="end">7.7%</text>
+<rect x="425.26516353775537" y="516.5" width="62.061275387236606" height="3" fill="#b8c9d3"/>
+<circle cx="487.326438924992" cy="518" r="6" fill="#4765b3"/>
+<circle cx="425.26516353775537" cy="518" r="7" fill="#b04422"/>
+<text x="1104" y="524" font-weight="700" fill="#b04422" font-size="19" text-anchor="end">−4.4%</text>
+<text x="40" y="577" font-weight="400" fill="#142b40" font-size="17" text-anchor="start">FFN gate and up · Q4_K</text>
+<text x="320" y="577" font-weight="400" fill="#566b7c" font-size="17" text-anchor="end">23.5%</text>
+<rect x="495.3710399115967" y="569.5" width="83.85747425346972" height="3" fill="#b8c9d3"/>
+<circle cx="579.2285141650665" cy="571" r="6" fill="#4765b3"/>
+<circle cx="495.3710399115967" cy="571" r="7" fill="#b04422"/>
+<text x="1104" y="577" font-weight="700" fill="#b04422" font-size="19" text-anchor="end">−1.7%</text>
+<circle cx="46" cy="617" r="6" fill="#4765b3"/>
+<text x="60" y="623" font-weight="400" fill="#142b40" font-size="16" text-anchor="start">Screen</text>
+<circle cx="164" cy="617" r="6" fill="#00735e"/>
+<text x="178" y="623" font-weight="400" fill="#142b40" font-size="16" text-anchor="start">Repeat · faster</text>
+<circle cx="341" cy="617" r="6" fill="#b04422"/>
+<text x="355" y="623" font-weight="400" fill="#142b40" font-size="16" text-anchor="start">Repeat · slower</text>
+<rect x="40" y="644" width="1120" height="1" fill="#d9e3ea"/>
+<text x="40" y="681" font-weight="700" fill="#142b40" font-size="20" text-anchor="start">Only Q5_K input changed</text>
+<text x="343" y="681" font-weight="400" fill="#142b40" font-size="20" text-anchor="start">+14.0% over 96 pairs   /   83 wins   /   17.47 ms → 15.22 ms</text>
+<text x="40" y="722" font-weight="400" fill="#566b7c" font-size="16" text-anchor="start">¹ Share of synchronized decode time. Boundaries include adjacent operations and add overhead. Positive values mean less time.</text>
+</g></svg>

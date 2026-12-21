@@ -1,0 +1,29 @@
+--- experiments/trellis.mm
++++ experiments/trellis.mm
+@@ -575,6 +575,18 @@
+     return nullptr;
+ }
+ #ifndef LAB_REPLAY
++// Byte-level tokens can split a character at the generation limit.
++static constexpr size_t completeBytes(std::string_view text){
++    if(text.empty())return 0;
++    size_t i=text.size()-1;
++    while(i&&(text[i]&0xc0)==0x80)--i;
++    unsigned char lead=text[i];
++    size_t width=lead<0xc2||lead>0xf4?1:lead<0xe0?2:lead<0xf0?3:4;
++    return text.size()-i<width?i:text.size();
++}
++static_assert(completeBytes("a\xC3")==1&&completeBytes("a\xE2\x82")==1&&completeBytes("a\xF0\x9F\x93")==1);
++static_assert(completeBytes("é")==2&&completeBytes("€")==3&&completeBytes("🚀")==4&&completeBytes("\xEF\xBF\xBD")==3);
++
+ int main(int argc,char **argv)try{
+     if(argc==5&&!strcmp(argv[4],"--reuse"))lean=fusedCLI=rowCLI=true;
+     else if(argc==5&&!strcmp(argv[4],"--fused")){lean=true;fusedCLI=true;}
+@@ -651,6 +663,7 @@
+                     if((int)tokens.size()==cap)break;
+                     next=run.step(&next,1,true);
+                 }
++                if((int)tokens.size()==cap)text.resize(completeBytes(text));
+                 double ms=Ms(Clock::now()-start).count();
+                 Json result={{"text",text},{"tokens",tokens},{"prompt_tokens",n},{"ms",ms},
+                     {"ttft_ms",Ms(first-start).count()},{"gpu_ms",run.gpuMs},{"ids",std::vector<int>(ids,ids+n)}};

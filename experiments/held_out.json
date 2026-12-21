@@ -1,0 +1,4 @@
+{
+  "backup": "Edit this YAML for our staging deployment. Set replicas to 3 and change the region to us-west-2. Return only the complete updated YAML, preserving all other lines and spaces.\n\nbackup:\n  enabled: true\n  replicas: 1\n  schedule: daily\n  bucket:\n    region: us-east-1\n    prefix: staging/nightly\n  retention:\n    days: 14\n    protect_last: true",
+  "note": "Copy the exact contents of the Resolution field from this incident, without its label. Return only the copied text.\n\nIncident: BG-432\nStatus: Closed\nResolution: We rolled back the change to the billing queue and restarted both workers. The backlog cleared at noon, and the support team confirmed that no customer received a duplicate invoice.\nOwner: Billing\nReviewed: Thursday"
+}

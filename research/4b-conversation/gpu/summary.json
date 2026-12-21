@@ -1,0 +1,34 @@
+{
+  "arms": [
+    "stock",
+    "mojo",
+    "mojo_two_rows",
+    "mojo_two_cached"
+  ],
+  "median_us": [
+    1186.75,
+    1516.75,
+    1531.75,
+    1491.5
+  ],
+  "mojo_vs_stock": {
+    "time_change_pct": 31.18144636105584,
+    "wins": 0
+  },
+  "two_vs_stock": {
+    "time_change_pct": 32.94153474740167,
+    "wins": 0
+  },
+  "two_vs_one": {
+    "time_change_pct": -1.0604633016171539,
+    "wins": 4
+  },
+  "cached_vs_stock": {
+    "time_change_pct": 29.695728180071022,
+    "wins": 0
+  },
+  "cached_vs_two": {
+    "time_change_pct": -0.9569086537228544,
+    "wins": 4
+  }
+}

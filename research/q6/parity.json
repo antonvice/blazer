@@ -1,0 +1,358 @@
+{
+  "text": "**Quick Lemon Chickpea & Egg Rice**\n\n1",
+  "snapshots": [
+    "LAB_SNAPSHOT accepted=1 pos=50 sampled=49488 bytes=55456928",
+    "LAB_SNAPSHOT accepted=0 pos=51 sampled=60031 bytes=55456928"
+  ],
+  "sha256": {
+    "control/prompt.f32": "161012096aecdb1b6657af0b7c6fdb7c90d3c6a6e7144465b11dd44d79e90432",
+    "control/draft-0.state": "0ca4883e034cb4db0205baa7d9d030ed11968969f0746c923da82844a931eee7",
+    "control/draft-1.state": "0b8b55ea828bb008fa276619912905d702a3b9982dea7e9ed7e390e7dc42f485",
+    "control/draft-2.state": "1369842e966c9fac6911f8ff1d45928e9c2a8bbb7e3d456425ddd9f1be9f73a0",
+    "control/draft-3.state": "e3c30d1687d3501631054eb00eb4eba6ff832d45cb515fde3366094db88f9878",
+    "control/draft-4.state": "c7c5058830f8391ad2c225df7b6e4beabaaa5fc1379fbeac94d5989c24fce4e3",
+    "control/draft-5.state": "6f3c499b6f797c55d652812898ac302d89a88973f12b71ab53305c5224fd4e36",
+    "control/draft-6.state": "701e16d921ced70e9e82ce998f7f3509cb7f0bfe61290c829cd8c35687b60879",
+    "control/draft-7.state": "db0568a64c91cf2c0155ce2dddbd99182479c5b5d6790e126af4ac44ed80d265",
+    "q6/prompt.f32": "161012096aecdb1b6657af0b7c6fdb7c90d3c6a6e7144465b11dd44d79e90432",
+    "q6/draft-0.state": "0ca4883e034cb4db0205baa7d9d030ed11968969f0746c923da82844a931eee7",
+    "q6/draft-1.state": "0b8b55ea828bb008fa276619912905d702a3b9982dea7e9ed7e390e7dc42f485",
+    "q6/draft-2.state": "1369842e966c9fac6911f8ff1d45928e9c2a8bbb7e3d456425ddd9f1be9f73a0",
+    "q6/draft-3.state": "e3c30d1687d3501631054eb00eb4eba6ff832d45cb515fde3366094db88f9878",
+    "q6/draft-4.state": "c7c5058830f8391ad2c225df7b6e4beabaaa5fc1379fbeac94d5989c24fce4e3",
+    "q6/draft-5.state": "6f3c499b6f797c55d652812898ac302d89a88973f12b71ab53305c5224fd4e36",
+    "q6/draft-6.state": "701e16d921ced70e9e82ce998f7f3509cb7f0bfe61290c829cd8c35687b60879",
+    "q6/draft-7.state": "db0568a64c91cf2c0155ce2dddbd99182479c5b5d6790e126af4ac44ed80d265",
+    "control/accepted.state": "beb02705bcbda5e0cc3cb135af9fed181b4fe6b5cff1aa46f6d885ec54060f5d",
+    "q6/accepted.state": "beb02705bcbda5e0cc3cb135af9fed181b4fe6b5cff1aa46f6d885ec54060f5d",
+    "control/accepted.first.f32": "3cd9432d5aef4f2fc280f9855842ce983f36e91ca711d293940ee8169015820c",
+    "q6/accepted.first.f32": "2b4d6364667002f38022b45af4c29b4a58b776ef5eddbc2b22bec36aa2d16483",
+    "control/accepted.second.f32": "2a2559fddea87e250e83118a5a9a3d3adaa963c623be7c6e7a5b5e6e494e758b",
+    "q6/accepted.second.f32": "21741039c4fdcb1a6f9ddc912f7ffbfa9a4202d7048e64e2618d62c08401038e",
+    "control/rejected.state": "724122c5418020f75603cafa6755513f043dd11ee2de4c834ccc7f91886443c6",
+    "q6/rejected.state": "724122c5418020f75603cafa6755513f043dd11ee2de4c834ccc7f91886443c6",
+    "control/rejected.first.f32": "4930dd11c64d31b9e3cc004bd61e7f9bcb46e6b13052ae42ea8ab9a345947f53",
+    "q6/rejected.first.f32": "6d96d5e6bf22be12b8a4fe72223ec02b3a2c93dd2330180a3d0a59d74bddba8e",
+    "control/rejected.second.f32": "54a2d15388da824b535c42c8c57e5f3f18cc888e8e987fdf65f73fd30fd55c57",
+    "q6/rejected.second.f32": "0fab0e6b04b1e46aea51b6aa0889a310eb8deb0550331c82413742ca22f460b6"
+  },
+  "prompt": {
+    "count": 122880,
+    "peak": 0,
+    "relative_l2": 0
+  },
+  "graphs": {
+    "control": [
+      [
+        48,
+        249,
+        2726123520,
+        1371340800,
+        521472000,
+        248320
+      ],
+      [
+        48,
+        3,
+        10997760,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        9,
+        212213760,
+        45895680,
+        137625600,
+        65536
+      ],
+      [
+        2,
+        249,
+        2726123520,
+        1371340800,
+        521472000,
+        248320
+      ],
+      [
+        2,
+        3,
+        10997760,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        9,
+        212213760,
+        45895680,
+        137625600,
+        65536
+      ],
+      [
+        2,
+        249,
+        2726123520,
+        1371340800,
+        521472000,
+        248320
+      ],
+      [
+        2,
+        3,
+        10997760,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        9,
+        212213760,
+        45895680,
+        137625600,
+        65536
+      ],
+      [
+        2,
+        249,
+        2726123520,
+        1371340800,
+        521472000,
+        248320
+      ],
+      [
+        2,
+        3,
+        10997760,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        9,
+        212213760,
+        45895680,
+        137625600,
+        65536
+      ],
+      [
+        2,
+        249,
+        2726123520,
+        1371340800,
+        521472000,
+        248320
+      ],
+      [
+        2,
+        3,
+        10997760,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        9,
+        212213760,
+        45895680,
+        137625600,
+        65536
+      ],
+      [
+        2,
+        249,
+        2726123520,
+        1371340800,
+        521472000,
+        248320
+      ],
+      [
+        2,
+        3,
+        10997760,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        9,
+        212213760,
+        45895680,
+        137625600,
+        65536
+      ],
+      [
+        2,
+        249,
+        2726123520,
+        1371340800,
+        521472000,
+        248320
+      ],
+      [
+        2,
+        3,
+        10997760,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        9,
+        212213760,
+        45895680,
+        137625600,
+        65536
+      ],
+      [
+        2,
+        249,
+        2726123520,
+        1371340800,
+        521472000,
+        248320
+      ],
+      [
+        2,
+        3,
+        10997760,
+        0,
+        0,
+        0
+      ]
+    ],
+    "q6": []
+  },
+  "proposals": {
+    "control": [
+      [
+        332,
+        23554
+      ],
+      [
+        49488,
+        7869
+      ],
+      [
+        60031,
+        370
+      ],
+      [
+        64,
+        594
+      ],
+      [
+        39851,
+        426
+      ],
+      [
+        28554,
+        19672
+      ],
+      [
+        332,
+        271
+      ]
+    ],
+    "q6": [
+      [
+        332,
+        23554
+      ],
+      [
+        49488,
+        7869
+      ],
+      [
+        60031,
+        370
+      ],
+      [
+        64,
+        594
+      ],
+      [
+        39851,
+        426
+      ],
+      [
+        28554,
+        19672
+      ],
+      [
+        332,
+        271
+      ]
+    ]
+  },
+  "dispatches": [
+    "LAB_Q6 four token_embd.weight result_output",
+    "LAB_Q6 four token_embd.weight result_output",
+    "LAB_Q6 four token_embd.weight result_output",
+    "LAB_Q6 four token_embd.weight result_output",
+    "LAB_Q6 four token_embd.weight result_output",
+    "LAB_Q6 four token_embd.weight result_output",
+    "LAB_Q6 four token_embd.weight result_output"
+  ],
+  "accepted": {
+    "pos": 49,
+    "pending": 2,
+    "first": {
+      "count": 248320,
+      "peak": 0.00000667572021484375,
+      "relative_l2": 3.7253886325420764e-7,
+      "greedy": [
+        23554,
+        23554
+      ]
+    },
+    "second": {
+      "count": 248320,
+      "peak": 0.000006198883056640625,
+      "relative_l2": 3.347971013688786e-7,
+      "greedy": [
+        49488,
+        49488
+      ]
+    },
+    "recurrent": {
+      "count": 13863936,
+      "peak": 0,
+      "relative_l2": 0
+    }
+  },
+  "rejected": {
+    "pos": 50,
+    "pending": 1,
+    "first": {
+      "count": 248320,
+      "peak": 0.000006198883056640625,
+      "relative_l2": 3.752440669081193e-7,
+      "greedy": [
+        60031,
+        60031
+      ]
+    },
+    "second": {
+      "count": 248320,
+      "peak": 0.00000476837158203125,
+      "relative_l2": 3.451027048160362e-7,
+      "greedy": [
+        531,
+        531
+      ]
+    },
+    "recurrent": {
+      "count": 13863936,
+      "peak": 0,
+      "relative_l2": 0
+    }
+  }
+}

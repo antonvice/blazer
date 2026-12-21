@@ -1,0 +1,338 @@
+[
+  {
+    "model": "q4k",
+    "filename": "Qwen3.5-0.8B-Q4_K_M.gguf",
+    "device": "cpu",
+    "comparison": "same backend",
+    "prompt": "The three primary colors of light are",
+    "steps": 128,
+    "greedy_match": 128,
+    "logits_max_abs": 0.0,
+    "logits_max_step_rmse": 0.0,
+    "state": [
+      {
+        "step": 0,
+        "tensors": 36,
+        "max_abs": 0.0,
+        "max_row_rmse": 0.0
+      },
+      {
+        "step": 127,
+        "tensors": 36,
+        "max_abs": 0.0,
+        "max_row_rmse": 0.0
+      },
+      {
+        "step": 31,
+        "tensors": 36,
+        "max_abs": 0.0,
+        "max_row_rmse": 0.0
+      }
+    ],
+    "architecture": "qwen35",
+    "graph_ops": [
+      "dense_swiglu"
+    ],
+    "kernels": [
+      "weighted_rms",
+      "packed_q6k",
+      "gated_delta",
+      "packed_q4k",
+      "packed_q5k"
+    ],
+    "reference_text": " red, green, and blue.\n\n<think>\n\n</think>\n\nYes, that is correct. The three primary colors of light are **red**, **green**, and **blue**.\n\nWhen these three colors are combined in al"
+  },
+  {
+    "model": "q4k",
+    "filename": "Qwen3.5-0.8B-Q4_K_M.gguf",
+    "device": "gpu",
+    "comparison": "same backend",
+    "prompt": "The three primary colors of light are",
+    "steps": 128,
+    "greedy_match": 128,
+    "logits_max_abs": 0.0,
+    "logits_max_step_rmse": 0.0,
+    "state": [
+      {
+        "step": 0,
+        "tensors": 36,
+        "max_abs": 0.0,
+        "max_row_rmse": 0.0
+      },
+      {
+        "step": 127,
+        "tensors": 36,
+        "max_abs": 0.0,
+        "max_row_rmse": 0.0
+      },
+      {
+        "step": 31,
+        "tensors": 36,
+        "max_abs": 0.0,
+        "max_row_rmse": 0.0
+      }
+    ],
+    "architecture": "qwen35",
+    "graph_ops": [
+      "dense_swiglu"
+    ],
+    "kernels": [],
+    "reference_text": " red, green, and blue.\n\n<think>\n\n</think>\n\nYes, that is correct. The three primary colors of light are **red**, **green**, and **blue**.\n\nWhen these three colors are combined in al"
+  },
+  {
+    "model": "q4k",
+    "filename": "Qwen3.5-0.8B-Q4_K_M.gguf",
+    "device": "gpu",
+    "comparison": "CPU stock vs Metal Mojo",
+    "prompt": "The three primary colors of light are",
+    "steps": 128,
+    "greedy_match": 127,
+    "logits_max_abs": 1.884975552558899,
+    "logits_max_step_rmse": 0.3781698000395124,
+    "state": [
+      {
+        "step": 0,
+        "tensors": 36,
+        "max_abs": 0.4684882164001465,
+        "max_row_rmse": 0.045842028013396985
+      },
+      {
+        "step": 127,
+        "tensors": 36,
+        "max_abs": 0.6226792335510254,
+        "max_row_rmse": 0.04706308184913679
+      },
+      {
+        "step": 31,
+        "tensors": 36,
+        "max_abs": 0.4619102478027344,
+        "max_row_rmse": 0.04597732038020028
+      }
+    ],
+    "architecture": "qwen35",
+    "graph_ops": [
+      "dense_swiglu"
+    ],
+    "kernels": [],
+    "reference_text": " red, green, and blue.\n\n<think>\n\n</think>\n\nYes, that is correct. The three primary colors of light are **red**, **green**, and **blue**.\n\nWhen these three colors are combined in al"
+  },
+  {
+    "model": "q40",
+    "filename": "Qwen3.5-0.8B-Q4_0.gguf",
+    "device": "cpu",
+    "comparison": "same backend",
+    "prompt": "List the first ten prime numbers, starting with",
+    "steps": 128,
+    "greedy_match": 128,
+    "logits_max_abs": 0.0,
+    "logits_max_step_rmse": 0.0,
+    "state": [
+      {
+        "step": 0,
+        "tensors": 36,
+        "max_abs": 0.0,
+        "max_row_rmse": 0.0
+      },
+      {
+        "step": 127,
+        "tensors": 36,
+        "max_abs": 0.0,
+        "max_row_rmse": 0.0
+      },
+      {
+        "step": 31,
+        "tensors": 36,
+        "max_abs": 0.0,
+        "max_row_rmse": 0.0
+      }
+    ],
+    "architecture": "qwen35",
+    "graph_ops": [
+      "dense_swiglu"
+    ],
+    "kernels": [
+      "weighted_rms",
+      "packed_q4",
+      "gated_delta",
+      "packed_q5k",
+      "packed_q6k"
+    ],
+    "reference_text": " 2, and then list the next ten prime numbers, starting with 3.\n\n1. 2\n2. 3\n3. 5\n4. 7\n5. 11\n6. 13\n7. 17\n8. 19\n9. 23\n10. 29\n11. 31\n12. 37\n13. 41\n14. 43\n15. 47\n16. 53\n17. 59\n18. "
+  },
+  {
+    "model": "q40",
+    "filename": "Qwen3.5-0.8B-Q4_0.gguf",
+    "device": "gpu",
+    "comparison": "same backend",
+    "prompt": "List the first ten prime numbers, starting with",
+    "steps": 128,
+    "greedy_match": 128,
+    "logits_max_abs": 0.0,
+    "logits_max_step_rmse": 0.0,
+    "state": [
+      {
+        "step": 0,
+        "tensors": 36,
+        "max_abs": 0.0,
+        "max_row_rmse": 0.0
+      },
+      {
+        "step": 127,
+        "tensors": 36,
+        "max_abs": 0.0,
+        "max_row_rmse": 0.0
+      },
+      {
+        "step": 31,
+        "tensors": 36,
+        "max_abs": 0.0,
+        "max_row_rmse": 0.0
+      }
+    ],
+    "architecture": "qwen35",
+    "graph_ops": [
+      "dense_swiglu"
+    ],
+    "kernels": [],
+    "reference_text": " 2, and then list the next ten prime numbers, starting with 3.\n\n1. 2\n2. 3\n3. 5\n4. 7\n5. 11\n6. 13\n7. 17\n8. 19\n9. 23\n10. 29\n11. 31\n12. 37\n13. 41\n14. 43\n15. 47\n16. 53\n17. 59\n18. "
+  },
+  {
+    "model": "q8",
+    "filename": "Qwen3.5-0.8B-Q8_0.gguf",
+    "device": "cpu",
+    "comparison": "same backend",
+    "prompt": "The three primary colors of light are",
+    "steps": 128,
+    "greedy_match": 128,
+    "logits_max_abs": 0.0,
+    "logits_max_step_rmse": 0.0,
+    "state": [
+      {
+        "step": 0,
+        "tensors": 36,
+        "max_abs": 0.0,
+        "max_row_rmse": 0.0
+      },
+      {
+        "step": 127,
+        "tensors": 36,
+        "max_abs": 0.0,
+        "max_row_rmse": 0.0
+      },
+      {
+        "step": 31,
+        "tensors": 36,
+        "max_abs": 0.0,
+        "max_row_rmse": 0.0
+      }
+    ],
+    "architecture": "qwen35",
+    "graph_ops": [
+      "dense_swiglu"
+    ],
+    "kernels": [
+      "weighted_rms",
+      "packed_q8",
+      "gated_delta"
+    ],
+    "reference_text": " red, green, and blue.\n\n<think>\n\n</think>\n\nYes, that is correct. In the context of light, the three primary colors are **red**, **green**, and **blue**.\n\nThese are the colors that,"
+  },
+  {
+    "model": "q8",
+    "filename": "Qwen3.5-0.8B-Q8_0.gguf",
+    "device": "gpu",
+    "comparison": "same backend",
+    "prompt": "The three primary colors of light are",
+    "steps": 128,
+    "greedy_match": 128,
+    "logits_max_abs": 0.0,
+    "logits_max_step_rmse": 0.0,
+    "state": [
+      {
+        "step": 0,
+        "tensors": 36,
+        "max_abs": 0.0,
+        "max_row_rmse": 0.0
+      },
+      {
+        "step": 127,
+        "tensors": 36,
+        "max_abs": 0.0,
+        "max_row_rmse": 0.0
+      },
+      {
+        "step": 31,
+        "tensors": 36,
+        "max_abs": 0.0,
+        "max_row_rmse": 0.0
+      }
+    ],
+    "architecture": "qwen35",
+    "graph_ops": [
+      "dense_swiglu"
+    ],
+    "kernels": [],
+    "reference_text": " red, green, and blue.\n\n<think>\n\n</think>\n\nYes, that is correct. In the context of light, the three primary colors are **red**, **green**, and **blue**.\n\nThese are the colors that,"
+  },
+  {
+    "model": "4b",
+    "filename": "Qwen3.5-4B-Q4_K_M.gguf",
+    "device": "cpu",
+    "comparison": "same backend",
+    "prompt": "List the first ten prime numbers, starting with",
+    "steps": 32,
+    "greedy_match": 32,
+    "logits_max_abs": 0.0,
+    "logits_max_step_rmse": 0.0,
+    "state": [
+      {
+        "step": 0,
+        "tensors": 48,
+        "max_abs": 0.0,
+        "max_row_rmse": 0.0
+      },
+      {
+        "step": 31,
+        "tensors": 48,
+        "max_abs": 0.0,
+        "max_row_rmse": 0.0
+      }
+    ],
+    "architecture": "qwen35",
+    "graph_ops": [
+      "dense_swiglu"
+    ],
+    "kernels": [
+      "weighted_rms",
+      "packed_q5k",
+      "packed_q8",
+      "gated_delta",
+      "packed_q4k",
+      "packed_q6k"
+    ],
+    "reference_text": " 2.\n\nTo determine the first ten prime numbers, we apply the definition of a prime number: a natural number greater than 1 that has exactly two"
+  },
+  {
+    "model": "smol",
+    "filename": "SmolLM2-135M-Instruct-Q4_K_M.gguf",
+    "device": "cpu",
+    "comparison": "same backend",
+    "prompt": "The capital of France is",
+    "steps": 16,
+    "greedy_match": 16,
+    "logits_max_abs": 0.0,
+    "logits_max_step_rmse": 0.0,
+    "state": [],
+    "architecture": "llama",
+    "graph_ops": [
+      "dense_swiglu"
+    ],
+    "kernels": [
+      "weighted_rms",
+      "packed_q8",
+      "packed_q6k",
+      "packed_q4k"
+    ],
+    "reference_text": " Paris. Paris is a city that is known for its historical landmarks, art museums"
+  }
+]

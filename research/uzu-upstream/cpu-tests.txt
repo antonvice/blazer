@@ -1,0 +1,10 @@
+test uzu_engine::backends::common::kernel::tests::gdn::delta_net_test::test_delta_net_prefill_prep               ... ok
+test uzu_engine::backends::common::kernel::tests::gdn::delta_net_test::test_delta_net_conv_update_small          ... ok
+test uzu_engine::backends::common::kernel::tests::gdn::delta_net_test::test_delta_net_prefill_partial_head_group ... ok
+test uzu_engine::backends::common::kernel::tests::gdn::delta_net_test::test_delta_net_update_sigmoid_gate        ... ok
+test uzu_engine::backends::common::kernel::tests::gdn::delta_net_test::test_delta_net_update_qwen35_shapes       ... ok
+test uzu_engine::backends::common::kernel::tests::gdn::delta_net_test::test_delta_net_update_qwen35_shapes_bf16  ... ok
+test uzu_engine::backends::common::kernel::tests::gdn::delta_net_test::test_delta_net_conv_scan                  ... ok
+test uzu_engine::backends::common::kernel::tests::gdn::delta_net_test::test_delta_net_prefill_sigmoid_gate       ... ok
+test uzu_engine::backends::common::kernel::tests::gdn::delta_net_test::test_delta_net_prefill_qwen35_shapes_bf16 ... ok
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 452 filtered out; finished in 0.13s

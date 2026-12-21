@@ -1,0 +1,9 @@
+{
+  "alias": "qwen35",
+  "image": "red",
+  "missing-head": "checkpoint has no supported MTP head",
+  "bad-device": "unavailable GPU absent; detected ['MTL0']",
+  "bad-context": "context exceeds model limit or is zero",
+  "browser": 200,
+  "api": "4"
+}

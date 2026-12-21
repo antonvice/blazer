@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="615"><rect width="100%" height="100%" fill="white"/><g font-family="Helvetica Neue,Arial,sans-serif">
+<text x="42" y="38" font-size="14" fill="#00796f" font-weight="700" text-anchor="start">QWEN3.5-4B    /    APPLE M4    /    Q4_K_M</text>
+<text x="42" y="78" font-size="30" fill="#142e44" font-weight="700" text-anchor="start">Which weights do we still need to read?</text>
+<text x="42" y="109" font-size="17" fill="#50697c" font-weight="400" text-anchor="start">Quantized matrix bytes per graph on a 48-token prompt. The two-token verification pass still uses the full target.</text>
+<circle cx="294" cy="156" r="4.3" fill="#50697c" stroke="white" stroke-width="1.1"/>
+<text x="308" y="161" font-size="16" fill="#50697c" font-weight="700" text-anchor="start">Standard MTP</text>
+<circle cx="554" cy="156" r="4.3" fill="#00796f" stroke="white" stroke-width="1.1"/>
+<text x="568" y="161" font-size="16" fill="#00796f" font-weight="700" text-anchor="start">Fresh + compact MTP</text>
+<text x="1075" y="161" font-size="16" fill="#142e44" font-weight="700" text-anchor="end">Savings</text>
+<text x="43" y="223" font-size="17" fill="#142e44" font-weight="700" text-anchor="start">Process prompt</text>
+<path d="M283 205 L837 205" stroke="#50697c" stroke-width="16"/>
+<text x="849" y="210" font-size="16" fill="#50697c" font-weight="700" text-anchor="start">5080.0 MB</text>
+<path d="M283 231 L581.499942550631 231" stroke="#00796f" stroke-width="16"/>
+<text x="593.499942550631" y="236" font-size="16" fill="#00796f" font-weight="700" text-anchor="start">2737.1 MB</text>
+<text x="1075" y="223" font-size="18" fill="#142e44" font-weight="700" text-anchor="end">46.1%</text>
+<text x="43" y="309" font-size="17" fill="#142e44" font-weight="700" text-anchor="start">Propose a token</text>
+<path d="M283 291 L348.0040335504315 291" stroke="#50697c" stroke-width="16"/>
+<text x="360.0040335504315" y="296" font-size="16" fill="#50697c" font-weight="700" text-anchor="start">596.1 MB</text>
+<path d="M283 317 L306.14321825317637 317" stroke="#00796f" stroke-width="16"/>
+<text x="318.14321825317637" y="322" font-size="16" fill="#00796f" font-weight="700" text-anchor="start">212.2 MB</text>
+<text x="1075" y="309" font-size="18" fill="#142e44" font-weight="700" text-anchor="end">64.4%</text>
+<text x="43" y="395" font-size="17" fill="#142e44" font-weight="700" text-anchor="start">Update draft cache</text>
+<path d="M283 377 L291.13429848273194 377" stroke="#50697c" stroke-width="16"/>
+<text x="303.13429848273194" y="382" font-size="16" fill="#50697c" font-weight="700" text-anchor="start">74.6 MB</text>
+<path d="M283 403 L284.1993734995132 403" stroke="#00796f" stroke-width="16"/>
+<text x="296.1993734995132" y="408" font-size="16" fill="#00796f" font-weight="700" text-anchor="start">11.0 MB</text>
+<text x="1075" y="395" font-size="18" fill="#142e44" font-weight="700" text-anchor="end">85.3%</text>
+<text x="43" y="481" font-size="17" fill="#142e44" font-weight="700" text-anchor="start">Verify both tokens</text>
+<path d="M283 463 L580.3005690511179 463" stroke="#50697c" stroke-width="16"/>
+<text x="592.3005690511179" y="468" font-size="16" fill="#50697c" font-weight="700" text-anchor="start">2726.1 MB</text>
+<path d="M283 489 L580.3005690511179 489" stroke="#00796f" stroke-width="16"/>
+<text x="592.3005690511179" y="494" font-size="16" fill="#00796f" font-weight="700" text-anchor="start">2726.1 MB</text>
+<text x="1075" y="481" font-size="18" fill="#142e44" font-weight="700" text-anchor="end">0.0%</text>
+<path d="M42 530 L1078 530" stroke="#dae4eb" stroke-width="1"/>
+<text x="42" y="561" font-size="17" fill="#00796f" font-weight="700" text-anchor="start">One proposal, verification and update touch 2.95 GB of weights, down from 3.40 GB.</text>
+<text x="42" y="589" font-size="15" fill="#50697c" font-weight="400" text-anchor="start">Each active matrix counts once per use. Hardware caching and repeated reads can change physical memory traffic.</text>
+</g></svg>

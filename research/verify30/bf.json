@@ -1,0 +1,448 @@
+{
+  "data": {
+    "mtp3-compact-bf16": {
+      "n": 30,
+      "ttft_ms": 5830.814645499995,
+      "decode_tps": 8.29135510854147,
+      "ms": 21302.639917000037,
+      "total_ms": 636055.4887949998,
+      "pooled": 8.424390868065997,
+      "drafts": 4854,
+      "accepted": 2166
+    },
+    "max-bf16": {
+      "n": 30,
+      "ttft_ms": 8245.000707999978,
+      "decode_tps": 4.532930233737932,
+      "ms": 36289.928354500014,
+      "total_ms": 1094463.960756,
+      "pooled": 4.502649360425921,
+      "drafts": 0,
+      "accepted": 0
+    }
+  },
+  "matched": {
+    "n": 30,
+    "matches": 7,
+    "both": 30,
+    "ttft_ms": {
+      "pct": -26.646822948553293,
+      "wins": 30
+    },
+    "decode_tps": {
+      "pct": 81.36105127616452,
+      "wins": 30
+    },
+    "ms": {
+      "pct": -39.752533311330836,
+      "wins": 30
+    },
+    "pairs": [
+      {
+        "task": "advice_bikes",
+        "round": 1,
+        "match": false,
+        "ttft_ms": -26.65386980178469,
+        "decode_tps": 76.60170424904973,
+        "ms": -40.138162857317575
+      },
+      {
+        "task": "fiction_ceramics",
+        "round": 1,
+        "match": false,
+        "ttft_ms": -35.42778687935918,
+        "decode_tps": 81.0250144634279,
+        "ms": -42.576309626899544
+      },
+      {
+        "task": "extract_orchard",
+        "round": 1,
+        "match": false,
+        "ttft_ms": -42.19982348366994,
+        "decode_tps": 192.41736361334517,
+        "ms": -58.776302276842365
+      },
+      {
+        "task": "analysis_repair",
+        "round": 1,
+        "match": false,
+        "ttft_ms": -9.500040575974777,
+        "decode_tps": 97.70434180396781,
+        "ms": -42.71194445519729
+      },
+      {
+        "task": "code_stage",
+        "round": 1,
+        "match": true,
+        "ttft_ms": -31.02637127095421,
+        "decode_tps": 91.21806954475085,
+        "ms": -43.935453215332146
+      },
+      {
+        "task": "chinese_boats",
+        "round": 1,
+        "match": false,
+        "ttft_ms": -27.8620796760374,
+        "decode_tps": 74.48470152684123,
+        "ms": -39.06987956780903
+      },
+      {
+        "task": "fiction_radio",
+        "round": 1,
+        "match": false,
+        "ttft_ms": -18.21776179782718,
+        "decode_tps": 77.35490725616434,
+        "ms": -39.366903765344105
+      },
+      {
+        "task": "extract_garden",
+        "round": 1,
+        "match": true,
+        "ttft_ms": -29.75979960993729,
+        "decode_tps": 185.50743585425255,
+        "ms": -57.03630503127515
+      },
+      {
+        "task": "analysis_trails",
+        "round": 1,
+        "match": true,
+        "ttft_ms": -32.5752813188321,
+        "decode_tps": 91.15872229169484,
+        "ms": -43.643051604417714
+      },
+      {
+        "task": "code_books",
+        "round": 1,
+        "match": false,
+        "ttft_ms": -7.80698418949174,
+        "decode_tps": 137.6272650937358,
+        "ms": -49.00461299424775
+      },
+      {
+        "task": "chinese_chess",
+        "round": 1,
+        "match": true,
+        "ttft_ms": -38.253348307609215,
+        "decode_tps": 44.25358827534651,
+        "ms": -32.57175731594778
+      },
+      {
+        "task": "advice_bakery",
+        "round": 1,
+        "match": false,
+        "ttft_ms": -16.672929200889474,
+        "decode_tps": 74.96517916639695,
+        "ms": -36.04307264909091
+      },
+      {
+        "task": "extract_prints",
+        "round": 1,
+        "match": true,
+        "ttft_ms": -31.419984112992548,
+        "decode_tps": 166.69571257079602,
+        "ms": -56.47994282506803
+      },
+      {
+        "task": "analysis_science",
+        "round": 1,
+        "match": false,
+        "ttft_ms": -28.68673114895507,
+        "decode_tps": 111.45129729731464,
+        "ms": -47.64712003051505
+      },
+      {
+        "task": "code_seaside",
+        "round": 1,
+        "match": false,
+        "ttft_ms": -31.194032579828413,
+        "decode_tps": 81.69708808890115,
+        "ms": -41.15995728802052
+      },
+      {
+        "task": "chinese_studio",
+        "round": 1,
+        "match": false,
+        "ttft_ms": -26.995609111834117,
+        "decode_tps": 56.29099489490466,
+        "ms": -34.05010402901332
+      },
+      {
+        "task": "advice_weave",
+        "round": 1,
+        "match": false,
+        "ttft_ms": -21.09505885135655,
+        "decode_tps": 70.75369772792463,
+        "ms": -36.609119380829426
+      },
+      {
+        "task": "fiction_tutor",
+        "round": 1,
+        "match": false,
+        "ttft_ms": -18.2378893419042,
+        "decode_tps": 85.21545590905153,
+        "ms": -38.709405722744584
+      },
+      {
+        "task": "analysis_camp",
+        "round": 1,
+        "match": false,
+        "ttft_ms": -22.450769565013353,
+        "decode_tps": 51.90967885331301,
+        "ms": -31.96530675349738
+      },
+      {
+        "task": "code_craft",
+        "round": 1,
+        "match": false,
+        "ttft_ms": -26.73284669053554,
+        "decode_tps": 75.32575484320667,
+        "ms": -39.06763907895778
+      },
+      {
+        "task": "chinese_jazz",
+        "round": 1,
+        "match": false,
+        "ttft_ms": -25.48882604700219,
+        "decode_tps": 53.05538101731033,
+        "ms": -32.261906173558245
+      },
+      {
+        "task": "advice_ferry",
+        "round": 1,
+        "match": false,
+        "ttft_ms": -0.6092005905473208,
+        "decode_tps": 86.07384958781417,
+        "ms": -38.272606664880826
+      },
+      {
+        "task": "fiction_maps",
+        "round": 1,
+        "match": false,
+        "ttft_ms": -22.70576430000074,
+        "decode_tps": 73.22849765504247,
+        "ms": -38.06675554848421
+      },
+      {
+        "task": "extract_puppet",
+        "round": 1,
+        "match": true,
+        "ttft_ms": -27.987945097274057,
+        "decode_tps": 175.15612483036102,
+        "ms": -54.679303924317765
+      },
+      {
+        "task": "code_choir",
+        "round": 1,
+        "match": false,
+        "ttft_ms": -25.262832495379296,
+        "decode_tps": 56.440411192703685,
+        "ms": -34.085243285816894
+      },
+      {
+        "task": "chinese_tea",
+        "round": 1,
+        "match": false,
+        "ttft_ms": -25.77434277753946,
+        "decode_tps": 40.61183359244593,
+        "ms": -28.212747293118213
+      },
+      {
+        "task": "advice_dance",
+        "round": 1,
+        "match": false,
+        "ttft_ms": -26.6397760953219,
+        "decode_tps": 85.60918371843694,
+        "ms": -41.12966012543278
+      },
+      {
+        "task": "fiction_stars",
+        "round": 1,
+        "match": false,
+        "ttft_ms": -28.342756250327362,
+        "decode_tps": 66.82395195046263,
+        "ms": -37.888545029202014
+      },
+      {
+        "task": "extract_bloom",
+        "round": 1,
+        "match": true,
+        "ttft_ms": -25.842711834566433,
+        "decode_tps": 204.61432812143988,
+        "ms": -57.988232268203554
+      },
+      {
+        "task": "analysis_cafe",
+        "round": 1,
+        "match": false,
+        "ttft_ms": -18.718819475259906,
+        "decode_tps": 92.9528873199312,
+        "ms": -40.758770790413564
+      }
+    ],
+    "exactOnly": {
+      "n": 7,
+      "matches": 7,
+      "both": 7,
+      "ttft_ms": {
+        "pct": -31.02637127095421,
+        "wins": 7
+      },
+      "decode_tps": {
+        "pct": 166.69571257079602,
+        "wins": 7
+      },
+      "ms": {
+        "pct": -54.679303924317765,
+        "wins": 7
+      }
+    },
+    "byType": {
+      "advice": {
+        "n": 5,
+        "matches": 0,
+        "both": 5,
+        "ttft_ms": {
+          "pct": -21.09505885135655,
+          "wins": 5
+        },
+        "decode_tps": {
+          "pct": 76.60170424904973,
+          "wins": 5
+        },
+        "ms": {
+          "pct": -38.272606664880826,
+          "wins": 5
+        }
+      },
+      "fiction": {
+        "n": 5,
+        "matches": 0,
+        "both": 5,
+        "ttft_ms": {
+          "pct": -22.70576430000074,
+          "wins": 5
+        },
+        "decode_tps": {
+          "pct": 77.35490725616434,
+          "wins": 5
+        },
+        "ms": {
+          "pct": -38.709405722744584,
+          "wins": 5
+        }
+      },
+      "extract": {
+        "n": 5,
+        "matches": 4,
+        "both": 5,
+        "ttft_ms": {
+          "pct": -29.75979960993729,
+          "wins": 5
+        },
+        "decode_tps": {
+          "pct": 185.50743585425255,
+          "wins": 5
+        },
+        "ms": {
+          "pct": -57.03630503127515,
+          "wins": 5
+        }
+      },
+      "analysis": {
+        "n": 5,
+        "matches": 1,
+        "both": 5,
+        "ttft_ms": {
+          "pct": -22.450769565013353,
+          "wins": 5
+        },
+        "decode_tps": {
+          "pct": 92.9528873199312,
+          "wins": 5
+        },
+        "ms": {
+          "pct": -42.71194445519729,
+          "wins": 5
+        }
+      },
+      "code": {
+        "n": 5,
+        "matches": 1,
+        "both": 5,
+        "ttft_ms": {
+          "pct": -26.73284669053554,
+          "wins": 5
+        },
+        "decode_tps": {
+          "pct": 81.69708808890115,
+          "wins": 5
+        },
+        "ms": {
+          "pct": -41.15995728802052,
+          "wins": 5
+        }
+      },
+      "chinese": {
+        "n": 5,
+        "matches": 1,
+        "both": 5,
+        "ttft_ms": {
+          "pct": -26.995609111834117,
+          "wins": 5
+        },
+        "decode_tps": {
+          "pct": 53.05538101731033,
+          "wins": 5
+        },
+        "ms": {
+          "pct": -32.57175731594778,
+          "wins": 5
+        }
+      }
+    },
+    "byHalf": [
+      {
+        "n": 15,
+        "matches": 5,
+        "both": 15,
+        "ttft_ms": {
+          "pct": -29.75979960993729,
+          "wins": 15
+        },
+        "decode_tps": {
+          "pct": 91.15872229169484,
+          "wins": 15
+        },
+        "ms": {
+          "pct": -42.71194445519729,
+          "wins": 15
+        }
+      },
+      {
+        "n": 15,
+        "matches": 2,
+        "both": 15,
+        "ttft_ms": {
+          "pct": -25.48882604700219,
+          "wins": 15
+        },
+        "decode_tps": {
+          "pct": 73.22849765504247,
+          "wins": 15
+        },
+        "ms": {
+          "pct": -38.06675554848421,
+          "wins": 15
+        }
+      }
+    ],
+    "omitType": {
+      "advice": -40.758770790413564,
+      "fiction": -40.758770790413564,
+      "extract": -39.06763907895778,
+      "analysis": -39.06987956780903,
+      "code": -39.366903765344105,
+      "chinese": -41.12966012543278
+    }
+  }
+}

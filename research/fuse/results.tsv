@@ -1,0 +1,17 @@
+build_sha256	selection	trial	metric	screen_pct	screen_wins	repeat_pct	repeat_wins	status
+efe3a88001a16e08495cc531704e945db89ba8fbf591e63265752ffae09065ea	0002000	prior Q5_K	baseline	0		0		reference
+efe3a88001a16e08495cc531704e945db89ba8fbf591e63265752ffae09065ea	1002000	RMS + SiLU, 1 head	output + residual	4.368	23			discard
+efe3a88001a16e08495cc531704e945db89ba8fbf591e63265752ffae09065ea	2002000	RMS + SiLU, 4 heads	output + residual	-2.498	20			discard
+efe3a88001a16e08495cc531704e945db89ba8fbf591e63265752ffae09065ea	0002010	RMS + SiLU, AIR sum and rsqrt	output + residual	5.569	22	4.563	25	advance
+efe3a88001a16e08495cc531704e945db89ba8fbf591e63265752ffae09065ea	0012000	Q5_K + residual, 1 row	output + residual	-1.305	18			discard
+efe3a88001a16e08495cc531704e945db89ba8fbf591e63265752ffae09065ea	0022000	Q5_K + residual, 2 rows	output + residual	2.509	24	5.144	23	advance
+efe3a88001a16e08495cc531704e945db89ba8fbf591e63265752ffae09065ea	0102000	gate/up, 8 lanes each	gate + up	-3.645	17			discard
+efe3a88001a16e08495cc531704e945db89ba8fbf591e63265752ffae09065ea	0202000	gate/up, 16 lanes each	gate + up	-2.903	17			discard
+efe3a88001a16e08495cc531704e945db89ba8fbf591e63265752ffae09065ea	0002100	gate/up, 2 rows in 16 lanes	gate + up	-8.244	15			discard
+efe3a88001a16e08495cc531704e945db89ba8fbf591e63265752ffae09065ea	0002200	gate/up, 2 rows in 32 lanes	gate + up	-2.678	16	6.386	25	discard
+efe3a88001a16e08495cc531704e945db89ba8fbf591e63265752ffae09065ea	0002001	gate/up, 2 rows with AIR sum	gate + up	-3.457	15			discard
+efe3a88001a16e08495cc531704e945db89ba8fbf591e63265752ffae09065ea	0022010	combination vs prior	whole decode			-0.300	47	diagnostic
+efe3a88001a16e08495cc531704e945db89ba8fbf591e63265752ffae09065ea	0022010	combination vs prior	output + residual			-2.475	44	diagnostic
+efe3a88001a16e08495cc531704e945db89ba8fbf591e63265752ffae09065ea	0022010	candidate vs stock-q4	request time			1.659	15	discard
+efe3a88001a16e08495cc531704e945db89ba8fbf591e63265752ffae09065ea	0022010	candidate vs native-q4	request time			5.676	19	discard
+efe3a88001a16e08495cc531704e945db89ba8fbf591e63265752ffae09065ea	0022010	candidate vs prior-q4	request time			1.348	15	discard

@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="956"><g font-family="Helvetica Neue,Arial,sans-serif">
+<rect x="0" y="0" width="1200" height="956" fill="white"/>
+<text x="40" y="39" text-anchor="start" font-size="15" font-weight="700" fill="#007763">QWEN3.5-4B     /     APPLE M4     /     METAL</text>
+<text x="40" y="83" text-anchor="start" font-size="32" font-weight="700" fill="#152c42">How quickly did each engine answer?</text>
+<text x="40" y="116" text-anchor="start" font-size="17" font-weight="400" fill="#546c80">30 new document prompts, 128 tokens per reply. The two groups use different target precisions. Compare within each group.</text>
+<text x="244" y="164" text-anchor="start" font-size="18" font-weight="700" fill="#152c42">First text ↓</text>
+<text x="40" y="236" text-anchor="start" font-size="17" font-weight="700" fill="#546c80">Stock llama.cpp</text>
+<rect x="244" y="221" width="167.3205311386993" height="17" fill="#546c80"/>
+<text x="524" y="236" text-anchor="end" font-size="17" font-weight="400" fill="#152c42">5.66 s</text>
+<text x="40" y="281" text-anchor="start" font-size="17" font-weight="700" fill="#88558b">Stock + MTP</text>
+<rect x="244" y="266" width="177.37442707730597" height="17" fill="#88558b"/>
+<text x="524" y="281" text-anchor="end" font-size="17" font-weight="400" fill="#152c42">6.00 s</text>
+<text x="40" y="326" text-anchor="start" font-size="17" font-weight="700" fill="#4063a5">Existing MTP</text>
+<rect x="244" y="311" width="176.19059818244162" height="17" fill="#4063a5"/>
+<text x="524" y="326" text-anchor="end" font-size="17" font-weight="400" fill="#152c42">5.96 s</text>
+<text x="40" y="371" text-anchor="start" font-size="17" font-weight="700" fill="#007763">MTP + narrow2</text>
+<rect x="244" y="356" width="185" height="17" fill="#007763"/>
+<text x="524" y="371" text-anchor="end" font-size="17" font-weight="400" fill="#152c42">6.26 s</text>
+<text x="40" y="478" text-anchor="start" font-size="17" font-weight="700" fill="#546c80">Modular MAX</text>
+<rect x="244" y="463" width="185" height="17" fill="#546c80"/>
+<text x="524" y="478" text-anchor="end" font-size="17" font-weight="400" fill="#152c42">8.25 s</text>
+<text x="40" y="523" text-anchor="start" font-size="17" font-weight="700" fill="#4063a5">Our BF16 + MTP</text>
+<rect x="244" y="508" width="130.83088135709377" height="17" fill="#4063a5"/>
+<text x="524" y="523" text-anchor="end" font-size="17" font-weight="400" fill="#152c42">5.83 s</text>
+<text x="558" y="164" text-anchor="start" font-size="18" font-weight="700" fill="#152c42">Pooled decode ↑</text>
+<rect x="558" y="221" width="154.53211966669713" height="17" fill="#546c80"/>
+<text x="838" y="236" text-anchor="end" font-size="17" font-weight="400" fill="#152c42">10.84 t/s</text>
+<rect x="558" y="266" width="164.7325247186922" height="17" fill="#88558b"/>
+<text x="838" y="281" text-anchor="end" font-size="17" font-weight="400" fill="#152c42">11.55 t/s</text>
+<rect x="558" y="311" width="185" height="17" fill="#4063a5"/>
+<text x="838" y="326" text-anchor="end" font-size="17" font-weight="400" fill="#152c42">12.98 t/s</text>
+<rect x="558" y="356" width="180.7180310574232" height="17" fill="#007763"/>
+<text x="838" y="371" text-anchor="end" font-size="17" font-weight="400" fill="#152c42">12.68 t/s</text>
+<rect x="558" y="463" width="98.87838120574129" height="17" fill="#546c80"/>
+<text x="838" y="478" text-anchor="end" font-size="17" font-weight="400" fill="#152c42">4.50 t/s</text>
+<rect x="558" y="508" width="185" height="17" fill="#4063a5"/>
+<text x="838" y="523" text-anchor="end" font-size="17" font-weight="400" fill="#152c42">8.42 t/s</text>
+<text x="872" y="164" text-anchor="start" font-size="18" font-weight="700" fill="#152c42">Full request ↓</text>
+<rect x="872" y="221" width="185" height="17" fill="#546c80"/>
+<text x="1152" y="236" text-anchor="end" font-size="17" font-weight="400" fill="#152c42">17.20 s</text>
+<rect x="872" y="266" width="183.82661380415584" height="17" fill="#88558b"/>
+<text x="1152" y="281" text-anchor="end" font-size="17" font-weight="400" fill="#152c42">17.09 s</text>
+<rect x="872" y="311" width="171.07893069296514" height="17" fill="#4063a5"/>
+<text x="1152" y="326" text-anchor="end" font-size="17" font-weight="400" fill="#152c42">15.91 s</text>
+<rect x="872" y="356" width="177.6612535608316" height="17" fill="#007763"/>
+<text x="1152" y="371" text-anchor="end" font-size="17" font-weight="400" fill="#152c42">16.52 s</text>
+<rect x="872" y="463" width="185" height="17" fill="#546c80"/>
+<text x="1152" y="478" text-anchor="end" font-size="17" font-weight="400" fill="#152c42">36.29 s</text>
+<rect x="872" y="508" width="108.59730408247877" height="17" fill="#4063a5"/>
+<text x="1152" y="523" text-anchor="end" font-size="17" font-weight="400" fill="#152c42">21.30 s</text>
+<text x="40" y="199" text-anchor="start" font-size="15" font-weight="700" fill="#546c80">Q4_K_M   ·   GGUF</text>
+<rect x="40" y="403" width="1120" height="1" fill="#dbe5ed"/>
+<text x="40" y="441" text-anchor="start" font-size="15" font-weight="700" fill="#546c80">BF16   ·   MAX safetensors and our GGUF conversion</text>
+<rect x="40" y="557" width="1120" height="1" fill="#dbe5ed"/>
+<text x="40" y="599" text-anchor="start" font-size="22" font-weight="700" fill="#152c42">Paired changes</text>
+<text x="438" y="641" text-anchor="start" font-size="16" font-weight="700" fill="#546c80">Decode gain</text>
+<text x="624" y="641" text-anchor="start" font-size="16" font-weight="700" fill="#546c80">Time saved</text>
+<text x="810" y="641" text-anchor="start" font-size="16" font-weight="700" fill="#546c80">Faster replies</text>
+<text x="996" y="641" text-anchor="start" font-size="16" font-weight="700" fill="#546c80">Text matches</text>
+<text x="40" y="680" text-anchor="start" font-size="17" font-weight="700" fill="#152c42">Existing MTP vs llama.cpp</text>
+<text x="438" y="680" text-anchor="start" font-size="18" font-weight="700" fill="#007763">+18.2%</text>
+<text x="624" y="680" text-anchor="start" font-size="18" font-weight="700" fill="#007763">+7.7%</text>
+<text x="810" y="680" text-anchor="start" font-size="18" font-weight="700" fill="#152c42">22 / 30</text>
+<text x="996" y="680" text-anchor="start" font-size="18" font-weight="700" fill="#152c42">30 / 30</text>
+<text x="40" y="720" text-anchor="start" font-size="17" font-weight="700" fill="#152c42">Existing MTP vs stock + MTP</text>
+<text x="438" y="720" text-anchor="start" font-size="18" font-weight="700" fill="#007763">+18.7%</text>
+<text x="624" y="720" text-anchor="start" font-size="18" font-weight="700" fill="#007763">+9.9%</text>
+<text x="810" y="720" text-anchor="start" font-size="18" font-weight="700" fill="#152c42">24 / 30</text>
+<text x="996" y="720" text-anchor="start" font-size="18" font-weight="700" fill="#152c42">30 / 30</text>
+<text x="40" y="760" text-anchor="start" font-size="17" font-weight="700" fill="#152c42">MTP + narrow2 vs llama.cpp</text>
+<text x="438" y="760" text-anchor="start" font-size="18" font-weight="700" fill="#007763">+15.3%</text>
+<text x="624" y="760" text-anchor="start" font-size="18" font-weight="700" fill="#007763">+5.0%</text>
+<text x="810" y="760" text-anchor="start" font-size="18" font-weight="700" fill="#152c42">19 / 30</text>
+<text x="996" y="760" text-anchor="start" font-size="18" font-weight="700" fill="#152c42">30 / 30</text>
+<text x="40" y="800" text-anchor="start" font-size="17" font-weight="700" fill="#152c42">MTP + narrow2 vs stock + MTP</text>
+<text x="438" y="800" text-anchor="start" font-size="18" font-weight="700" fill="#007763">+15.4%</text>
+<text x="624" y="800" text-anchor="start" font-size="18" font-weight="700" fill="#007763">+6.7%</text>
+<text x="810" y="800" text-anchor="start" font-size="18" font-weight="700" fill="#152c42">24 / 30</text>
+<text x="996" y="800" text-anchor="start" font-size="18" font-weight="700" fill="#152c42">30 / 30</text>
+<text x="40" y="840" text-anchor="start" font-size="17" font-weight="700" fill="#152c42">MTP + narrow2 vs existing MTP</text>
+<text x="438" y="840" text-anchor="start" font-size="18" font-weight="700" fill="#ae4720">-2.7%</text>
+<text x="624" y="840" text-anchor="start" font-size="18" font-weight="700" fill="#ae4720">-2.7%</text>
+<text x="810" y="840" text-anchor="start" font-size="18" font-weight="700" fill="#152c42">10 / 30</text>
+<text x="996" y="840" text-anchor="start" font-size="18" font-weight="700" fill="#152c42">30 / 30</text>
+<text x="40" y="880" text-anchor="start" font-size="17" font-weight="700" fill="#152c42">Our BF16 + MTP vs MAX</text>
+<text x="438" y="880" text-anchor="start" font-size="18" font-weight="700" fill="#007763">+81.4%</text>
+<text x="624" y="880" text-anchor="start" font-size="18" font-weight="700" fill="#007763">+39.8%</text>
+<text x="810" y="880" text-anchor="start" font-size="18" font-weight="700" fill="#152c42">30 / 30</text>
+<text x="996" y="880" text-anchor="start" font-size="18" font-weight="700" fill="#152c42">7 / 30</text>
+<rect x="40" y="904" width="1120" height="1" fill="#dbe5ed"/>
+<text x="40" y="933" text-anchor="start" font-size="15" font-weight="400" fill="#546c80">Bars scale within each group. Times are medians. Pooled decode uses total decode seconds. Changes are medians of paired ratios.</text>
+</g></svg>

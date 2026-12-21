@@ -1,0 +1,48 @@
+ProductName:		macOS
+ProductVersion:		26.6.2
+BuildVersion:		25G83
+hw.model: Mac16,13
+hw.memsize: 34359738368
+machdep.cpu.brand_string: Apple M4
+v26.3.0
+Mojo 1.2.0 (2016d0cd)
+MAX 26.7.0
+.cache/long50/bf/0/max-bf16.log
+00:08:10.219 INFO: devices: gpu[0]
+00:08:10.675 INFO:     pipeline             : OverlapTextGenerationPipeline
+00:08:10.675 INFO:     quantization_encoding : bfloat16
+00:08:10.675 INFO:     prefix_caching     : False
+.cache/long50/bf/1/max-bf16.log
+00:15:10.466 INFO: devices: gpu[0]
+00:15:10.917 INFO:     pipeline             : OverlapTextGenerationPipeline
+00:15:10.917 INFO:     quantization_encoding : bfloat16
+00:15:10.917 INFO:     prefix_caching     : False
+.cache/long50/live.log
+Thu Dec 17 04:12:22 UTC 2026
+vm.swapusage: total = 12288.00M  used = 10690.31M  free = 1597.69M  (encrypted)
+vm.swapusage: total = 12288.00M  used = 10666.31M  free = 1621.69M  (encrypted)
+Thu Dec 17 04:23:28 UTC 2026
+vm.swapusage: total = 12288.00M  used = 10666.31M  free = 1621.69M  (encrypted)
+vm.swapusage: total = 12288.00M  used = 10650.31M  free = 1637.69M  (encrypted)
+Thu Dec 17 04:37:28 UTC 2026
+vm.swapusage: total = 12288.00M  used = 10650.31M  free = 1637.69M  (encrypted)
+vm.swapusage: total = 12288.00M  used = 10642.31M  free = 1645.69M  (encrypted)
+Thu Dec 17 04:44:41 UTC 2026
+vm.swapusage: total = 12288.00M  used = 10642.31M  free = 1645.69M  (encrypted)
+vm.swapusage: total = 12288.00M  used = 10610.31M  free = 1677.69M  (encrypted)
+Thu Dec 17 05:03:46 UTC 2026
+.cache/long50/bf.log
+Thu Dec 17 05:08:06 UTC 2026
+vm.swapusage: total = 12288.00M  used = 10554.31M  free = 1733.69M  (encrypted)
+Thu Dec 17 05:11:25 UTC 2026
+vm.swapusage: total = 12288.00M  used = 10783.19M  free = 1504.81M  (encrypted)
+Thu Dec 17 05:13:19 UTC 2026
+vm.swapusage: total = 12288.00M  used = 10775.19M  free = 1512.81M  (encrypted)
+Thu Dec 17 05:15:06 UTC 2026
+vm.swapusage: total = 12288.00M  used = 10775.19M  free = 1512.81M  (encrypted)
+6e19501af8c0befd68957cda5a0b083f69b0afce8ff8334453db10bb34a947c9  .cache/polyglot/smart/libllama-server-impl.dylib
+bc655ea47239660b54ccded8a248ef8cf288350d2876c59f4d54edceda5f617a  .cache/polyglot/spread/libllama-server-impl.dylib
+2d277d29ec06985f4ef0e8f7aa2773e2ff6fe4e58a69a527282f59c008c254af  .cache/traffic/kv/libllama.1.dylib
+f9d3d3a23f1a1381abb77b4ff24046f1f30b6c41eb564eaaa5192aab31be1557  .cache/stock-bin/llama-server
+243cffcb7d969b56a4aea498413edce1e2c0134e2ee849c2da46683268b75488  .cache/native/build/bin/llama-server
+a0e963214d84a1c16ce02735ef868ebbe426d9d05f61831da00683ae08e5b51d  .cache/long50/handoff2/model/libllama.1.dylib

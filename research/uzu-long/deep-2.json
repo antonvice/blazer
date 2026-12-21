@@ -1,0 +1,160 @@
+{
+  "task": "guitar",
+  "layer": 2,
+  "ids": [
+    248045,
+    846,
+    198,
+    4199,
+    310,
+    1151,
+    6618,
+    16488,
+    321,
+    3512,
+    264,
+    7110,
+    506,
+    424,
+    30,
+    248046,
+    198,
+    248045,
+    74455,
+    198,
+    248068,
+    271,
+    248069,
+    271
+  ],
+  "traceReplyMatchesRelease": true,
+  "labReplyMatchesRelease": true,
+  "matchedScales": 24,
+  "matchedSums": 96,
+  "state": {
+    "n": 0,
+    "values": 524288,
+    "max": 0,
+    "rms": 0
+  },
+  "query": null,
+  "trace": [
+    {
+      "name": "residual",
+      "id": 67,
+      "n": 61440,
+      "count": 0,
+      "first": null,
+      "ours": "fe2f7767ef7d3cc8ebda820f4300a2b1bd2b8f3b022a31cc18b1f4b0f4740d6f",
+      "uzu": "fe2f7767ef7d3cc8ebda820f4300a2b1bd2b8f3b022a31cc18b1f4b0f4740d6f"
+    },
+    {
+      "name": "pre",
+      "id": 68,
+      "n": 61440,
+      "count": 0,
+      "first": null,
+      "ours": "c01d80a1733ce2ac83b5b60c69acc5d5d43e49b1476d36f1f103594ec27483c4",
+      "uzu": "c01d80a1733ce2ac83b5b60c69acc5d5d43e49b1476d36f1f103594ec27483c4"
+    },
+    {
+      "name": "in.q",
+      "id": 69,
+      "n": 61440,
+      "count": 0,
+      "first": null,
+      "ours": "817856c45b87ad4bb84c114b8ba8a6342a29d7c908e94d8219ae64af73a0616c",
+      "uzu": "817856c45b87ad4bb84c114b8ba8a6342a29d7c908e94d8219ae64af73a0616c"
+    },
+    {
+      "name": "in",
+      "id": 72,
+      "n": 296448,
+      "count": 0,
+      "first": null,
+      "ours": "711ae988bb346ed3c3e8d5911d31d20f17c98f872be05bfced8af71e7256fcd2",
+      "uzu": "711ae988bb346ed3c3e8d5911d31d20f17c98f872be05bfced8af71e7256fcd2"
+    },
+    {
+      "name": "conv",
+      "id": 74,
+      "n": 296448,
+      "count": 0,
+      "first": null,
+      "ours": "8886ec81edcf46a77a8beb59a5c8b4b8a840f629d771278c1a31f1ba83f62a1c",
+      "uzu": "8886ec81edcf46a77a8beb59a5c8b4b8a840f629d771278c1a31f1ba83f62a1c"
+    },
+    {
+      "name": "delta",
+      "id": 82,
+      "n": 98304,
+      "count": 0,
+      "first": null,
+      "ours": "a0c38212ff65b0f5a6b65de16bbd1e8a692335b6a629bc59dc346e9f462a1275",
+      "uzu": "a0c38212ff65b0f5a6b65de16bbd1e8a692335b6a629bc59dc346e9f462a1275"
+    },
+    {
+      "name": "out.q",
+      "id": 83,
+      "n": 98304,
+      "count": 0,
+      "first": null,
+      "ours": "5c80286582c273ef5ed9736b01c57b2f2db30dca0541ea44405bd658d3663614",
+      "uzu": "5c80286582c273ef5ed9736b01c57b2f2db30dca0541ea44405bd658d3663614"
+    },
+    {
+      "name": "out",
+      "id": 87,
+      "n": 61440,
+      "count": 0,
+      "first": null,
+      "ours": "429d6583651f5707e0b9101d8d1776a9e08490320d08ce54e0e735856917c633",
+      "uzu": "429d6583651f5707e0b9101d8d1776a9e08490320d08ce54e0e735856917c633"
+    },
+    {
+      "name": "post",
+      "id": 89,
+      "n": 61440,
+      "count": 0,
+      "first": null,
+      "ours": "b6dd789bfb7774130f7de19e16c2d9d925173983495f826ed7713a3fed2d6480",
+      "uzu": "b6dd789bfb7774130f7de19e16c2d9d925173983495f826ed7713a3fed2d6480"
+    },
+    {
+      "name": "up.q",
+      "id": 90,
+      "n": 61440,
+      "count": 0,
+      "first": null,
+      "ours": "5072f7907e9142b4e0ca12033c0c4cdb236f56b3eb2231f43043977bf5b74e2a",
+      "uzu": "5072f7907e9142b4e0ca12033c0c4cdb236f56b3eb2231f43043977bf5b74e2a"
+    },
+    {
+      "name": "up",
+      "id": 93,
+      "n": 442368,
+      "count": 0,
+      "first": null,
+      "ours": "ef7fd9d243463db23dd39afc6e76712254f0a52ffe159a00a165aa28f3e9e9ac",
+      "uzu": "ef7fd9d243463db23dd39afc6e76712254f0a52ffe159a00a165aa28f3e9e9ac"
+    },
+    {
+      "name": "down.q",
+      "id": 95,
+      "n": 221184,
+      "count": 0,
+      "first": null,
+      "ours": "9cb9ec4799adab1c5acb7d4860fca072f6f1f87680dd99bf963cc84f2c302923",
+      "uzu": "9cb9ec4799adab1c5acb7d4860fca072f6f1f87680dd99bf963cc84f2c302923"
+    },
+    {
+      "name": "down",
+      "id": 99,
+      "n": 61440,
+      "count": 0,
+      "first": null,
+      "ours": "9764187e03fa95c9bbd088b3143fe8083612998ee1b8f835e2a908e0f5b6cbd3",
+      "uzu": "9764187e03fa95c9bbd088b3143fe8083612998ee1b8f835e2a908e0f5b6cbd3"
+    }
+  ]
+}

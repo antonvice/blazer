@@ -1,0 +1,103 @@
+{
+  "dataset": "https://huggingface.co/datasets/OpenAssistant/oasst1",
+  "split": "validation",
+  "sha256": "2709f84861025017c2492e929d43171468db62ee6fb39d5a9fb3790f8805078e",
+  "sources": {
+    "guitar": {
+      "index": 1806,
+      "lang": "en",
+      "ids": [
+        "cd4f33af-300f-4386-a97c-b00e24065f6b"
+      ]
+    },
+    "snake": {
+      "index": 1830,
+      "lang": "en",
+      "ids": [
+        "d08bcd1b-ea61-4ad7-bd97-e0ea3677a300",
+        "c504b2c9-4a75-43d9-ab3c-745b41f089a8",
+        "6536546b-4d19-4fac-ab54-814a14c41756"
+      ]
+    },
+    "ethics": {
+      "index": 1890,
+      "lang": "en",
+      "ids": [
+        "3c5b52fd-2a50-40ac-9e13-0d4b309a0a27"
+      ]
+    },
+    "vector": {
+      "index": 1908,
+      "lang": "en",
+      "ids": [
+        "4f36e342-0124-47df-a5d9-bd42d9faf4c8",
+        "84ae2547-910a-43ef-a046-ccbd56c40451",
+        "8380bfeb-536e-42e3-8ef2-43bd1ca8373b"
+      ]
+    },
+    "sphere": {
+      "index": 1956,
+      "lang": "en",
+      "ids": [
+        "87e45335-a63a-4c47-b6e9-3240020c088a"
+      ]
+    },
+    "eulogy": {
+      "index": 1866,
+      "lang": "en",
+      "ids": [
+        "7b281947-3480-454a-832c-b861b7f54d73",
+        "19d293e6-2235-4ac5-bd4d-f8ac5ebe33ef",
+        "75d648f3-62e1-46ea-9c03-08dd3326a32c"
+      ]
+    },
+    "heating": {
+      "index": 2002,
+      "lang": "en",
+      "ids": [
+        "9e9e8057-8769-42e1-ab20-97b54275cfe9"
+      ]
+    },
+    "chaos": {
+      "index": 1880,
+      "lang": "ru",
+      "ids": [
+        "44724a50-6e86-4401-828d-91ec9e4fa4c5",
+        "fa5a99b3-9b2b-44f5-9ba1-0e97f8a4dbed",
+        "7f399153-d088-47b9-bc78-aea83574ecc8"
+      ]
+    },
+    "circuit": {
+      "index": 1860,
+      "lang": "it",
+      "ids": [
+        "cf6f9d84-27e3-4765-bb1b-1c77d7c4c373"
+      ]
+    },
+    "chemistry": {
+      "index": 1838,
+      "lang": "fr",
+      "ids": [
+        "9369e513-b7f3-4ed3-93fa-18ba52ae4a5f",
+        "ffeb13ce-030c-44da-a9e4-ef69db150bce",
+        "8861644c-0192-4397-8c1c-a1412d3b6298"
+      ]
+    },
+    "facts": {
+      "index": 2015,
+      "lang": "fr",
+      "ids": [
+        "ebc4ae65-0c8c-4b9e-850a-33ac61d6f8a2"
+      ]
+    },
+    "travel": {
+      "index": 2080,
+      "lang": "es",
+      "ids": [
+        "048a97ca-7724-486f-a9e3-ab53f6b75251",
+        "ef4c34fb-ef6b-43e4-911f-8810cbd2862c",
+        "786a15bd-9037-4867-b96a-fb6af2d538e9"
+      ]
+    }
+  }
+}

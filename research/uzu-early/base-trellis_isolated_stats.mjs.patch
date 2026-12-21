@@ -1,0 +1,20 @@
+--- experiments/trellis_isolated_stats.mjs
++++ experiments/trellis_isolated_stats.mjs
+@@ -7,7 +7,7 @@
+ const read=f=>readFileSync(dir+'/'+f,'utf8')
+ const rows=f=>read(f+'.jsonl').trim().split('\n').map(JSON.parse)
+ const arms=['prior','lab','uzu'],{list}=JSON.parse(read('sources.json'))
+-const {suite}=JSON.parse(read('config.json')),lanes=suite==='lanes',layered=lanes||suite==='pulse'||suite==='early',decode=layered||suite==='decode',ffn=decode||suite==='ffn'
++const {suite}=JSON.parse(read('config.json')),lanes=suite==='lanes',layered=lanes||suite==='pulse',decode=layered||suite==='decode',ffn=decode||suite==='ffn'
+ const sessions=rows('sessions'),all=rows('chats'),one=rows('one')
+ const med=(g,f)=>median(g.map(f)),range=a=>[Math.min(...a),Math.max(...a)]
+ const summary={}
+@@ -194,7 +194,7 @@
+   }]))
+   summary.consistent10=u.ms.ten>15&&u.ms.ci95[0]>10&&u.ms.block95[0]>10&&caps.every(g=>g.vs_uzu.ms.paired>=10)
+   summary.promote=!!(p.gate&&u.gate&&!summary.labTokenChanges.length)
+-  if(suite==='pulse'||suite==='early'){
++  if(suite==='pulse'){
+     assert.equal(sessions.length,36)
+     assert.equal(new Set(list.map(r=>r.id)).size,30)
+     assert.equal(new Set(list.map(r=>r.hash)).size,30)

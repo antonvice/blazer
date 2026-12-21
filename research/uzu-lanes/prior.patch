@@ -1,0 +1,72 @@
+--- experiments/trellis.mm
++++ experiments/trellis.mm
+@@ -160,7 +160,6 @@
+     Buffer q=alloc(B*9216),meta=alloc(B*8),query=alloc(B*16*headBytes()),logits=alloc(N*4),winner=alloc(4);
+     int pos=0,count=0,rows=2,promptSize=0;
+     Buffer partial;
+-    const bool scan=layered&&getenv("LAB_SCAN")&&[gpu.name isEqualToString:@"Apple M4"];
+     int parts=0,width=0,capacity=B;
+     // M4 sweep in research/uzu-prompt. Charge narrower tiles for extra tape reads.
+     int tileWidth(int n)const{
+@@ -253,11 +252,6 @@
+         NSString *state=[NSString stringWithUTF8String:getenv("LAB_STATE")?:path];
+         for(NSString *op in @[@"lookup",@"rotateQ",@"rms",@"residual",@"swiglu",@"prefill",@"splitK",@"combine",@"conv",@"delta",@"best"])
+             pipes[op.UTF8String]=pipeline(state,op);
+-        if(scan){
+-            pipes["scan"]=pipeline(@".cache/uzu/air/scan.metallib");
+-            for(NSString *op in @[@"coefficients",@"recurrentGate"])
+-                pipes[op.UTF8String]=pipeline(state,op);
+-        }
+         for(NSString *op in @[@"prepare",@"attention"])
+             pipes[op.UTF8String]=pipeline(kv8?@".cache/uzu/air/kv8.metallib":state,op);
+         if(kv8)for(NSString *op in @[@"splitAttention",@"matrixAttention"])
+@@ -294,20 +288,18 @@
+         for(int i=0;i<32;i++)layers[i].load(loader,i);
+         if(loader.check)fprintf(stderr,"Verified %zu Mojo unpack bytes against CPU\n",loader.verified);
+     }
+-    void bind(const char *name,std::initializer_list<Buffer> buffers,bool air=false,int dst=4,int update=-1){
++    void bind(const char *name,std::initializer_list<Buffer> buffers,bool air=false){
+         if(stages.buffer){
+             [enc endEncoding];
+-            bool projectionOp=(air&&dst==4)||!strcmp(name,"prefill")||!strcmp(name,"combine");
+-            enc=stages.next(cmd,projectionOp?projection:name);
++            enc=stages.next(cmd,air||!strcmp(name,"prefill")||!strcmp(name,"combine")?projection:name);
+         }
+         [enc setComputePipelineState:pipes.at(name)];
+         int i=0;
+         for(auto b:buffers){
+             if(air){
+                 auto address=b.gpuAddress;
+-                MTLResourceUsage usage=i==dst?MTLResourceUsageWrite:MTLResourceUsageRead;
+-                if(i==dst&&b==x)usage|=MTLResourceUsageRead;
+-                if(i==update)usage|=MTLResourceUsageWrite;
++                MTLResourceUsage usage=i==4?MTLResourceUsageWrite:MTLResourceUsageRead;
++                if(i==4&&b==x)usage|=MTLResourceUsageRead;
+                 [enc useResource:b usage:usage];
+                 [enc setBytes:&address length:8 atIndex:i++];
+             }else [enc setBuffer:b offset:0 atIndex:i++];
+@@ -536,13 +528,7 @@
+             if(op==1){
+                 bind("conv",{temp,l.a,l.history});arg(3,count);launch(8192);
+                 sample("conv",temp,count*12352*4);
+-                if(scan&&prompt()){
+-                    bind("coefficients",{temp,l.b,l.c});launch(count*512);
+-                    bind("scan",{temp,l.ssm,mix},true,2,1);arg(3,count);launch(4096*32/4);
+-                    bind("recurrentGate",{temp,l.d,mix});launch(4096*count);
+-                }else{
+-                    bind("delta",{temp,l.b,l.c,l.d,l.ssm,mix});arg(6,count);arg(7,int(prompt()));launch(32*512,512);
+-                }
++                bind("delta",{temp,l.b,l.c,l.d,l.ssm,mix});arg(6,count);arg(7,int(prompt()));launch(32*512,512);
+                 sample("delta",mix,count*4096*4);
+                 sample("state",l.ssm,l.ssm.length);
+             }else{
+@@ -711,8 +697,8 @@
+                     throw std::runtime_error("empty or over 1024 tokens including output");
+                 string key=chat?"chat":req.value("session","");
+                 if(!key.empty()&&!layered)throw std::runtime_error("sessions require layered prefill");
++                auto cache=key.empty()?nullptr:&sessions.get(key);
+                 run.promptSize=n;run.pos=0;run.gpuMs=0;
+-                auto cache=key.empty()?nullptr:&sessions.get(key,run,ids);
+                 int next=cache?cache->restore(run,ids):-1;
+                 int reused=run.pos;
+                 if(!reused)for(auto &l:run.layers)if(l.recurrent){

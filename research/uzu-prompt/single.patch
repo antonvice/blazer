@@ -1,0 +1,20 @@
+--- experiments/trellis_prefill.mojo
++++ experiments/trellis_prefill.mojo
+@@ -3,7 +3,6 @@
+ from max.gpu.host import DeviceContext
+ from max.gpu.memory import AddressSpace
+ from max.gpu.sync import barrier
+-from std.sys.defines import is_defined
+ from std.ffi import external_call
+ from std.memory import bitcast, stack_allocation
+ from qtip import Codes, Input, F, Out, window
+@@ -21,8 +20,7 @@
+     comptime pitch = 40
+     comptime tokens = tiles * (8 if narrow else 16)
+     var stage = stack_allocation[(64 + tokens) * pitch, Float16, address_space=AddressSpace.SHARED]()
+-    # A second grid dimension keeps every tile of a layer in one dispatch.
+-    var token_start = global_idx.y * tokens if is_defined["LAYERED"]() else 0
++    var token_start = global_idx.y * tokens
+     var id = global_idx.x
+     var tid = id & 127
+     var group = UInt32(id >> 7)

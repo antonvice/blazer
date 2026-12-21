@@ -1,0 +1,116 @@
+--- experiments/trellis.mm
++++ experiments/trellis.mm
+@@ -197,11 +197,19 @@
+     int plan=preset;
+     const int rowMode=rowCLI?rowPreset:getenv("LAB_ROW_REUSE")?std::stoi(getenv("LAB_ROW_REUSE")):0;
+     int reuse=rowMode;
++    const int mask=getenv("LAB_PULSE")?std::stoi(getenv("LAB_PULSE")):0;
++    int pulse=mask;
++    bool join()const{return (pulse&8)&&count==1&&!prompt();}
++    bool add()const{return (pulse&16)&&count==1&&!prompt();}
++    id<MTLCommandBuffer> start;
++    void normStep(Buffer weights){
++        bind("join",{x,proj,weights,norm},true,3,0);launch(1024,1024);
++    }
+     void validateRows()const{
+         if(reuse<0||reuse>15||(reuse&&(!lean||plan!=fusedPreset)))
+             throw std::runtime_error("invalid row reuse");
+     }
+-    bool skipAdd()const{return (plan&Residual)&&count==1&&!prompt();}
++    bool skipAdd()const{return add()||((plan&Residual)&&count==1&&!prompt());}
+     bool fuse()const{return (plan&Gate)&&count==1&&!prompt();}
+     bool useSME=false;
+     int smeCalls=0,cpuRows=0;
+@@ -285,6 +293,9 @@
+             auto p=(int8_t*)lut.contents;
+             for(int i=0;i<65536;i++)for(int j=0;j<4;j++)p[4*i+j]=int((levels(i)>>(8*j))&255)-54;
+         }
++        for(string name:{"join","add26","add46","add47","add48","halfx26","bitsx46","bitsx47","bitsx48","bitsw48","bitsw46","bitsw47","stridefixedw26","halfw26"}){
++            pipes[name]=pipeline([NSString stringWithFormat:@".cache/uzu/pulse/test/%s.metallib",name.c_str()]);
++        }
+         lastNorm=alloc(K*4,t.get<float>("decoder.transformer.output_norm.scales",K));
+         embeddings=t.get<uint16_t>("decoder.embedding.input_embedding.weights",size_t(N)*K);
+         if(!lean)table=alloc(size_t(N)*K*2,embeddings);
+@@ -434,11 +445,25 @@
+             int kind=&m==&head?Vocab:m.k!=K?Outputs:op[0]=='c'?FFNUp:Input;
+             bool eight=reuse&kind;
+             if(eight)op[0]=kind==Outputs?'y':kind==FFNUp?'x':'w';
++            int group=kind==Vocab?128:32;
++            if(eight){
++                if(kind==Vocab&&(pulse&1))op="stridefixed"+op;
++                if(kind==Vocab&&(pulse&64))op="halfw26";
++                if(kind==FFNUp&&(pulse&2)){
++                    if(op=="x26")op="half"+op;
++                    if(op=="x46"||op=="x47")op="bits"+op;
++                }
++                if(kind==Input&&(pulse&4)&&(op=="w46"||op=="w47"))op="bits"+op;
++                if((pulse&256)&&(op=="x48"||op=="w48"))op="bits"+op;
++                if(kind==Vocab&&(pulse&512))group=64;
++                if(kind==Outputs&&add())op="add"+op.substr(1);
++                if(pulse&128)group=64;
++            }
+             bind(op.c_str(),{m.tape,q,m.scales,meta,output},true);
+             arg(5,m.k);arg(6,m.level);arg(7,m.stride);
+             if(lut)[enc useResource:lut usage:MTLResourceUsageRead];
+             arg(8,lut?lut.gpuAddress:m.tape.gpuAddress);
+-            if(eight){launch(m.n*4,kind==Vocab?128:32);return;}
++            if(eight){launch(m.n*4,group);return;}
+             launch(m.n*32/(rows<7?1:rows==7||rows==12?2:4));return;
+         }
+         static const char *names[]={"two","one","two","aligned","four"};
+@@ -512,6 +537,10 @@
+             layer=&l;
+             if(trace&&(rows||count>1))sample("embedding",x,K*count*4);
+             lab_qwen_block(&builder,nullptr,l.recurrent,0);
++            if((pulse&32)&& &l==&layers[1]&&count==1&&!prompt()){
++                [enc endEncoding];start=cmd;[start commit];
++                cmd=[queue commandBuffer];enc=[cmd computeCommandEncoder];
++            }
+         }
+     }
+     int cpuStep(int id,bool output){
+@@ -529,7 +558,7 @@
+         if(!rows&&count==1)return cpuNode(op);
+         auto &l=*layer;
+         switch(op){
+-        case 0:case 5:bind("rms",{x,op==0?l.pre:l.post,norm}); launch(1024*count,1024);
++        case 0:case 5:if(join()&&(op==5||layer!=&layers.front()))break;bind("rms",{x,op==0?l.pre:l.post,norm}); launch(1024*count,1024);
+             sample(op==0?"pre":"post",norm,count*K*4);break;
+         case 1:case 2:
+             linear(l.in,norm,temp);
+@@ -564,6 +593,7 @@
+             }
+             linear(l.out,mix,skipAdd()?x:proj);break;
+         case 4:case 7:
++            if(join()){normStep(op==4?l.post:layer==&layers.back()?lastNorm:(layer+1)->pre);break;}
+             if(skipAdd())break;
+             bind("residual",{x,proj});launch(K*count);break;
+         case 6:
+@@ -596,7 +626,7 @@
+             }
+             blocks();
+             if(output){
+-                bind("rms",{x,lastNorm,norm});launch(1024*count,1024);
++                if(!join()){bind("rms",{x,lastNorm,norm});launch(1024*count,1024);}
+                 linear(head,norm,logits,true);
+                 bind("best",{logits,winner});launch(512,512);
+             }
+@@ -604,6 +634,10 @@
+             auto submitted=profile?Clock::now():Clock::time_point{};
+             [cmd waitUntilCompleted];
+             if(cmd.error)throw std::runtime_error(cmd.error.localizedDescription.UTF8String);
++            if(start){
++                if(start.error)throw std::runtime_error(start.error.localizedDescription.UTF8String);
++                gpuMs+=1000*(start.GPUEndTime-start.GPUStartTime);start=nil;
++            }
+             if(stages.buffer)stages.report(pos,n);
+             if(profile&&cpuRows&&prompt())for(auto &s:spans){
+                 if(!s.projection||s.projection.error)throw std::runtime_error("invalid overlap profile");
+@@ -679,6 +713,7 @@
+                 auto start=Clock::now();
+                 Json req=cli?Json{{"user",chat?line:string(argv[2])},{"limit",std::stoi(argv[3])}}:Json::parse(line);
+                 // Preserve the original 16-token control for JSON experiment requests.
++                run.pulse=req.value("pulse",run.mask);
+                 int batch=req.value("batch",layered?CTX:lean?B:cli?32:16),cap=req.value("limit",32);
+                 run.rows=req.value("rows",packed||lean?14:2);
+                 if(lean){

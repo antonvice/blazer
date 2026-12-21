@@ -1,0 +1,6352 @@
+{
+  "chat": {
+    "mtp1-small-q4": [
+      [
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 17006,
+          "target": 122887,
+          "trim": 6,
+          "total": 140464
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 28569,
+          "target": 177331,
+          "trim": 10,
+          "total": 206297
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 24692,
+          "target": 162291,
+          "trim": 5,
+          "total": 187434
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 23370,
+          "target": 156757,
+          "trim": 5,
+          "total": 180532
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 24370,
+          "target": 154249,
+          "trim": 10,
+          "total": 179326
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 27177,
+          "target": 161063,
+          "trim": 11,
+          "total": 188669
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 26303,
+          "target": 161287,
+          "trim": 4,
+          "total": 187963
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 20751,
+          "target": 120741,
+          "trim": 7,
+          "total": 142301
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 15848,
+          "target": 96575,
+          "trim": 9,
+          "total": 113384
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 19453,
+          "target": 128078,
+          "trim": 8,
+          "total": 148559
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 27680,
+          "target": 113723,
+          "trim": 8,
+          "total": 141801
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 17074,
+          "target": 108817,
+          "trim": 15,
+          "total": 126874
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 18461,
+          "target": 117760,
+          "trim": 14,
+          "total": 137105
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 18975,
+          "target": 109184,
+          "trim": 9,
+          "total": 129199
+        },
+        {
+          "n": 1,
+          "accepted": -1,
+          "draft": 0,
+          "target": 79207,
+          "trim": 0,
+          "total": 80173
+        }
+      ],
+      [
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 16447,
+          "target": 106990,
+          "trim": 13,
+          "total": 124288
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 20074,
+          "target": 100128,
+          "trim": 13,
+          "total": 121536
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 18687,
+          "target": 119849,
+          "trim": 5,
+          "total": 139274
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 19643,
+          "target": 109729,
+          "trim": 8,
+          "total": 130226
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 18380,
+          "target": 97182,
+          "trim": 6,
+          "total": 116393
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 18113,
+          "target": 134220,
+          "trim": 12,
+          "total": 152960
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 19440,
+          "target": 109322,
+          "trim": 8,
+          "total": 129761
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 18468,
+          "target": 107309,
+          "trim": 10,
+          "total": 126768
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 21601,
+          "target": 116511,
+          "trim": 16,
+          "total": 139034
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 18887,
+          "target": 101641,
+          "trim": 4,
+          "total": 121097
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 16105,
+          "target": 118580,
+          "trim": 7,
+          "total": 135388
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 20193,
+          "target": 121661,
+          "trim": 8,
+          "total": 142715
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 20123,
+          "target": 119414,
+          "trim": 12,
+          "total": 140306
+        },
+        {
+          "n": 1,
+          "accepted": -1,
+          "draft": 0,
+          "target": 82650,
+          "trim": 0,
+          "total": 83417
+        }
+      ],
+      [
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 15660,
+          "target": 116005,
+          "trim": 12,
+          "total": 132355
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 26164,
+          "target": 116512,
+          "trim": 8,
+          "total": 143857
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 74447,
+          "target": 316551,
+          "trim": 6,
+          "total": 391490
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 30490,
+          "target": 170509,
+          "trim": 7,
+          "total": 201447
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 27278,
+          "target": 169674,
+          "trim": 4,
+          "total": 197381
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 36586,
+          "target": 162999,
+          "trim": 6,
+          "total": 199892
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 26426,
+          "target": 155337,
+          "trim": 3,
+          "total": 182136
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 21446,
+          "target": 127449,
+          "trim": 2,
+          "total": 149193
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 18377,
+          "target": 96005,
+          "trim": 3,
+          "total": 114628
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 13788,
+          "target": 106922,
+          "trim": 1,
+          "total": 120941
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 20009,
+          "target": 112566,
+          "trim": 2,
+          "total": 132814
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 18461,
+          "target": 110166,
+          "trim": 1,
+          "total": 128855
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 18569,
+          "target": 112617,
+          "trim": 0,
+          "total": 131522
+        }
+      ],
+      [
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 14411,
+          "target": 97732,
+          "trim": 5,
+          "total": 112949
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 20702,
+          "target": 164967,
+          "trim": 19,
+          "total": 186626
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 31864,
+          "target": 182326,
+          "trim": 9,
+          "total": 215171
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 27382,
+          "target": 164633,
+          "trim": 8,
+          "total": 192979
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 29488,
+          "target": 167676,
+          "trim": 8,
+          "total": 198034
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 30003,
+          "target": 181723,
+          "trim": 6,
+          "total": 212808
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 37836,
+          "target": 157602,
+          "trim": 13,
+          "total": 196356
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 18608,
+          "target": 113946,
+          "trim": 9,
+          "total": 133155
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 17337,
+          "target": 101607,
+          "trim": 9,
+          "total": 119562
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 19724,
+          "target": 116598,
+          "trim": 7,
+          "total": 137206
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 20393,
+          "target": 106426,
+          "trim": 7,
+          "total": 127728
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 18543,
+          "target": 110993,
+          "trim": 13,
+          "total": 130562
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 18840,
+          "target": 114704,
+          "trim": 9,
+          "total": 134402
+        },
+        {
+          "n": 1,
+          "accepted": -1,
+          "draft": 0,
+          "target": 63720,
+          "trim": 0,
+          "total": 64484
+        }
+      ],
+      [
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 27168,
+          "target": 155474,
+          "trim": 11,
+          "total": 183103
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 24749,
+          "target": 156335,
+          "trim": 6,
+          "total": 181517
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 21758,
+          "target": 158369,
+          "trim": 6,
+          "total": 180594
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 24107,
+          "target": 172594,
+          "trim": 5,
+          "total": 197101
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 23229,
+          "target": 130934,
+          "trim": 7,
+          "total": 155006
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 14486,
+          "target": 97086,
+          "trim": 12,
+          "total": 112321
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 17130,
+          "target": 122474,
+          "trim": 6,
+          "total": 140199
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 26668,
+          "target": 105375,
+          "trim": 5,
+          "total": 132659
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 19602,
+          "target": 124468,
+          "trim": 12,
+          "total": 144814
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 17617,
+          "target": 121264,
+          "trim": 6,
+          "total": 139469
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 18542,
+          "target": 99096,
+          "trim": 7,
+          "total": 118309
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 20041,
+          "target": 115935,
+          "trim": 9,
+          "total": 136756
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 24538,
+          "target": 127231,
+          "trim": 16,
+          "total": 152691
+        },
+        {
+          "n": 1,
+          "accepted": -1,
+          "draft": 0,
+          "target": 68668,
+          "trim": 0,
+          "total": 69515
+        }
+      ],
+      [
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 20012,
+          "target": 116653,
+          "trim": 5,
+          "total": 136979
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 19246,
+          "target": 112322,
+          "trim": 3,
+          "total": 131922
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 20806,
+          "target": 107689,
+          "trim": 1,
+          "total": 128733
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 18459,
+          "target": 111517,
+          "trim": 6,
+          "total": 130330
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 18971,
+          "target": 345456,
+          "trim": 6,
+          "total": 367000
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 16423,
+          "target": 186280,
+          "trim": 13,
+          "total": 203332
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 28917,
+          "target": 132197,
+          "trim": 7,
+          "total": 162001
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 20501,
+          "target": 144699,
+          "trim": 6,
+          "total": 165919
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 52196,
+          "target": 236187,
+          "trim": 5,
+          "total": 288949
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 24132,
+          "target": 176541,
+          "trim": 5,
+          "total": 201442
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 31948,
+          "target": 164243,
+          "trim": 9,
+          "total": 197194
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 26690,
+          "target": 156532,
+          "trim": 5,
+          "total": 183910
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 26708,
+          "target": 170196,
+          "trim": 0,
+          "total": 197507
+        }
+      ],
+      [
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 15630,
+          "target": 118710,
+          "trim": 7,
+          "total": 135492
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 27693,
+          "target": 120380,
+          "trim": 9,
+          "total": 148715
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 21663,
+          "target": 108407,
+          "trim": 5,
+          "total": 130716
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 18363,
+          "target": 114511,
+          "trim": 8,
+          "total": 133723
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 18413,
+          "target": 99596,
+          "trim": 8,
+          "total": 119169
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 17524,
+          "target": 122713,
+          "trim": 11,
+          "total": 141238
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 18591,
+          "target": 100338,
+          "trim": 12,
+          "total": 119682
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 17178,
+          "target": 118400,
+          "trim": 11,
+          "total": 136376
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 19298,
+          "target": 122801,
+          "trim": 11,
+          "total": 142859
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 18752,
+          "target": 108317,
+          "trim": 9,
+          "total": 128052
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 19602,
+          "target": 108363,
+          "trim": 7,
+          "total": 128835
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 17151,
+          "target": 108227,
+          "trim": 10,
+          "total": 126328
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 17468,
+          "target": 109584,
+          "trim": 10,
+          "total": 128003
+        },
+        {
+          "n": 1,
+          "accepted": -1,
+          "draft": 0,
+          "target": 75061,
+          "trim": 0,
+          "total": 75583
+        }
+      ],
+      [
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 14631,
+          "target": 118977,
+          "trim": 6,
+          "total": 134461
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 18696,
+          "target": 120521,
+          "trim": 16,
+          "total": 139994
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 24526,
+          "target": 150544,
+          "trim": 8,
+          "total": 175969
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 23587,
+          "target": 162932,
+          "trim": 9,
+          "total": 187401
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 26673,
+          "target": 155712,
+          "trim": 11,
+          "total": 183129
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 27264,
+          "target": 151601,
+          "trim": 11,
+          "total": 179580
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 24890,
+          "target": 158482,
+          "trim": 8,
+          "total": 184377
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 26715,
+          "target": 156185,
+          "trim": 6,
+          "total": 183818
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 22283,
+          "target": 114507,
+          "trim": 8,
+          "total": 137650
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 19935,
+          "target": 109387,
+          "trim": 6,
+          "total": 129958
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 18394,
+          "target": 108991,
+          "trim": 14,
+          "total": 128115
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 18909,
+          "target": 113871,
+          "trim": 12,
+          "total": 133556
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 18954,
+          "target": 110952,
+          "trim": 18,
+          "total": 130809
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 18173,
+          "target": 107013,
+          "trim": 7,
+          "total": 126024
+        },
+        {
+          "n": 1,
+          "accepted": -1,
+          "draft": 0,
+          "target": 74649,
+          "trim": 0,
+          "total": 75355
+        }
+      ],
+      [
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 17309,
+          "target": 110261,
+          "trim": 9,
+          "total": 128149
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 20140,
+          "target": 128137,
+          "trim": 7,
+          "total": 149261
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 18345,
+          "target": 107145,
+          "trim": 10,
+          "total": 126318
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 18009,
+          "target": 313582,
+          "trim": 13,
+          "total": 332437
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 25974,
+          "target": 262247,
+          "trim": 8,
+          "total": 289072
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 37275,
+          "target": 165793,
+          "trim": 10,
+          "total": 203723
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 25277,
+          "target": 115277,
+          "trim": 10,
+          "total": 141515
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 18496,
+          "target": 108537,
+          "trim": 7,
+          "total": 127848
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 15887,
+          "target": 114350,
+          "trim": 7,
+          "total": 131054
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 25946,
+          "target": 114093,
+          "trim": 5,
+          "total": 140576
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 16720,
+          "target": 114845,
+          "trim": 10,
+          "total": 132743
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 18415,
+          "target": 121039,
+          "trim": 7,
+          "total": 140379
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 19786,
+          "target": 125782,
+          "trim": 0,
+          "total": 146499
+        }
+      ],
+      [
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 18223,
+          "target": 108692,
+          "trim": 8,
+          "total": 127933
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 18786,
+          "target": 132461,
+          "trim": 11,
+          "total": 151959
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 18169,
+          "target": 116734,
+          "trim": 7,
+          "total": 135766
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 19271,
+          "target": 122081,
+          "trim": 8,
+          "total": 142342
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 18199,
+          "target": 106259,
+          "trim": 7,
+          "total": 125358
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 17687,
+          "target": 114391,
+          "trim": 7,
+          "total": 132962
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 19277,
+          "target": 111669,
+          "trim": 12,
+          "total": 131734
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 17061,
+          "target": 115662,
+          "trim": 11,
+          "total": 133508
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 17047,
+          "target": 100066,
+          "trim": 11,
+          "total": 117841
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 21915,
+          "target": 112317,
+          "trim": 8,
+          "total": 135192
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 23109,
+          "target": 115738,
+          "trim": 7,
+          "total": 139719
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 17294,
+          "target": 115311,
+          "trim": 7,
+          "total": 133404
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 17254,
+          "target": 105572,
+          "trim": 8,
+          "total": 123536
+        },
+        {
+          "n": 1,
+          "accepted": -1,
+          "draft": 0,
+          "target": 81951,
+          "trim": 0,
+          "total": 82644
+        }
+      ],
+      [
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 20357,
+          "target": 117968,
+          "trim": 2,
+          "total": 138623
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 16514,
+          "target": 110577,
+          "trim": 6,
+          "total": 127345
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 21115,
+          "target": 109151,
+          "trim": 2,
+          "total": 130520
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 20295,
+          "target": 108327,
+          "trim": 2,
+          "total": 128865
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 19534,
+          "target": 112105,
+          "trim": 3,
+          "total": 131851
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 18657,
+          "target": 112748,
+          "trim": 3,
+          "total": 131606
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 18809,
+          "target": 111834,
+          "trim": 1,
+          "total": 130860
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 18082,
+          "target": 108184,
+          "trim": 2,
+          "total": 126507
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 17519,
+          "target": 114097,
+          "trim": 1,
+          "total": 131833
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 20706,
+          "target": 119812,
+          "trim": 2,
+          "total": 140752
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 17037,
+          "target": 113779,
+          "trim": 5,
+          "total": 131090
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 26325,
+          "target": 111627,
+          "trim": 5,
+          "total": 138230
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 17770,
+          "target": 118783,
+          "trim": 4,
+          "total": 136847
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 21279,
+          "target": 118064,
+          "trim": 5,
+          "total": 139657
+        },
+        {
+          "n": 1,
+          "accepted": -1,
+          "draft": 0,
+          "target": 84865,
+          "trim": 0,
+          "total": 85154
+        }
+      ],
+      [
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 13222,
+          "target": 100821,
+          "trim": 11,
+          "total": 114693
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 20385,
+          "target": 188687,
+          "trim": 10,
+          "total": 209860
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 31392,
+          "target": 170969,
+          "trim": 9,
+          "total": 202977
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 29856,
+          "target": 207581,
+          "trim": 5,
+          "total": 237987
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 28520,
+          "target": 192125,
+          "trim": 6,
+          "total": 221545
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 43240,
+          "target": 177531,
+          "trim": 16,
+          "total": 221462
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 30235,
+          "target": 155216,
+          "trim": 5,
+          "total": 185872
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 18741,
+          "target": 111332,
+          "trim": 5,
+          "total": 130568
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 17261,
+          "target": 115542,
+          "trim": 11,
+          "total": 133341
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 17548,
+          "target": 120503,
+          "trim": 7,
+          "total": 138916
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 17936,
+          "target": 120619,
+          "trim": 9,
+          "total": 139511
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 24136,
+          "target": 152090,
+          "trim": 8,
+          "total": 177064
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 21029,
+          "target": 121527,
+          "trim": 12,
+          "total": 143323
+        },
+        {
+          "n": 1,
+          "accepted": -1,
+          "draft": 0,
+          "target": 73075,
+          "trim": 0,
+          "total": 73920
+        }
+      ]
+    ],
+    "mtp1-mojo-q4": [
+      [
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 17001,
+          "target": 117355,
+          "trim": 6,
+          "total": 135528
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 19339,
+          "target": 110858,
+          "trim": 11,
+          "total": 130971
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 18026,
+          "target": 115581,
+          "trim": 6,
+          "total": 134448
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 18456,
+          "target": 116602,
+          "trim": 5,
+          "total": 135923
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 22229,
+          "target": 105780,
+          "trim": 11,
+          "total": 128785
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 18344,
+          "target": 102200,
+          "trim": 17,
+          "total": 121445
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 21423,
+          "target": 118469,
+          "trim": 8,
+          "total": 140805
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 17303,
+          "target": 105563,
+          "trim": 7,
+          "total": 123722
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 19726,
+          "target": 108212,
+          "trim": 5,
+          "total": 128725
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 18022,
+          "target": 103047,
+          "trim": 5,
+          "total": 121827
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 19584,
+          "target": 112272,
+          "trim": 13,
+          "total": 132705
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 19221,
+          "target": 123048,
+          "trim": 13,
+          "total": 143054
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 18846,
+          "target": 121542,
+          "trim": 16,
+          "total": 141277
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 27754,
+          "target": 120034,
+          "trim": 6,
+          "total": 148590
+        },
+        {
+          "n": 1,
+          "accepted": -1,
+          "draft": 0,
+          "target": 74349,
+          "trim": 0,
+          "total": 75549
+        }
+      ],
+      [
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 13586,
+          "target": 105077,
+          "trim": 12,
+          "total": 119370
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 25082,
+          "target": 108049,
+          "trim": 5,
+          "total": 133922
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 22731,
+          "target": 107645,
+          "trim": 8,
+          "total": 131287
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 20312,
+          "target": 112452,
+          "trim": 6,
+          "total": 133453
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 22499,
+          "target": 120884,
+          "trim": 8,
+          "total": 144323
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 17343,
+          "target": 94610,
+          "trim": 19,
+          "total": 112866
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 17335,
+          "target": 116174,
+          "trim": 8,
+          "total": 134573
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 23956,
+          "target": 108978,
+          "trim": 6,
+          "total": 133579
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 16757,
+          "target": 106880,
+          "trim": 13,
+          "total": 124412
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 17147,
+          "target": 117641,
+          "trim": 6,
+          "total": 135659
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 19386,
+          "target": 126266,
+          "trim": 4,
+          "total": 146205
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 17656,
+          "target": 163066,
+          "trim": 7,
+          "total": 181803
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 31598,
+          "target": 176458,
+          "trim": 32,
+          "total": 209191
+        },
+        {
+          "n": 1,
+          "accepted": -1,
+          "draft": 0,
+          "target": 127989,
+          "trim": 0,
+          "total": 128783
+        }
+      ],
+      [
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 13459,
+          "target": 99146,
+          "trim": 11,
+          "total": 113373
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 19584,
+          "target": 119587,
+          "trim": 6,
+          "total": 140169
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 24319,
+          "target": 125020,
+          "trim": 10,
+          "total": 150427
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 22306,
+          "target": 95229,
+          "trim": 19,
+          "total": 118340
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 15745,
+          "target": 104130,
+          "trim": 6,
+          "total": 120772
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 20007,
+          "target": 134892,
+          "trim": 12,
+          "total": 155655
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 19644,
+          "target": 115497,
+          "trim": 6,
+          "total": 136036
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 20283,
+          "target": 142379,
+          "trim": 7,
+          "total": 163503
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 28717,
+          "target": 158091,
+          "trim": 9,
+          "total": 187913
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 28558,
+          "target": 153800,
+          "trim": 8,
+          "total": 183330
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 28852,
+          "target": 151906,
+          "trim": 7,
+          "total": 181701
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 27525,
+          "target": 155435,
+          "trim": 9,
+          "total": 183870
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 30377,
+          "target": 145595,
+          "trim": 0,
+          "total": 177407
+        }
+      ],
+      [
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 33218,
+          "target": 150578,
+          "trim": 4,
+          "total": 184389
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 17242,
+          "target": 113747,
+          "trim": 17,
+          "total": 131753
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 18996,
+          "target": 118396,
+          "trim": 6,
+          "total": 138278
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 18076,
+          "target": 121498,
+          "trim": 9,
+          "total": 140711
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 18190,
+          "target": 108051,
+          "trim": 5,
+          "total": 127157
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 20020,
+          "target": 110508,
+          "trim": 6,
+          "total": 131429
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 17804,
+          "target": 114642,
+          "trim": 19,
+          "total": 132986
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 19657,
+          "target": 110443,
+          "trim": 11,
+          "total": 130650
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 16437,
+          "target": 109778,
+          "trim": 19,
+          "total": 127367
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 22346,
+          "target": 119400,
+          "trim": 5,
+          "total": 142467
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 17452,
+          "target": 112568,
+          "trim": 7,
+          "total": 130954
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 18890,
+          "target": 121499,
+          "trim": 8,
+          "total": 141562
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 19513,
+          "target": 104723,
+          "trim": 6,
+          "total": 125088
+        },
+        {
+          "n": 1,
+          "accepted": -1,
+          "draft": 0,
+          "target": 73545,
+          "trim": 0,
+          "total": 74890
+        }
+      ],
+      [
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 15742,
+          "target": 92016,
+          "trim": 6,
+          "total": 108096
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 16409,
+          "target": 109785,
+          "trim": 4,
+          "total": 126522
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 17224,
+          "target": 111894,
+          "trim": 2,
+          "total": 129379
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 17794,
+          "target": 114318,
+          "trim": 1,
+          "total": 132360
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 17333,
+          "target": 115054,
+          "trim": 2,
+          "total": 132662
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 17839,
+          "target": 121240,
+          "trim": 9,
+          "total": 139390
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 23586,
+          "target": 116380,
+          "trim": 3,
+          "total": 140278
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 18405,
+          "target": 123120,
+          "trim": 3,
+          "total": 141886
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 24000,
+          "target": 133194,
+          "trim": 4,
+          "total": 157405
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 19890,
+          "target": 118286,
+          "trim": 1,
+          "total": 138416
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 20346,
+          "target": 137839,
+          "trim": 4,
+          "total": 158558
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 28646,
+          "target": 140482,
+          "trim": 4,
+          "total": 169422
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 21548,
+          "target": 198464,
+          "trim": 7,
+          "total": 220329
+        },
+        {
+          "n": 1,
+          "accepted": -1,
+          "draft": 0,
+          "target": 95951,
+          "trim": 0,
+          "total": 96291
+        }
+      ],
+      [
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 25891,
+          "target": 118265,
+          "trim": 13,
+          "total": 145113
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 17477,
+          "target": 113787,
+          "trim": 5,
+          "total": 131855
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 20549,
+          "target": 113979,
+          "trim": 6,
+          "total": 135375
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 20499,
+          "target": 108770,
+          "trim": 8,
+          "total": 129942
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 20893,
+          "target": 106580,
+          "trim": 5,
+          "total": 128100
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 17563,
+          "target": 115068,
+          "trim": 9,
+          "total": 133316
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 22188,
+          "target": 115160,
+          "trim": 5,
+          "total": 137869
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 19350,
+          "target": 157189,
+          "trim": 6,
+          "total": 177036
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 18528,
+          "target": 115344,
+          "trim": 8,
+          "total": 134312
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 21038,
+          "target": 132343,
+          "trim": 6,
+          "total": 154178
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 17652,
+          "target": 110566,
+          "trim": 5,
+          "total": 129002
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 19633,
+          "target": 115171,
+          "trim": 7,
+          "total": 135628
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 17182,
+          "target": 120867,
+          "trim": 0,
+          "total": 138977
+        }
+      ],
+      [
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 15289,
+          "target": 104433,
+          "trim": 7,
+          "total": 120745
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 19571,
+          "target": 134200,
+          "trim": 10,
+          "total": 154419
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 22688,
+          "target": 108479,
+          "trim": 5,
+          "total": 131641
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 19799,
+          "target": 134966,
+          "trim": 6,
+          "total": 155190
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 27244,
+          "target": 160452,
+          "trim": 9,
+          "total": 188717
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 26469,
+          "target": 163770,
+          "trim": 6,
+          "total": 190904
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 27531,
+          "target": 152954,
+          "trim": 15,
+          "total": 181379
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 27260,
+          "target": 153364,
+          "trim": 13,
+          "total": 181498
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 26052,
+          "target": 158154,
+          "trim": 11,
+          "total": 184938
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 29305,
+          "target": 132735,
+          "trim": 7,
+          "total": 162935
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 18981,
+          "target": 101516,
+          "trim": 6,
+          "total": 121124
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 16050,
+          "target": 113789,
+          "trim": 5,
+          "total": 130456
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 26646,
+          "target": 137511,
+          "trim": 5,
+          "total": 164764
+        },
+        {
+          "n": 1,
+          "accepted": -1,
+          "draft": 0,
+          "target": 69647,
+          "trim": 0,
+          "total": 70419
+        }
+      ],
+      [
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 16529,
+          "target": 116651,
+          "trim": 5,
+          "total": 133873
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 19406,
+          "target": 131894,
+          "trim": 9,
+          "total": 151840
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 29019,
+          "target": 130842,
+          "trim": 6,
+          "total": 160836
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 17192,
+          "target": 100498,
+          "trim": 7,
+          "total": 118521
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 15293,
+          "target": 100939,
+          "trim": 12,
+          "total": 117026
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 20143,
+          "target": 143851,
+          "trim": 12,
+          "total": 164736
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 17637,
+          "target": 112868,
+          "trim": 6,
+          "total": 131279
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 16479,
+          "target": 104507,
+          "trim": 7,
+          "total": 121863
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 19072,
+          "target": 113353,
+          "trim": 7,
+          "total": 133062
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 19857,
+          "target": 106696,
+          "trim": 7,
+          "total": 127419
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 18509,
+          "target": 102436,
+          "trim": 14,
+          "total": 121517
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 19187,
+          "target": 117809,
+          "trim": 17,
+          "total": 137890
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 22826,
+          "target": 113256,
+          "trim": 16,
+          "total": 136943
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 20862,
+          "target": 101604,
+          "trim": 6,
+          "total": 123317
+        },
+        {
+          "n": 1,
+          "accepted": -1,
+          "draft": 0,
+          "target": 81458,
+          "trim": 0,
+          "total": 82163
+        }
+      ],
+      [
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 16560,
+          "target": 116497,
+          "trim": 13,
+          "total": 133981
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 19337,
+          "target": 120381,
+          "trim": 5,
+          "total": 140257
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 26362,
+          "target": 141600,
+          "trim": 5,
+          "total": 168518
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 17664,
+          "target": 105817,
+          "trim": 13,
+          "total": 124214
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 18916,
+          "target": 116170,
+          "trim": 8,
+          "total": 136205
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 21172,
+          "target": 120255,
+          "trim": 16,
+          "total": 142642
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 21296,
+          "target": 110100,
+          "trim": 6,
+          "total": 132140
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 16757,
+          "target": 120715,
+          "trim": 6,
+          "total": 138270
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 17777,
+          "target": 107998,
+          "trim": 9,
+          "total": 126648
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 19320,
+          "target": 119865,
+          "trim": 6,
+          "total": 139829
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 22749,
+          "target": 122747,
+          "trim": 7,
+          "total": 146379
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 17245,
+          "target": 111212,
+          "trim": 5,
+          "total": 129068
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 17170,
+          "target": 106835,
+          "trim": 0,
+          "total": 124778
+        }
+      ],
+      [
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 20387,
+          "target": 129256,
+          "trim": 6,
+          "total": 150794
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 17411,
+          "target": 121448,
+          "trim": 10,
+          "total": 139444
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 19790,
+          "target": 114342,
+          "trim": 6,
+          "total": 135019
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 27686,
+          "target": 119758,
+          "trim": 5,
+          "total": 148067
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 24133,
+          "target": 103276,
+          "trim": 5,
+          "total": 128049
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 19205,
+          "target": 117415,
+          "trim": 8,
+          "total": 137502
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 24845,
+          "target": 132914,
+          "trim": 13,
+          "total": 158464
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 16721,
+          "target": 92963,
+          "trim": 18,
+          "total": 110576
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 15219,
+          "target": 122800,
+          "trim": 13,
+          "total": 138804
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 18828,
+          "target": 113869,
+          "trim": 13,
+          "total": 133752
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 21831,
+          "target": 117903,
+          "trim": 5,
+          "total": 140508
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 19558,
+          "target": 107026,
+          "trim": 7,
+          "total": 127390
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 18766,
+          "target": 108087,
+          "trim": 8,
+          "total": 128140
+        },
+        {
+          "n": 1,
+          "accepted": -1,
+          "draft": 0,
+          "target": 81571,
+          "trim": 0,
+          "total": 82522
+        }
+      ],
+      [
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 13742,
+          "target": 98959,
+          "trim": 9,
+          "total": 113458
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 19404,
+          "target": 123524,
+          "trim": 19,
+          "total": 144407
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 25544,
+          "target": 114691,
+          "trim": 6,
+          "total": 141114
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 18639,
+          "target": 123031,
+          "trim": 5,
+          "total": 142523
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 18183,
+          "target": 99028,
+          "trim": 12,
+          "total": 117960
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 17964,
+          "target": 122501,
+          "trim": 10,
+          "total": 141052
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 20171,
+          "target": 111853,
+          "trim": 5,
+          "total": 132620
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 24659,
+          "target": 121204,
+          "trim": 7,
+          "total": 146719
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 20578,
+          "target": 128730,
+          "trim": 5,
+          "total": 149988
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 19344,
+          "target": 110144,
+          "trim": 8,
+          "total": 130304
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 18797,
+          "target": 120357,
+          "trim": 10,
+          "total": 139753
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 23646,
+          "target": 105566,
+          "trim": 9,
+          "total": 129711
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 17460,
+          "target": 120277,
+          "trim": 64,
+          "total": 138653
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 26087,
+          "target": 105412,
+          "trim": 7,
+          "total": 132362
+        },
+        {
+          "n": 1,
+          "accepted": -1,
+          "draft": 0,
+          "target": 82945,
+          "trim": 0,
+          "total": 83473
+        }
+      ],
+      [
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 19246,
+          "target": 112239,
+          "trim": 5,
+          "total": 131766
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 20357,
+          "target": 107924,
+          "trim": 3,
+          "total": 128638
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 19332,
+          "target": 113168,
+          "trim": 2,
+          "total": 132766
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 19790,
+          "target": 272358,
+          "trim": 12,
+          "total": 297475
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 24609,
+          "target": 125745,
+          "trim": 5,
+          "total": 158189
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 28246,
+          "target": 133921,
+          "trim": 8,
+          "total": 162682
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 19600,
+          "target": 125925,
+          "trim": 6,
+          "total": 146104
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 18444,
+          "target": 120824,
+          "trim": 6,
+          "total": 139898
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 21506,
+          "target": 169516,
+          "trim": 16,
+          "total": 191696
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 24708,
+          "target": 134003,
+          "trim": 7,
+          "total": 159414
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 22966,
+          "target": 114931,
+          "trim": 9,
+          "total": 138720
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 19764,
+          "target": 117702,
+          "trim": 8,
+          "total": 138360
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 19215,
+          "target": 129134,
+          "trim": 19,
+          "total": 149273
+        },
+        {
+          "n": 1,
+          "accepted": -1,
+          "draft": 0,
+          "target": 69673,
+          "trim": 0,
+          "total": 70490
+        }
+      ]
+    ]
+  },
+  "held": {
+    "mtp1-small-q4": [
+      [
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 20387,
+          "target": 157615,
+          "trim": 8,
+          "total": 178680
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 19900,
+          "target": 115781,
+          "trim": 13,
+          "total": 136442
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 17021,
+          "target": 101993,
+          "trim": 11,
+          "total": 119750
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 19051,
+          "target": 117934,
+          "trim": 5,
+          "total": 137859
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 26224,
+          "target": 116062,
+          "trim": 12,
+          "total": 143067
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 14065,
+          "target": 110319,
+          "trim": 14,
+          "total": 125280
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 22882,
+          "target": 116213,
+          "trim": 6,
+          "total": 139927
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 19376,
+          "target": 120517,
+          "trim": 5,
+          "total": 140492
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 21539,
+          "target": 110586,
+          "trim": 5,
+          "total": 132994
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 19977,
+          "target": 123160,
+          "trim": 6,
+          "total": 143961
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 17163,
+          "target": 114653,
+          "trim": 6,
+          "total": 132606
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 18366,
+          "target": 100902,
+          "trim": 11,
+          "total": 120027
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 17253,
+          "target": 117364,
+          "trim": 5,
+          "total": 135216
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 20458,
+          "target": 100866,
+          "trim": 11,
+          "total": 122109
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 14318,
+          "target": 109659,
+          "trim": 12,
+          "total": 124759
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 19379,
+          "target": 159442,
+          "trim": 15,
+          "total": 179467
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 48970,
+          "target": 234379,
+          "trim": 4,
+          "total": 283894
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 19694,
+          "target": 137168,
+          "trim": 8,
+          "total": 157370
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 24339,
+          "target": 101274,
+          "trim": 13,
+          "total": 126406
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 15171,
+          "target": 119762,
+          "trim": 6,
+          "total": 135728
+        },
+        {
+          "n": 1,
+          "accepted": -1,
+          "draft": 0,
+          "target": 82524,
+          "trim": 0,
+          "total": 83017
+        }
+      ],
+      [
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 13855,
+          "target": 109785,
+          "trim": 10,
+          "total": 124606
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 22995,
+          "target": 136469,
+          "trim": 16,
+          "total": 160553
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 19030,
+          "target": 103224,
+          "trim": 6,
+          "total": 122892
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 17225,
+          "target": 129192,
+          "trim": 10,
+          "total": 147483
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 18596,
+          "target": 112689,
+          "trim": 7,
+          "total": 132231
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 17777,
+          "target": 105521,
+          "trim": 5,
+          "total": 123867
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 15654,
+          "target": 109770,
+          "trim": 14,
+          "total": 126217
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 20141,
+          "target": 132409,
+          "trim": 8,
+          "total": 153241
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 17793,
+          "target": 116189,
+          "trim": 6,
+          "total": 134600
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 22198,
+          "target": 128336,
+          "trim": 6,
+          "total": 151240
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 24111,
+          "target": 120097,
+          "trim": 11,
+          "total": 145197
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 19713,
+          "target": 112882,
+          "trim": 8,
+          "total": 133427
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 19829,
+          "target": 118753,
+          "trim": 8,
+          "total": 139274
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 17001,
+          "target": 107901,
+          "trim": 8,
+          "total": 125787
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 20186,
+          "target": 126656,
+          "trim": 8,
+          "total": 147625
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 19308,
+          "target": 116705,
+          "trim": 0,
+          "total": 136937
+        }
+      ],
+      [
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 14242,
+          "target": 103736,
+          "trim": 5,
+          "total": 118579
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 20374,
+          "target": 132642,
+          "trim": 10,
+          "total": 153581
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 25859,
+          "target": 104749,
+          "trim": 5,
+          "total": 131201
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 17051,
+          "target": 115177,
+          "trim": 10,
+          "total": 132820
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 22894,
+          "target": 137867,
+          "trim": 8,
+          "total": 161786
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 21688,
+          "target": 127644,
+          "trim": 8,
+          "total": 150371
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 18349,
+          "target": 121639,
+          "trim": 9,
+          "total": 140922
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 23733,
+          "target": 140021,
+          "trim": 9,
+          "total": 164311
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 26744,
+          "target": 168068,
+          "trim": 8,
+          "total": 195886
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 26044,
+          "target": 176513,
+          "trim": 12,
+          "total": 203341
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 29962,
+          "target": 158724,
+          "trim": 14,
+          "total": 189579
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 28870,
+          "target": 172614,
+          "trim": 6,
+          "total": 202628
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 25343,
+          "target": 174501,
+          "trim": 8,
+          "total": 200801
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 23742,
+          "target": 177006,
+          "trim": 8,
+          "total": 201660
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 19501,
+          "target": 117611,
+          "trim": 6,
+          "total": 137990
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 18164,
+          "target": 113452,
+          "trim": 5,
+          "total": 132465
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 17722,
+          "target": 114840,
+          "trim": 12,
+          "total": 133363
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 17703,
+          "target": 111336,
+          "trim": 6,
+          "total": 129852
+        },
+        {
+          "n": 1,
+          "accepted": -1,
+          "draft": 0,
+          "target": 81241,
+          "trim": 0,
+          "total": 81868
+        }
+      ],
+      [
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 13813,
+          "target": 103537,
+          "trim": 11,
+          "total": 118197
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 25524,
+          "target": 126239,
+          "trim": 7,
+          "total": 152555
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 26271,
+          "target": 126307,
+          "trim": 9,
+          "total": 153669
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 32491,
+          "target": 111946,
+          "trim": 4,
+          "total": 144868
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 23866,
+          "target": 166095,
+          "trim": 11,
+          "total": 190726
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 24566,
+          "target": 185332,
+          "trim": 17,
+          "total": 210690
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 29190,
+          "target": 164260,
+          "trim": 5,
+          "total": 193934
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 53367,
+          "target": 200323,
+          "trim": 10,
+          "total": 254190
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 30707,
+          "target": 179803,
+          "trim": 16,
+          "total": 211759
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 24673,
+          "target": 148192,
+          "trim": 4,
+          "total": 173488
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 23318,
+          "target": 123396,
+          "trim": 7,
+          "total": 147121
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 18714,
+          "target": 113692,
+          "trim": 5,
+          "total": 132821
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 19142,
+          "target": 130545,
+          "trim": 4,
+          "total": 150052
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 26374,
+          "target": 152468,
+          "trim": 12,
+          "total": 179341
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 21594,
+          "target": 145757,
+          "trim": 4,
+          "total": 167825
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 19689,
+          "target": 125020,
+          "trim": 6,
+          "total": 145304
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 18227,
+          "target": 118034,
+          "trim": 7,
+          "total": 137057
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 17511,
+          "target": 136780,
+          "trim": 0,
+          "total": 154905
+        }
+      ],
+      [
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 26333,
+          "target": 156596,
+          "trim": 9,
+          "total": 184750
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 22096,
+          "target": 135994,
+          "trim": 6,
+          "total": 158692
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 21937,
+          "target": 119715,
+          "trim": 10,
+          "total": 142961
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 18442,
+          "target": 118286,
+          "trim": 6,
+          "total": 137611
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 17413,
+          "target": 115154,
+          "trim": 6,
+          "total": 133440
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 17426,
+          "target": 113399,
+          "trim": 7,
+          "total": 131673
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 18545,
+          "target": 113273,
+          "trim": 10,
+          "total": 132374
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 17355,
+          "target": 104429,
+          "trim": 8,
+          "total": 122445
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 17715,
+          "target": 116383,
+          "trim": 6,
+          "total": 134938
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 19932,
+          "target": 123878,
+          "trim": 8,
+          "total": 144636
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 21194,
+          "target": 131272,
+          "trim": 5,
+          "total": 153150
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 23132,
+          "target": 127062,
+          "trim": 11,
+          "total": 151131
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 21218,
+          "target": 113563,
+          "trim": 13,
+          "total": 135859
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 22683,
+          "target": 100727,
+          "trim": 7,
+          "total": 124304
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 14831,
+          "target": 107573,
+          "trim": 7,
+          "total": 123350
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 19086,
+          "target": 125957,
+          "trim": 0,
+          "total": 146073
+        }
+      ],
+      [
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 20773,
+          "target": 128540,
+          "trim": 7,
+          "total": 150474
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 25354,
+          "target": 114809,
+          "trim": 26,
+          "total": 140944
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 17256,
+          "target": 106053,
+          "trim": 7,
+          "total": 124215
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 18294,
+          "target": 121535,
+          "trim": 17,
+          "total": 140746
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 18842,
+          "target": 106766,
+          "trim": 6,
+          "total": 126467
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 18372,
+          "target": 113401,
+          "trim": 6,
+          "total": 132715
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 19074,
+          "target": 117147,
+          "trim": 8,
+          "total": 137580
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 75170,
+          "target": 230266,
+          "trim": 13,
+          "total": 306176
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 15851,
+          "target": 115047,
+          "trim": 7,
+          "total": 131850
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 18300,
+          "target": 112740,
+          "trim": 12,
+          "total": 131808
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 16509,
+          "target": 110396,
+          "trim": 18,
+          "total": 128492
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 19483,
+          "target": 133873,
+          "trim": 8,
+          "total": 154192
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 26783,
+          "target": 116229,
+          "trim": 8,
+          "total": 144006
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 17037,
+          "target": 118234,
+          "trim": 12,
+          "total": 136354
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 25291,
+          "target": 132105,
+          "trim": 6,
+          "total": 158268
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 19727,
+          "target": 114178,
+          "trim": 6,
+          "total": 134736
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 18182,
+          "target": 131761,
+          "trim": 11,
+          "total": 150560
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 21166,
+          "target": 121018,
+          "trim": 8,
+          "total": 143159
+        },
+        {
+          "n": 1,
+          "accepted": -1,
+          "draft": 0,
+          "target": 69729,
+          "trim": 0,
+          "total": 70520
+        }
+      ],
+      [
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 17882,
+          "target": 115061,
+          "trim": 5,
+          "total": 133225
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 17254,
+          "target": 112713,
+          "trim": 2,
+          "total": 130263
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 17199,
+          "target": 112637,
+          "trim": 1,
+          "total": 130078
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 17390,
+          "target": 115096,
+          "trim": 1,
+          "total": 132738
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 17271,
+          "target": 115653,
+          "trim": 2,
+          "total": 133170
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 16636,
+          "target": 113923,
+          "trim": 4,
+          "total": 130762
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 17339,
+          "target": 112110,
+          "trim": 3,
+          "total": 129689
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 24707,
+          "target": 117760,
+          "trim": 7,
+          "total": 142746
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 18020,
+          "target": 117978,
+          "trim": 3,
+          "total": 136298
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 18415,
+          "target": 118824,
+          "trim": 4,
+          "total": 137517
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 20838,
+          "target": 118135,
+          "trim": 5,
+          "total": 139222
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 19242,
+          "target": 118560,
+          "trim": 2,
+          "total": 138051
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 19580,
+          "target": 118610,
+          "trim": 1,
+          "total": 138424
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 22246,
+          "target": 119466,
+          "trim": 3,
+          "total": 141911
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 17365,
+          "target": 118606,
+          "trim": 3,
+          "total": 136244
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 17931,
+          "target": 114641,
+          "trim": 2,
+          "total": 132794
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 17666,
+          "target": 114738,
+          "trim": 1,
+          "total": 132685
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 17481,
+          "target": 114050,
+          "trim": 0,
+          "total": 131800
+        }
+      ],
+      [
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 19487,
+          "target": 125068,
+          "trim": 3,
+          "total": 144982
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 22954,
+          "target": 113881,
+          "trim": 3,
+          "total": 137024
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 17377,
+          "target": 109702,
+          "trim": 4,
+          "total": 127275
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 20868,
+          "target": 153676,
+          "trim": 5,
+          "total": 174903
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 16454,
+          "target": 93683,
+          "trim": 5,
+          "total": 110341
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 16410,
+          "target": 111053,
+          "trim": 3,
+          "total": 127659
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 18204,
+          "target": 115030,
+          "trim": 3,
+          "total": 133558
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 18797,
+          "target": 126294,
+          "trim": 2,
+          "total": 145396
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 18578,
+          "target": 118197,
+          "trim": 2,
+          "total": 137075
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 20561,
+          "target": 122742,
+          "trim": 2,
+          "total": 143557
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 18763,
+          "target": 120872,
+          "trim": 2,
+          "total": 139874
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 18177,
+          "target": 117844,
+          "trim": 4,
+          "total": 136214
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 22423,
+          "target": 118488,
+          "trim": 2,
+          "total": 141177
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 18377,
+          "target": 117592,
+          "trim": 7,
+          "total": 136327
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 20269,
+          "target": 116447,
+          "trim": 5,
+          "total": 136984
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 22554,
+          "target": 109580,
+          "trim": 4,
+          "total": 132362
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 20177,
+          "target": 113136,
+          "trim": 4,
+          "total": 133670
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 21248,
+          "target": 112454,
+          "trim": 4,
+          "total": 133950
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 20698,
+          "target": 116197,
+          "trim": 9,
+          "total": 137280
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 27132,
+          "target": 121167,
+          "trim": 2,
+          "total": 148585
+        },
+        {
+          "n": 1,
+          "accepted": -1,
+          "draft": 0,
+          "target": 71915,
+          "trim": 0,
+          "total": 72135
+        }
+      ],
+      [
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 37238,
+          "target": 245781,
+          "trim": 4,
+          "total": 283521
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 22418,
+          "target": 103447,
+          "trim": 8,
+          "total": 126160
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 15587,
+          "target": 113857,
+          "trim": 6,
+          "total": 130664
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 15857,
+          "target": 231593,
+          "trim": 19,
+          "total": 248110
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 32059,
+          "target": 168633,
+          "trim": 6,
+          "total": 201341
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 22016,
+          "target": 122093,
+          "trim": 6,
+          "total": 144799
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 18140,
+          "target": 125790,
+          "trim": 6,
+          "total": 144578
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 18755,
+          "target": 372706,
+          "trim": 19,
+          "total": 392433
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 46120,
+          "target": 247871,
+          "trim": 7,
+          "total": 294917
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 51562,
+          "target": 194684,
+          "trim": 12,
+          "total": 246682
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 35234,
+          "target": 169714,
+          "trim": 17,
+          "total": 205854
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 28499,
+          "target": 168405,
+          "trim": 6,
+          "total": 197567
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 27323,
+          "target": 155059,
+          "trim": 7,
+          "total": 183296
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 23985,
+          "target": 161109,
+          "trim": 11,
+          "total": 186146
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 30152,
+          "target": 169738,
+          "trim": 8,
+          "total": 200903
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 29039,
+          "target": 297980,
+          "trim": 5,
+          "total": 327644
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 30531,
+          "target": 144836,
+          "trim": 12,
+          "total": 176128
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 15753,
+          "target": 104541,
+          "trim": 6,
+          "total": 120831
+        },
+        {
+          "n": 1,
+          "accepted": -1,
+          "draft": 0,
+          "target": 67858,
+          "trim": 0,
+          "total": 68565
+        }
+      ],
+      [
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 14025,
+          "target": 110925,
+          "trim": 16,
+          "total": 125965
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 27987,
+          "target": 131523,
+          "trim": 5,
+          "total": 160206
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 18975,
+          "target": 111517,
+          "trim": 6,
+          "total": 131360
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 15832,
+          "target": 122183,
+          "trim": 7,
+          "total": 138845
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 23951,
+          "target": 224377,
+          "trim": 7,
+          "total": 249619
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 35994,
+          "target": 236945,
+          "trim": 12,
+          "total": 273664
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 26527,
+          "target": 214512,
+          "trim": 7,
+          "total": 241958
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 41674,
+          "target": 117246,
+          "trim": 11,
+          "total": 159678
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 18553,
+          "target": 108285,
+          "trim": 13,
+          "total": 127787
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 18166,
+          "target": 104976,
+          "trim": 5,
+          "total": 123965
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 18212,
+          "target": 113260,
+          "trim": 12,
+          "total": 132233
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 17018,
+          "target": 116466,
+          "trim": 6,
+          "total": 134325
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 18081,
+          "target": 121987,
+          "trim": 6,
+          "total": 141315
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 22556,
+          "target": 111053,
+          "trim": 15,
+          "total": 134680
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 21011,
+          "target": 103669,
+          "trim": 5,
+          "total": 125298
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 15240,
+          "target": 298510,
+          "trim": 5,
+          "total": 314486
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 24711,
+          "target": 211026,
+          "trim": 5,
+          "total": 236357
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 38548,
+          "target": 246399,
+          "trim": 0,
+          "total": 285638
+        }
+      ],
+      [
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 26324,
+          "target": 193599,
+          "trim": 8,
+          "total": 221200
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 30709,
+          "target": 185306,
+          "trim": 18,
+          "total": 217077
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 27584,
+          "target": 197987,
+          "trim": 18,
+          "total": 226578
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 28627,
+          "target": 143406,
+          "trim": 8,
+          "total": 173105
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 20173,
+          "target": 118524,
+          "trim": 15,
+          "total": 139630
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 19202,
+          "target": 120520,
+          "trim": 11,
+          "total": 140465
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 17962,
+          "target": 120730,
+          "trim": 14,
+          "total": 139855
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 21105,
+          "target": 125926,
+          "trim": 11,
+          "total": 148065
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 22561,
+          "target": 129617,
+          "trim": 10,
+          "total": 153211
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 23662,
+          "target": 156881,
+          "trim": 12,
+          "total": 181386
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 27652,
+          "target": 115781,
+          "trim": 4,
+          "total": 144150
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 18627,
+          "target": 149384,
+          "trim": 14,
+          "total": 168839
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 27293,
+          "target": 118125,
+          "trim": 7,
+          "total": 146292
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 25067,
+          "target": 168961,
+          "trim": 15,
+          "total": 194738
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 35565,
+          "target": 150516,
+          "trim": 9,
+          "total": 186657
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 21875,
+          "target": 137236,
+          "trim": 10,
+          "total": 159677
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 26976,
+          "target": 153489,
+          "trim": 9,
+          "total": 181642
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 28573,
+          "target": 131565,
+          "trim": 15,
+          "total": 161000
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 18076,
+          "target": 128219,
+          "trim": 21,
+          "total": 147629
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 26422,
+          "target": 144648,
+          "trim": 11,
+          "total": 173148
+        },
+        {
+          "n": 1,
+          "accepted": -1,
+          "draft": 0,
+          "target": 86378,
+          "trim": 0,
+          "total": 87184
+        }
+      ],
+      [
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 26569,
+          "target": 126333,
+          "trim": 8,
+          "total": 153525
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 23503,
+          "target": 133648,
+          "trim": 2,
+          "total": 157591
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 21174,
+          "target": 131039,
+          "trim": 3,
+          "total": 152509
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 18720,
+          "target": 127205,
+          "trim": 3,
+          "total": 146333
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 20085,
+          "target": 121129,
+          "trim": 3,
+          "total": 141495
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 20679,
+          "target": 120153,
+          "trim": 2,
+          "total": 141164
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 17962,
+          "target": 121506,
+          "trim": 4,
+          "total": 139672
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 21432,
+          "target": 138624,
+          "trim": 6,
+          "total": 160503
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 31763,
+          "target": 182668,
+          "trim": 9,
+          "total": 215331
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 25830,
+          "target": 179750,
+          "trim": 11,
+          "total": 206523
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 32238,
+          "target": 176653,
+          "trim": 12,
+          "total": 210842
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 33381,
+          "target": 182859,
+          "trim": 11,
+          "total": 217271
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 26568,
+          "target": 160905,
+          "trim": 7,
+          "total": 188391
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 26443,
+          "target": 119948,
+          "trim": 7,
+          "total": 147064
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 20139,
+          "target": 118108,
+          "trim": 10,
+          "total": 139197
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 22499,
+          "target": 126673,
+          "trim": 0,
+          "total": 150316
+        }
+      ]
+    ],
+    "mtp1-mojo-q4": [
+      [
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 24534,
+          "target": 162241,
+          "trim": 8,
+          "total": 187665
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 31448,
+          "target": 159592,
+          "trim": 17,
+          "total": 192047
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 28999,
+          "target": 152352,
+          "trim": 17,
+          "total": 182380
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 27890,
+          "target": 160311,
+          "trim": 8,
+          "total": 189331
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 26262,
+          "target": 224290,
+          "trim": 9,
+          "total": 251112
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 25272,
+          "target": 129129,
+          "trim": 10,
+          "total": 155002
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 20450,
+          "target": 130086,
+          "trim": 5,
+          "total": 151207
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 17547,
+          "target": 96242,
+          "trim": 5,
+          "total": 114734
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 17846,
+          "target": 114833,
+          "trim": 6,
+          "total": 133652
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 18112,
+          "target": 115452,
+          "trim": 5,
+          "total": 134216
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 20879,
+          "target": 113019,
+          "trim": 6,
+          "total": 134863
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 19069,
+          "target": 127072,
+          "trim": 10,
+          "total": 146932
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 23027,
+          "target": 121562,
+          "trim": 6,
+          "total": 145520
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 17205,
+          "target": 133664,
+          "trim": 17,
+          "total": 152094
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 31987,
+          "target": 126961,
+          "trim": 15,
+          "total": 160024
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 19038,
+          "target": 98164,
+          "trim": 11,
+          "total": 118047
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 16479,
+          "target": 107084,
+          "trim": 5,
+          "total": 124266
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 26026,
+          "target": 135496,
+          "trim": 16,
+          "total": 162649
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 20865,
+          "target": 99178,
+          "trim": 12,
+          "total": 120886
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 19585,
+          "target": 111164,
+          "trim": 6,
+          "total": 131651
+        },
+        {
+          "n": 1,
+          "accepted": -1,
+          "draft": 0,
+          "target": 79937,
+          "trim": 0,
+          "total": 80700
+        }
+      ],
+      [
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 24032,
+          "target": 151616,
+          "trim": 8,
+          "total": 176492
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 25640,
+          "target": 167146,
+          "trim": 7,
+          "total": 193247
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 30077,
+          "target": 186581,
+          "trim": 5,
+          "total": 217208
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 24432,
+          "target": 149689,
+          "trim": 8,
+          "total": 175011
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 21200,
+          "target": 130922,
+          "trim": 7,
+          "total": 152829
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 20615,
+          "target": 132139,
+          "trim": 7,
+          "total": 153513
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 26112,
+          "target": 140286,
+          "trim": 10,
+          "total": 167004
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 28153,
+          "target": 180475,
+          "trim": 10,
+          "total": 209668
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 27367,
+          "target": 155254,
+          "trim": 10,
+          "total": 183905
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 22048,
+          "target": 180058,
+          "trim": 8,
+          "total": 203036
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 34954,
+          "target": 180342,
+          "trim": 21,
+          "total": 216449
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 27306,
+          "target": 169470,
+          "trim": 9,
+          "total": 197927
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 30672,
+          "target": 157506,
+          "trim": 5,
+          "total": 188897
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 23877,
+          "target": 115793,
+          "trim": 8,
+          "total": 140771
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 18319,
+          "target": 99315,
+          "trim": 7,
+          "total": 118556
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 17416,
+          "target": 126960,
+          "trim": 0,
+          "total": 145333
+        }
+      ],
+      [
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 30371,
+          "target": 154733,
+          "trim": 7,
+          "total": 186476
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 25741,
+          "target": 122279,
+          "trim": 16,
+          "total": 149051
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 19836,
+          "target": 117419,
+          "trim": 15,
+          "total": 138470
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 17394,
+          "target": 110179,
+          "trim": 13,
+          "total": 128595
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 21205,
+          "target": 107796,
+          "trim": 5,
+          "total": 129733
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 22668,
+          "target": 104796,
+          "trim": 9,
+          "total": 128442
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 17685,
+          "target": 136729,
+          "trim": 8,
+          "total": 155280
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 27089,
+          "target": 117252,
+          "trim": 9,
+          "total": 145069
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 19272,
+          "target": 200337,
+          "trim": 6,
+          "total": 220379
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 26202,
+          "target": 101295,
+          "trim": 10,
+          "total": 128346
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 18190,
+          "target": 132612,
+          "trim": 12,
+          "total": 151681
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 19710,
+          "target": 113680,
+          "trim": 7,
+          "total": 134288
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 15640,
+          "target": 110708,
+          "trim": 11,
+          "total": 127424
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 23305,
+          "target": 126721,
+          "trim": 9,
+          "total": 151012
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 19476,
+          "target": 113743,
+          "trim": 7,
+          "total": 134113
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 19741,
+          "target": 109391,
+          "trim": 6,
+          "total": 130098
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 18273,
+          "target": 122372,
+          "trim": 12,
+          "total": 141471
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 23586,
+          "target": 93313,
+          "trim": 6,
+          "total": 117653
+        },
+        {
+          "n": 1,
+          "accepted": -1,
+          "draft": 0,
+          "target": 75828,
+          "trim": 0,
+          "total": 76710
+        }
+      ],
+      [
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 16036,
+          "target": 119613,
+          "trim": 9,
+          "total": 136304
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 28670,
+          "target": 132153,
+          "trim": 8,
+          "total": 162006
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 17261,
+          "target": 119161,
+          "trim": 5,
+          "total": 137099
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 21008,
+          "target": 118125,
+          "trim": 4,
+          "total": 139695
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 26000,
+          "target": 189356,
+          "trim": 9,
+          "total": 216255
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 25431,
+          "target": 131611,
+          "trim": 13,
+          "total": 157735
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 19093,
+          "target": 126517,
+          "trim": 7,
+          "total": 146239
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 21653,
+          "target": 152112,
+          "trim": 7,
+          "total": 174233
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 26673,
+          "target": 134810,
+          "trim": 7,
+          "total": 162657
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 19955,
+          "target": 112311,
+          "trim": 7,
+          "total": 133197
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 18557,
+          "target": 123793,
+          "trim": 16,
+          "total": 143420
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 24608,
+          "target": 121082,
+          "trim": 9,
+          "total": 146874
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 22166,
+          "target": 100409,
+          "trim": 8,
+          "total": 123521
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 18726,
+          "target": 121742,
+          "trim": 13,
+          "total": 141293
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 25928,
+          "target": 116131,
+          "trim": 8,
+          "total": 143035
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 18691,
+          "target": 113074,
+          "trim": 7,
+          "total": 132740
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 17483,
+          "target": 112478,
+          "trim": 11,
+          "total": 131092
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 17710,
+          "target": 119793,
+          "trim": 0,
+          "total": 138348
+        }
+      ],
+      [
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 16808,
+          "target": 121731,
+          "trim": 12,
+          "total": 139447
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 23897,
+          "target": 127890,
+          "trim": 7,
+          "total": 152588
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 24229,
+          "target": 134585,
+          "trim": 18,
+          "total": 159960
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 22601,
+          "target": 146232,
+          "trim": 10,
+          "total": 170130
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 23105,
+          "target": 175152,
+          "trim": 5,
+          "total": 199211
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 61601,
+          "target": 206103,
+          "trim": 8,
+          "total": 268703
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 28984,
+          "target": 151496,
+          "trim": 20,
+          "total": 181497
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 35049,
+          "target": 195707,
+          "trim": 10,
+          "total": 231591
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 21285,
+          "target": 139598,
+          "trim": 10,
+          "total": 162048
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 18967,
+          "target": 107236,
+          "trim": 8,
+          "total": 127186
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 19008,
+          "target": 104548,
+          "trim": 6,
+          "total": 124489
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 19567,
+          "target": 122914,
+          "trim": 11,
+          "total": 143672
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 21697,
+          "target": 103980,
+          "trim": 7,
+          "total": 126614
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 18106,
+          "target": 119157,
+          "trim": 6,
+          "total": 137964
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 23553,
+          "target": 110818,
+          "trim": 9,
+          "total": 135791
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 14562,
+          "target": 110519,
+          "trim": 0,
+          "total": 126202
+        }
+      ],
+      [
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 15521,
+          "target": 123856,
+          "trim": 7,
+          "total": 140587
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 23452,
+          "target": 109837,
+          "trim": 11,
+          "total": 134158
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 24439,
+          "target": 161112,
+          "trim": 7,
+          "total": 187082
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 26386,
+          "target": 166745,
+          "trim": 10,
+          "total": 193778
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 25810,
+          "target": 154196,
+          "trim": 8,
+          "total": 181152
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 25879,
+          "target": 159442,
+          "trim": 8,
+          "total": 186148
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 24539,
+          "target": 159095,
+          "trim": 7,
+          "total": 184587
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 27511,
+          "target": 135115,
+          "trim": 12,
+          "total": 163564
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 20303,
+          "target": 112554,
+          "trim": 5,
+          "total": 133484
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 17405,
+          "target": 98609,
+          "trim": 9,
+          "total": 116635
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 17872,
+          "target": 132942,
+          "trim": 10,
+          "total": 151468
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 27355,
+          "target": 126052,
+          "trim": 9,
+          "total": 154487
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 25896,
+          "target": 141421,
+          "trim": 8,
+          "total": 168478
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 22315,
+          "target": 117784,
+          "trim": 6,
+          "total": 141015
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 18594,
+          "target": 116612,
+          "trim": 4,
+          "total": 135862
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 15995,
+          "target": 110916,
+          "trim": 5,
+          "total": 127551
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 16602,
+          "target": 119746,
+          "trim": 11,
+          "total": 137215
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 19041,
+          "target": 118888,
+          "trim": 9,
+          "total": 139057
+        },
+        {
+          "n": 1,
+          "accepted": -1,
+          "draft": 0,
+          "target": 77771,
+          "trim": 0,
+          "total": 78535
+        }
+      ],
+      [
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 19014,
+          "target": 116138,
+          "trim": 5,
+          "total": 135466
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 18753,
+          "target": 108161,
+          "trim": 1,
+          "total": 127270
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 18887,
+          "target": 111400,
+          "trim": 2,
+          "total": 130541
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 17208,
+          "target": 115213,
+          "trim": 2,
+          "total": 132718
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 17800,
+          "target": 113158,
+          "trim": 1,
+          "total": 131221
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 17251,
+          "target": 113648,
+          "trim": 4,
+          "total": 131105
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 17503,
+          "target": 115749,
+          "trim": 1,
+          "total": 133509
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 18192,
+          "target": 124877,
+          "trim": 9,
+          "total": 143485
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 22476,
+          "target": 116283,
+          "trim": 5,
+          "total": 139192
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 18418,
+          "target": 118187,
+          "trim": 2,
+          "total": 136905
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 19594,
+          "target": 120394,
+          "trim": 6,
+          "total": 140287
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 21793,
+          "target": 118010,
+          "trim": 1,
+          "total": 140048
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 17202,
+          "target": 116163,
+          "trim": 1,
+          "total": 133635
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 18733,
+          "target": 115339,
+          "trim": 3,
+          "total": 134329
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 18146,
+          "target": 117168,
+          "trim": 2,
+          "total": 135621
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 17837,
+          "target": 116227,
+          "trim": 2,
+          "total": 134295
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 17703,
+          "target": 110802,
+          "trim": 2,
+          "total": 128792
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 17454,
+          "target": 114124,
+          "trim": 0,
+          "total": 131861
+        }
+      ],
+      [
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 21323,
+          "target": 118273,
+          "trim": 5,
+          "total": 140092
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 16759,
+          "target": 113306,
+          "trim": 5,
+          "total": 130544
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 20044,
+          "target": 116121,
+          "trim": 5,
+          "total": 136452
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 17438,
+          "target": 116947,
+          "trim": 4,
+          "total": 134836
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 19696,
+          "target": 121265,
+          "trim": 6,
+          "total": 141242
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 22517,
+          "target": 120397,
+          "trim": 6,
+          "total": 143212
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 19590,
+          "target": 119044,
+          "trim": 3,
+          "total": 138917
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 20367,
+          "target": 122357,
+          "trim": 2,
+          "total": 143005
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 19636,
+          "target": 117502,
+          "trim": 1,
+          "total": 137403
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 18177,
+          "target": 121506,
+          "trim": 2,
+          "total": 139993
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 21605,
+          "target": 114677,
+          "trim": 5,
+          "total": 136716
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 18877,
+          "target": 116203,
+          "trim": 4,
+          "total": 135315
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 18658,
+          "target": 109824,
+          "trim": 2,
+          "total": 128804
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 18225,
+          "target": 114747,
+          "trim": 4,
+          "total": 133192
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 18726,
+          "target": 113889,
+          "trim": 4,
+          "total": 132867
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 20347,
+          "target": 112555,
+          "trim": 4,
+          "total": 133117
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 19386,
+          "target": 111204,
+          "trim": 2,
+          "total": 130934
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 20642,
+          "target": 118376,
+          "trim": 4,
+          "total": 139284
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 18755,
+          "target": 119183,
+          "trim": 5,
+          "total": 138256
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 19470,
+          "target": 115366,
+          "trim": 2,
+          "total": 135109
+        },
+        {
+          "n": 1,
+          "accepted": -1,
+          "draft": 0,
+          "target": 83298,
+          "trim": 0,
+          "total": 83501
+        }
+      ],
+      [
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 109933,
+          "target": 161640,
+          "trim": 7,
+          "total": 272665
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 17097,
+          "target": 111971,
+          "trim": 10,
+          "total": 129817
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 21095,
+          "target": 111519,
+          "trim": 8,
+          "total": 133714
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 18102,
+          "target": 130669,
+          "trim": 14,
+          "total": 149875
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 19095,
+          "target": 116599,
+          "trim": 7,
+          "total": 136705
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 18425,
+          "target": 115131,
+          "trim": 5,
+          "total": 134581
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 18985,
+          "target": 111631,
+          "trim": 6,
+          "total": 131423
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 21253,
+          "target": 112342,
+          "trim": 10,
+          "total": 134243
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 20774,
+          "target": 217147,
+          "trim": 7,
+          "total": 238985
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 46248,
+          "target": 285613,
+          "trim": 13,
+          "total": 332983
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 46523,
+          "target": 230837,
+          "trim": 11,
+          "total": 278052
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 24977,
+          "target": 141125,
+          "trim": 5,
+          "total": 166738
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 18257,
+          "target": 147584,
+          "trim": 10,
+          "total": 167008
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 30844,
+          "target": 176959,
+          "trim": 8,
+          "total": 208929
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 27705,
+          "target": 170894,
+          "trim": 9,
+          "total": 199791
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 27233,
+          "target": 163664,
+          "trim": 5,
+          "total": 191395
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 29282,
+          "target": 167288,
+          "trim": 11,
+          "total": 197442
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 23765,
+          "target": 257656,
+          "trim": 5,
+          "total": 282184
+        },
+        {
+          "n": 1,
+          "accepted": -1,
+          "draft": 0,
+          "target": 160984,
+          "trim": 0,
+          "total": 161931
+        }
+      ],
+      [
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 18594,
+          "target": 118874,
+          "trim": 5,
+          "total": 137836
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 17105,
+          "target": 112068,
+          "trim": 2,
+          "total": 129533
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 19633,
+          "target": 109726,
+          "trim": 3,
+          "total": 129709
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 18659,
+          "target": 113056,
+          "trim": 3,
+          "total": 131993
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 18649,
+          "target": 115959,
+          "trim": 2,
+          "total": 134942
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 18664,
+          "target": 151914,
+          "trim": 13,
+          "total": 171176
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 33354,
+          "target": 189165,
+          "trim": 11,
+          "total": 223798
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 29146,
+          "target": 174715,
+          "trim": 16,
+          "total": 204972
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 30111,
+          "target": 277193,
+          "trim": 8,
+          "total": 308312
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 23774,
+          "target": 157840,
+          "trim": 12,
+          "total": 184425
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 33874,
+          "target": 141988,
+          "trim": 12,
+          "total": 177009
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 26040,
+          "target": 145844,
+          "trim": 12,
+          "total": 174928
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 20294,
+          "target": 165387,
+          "trim": 6,
+          "total": 187001
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 28741,
+          "target": 195032,
+          "trim": 11,
+          "total": 225215
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 36376,
+          "target": 241507,
+          "trim": 9,
+          "total": 279355
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 37252,
+          "target": 127323,
+          "trim": 7,
+          "total": 165576
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 23205,
+          "target": 122058,
+          "trim": 16,
+          "total": 146462
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 24076,
+          "target": 124143,
+          "trim": 0,
+          "total": 149299
+        }
+      ],
+      [
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 33431,
+          "target": 112995,
+          "trim": 6,
+          "total": 147543
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 20812,
+          "target": 108107,
+          "trim": 12,
+          "total": 129859
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 19673,
+          "target": 118584,
+          "trim": 14,
+          "total": 139334
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 18608,
+          "target": 129579,
+          "trim": 9,
+          "total": 149149
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 25402,
+          "target": 103748,
+          "trim": 8,
+          "total": 129859
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 15355,
+          "target": 115068,
+          "trim": 13,
+          "total": 131263
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 21450,
+          "target": 130360,
+          "trim": 4,
+          "total": 152370
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 20263,
+          "target": 140510,
+          "trim": 12,
+          "total": 162000
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 19588,
+          "target": 134498,
+          "trim": 7,
+          "total": 154925
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 102217,
+          "target": 232141,
+          "trim": 7,
+          "total": 335181
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 27499,
+          "target": 103039,
+          "trim": 5,
+          "total": 131188
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 16869,
+          "target": 109311,
+          "trim": 12,
+          "total": 126983
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 17250,
+          "target": 127510,
+          "trim": 7,
+          "total": 145900
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 23951,
+          "target": 102565,
+          "trim": 12,
+          "total": 127376
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 18369,
+          "target": 149314,
+          "trim": 11,
+          "total": 168483
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 25817,
+          "target": 118482,
+          "trim": 8,
+          "total": 144974
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 21983,
+          "target": 163347,
+          "trim": 5,
+          "total": 185983
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 24130,
+          "target": 120375,
+          "trim": 12,
+          "total": 145408
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 18497,
+          "target": 104489,
+          "trim": 18,
+          "total": 124126
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 22055,
+          "target": 115099,
+          "trim": 8,
+          "total": 138268
+        },
+        {
+          "n": 1,
+          "accepted": -1,
+          "draft": 0,
+          "target": 74224,
+          "trim": 0,
+          "total": 74787
+        }
+      ],
+      [
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 30843,
+          "target": 210516,
+          "trim": 12,
+          "total": 242258
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 29151,
+          "target": 194714,
+          "trim": 6,
+          "total": 224482
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 35649,
+          "target": 190052,
+          "trim": 10,
+          "total": 227451
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 31745,
+          "target": 186065,
+          "trim": 28,
+          "total": 218780
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 35005,
+          "target": 176810,
+          "trim": 8,
+          "total": 213646
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 21932,
+          "target": 129942,
+          "trim": 15,
+          "total": 153050
+        },
+        {
+          "n": 2,
+          "accepted": 0,
+          "draft": 20766,
+          "target": 112823,
+          "trim": 11,
+          "total": 134178
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 18001,
+          "target": 116014,
+          "trim": 10,
+          "total": 134811
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 26217,
+          "target": 161817,
+          "trim": 16,
+          "total": 188733
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 23452,
+          "target": 117299,
+          "trim": 6,
+          "total": 141829
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 18737,
+          "target": 175812,
+          "trim": 8,
+          "total": 196299
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 21444,
+          "target": 120694,
+          "trim": 20,
+          "total": 143531
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 21733,
+          "target": 112699,
+          "trim": 11,
+          "total": 135969
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 23090,
+          "target": 130699,
+          "trim": 123,
+          "total": 154885
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 19439,
+          "target": 116055,
+          "trim": 7,
+          "total": 136477
+        },
+        {
+          "n": 2,
+          "accepted": 1,
+          "draft": 18644,
+          "target": 129352,
+          "trim": 0,
+          "total": 149149
+        }
+      ]
+    ]
+  },
+  "chat1": {},
+  "held1": {}
+}

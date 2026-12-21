@@ -1,0 +1,44 @@
+--- a/common/CMakeLists.txt
++++ b/common/CMakeLists.txt
+@@ -58,3 +58,4 @@
+ add_library(${TARGET}
+     "${LAB_OBJECT_DIR}/draft.o"
++    "${LAB_OBJECT_DIR}/bounded.o"
+     ${LLAMA_CHAT_PARSERS_SOURCES}
+--- a/tools/server/server-context.cpp
++++ b/tools/server/server-context.cpp
+@@ -1649,3 +1649,4 @@
+             try {
++                params_base.speculative.draft.ctx_tgt = ctx_tgt;
+                 spec.reset(common_speculative_init(params_base.speculative, params_base.n_parallel));
+             } catch (const std::exception & e) {
+--- a/common/speculative.cpp
++++ b/common/speculative.cpp
+@@ -3007,3 +3007,7 @@
++#include <cstdlib>
++extern "C" size_t lab_bounded(const llama_token *, size_t, llama_token, size_t, size_t,
++                              llama_token *, llama_token, llama_token, llama_token);
+ // state of self-speculation (simple implementation, not ngram-map)
+ struct common_speculative_impl_ngram_simple : public common_speculative_impl {
++    const llama_vocab * vocab = nullptr;
+     common_params_speculative_ngram_map params;
+@@ -3019,3 +3023,6 @@
+         , config(config)
+     {
++        if (std::getenv("LAB_BOUNDED") && params.draft.ctx_tgt) {
++            vocab = llama_model_get_vocab(llama_get_model(params.draft.ctx_tgt));
++        }
+         SPC_TRC("%s", "adding speculative implementation 'ngram-simple'\n");
+@@ -3044,3 +3051,11 @@
+-            *dp.result = common_ngram_simple_draft(config, *dp.prompt, dp.id_last);
++            if (vocab) {
++                dp.result->resize(config.size_mgram);
++                const size_t n = lab_bounded(dp.prompt->data(), dp.prompt->size(), dp.id_last,
++                        config.size_ngram, config.size_mgram, dp.result->data(),
++                        llama_vocab_eos(vocab), llama_vocab_eot(vocab), llama_vocab_nl(vocab));
++                dp.result->resize(n);
++            } else {
++                *dp.result = common_ngram_simple_draft(config, *dp.prompt, dp.id_last);
++            }
+         }
+     }

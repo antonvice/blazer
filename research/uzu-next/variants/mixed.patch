@@ -1,0 +1,11 @@
+--- trellis.metal
++++ trellis.metal
+@@ -85,7 +85,7 @@
+ inline float scaled(float v,float level,float2 meta,float scale,uint n){
+     #pragma clang fp reassociate(off)
+     float d=fma(v,level,meta.y);
+-    return n==2560?(d*meta.x)*scale:d*(scale*meta.x);
++    return n==2560?(d*scale)*meta.x:d*(scale*meta.x);
+ }
+ // Split long rows across SIMD groups. Each 8x8 weight tile serves up to 32 tokens.
+ template<int tiles, bool partial>

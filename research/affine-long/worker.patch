@@ -1,0 +1,204 @@
+--- worker.mm
++++ worker.mm
+@@ -12,7 +12,8 @@
+ using Pipeline=id<MTLComputePipelineState>;
+ using Clock=std::chrono::steady_clock;
+ using Ms=std::chrono::duration<double,std::milli>;
+-constexpr int K=2560,N=248320,B=64,CTX=1024;
++constexpr int K=2560,N=248320,B=128,CTX=1024; // initial allocation
++constexpr int maxContext=65536+1024;
+ static id<MTLDevice> gpu;
+ static bool lean=getenv("LAB_PACKED_PREFILL");
+ static bool direct;
+@@ -151,7 +152,21 @@
+ struct Run {
+     std::unique_ptr<Affine> affine;
+     std::unique_ptr<Draft> mtp;
+-    Shortlist shortlist;
++    Shortlist shortlist{.ids=alloc(4*(Shortlist::common+Shortlist::extra+maxContext+8))};
++    const bool control=getenv("LAB_LONG_CONTROL");
++    Buffer scores;
++    void prepareRequest(int n,int limit){
++        // Fresh requests can discard old KV. Allocate by valid positions,
++        // independently of the maximum number of queries in flight.
++        size_t bytes=((n+limit+31)&~31)*(control?8192:4096);
++        auto grow=[&](Layer &l){if(l.history.length<bytes)l.history=alloc(bytes);};
++        for(auto &l:layers)if(!l.recurrent)grow(l);
++        grow(mtp->block);
++        if(!control && n>=8){
++            size_t scratch=size_t(std::min(n,B))*16*((n+31)&~31)*4;
++            if(scores.length<scratch)scores=alloc(scratch);
++        }
++    }
+     bool verifying=false;
+     int accepted=0,attempts=0;
+     double draftMs=0,verifyMs=0;
+@@ -170,7 +185,7 @@
+     Buffer q=alloc(B*9216),meta=alloc(B*8),query=alloc(B*16*headBytes()),logits=alloc(N*8),winner=alloc(8);
+     int pos=0,count=0,rows=2,promptSize=0;
+     Buffer partial;
+-    const bool scan=layered&&getenv("LAB_SCAN")&&[gpu.name isEqualToString:@"Apple M4"];
++    const bool scan=!control;
+     const bool m4=layered&&[gpu.name isEqualToString:@"Apple M4"];
+     const bool fastDecode=m4&&getenv("LAB_FAST_DECODE")&&!strcmp(getenv("LAB_FAST_DECODE"),"1");
+     // Scheduling is independent of the experimental projection kernels.
+@@ -324,6 +339,10 @@
+                 pipes[op]=pipeline([NSString stringWithFormat:@".cache/affine-smart/%s.metallib",op]);
+             for(NSString *op in @[@"conv2",@"coefficients",@"gate2",@"compactBest"])
+                 pipes[op.UTF8String]=pipeline(@".cache/affine-smart/state.metallib",op);
++            for(auto op:{"prime","scores","values"})
++                pipes[op]=pipeline([NSString stringWithFormat:@".cache/affine-long/%s.metallib",op]);
++            for(NSString *op in @[@"appendKV",@"splitKV",@"causal",@"gateAttention"])
++                pipes[op.UTF8String]=pipeline(@".cache/affine-long/long.metallib",op);
+             affine.reset(new Affine{t,bits});
+             for(auto op:{"a","short","shared"})
+                 pipes[op]=pipeline([NSString stringWithFormat:@".cache/affine-tile/%s%d.metallib",op,bits]);
+@@ -377,6 +396,11 @@
+         int batch=final?1:count;
+         if(affine){
+             if(m.levels){
++                if(!control&&batch>=16){
++                    bind("prime",{m.levels,input,output},true,2);
++                    arg(3,m.k);arg(4,m.n);arg(5,batch);
++                    launch(m.n,128,(batch+31)/32);return;
++                }
+                 bind("draft",{m.levels,input,output},true,2);
+                 arg(3,m.k);arg(4,m.n);launch(m.n*8,64,batch);return;
+             }
+@@ -607,6 +631,24 @@
+         auto y=ptr(logits);
+         return std::max_element(y,y+N)-y;
+     }
++    void attendBatch(Buffer history){
++        if(control||count<8){
++            bind(control?"attention":"splitKV",{temp,query,history,mix});
++            arg(4,pos);launch((control?512:8192)*count,control?128:512);
++            return;
++        }
++        int width=(pos+count+31)&~31;
++        auto product=[&](const char *op,Buffer in,Buffer out,int cols){
++            bind(op,{in,history,out},true,2);
++            arg(3,width);arg(4,count);
++            [enc dispatchThreads:MTLSizeMake(cols,(count+31)/32,16)
++                threadsPerThreadgroup:MTLSizeMake(32,1,1)];
++        };
++        product("scores",query,scores,width);
++        bind("causal",{scores});arg(1,width);arg(2,pos);launch(count*16*256,256);
++        product("values",scores,mix,256);
++        bind("gateAttention",{temp,mix});launch(count*4096);
++    }
+     void node(int op){
+         if(!rows&&count==1)return cpuNode(op);
+         auto &l=*layer;
+@@ -629,20 +671,9 @@
+                 sample("delta",mix,count*4096*4);
+                 sample("state",l.ssm,l.ssm.length);
+             }else{
+-                bind("prepare",{temp,l.a,l.b,query,l.history});arg(5,pos);
+-                if(kv8)arg(6,ropeFrequencies);
++                bind(control?"prepare":"appendKV",{temp,l.a,l.b,query,l.history});arg(5,pos);
+                 launch(20*32*count);
+-                sample("query",query,count*16*headBytes());
+-                sample("kv",l.history,count*8*headBytes());
+-                if(kv8&&promptSize>32&&pos<promptSize){
+-                    bind("matrixAttention",{temp,query,l.history,mix});arg(4,pos);arg(5,count);
+-                    launch(((count+7)/8)*512,32);
+-                }else if(kv8&&count==1&&pos>=32){
+-                    int threads=32*std::min(20,pos/32+1);
+-                    bind("splitAttention",{temp,query,l.history,mix});arg(4,pos);launch(16*threads,threads);
+-                }else{
+-                    bind("attention",{temp,query,l.history,mix});arg(4,pos);launch(512*count);
+-                }
++                attendBatch(l.history);
+                 sample("attention",mix,count*4096*4);
+             }
+             linear(l.out,mix,skipAdd()?x:proj);break;
+@@ -684,15 +715,15 @@
+             linear(d.eh,temp,x);
+             node(0);
+             linear(layer->in,norm,temp);
+-            bind("prepare",{temp,layer->a,layer->b,query,layer->history});arg(5,pos);launch(n*20*32);
++            bind(control?"prepare":"appendKV",{temp,layer->a,layer->b,query,layer->history});arg(5,pos);launch(n*20*32);
+             pos+=n;
+             if(predict){
+                 // Prime the entire KV prefix, but finish only the last row.
+                 count=1;
+-                bind("attention",{temp,query,layer->history,mix});
++                bind(control?"attention":"splitKV",{temp,query,layer->history,mix});
+                 [enc setBufferOffset:(n-1)*10240*4 atIndex:0];
+                 [enc setBufferOffset:(n-1)*4096*4 atIndex:1];
+-                arg(4,pos-1);launch(512);
++                arg(4,pos-1);launch(control?512:8192,control?128:512);
+                 linear(layer->out,mix,proj);
+                 for(auto weight:{layer->post,d.outnorm}){
+                     bind("residual",{x,proj});[enc setBufferOffset:(n-1)*K*4 atIndex:0];launch(K);
+@@ -861,10 +892,15 @@
+             try{
+                 auto start=Clock::now();
+                 Json req=cli?Json{{"user",chat?line:string(argv[2])},{"limit",std::stoi(argv[3])}}:Json::parse(line);
+-                // Preserve the original 16-token control for JSON experiment requests.
++                if(cli&&string(argv[2])=="--stdin"){
++                    std::ostringstream contents;
++                    contents<<std::cin.rdbuf();
++                    if(contents.str().empty())throw std::runtime_error("empty prompt on stdin");
++                    req["user"]=contents.str();
++                }
+                 if(dir&&!cli&&(req.size()!=2||!req.contains("limit")||!req.contains("prompt")))
+                     throw std::runtime_error("use prompt and limit");
+-                int batch=req.value("batch",layered?CTX:lean?B:cli?32:16),cap=req.value("limit",32);
++                int batch=run.control?64:B,cap=req.at("limit").get<int>();
+                 run.rows=req.value("rows",packed||lean?14:2);
+                 if(lean){
+                     run.plan=experiment?req.value("plan",run.preset):run.preset;
+@@ -887,13 +923,15 @@
+                 if(run.width&&(!layered||!(run.width==16||run.width==24||run.width==32||run.width==48||run.width==64)))
+                     throw std::runtime_error("invalid tile width");
+                 if(!layered&&run.parts&&!run.partial)run.partial=alloc(16*B*18432*4);
+-                if((run.rows<0||run.rows>(direct?14:4))||batch>(layered?CTX:B)||batch<1||cap<=0||cap>=CTX)throw std::runtime_error("invalid rows, batch or limit");
++                if((run.rows<0||run.rows>(direct?14:4))||batch>(layered?CTX:B)||batch<1||cap<=0||cap>=maxContext)throw std::runtime_error("invalid rows, batch or limit");
+                 string prompt=req.contains("prompt")?req.at("prompt").get<string>():
+                     transcript+"<|im_start|>user\n"+req.at("user").get<string>()+"<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n";
+-                int ids[CTX];
+-                int n=llama_tokenize(vocab,prompt.data(),prompt.size(),ids,CTX,false,true);
+-                if(n<=0||n+cap>CTX||std::any_of(ids,ids+n,[](int a){return a<0||a>=N;}))
+-                    throw std::runtime_error("empty or over 1024 tokens including output");
++                std::vector<int> input(maxContext);
++                auto ids=input.data();
++                int n=llama_tokenize(vocab,prompt.data(),prompt.size(),ids,maxContext,false,true);
++                if(n<=0||n+cap>maxContext||std::any_of(ids,ids+n,[](int a){return a<0||a>=N;}))
++                    throw std::runtime_error("empty or over 66560 tokens including output");
++                run.prepareRequest(n,cap);
+                 string key=chat?"chat":req.value("session","");
+                 if(!key.empty()&&!layered)throw std::runtime_error("sessions require layered prefill");
+                 run.promptSize=n;run.pos=0;run.gpuMs=0;run.splitSteps=0;run.splitGap=0;
+@@ -911,6 +949,8 @@
+                     int take=std::min(batch,n-i);
+                     bool last=i+take==n;
+                     next=run.step(ids+i,take,last);
++                    if(getenv("LAB_PROGRESS")&&(last||(i+take)%2048==0))
++                        fprintf(stderr,"%d/%d %.3fs\n",i+take,n,Ms(Clock::now()-start).count()/1000);
+                     if(!last&&cap>2){
+                         // No vocabulary projection needed for known prompt continuations.
+                         run.propose(ids+i+1,take,false);
+@@ -918,6 +958,10 @@
+                 }
+                 if(cache&&reused<n)cache->save(run,ids,next);
+                 auto first=Clock::now();
++                if(auto path=getenv("LAB_FIRST_LOGITS")){
++                    std::ofstream f(path,std::ios::app|std::ios::binary);
++                    f.write((char*)run.logits.contents,N*4);
++                }
+                 Json audit;
+                 if(req.value("audit",false)){
+                     audit=Json::array();
+@@ -977,10 +1021,6 @@
+                 result["mtp"]={{"accepted",run.accepted},{"attempts",run.attempts},
+                     {"draft_ms",run.draftMs},{"verify_ms",run.verifyMs},{"rows",run.shortlist.size},
+                     {"stop_after",budget.stopped},{"single_us",budget.single}};
+-                if(dir&&getenv("LAB_FIRST_LOGITS")){
+-                    std::ofstream f(getenv("LAB_FIRST_LOGITS"),std::ios::app|std::ios::binary);
+-                    f.write((char*)run.logits.contents,N*4);
+-                }
+                 if(run.submitAfter)result["submission"]={{"after",run.submitAfter},{"steps",run.splitSteps},
+                     {"gap_ms",run.splitGap},{"fast_projections",run.fastDecode}};
+                 if(run.useSME){result["sme_ms"]=run.smeMs;result["sme_tiles"]=run.smeCalls;}

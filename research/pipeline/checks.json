@@ -1,0 +1,80 @@
+{
+  "records": [
+    {
+      "name": "one",
+      "finish": "length",
+      "pairs": 0,
+      "text": "**",
+      "n": 1
+    },
+    {
+      "name": "two",
+      "finish": "length",
+      "pairs": 0,
+      "text": "**Quick",
+      "n": 2
+    },
+    {
+      "name": "odd",
+      "finish": "length",
+      "pairs": 3,
+      "text": "**Quick Lemon Chickpea &",
+      "n": 7
+    },
+    {
+      "name": "stop on first of pair",
+      "finish": "stop",
+      "pairs": 1,
+      "text": "**",
+      "n": 2
+    },
+    {
+      "name": "fresh after stop",
+      "finish": "length",
+      "pairs": 11,
+      "text": "That's a great analogy! Think of a database index like a **phonebook** (or an index in a book",
+      "n": 24
+    },
+    {
+      "name": "bias fallback",
+      "finish": "length",
+      "pairs": 0,
+      "text": "Here is a quick",
+      "n": 4
+    },
+    {
+      "name": "non-greedy fallback",
+      "finish": "length",
+      "pairs": 0,
+      "text": "**Quick Chickpe",
+      "n": 4
+    },
+    {
+      "name": "cancel mid-stream",
+      "aborted": true,
+      "serverObserved": true
+    },
+    {
+      "name": "fresh after cancellation",
+      "finish": "length",
+      "pairs": 11,
+      "text": "**Quick Lemon Chickpea & Egg Rice**\n\n1.  **Sauté:** Heat a little oil in a",
+      "n": 24
+    },
+    {
+      "name": "fresh different history",
+      "finish": "length",
+      "pairs": 11,
+      "text": "Since it's going to rain and you need to wrap up by 4, here's a relaxed, indoor-friendly plan",
+      "n": 24
+    },
+    {
+      "name": "chat endpoint with history",
+      "pairs": 11,
+      "text": "Since it's going to rain and you need to wrap up by 4, here's a relaxed, indoor-friendly plan",
+      "n": 24
+    }
+  ],
+  "early": 50,
+  "pairs": 50
+}

@@ -1,0 +1,82 @@
+--- experiments/trellis.mm
++++ experiments/trellis.mm
+@@ -16,8 +16,8 @@
+ static id<MTLDevice> gpu;
+ static bool direct;
+ static const bool smeEnabled=getenv("LAB_SME")!=nullptr;
+-static bool kv8=getenv("LAB_KV8")!=nullptr;
+-static size_t headBytes(){return kv8?260:256*sizeof(float);}
++static const bool kv8=getenv("LAB_KV8")!=nullptr;
++static const size_t headBytes=kv8?260:256*sizeof(float);
+ static Buffer alloc(size_t bytes,const void *src=nullptr){
+     auto b=[gpu newBufferWithLength:bytes options:MTLResourceStorageModeShared];
+     if(!b)throw std::runtime_error("Metal allocation failed");
+@@ -119,7 +119,7 @@
+             history=alloc(8192*16); ssm=alloc(32*128*128*4);
+         }else{
+             a=vec("query_norm.scales",256);b=vec("key_norm.scales",256);
+-            history=alloc(CTX*8*headBytes());
++            history=alloc(CTX*8*headBytes);
+         }
+     }
+ };
+@@ -142,7 +142,7 @@
+     Layer *layer;
+     Buffer table,lastNorm,lut;
+     Buffer x=alloc(B*K*4),norm=alloc(B*K*4),temp=alloc(B*18432*4),mix=alloc(B*9216*4),proj=alloc(B*K*4);
+-    Buffer q=alloc(B*9216),meta=alloc(B*8),query=alloc(B*16*headBytes()),logits=alloc(N*4),winner=alloc(4);
++    Buffer q=alloc(B*9216),meta=alloc(B*8),query=alloc(B*16*headBytes),logits=alloc(N*4),winner=alloc(4);
+     int pos=0,count=0,rows=2,promptSize=0;
+     Buffer partial;
+     int parts=0;
+@@ -176,7 +176,7 @@
+         f.write((char*)buf.contents,bytes);
+         cmd=[queue commandBuffer];enc=[cmd computeCommandEncoder];
+     }
+-    Run(const Tape &t,bool unpack=false){
++    Run(const Tape &t){
+         if(smeEnabled){
+             if(!hasSME())throw std::runtime_error("SME with 512-bit streaming vectors required");
+             ready=[gpu newSharedEvent];finished=[gpu newSharedEvent];
+@@ -206,7 +206,6 @@
+         lastNorm=alloc(K*4,t.get<float>("decoder.transformer.output_norm.scales",K));
+         table=alloc(size_t(N)*K*2,t.get<uint16_t>("decoder.embedding.input_embedding.weights",size_t(N)*K));
+         Loader loader{t,queue};
+-        loader.mojo|=unpack;
+         head.load(loader,"decoder.embedding.output_embedding",N,K);
+         for(int i=0;i<32;i++)layers[i].load(loader,i);
+         if(loader.check)fprintf(stderr,"Verified %zu Mojo unpack bytes against CPU\n",loader.verified);
+@@ -425,8 +424,8 @@
+                 bind("prepare",{temp,l.a,l.b,query,l.history});arg(5,pos);
+                 if(kv8)arg(6,ropeFrequencies);
+                 launch(20*32*count);
+-                sample("query",query,count*16*headBytes());
+-                sample("kv",l.history,count*8*headBytes());
++                sample("query",query,count*16*headBytes);
++                sample("kv",l.history,count*8*headBytes);
+                 if(kv8&&promptSize>32&&pos<promptSize){
+                     bind("matrixAttention",{temp,query,l.history,mix});arg(4,pos);arg(5,count);
+                     launch(((count+7)/8)*512,32);
+@@ -498,11 +497,8 @@
+         if(!model)throw std::runtime_error("missing tokenizer");
+         auto vocab=llama_model_get_vocab(model);
+         Tape t(".cache/uzu/split/model.safetensors");
+-        // The one-shot M4 CLI uses the measured preset. Research workers select modes explicitly.
+-        const bool packed=cli&&[gpu.name isEqualToString:@"Apple M4"];
+-        kv8|=packed;
+-        direct=packed||getenv("LAB_QTIP");
+-        Run run(t,packed);
++        direct=getenv("LAB_QTIP")!=nullptr;
++        Run run(t);
+         if(getenv("LAB_QTIP_CHECK")&&direct){run.check();llama_model_free(model);return 0;}
+         fprintf(stderr,"Ready in %.2f s, %.2f GB allocated on %s\n",Ms(Clock::now()-loaded).count()/1000,gpu.currentAllocatedSize/1e9,gpu.name.UTF8String);
+         for(string line;cli||std::getline(std::cin,line);)@autoreleasepool{
+@@ -511,7 +507,7 @@
+                 Json req=cli?Json{{"user",argv[2]},{"limit",std::stoi(argv[3])}}:Json::parse(line);
+                 // Preserve the original 16-token control for JSON experiment requests.
+                 int batch=req.value("batch",cli?B:16),cap=req.value("limit",32);
+-                run.rows=req.value("rows",packed?14:2);
++                run.rows=req.value("rows",2);
+                 run.useSME=req.value("sme",smeEnabled);
+                 if(run.useSME&&!smeEnabled)throw std::runtime_error("enable SME weight packing with LAB_SME=1");
+                 run.cpuRows=req.value("cpu_rows",0);

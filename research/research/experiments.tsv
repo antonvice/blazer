@@ -1,0 +1,4 @@
+name	device	decision	latency_pct	peak_memory_pct	hypothesis
+mapped-repack	cpu	memory	-8.449206123050097	-66.15364916707192	Reuse verified file-backed CPU weights and four-row Mojo recurrent updates to reduce physical memory and completion latency.
+q6-head	cpu	discard	-11.72035863163683	0.11061046633233373	Pay the six-bit unpack cost once so Apple ARM SDOT can score the vocabulary directly from interleaved signed weights.
+q4-prefill-panel	cpu	discard	-0.3955140840002649	1.1921013278183734	Reread a small output-weight panel from L1 across four-token prefill groups.

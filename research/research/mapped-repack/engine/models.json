@@ -1,0 +1,38 @@
+{
+  "llama_source": {
+    "repo": "https://github.com/unslothai/llama.cpp",
+    "revision": "963971fd8d6e3a8f3c9fb980c1f4a4aea3cf499a",
+    "tag": "b13146-mix-b2e591c",
+    "archive": "https://github.com/unslothai/llama.cpp/releases/download/b13146-mix-b2e591c/llama.cpp-source-commit-963971fd8d6e3a8f3c9fb980c1f4a4aea3cf499a.tar.gz",
+    "archive_sha256": "5d52bd803181897725f57827593b4f49d93a8c6a01d458604cb0faeab4a83eed"
+  },
+  "repositories": [
+    {
+      "repo": "unsloth/Qwen3.5-0.8B-MTP-GGUF",
+      "revision": "cf8a611f6ed2c2060046219a19f12cd3d5ecd67c",
+      "files": {
+        "Qwen3.5-0.8B-Q4_K_M.gguf": "ac7c9d7a1b3e3695bb3bd50f8ceaa97f9c93e99ccc3d3d1a620301b6dd6d3d86",
+        "Qwen3.5-0.8B-Q4_0.gguf": "380a01e92fb3eae00c2da19e41f2fa28eb407a5e458cdfcd43391e57e46f7d20",
+        "mmproj-F16.gguf": "ea8519d0c6240e465a0265d6912f73d750a17ca7d42150281b778b8b59f05798",
+        "Qwen3.5-0.8B-Q8_0.gguf": "c54f8b67069c70085b98440de696b44da8250250ac69a961b41133def876e262"
+      },
+      "base": "Qwen/Qwen3.5-0.8B"
+    },
+    {
+      "repo": "unsloth/Qwen3.5-4B-GGUF",
+      "revision": "e87f176479d0855a907a41277aca2f8ee7a09523",
+      "files": {
+        "Qwen3.5-4B-Q4_K_M.gguf": "00fe7986ff5f6b463e62455821146049db6f9313603938a70800d1fb69ef11a4"
+      },
+      "base": "Qwen/Qwen3.5-4B"
+    },
+    {
+      "repo": "bartowski/SmolLM2-135M-Instruct-GGUF",
+      "revision": "09816acd5d99df7be770d85ea30822623dab342c",
+      "files": {
+        "SmolLM2-135M-Instruct-Q4_K_M.gguf": "2e8040ceae7815abe0dcb3540b9995eaa1fa0d2ca9e797d0a635ae4433c68c2d"
+      },
+      "base": "HuggingFaceTB/SmolLM2-135M-Instruct"
+    }
+  ]
+}

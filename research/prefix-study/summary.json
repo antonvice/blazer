@@ -1,0 +1,400 @@
+{
+  "prefix": {
+    "short": {
+      "rounds": 1,
+      "exact_rounds": 1,
+      "arms": {
+        "project-off": {
+          "seconds": 4.627044833265245,
+          "prompt_s": 1.806025,
+          "decode_s": 2.81951,
+          "evaluated": 169,
+          "reused": 0,
+          "first_seconds": 3.6928068343549967,
+          "total_seconds": 8.319851667620242,
+          "peak_MiB": 407.69061279296875
+        },
+        "project-on": {
+          "seconds": 2.4950431250035763,
+          "prompt_s": 0.282717,
+          "decode_s": 2.211333,
+          "evaluated": 18,
+          "reused": 151,
+          "first_seconds": 4.719368416815996,
+          "total_seconds": 7.2144115418195724,
+          "peak_MiB": 439.89376068115234
+        },
+        "reference-on": {
+          "seconds": 2.67490466684103,
+          "prompt_s": 0.387043,
+          "decode_s": 2.285846,
+          "evaluated": 18,
+          "reused": 151,
+          "first_seconds": 4.779762040823698,
+          "total_seconds": 7.454666707664728,
+          "peak_MiB": 450.54994201660156
+        },
+        "reference-off": {
+          "seconds": 3.43742320779711,
+          "prompt_s": 1.4982840000000002,
+          "decode_s": 1.937485,
+          "evaluated": 169,
+          "reused": 0,
+          "first_seconds": 3.9367521656677127,
+          "total_seconds": 7.374175373464823,
+          "peak_MiB": 378.76871490478516
+        }
+      }
+    },
+    "primary": {
+      "rounds": 8,
+      "exact_rounds": 8,
+      "arms": {
+        "project-off": {
+          "seconds": 8.299721520859748,
+          "prompt_s": 5.822786499999999,
+          "decode_s": 2.423024,
+          "evaluated": 553.0,
+          "reused": 0.0,
+          "first_seconds": 7.520970250014216,
+          "total_seconds": 16.02282804157585,
+          "peak_MiB": 476.86253356933594
+        },
+        "project-on": {
+          "seconds": 2.4656261461786926,
+          "prompt_s": 0.27907400000000004,
+          "decode_s": 2.178001,
+          "evaluated": 18.0,
+          "reused": 535.0,
+          "first_seconds": 7.232371875084937,
+          "total_seconds": 9.88896045833826,
+          "peak_MiB": 475.87032318115234
+        },
+        "reference-on": {
+          "seconds": 2.9415153125301003,
+          "prompt_s": 0.3131695,
+          "decode_s": 2.5835730000000003,
+          "evaluated": 18.0,
+          "reused": 535.0,
+          "first_seconds": 7.411672229412943,
+          "total_seconds": 10.25998547906056,
+          "peak_MiB": 454.33129501342773
+        },
+        "reference-off": {
+          "seconds": 7.351868812460452,
+          "prompt_s": 4.8050679999999995,
+          "decode_s": 2.5757385,
+          "evaluated": 553.0,
+          "reused": 0.0,
+          "first_seconds": 7.5011135414242744,
+          "total_seconds": 15.079614916816354,
+          "peak_MiB": 454.91720962524414
+        }
+      }
+    },
+    "long": {
+      "rounds": 1,
+      "exact_rounds": 1,
+      "arms": {
+        "project-off": {
+          "seconds": 20.216847292147577,
+          "prompt_s": 17.799785,
+          "decode_s": 2.4140569999999997,
+          "evaluated": 2089,
+          "reused": 0,
+          "first_seconds": 21.53025283291936,
+          "total_seconds": 41.747100125066936,
+          "peak_MiB": 527.6906814575195
+        },
+        "project-on": {
+          "seconds": 2.6466077491641045,
+          "prompt_s": 0.289891,
+          "decode_s": 2.35464,
+          "evaluated": 18,
+          "reused": 2071,
+          "first_seconds": 21.389161875471473,
+          "total_seconds": 24.035769624635577,
+          "peak_MiB": 580.0188293457031
+        },
+        "reference-on": {
+          "seconds": 3.4883122919127345,
+          "prompt_s": 0.423447,
+          "decode_s": 3.06242,
+          "evaluated": 18,
+          "reused": 2071,
+          "first_seconds": 20.440664582885802,
+          "total_seconds": 23.928976874798536,
+          "peak_MiB": 557.6750335693359
+        },
+        "reference-off": {
+          "seconds": 21.748794209212065,
+          "prompt_s": 19.560959999999998,
+          "decode_s": 2.18518,
+          "evaluated": 2089,
+          "reused": 0,
+          "first_seconds": 21.58920087479055,
+          "total_seconds": 43.337995084002614,
+          "peak_MiB": 527.4406814575195
+        }
+      }
+    },
+    "cpu": {
+      "rounds": 1,
+      "exact_rounds": 1,
+      "arms": {
+        "project-off": {
+          "seconds": 17.932309792377055,
+          "prompt_s": 14.924181,
+          "decode_s": 3.0062849999999997,
+          "evaluated": 553,
+          "reused": 0,
+          "first_seconds": 16.733671917580068,
+          "total_seconds": 34.66598170995712,
+          "peak_MiB": 470.1141815185547
+        },
+        "project-on": {
+          "seconds": 3.365701957605779,
+          "prompt_s": 0.657543,
+          "decode_s": 2.706672,
+          "evaluated": 18,
+          "reused": 535,
+          "first_seconds": 18.031085667200387,
+          "total_seconds": 21.396787624806166,
+          "peak_MiB": 482.0673294067383
+        },
+        "reference-on": {
+          "seconds": 3.4241160824894905,
+          "prompt_s": 0.6648229999999999,
+          "decode_s": 2.7568629999999996,
+          "evaluated": 18,
+          "reused": 535,
+          "first_seconds": 17.325931667350233,
+          "total_seconds": 20.750047749839723,
+          "peak_MiB": 3086.1298294067383
+        },
+        "reference-off": {
+          "seconds": 19.454485958442092,
+          "prompt_s": 16.925468000000002,
+          "decode_s": 2.525642,
+          "evaluated": 553,
+          "reused": 0,
+          "first_seconds": 16.64117195829749,
+          "total_seconds": 36.09565791673958,
+          "peak_MiB": 3092.3017044067383
+        }
+      }
+    },
+    "small": {
+      "rounds": 1,
+      "exact_rounds": 1,
+      "arms": {
+        "project-off": {
+          "seconds": 1.7512345826253295,
+          "prompt_s": 1.340029,
+          "decode_s": 0.410051,
+          "evaluated": 553,
+          "reused": 0,
+          "first_seconds": 1.0239317081868649,
+          "total_seconds": 2.7751662908121943,
+          "peak_MiB": 295.15771484375
+        },
+        "project-on": {
+          "seconds": 0.4918760834261775,
+          "prompt_s": 0.064143,
+          "decode_s": 0.425978,
+          "evaluated": 18,
+          "reused": 535,
+          "first_seconds": 1.3136876253411174,
+          "total_seconds": 1.8055637087672949,
+          "peak_MiB": 294.0014877319336
+        },
+        "reference-on": {
+          "seconds": 0.48591695725917816,
+          "prompt_s": 0.058423,
+          "decode_s": 0.426599,
+          "evaluated": 18,
+          "reused": 535,
+          "first_seconds": 1.219293083064258,
+          "total_seconds": 1.7052100403234363,
+          "peak_MiB": 275.0015335083008
+        },
+        "reference-off": {
+          "seconds": 1.2609452502802014,
+          "prompt_s": 0.8350789999999999,
+          "decode_s": 0.424711,
+          "evaluated": 553,
+          "reused": 0,
+          "first_seconds": 1.2679470404982567,
+          "total_seconds": 2.528892290778458,
+          "peak_MiB": 275.1421127319336
+        }
+      }
+    },
+    "paired": {
+      "project_followup": {
+        "median_ratio": 3.1392648782951595,
+        "range": [
+          2.8635648080076637,
+          3.806775076327691
+        ],
+        "bootstrap_95": [
+          2.904770853872866,
+          3.6084993860467107
+        ],
+        "faster": 8,
+        "pairs": 8
+      },
+      "reference_followup": {
+        "median_ratio": 2.6026089814394364,
+        "range": [
+          1.72486892536453,
+          3.478585082537646
+        ],
+        "bootstrap_95": [
+          2.0197712713396823,
+          3.1124931401898808
+        ],
+        "faster": 8,
+        "pairs": 8
+      },
+      "project_two_turns": {
+        "median_ratio": 1.63182640339712,
+        "range": [
+          1.4118776150796835,
+          1.823957660563133
+        ],
+        "bootstrap_95": [
+          1.5303114035716763,
+          1.758019871400181
+        ],
+        "faster": 8,
+        "pairs": 8
+      },
+      "matched_engine_followup": {
+        "median_ratio": 1.1463824905879711,
+        "range": [
+          0.900110034534008,
+          1.5588994439836037
+        ],
+        "bootstrap_95": [
+          0.9160025062514173,
+          1.3643295017498924
+        ],
+        "faster": 6,
+        "pairs": 8
+      }
+    }
+  },
+  "lookup": {
+    "copy": {
+      "exact_rounds": 4,
+      "arms": {
+        "project-off": {
+          "seconds": 7.883285145740956,
+          "decode_tps": 9.379485040615931,
+          "accepted": 0,
+          "proposed": 0
+        },
+        "project-on": {
+          "seconds": 3.3624848960898817,
+          "decode_tps": 35.23203056299932,
+          "accepted": 224,
+          "proposed": 224
+        },
+        "reference-off": {
+          "seconds": 8.814249895047396,
+          "decode_tps": 8.156305404602,
+          "accepted": 0,
+          "proposed": 0
+        },
+        "reference-on": {
+          "seconds": 2.94355093780905,
+          "decode_tps": 36.590977259385404,
+          "accepted": 224,
+          "proposed": 224
+        }
+      },
+      "project_paired": {
+        "median_ratio": 2.413184114623035,
+        "range": [
+          2.0817861675191436,
+          3.0905957004895597
+        ],
+        "bootstrap_95": [
+          2.0817861675191436,
+          3.0905957004895597
+        ],
+        "faster": 4,
+        "pairs": 4
+      },
+      "reference_paired": {
+        "median_ratio": 3.018433813064168,
+        "range": [
+          2.2851758450734847,
+          3.156102518184392
+        ],
+        "bootstrap_95": [
+          2.2851758450734847,
+          3.156102518184392
+        ],
+        "faster": 4,
+        "pairs": 4
+      }
+    },
+    "new": {
+      "exact_rounds": 4,
+      "arms": {
+        "project-off": {
+          "seconds": 7.677497291471809,
+          "decode_tps": 8.61795367869961,
+          "accepted": 0,
+          "proposed": 0
+        },
+        "project-on": {
+          "seconds": 8.734129562508315,
+          "decode_tps": 7.773903567706786,
+          "accepted": 4,
+          "proposed": 48
+        },
+        "reference-off": {
+          "seconds": 7.051269979216158,
+          "decode_tps": 9.77367793333061,
+          "accepted": 0,
+          "proposed": 0
+        },
+        "reference-on": {
+          "seconds": 9.006664582993835,
+          "decode_tps": 7.47206649335146,
+          "accepted": 4,
+          "proposed": 48
+        }
+      },
+      "project_paired": {
+        "median_ratio": 0.8664314102718664,
+        "range": [
+          0.8418862485002928,
+          1.0443664382428657
+        ],
+        "bootstrap_95": [
+          0.8418862485002928,
+          1.0443664382428657
+        ],
+        "faster": 1,
+        "pairs": 4
+      },
+      "reference_paired": {
+        "median_ratio": 0.7565535576728144,
+        "range": [
+          0.674805068517878,
+          0.9393174105133756
+        ],
+        "bootstrap_95": [
+          0.674805068517878,
+          0.9393174105133756
+        ],
+        "faster": 0,
+        "pairs": 4
+      }
+    }
+  }
+}

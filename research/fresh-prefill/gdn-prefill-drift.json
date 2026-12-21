@@ -1,0 +1,55 @@
+{
+  "model_sha256": "00fe7986ff5f6b463e62455821146049db6f9313603938a70800d1fb69ef11a4",
+  "corpus_sha256": "603cfd8c934670be7a24cae678f7d7f660194fcee29aaebb28ac54068a742be3",
+  "probe_sha256": "7310be9b656b508802f65af2fb9f70b294ef593f9ebe62ec02a3307eb9760d73",
+  "candidate_metal_sha256": "7727438eb0f1020ad5d5bb74b519772aef0c9c2515e594c6138ef0cb3f05928e",
+  "teacher": "pristine greedy IDs",
+  "cases": [
+    {
+      "input": 197,
+      "output": 32,
+      "corpus_offset": 0,
+      "excerpt_chars": 560,
+      "top1_agreement": 32,
+      "max_logit_abs": 0.009959831833839417,
+      "max_logit_step_rmse": 0.002063768561124409,
+      "state": [
+        {
+          "step": 0,
+          "tensors": 48,
+          "max_abs": 0.011898279190063477,
+          "max_tensor_rmse": 0.0010908902348081028
+        },
+        {
+          "step": 31,
+          "tensors": 48,
+          "max_abs": 0.0018856525421142578,
+          "max_tensor_rmse": 0.00020595849907005087
+        }
+      ]
+    },
+    {
+      "input": 342,
+      "output": 32,
+      "corpus_offset": 24000,
+      "excerpt_chars": 980,
+      "top1_agreement": 32,
+      "max_logit_abs": 0.05999612808227539,
+      "max_logit_step_rmse": 0.005971038967490878,
+      "state": [
+        {
+          "step": 0,
+          "tensors": 48,
+          "max_abs": 0.010772228240966797,
+          "max_tensor_rmse": 0.0013684885509133594
+        },
+        {
+          "step": 31,
+          "tensors": 48,
+          "max_abs": 0.007227182388305664,
+          "max_tensor_rmse": 0.0005884951964567442
+        }
+      ]
+    }
+  ]
+}

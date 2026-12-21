@@ -1,0 +1,12 @@
+{"device": "cpu", "packed": false, "attention": "auto", "mtp": false, "seconds": 4.06788975, "parity": true}
+{"device": "cpu", "packed": false, "attention": "auto", "mtp": true, "seconds": 6.26893125, "parity": false}
+{"device": "cpu", "packed": true, "attention": "auto", "mtp": false, "seconds": 4.542317499999999, "parity": true}
+{"device": "cpu", "packed": true, "attention": "auto", "mtp": true, "seconds": 4.67909525, "parity": false}
+{"device": "cpu", "packed": false, "attention": "off", "mtp": false, "seconds": 3.66860475, "parity": false}
+{"device": "cpu", "packed": false, "attention": "off", "mtp": true, "seconds": 3.7865445, "parity": false}
+{"device": "cpu", "packed": true, "attention": "off", "mtp": false, "seconds": 4.0478895, "parity": false}
+{"device": "cpu", "packed": true, "attention": "off", "mtp": true, "seconds": 4.37163225, "parity": false}
+{"device": "MTL0", "packed": false, "attention": "auto", "mtp": false, "seconds": 2.7104195, "parity": true}
+{"device": "MTL0", "packed": false, "attention": "auto", "mtp": true, "seconds": 7.8759482499999995, "parity": true}
+{"device": "MTL0", "packed": false, "attention": "off", "mtp": false, "seconds": 3.13602375, "parity": true}
+{"device": "MTL0", "packed": false, "attention": "off", "mtp": true, "seconds": 4.10716425, "parity": true}

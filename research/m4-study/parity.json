@@ -1,0 +1,192 @@
+{
+  "stock": {
+    "context": 256,
+    "decode_tps": 5.793458193627614,
+    "final_snapshot": {
+      "logits_sha256": "5aa748ccc4ce620361ead92c5f6d7edc282fed48cdf879eec69d6f132389c892",
+      "state_bytes": 52691548,
+      "state_sha256": "16d29ae23e2200ff88a2c30c90f96ba4aab98524194158ce9e26790476d54aa8"
+    },
+    "ids": [
+      225505,
+      905,
+      12,
+      19,
+      16,
+      22,
+      198,
+      14162,
+      25,
+      3437,
+      369,
+      279,
+      7193,
+      314,
+      279,
+      92342
+    ],
+    "input": 240,
+    "input_sha256": "ecd7ed901dcf604c978e3e97645a24df9c095fd6f6253012ae6f6dc8eab012ce",
+    "output": 16,
+    "peak_physical_bytes": 326716488,
+    "prompt_snapshot": {
+      "logits_sha256": "b9dcec4cddfabaed7e2664b4557d5dddc7706f865b885702ffbe0c8369342a77",
+      "state_bytes": 52691548,
+      "state_sha256": "f76801bb8a1bbb398c640042b61556765e9bad15d749e03394d10616f59126aa"
+    },
+    "resident_bytes": 3047981056,
+    "ttft_s": 3.262182334
+  },
+  "native": {
+    "context": 256,
+    "decode_tps": 8.544284195907009,
+    "final_snapshot": {
+      "logits_sha256": "5aa748ccc4ce620361ead92c5f6d7edc282fed48cdf879eec69d6f132389c892",
+      "state_bytes": 52691548,
+      "state_sha256": "16d29ae23e2200ff88a2c30c90f96ba4aab98524194158ce9e26790476d54aa8"
+    },
+    "ids": [
+      225505,
+      905,
+      12,
+      19,
+      16,
+      22,
+      198,
+      14162,
+      25,
+      3437,
+      369,
+      279,
+      7193,
+      314,
+      279,
+      92342
+    ],
+    "input": 240,
+    "input_sha256": "ecd7ed901dcf604c978e3e97645a24df9c095fd6f6253012ae6f6dc8eab012ce",
+    "output": 16,
+    "peak_physical_bytes": 295144424,
+    "prompt_snapshot": {
+      "logits_sha256": "b9dcec4cddfabaed7e2664b4557d5dddc7706f865b885702ffbe0c8369342a77",
+      "state_bytes": 52691548,
+      "state_sha256": "f76801bb8a1bbb398c640042b61556765e9bad15d749e03394d10616f59126aa"
+    },
+    "resident_bytes": 3034578944,
+    "ttft_s": 2.141992458
+  },
+  "groups4": {
+    "context": 256,
+    "decode_tps": 10.017998442861094,
+    "final_snapshot": {
+      "logits_sha256": "5aa748ccc4ce620361ead92c5f6d7edc282fed48cdf879eec69d6f132389c892",
+      "state_bytes": 52691548,
+      "state_sha256": "16d29ae23e2200ff88a2c30c90f96ba4aab98524194158ce9e26790476d54aa8"
+    },
+    "ids": [
+      225505,
+      905,
+      12,
+      19,
+      16,
+      22,
+      198,
+      14162,
+      25,
+      3437,
+      369,
+      279,
+      7193,
+      314,
+      279,
+      92342
+    ],
+    "input": 240,
+    "input_sha256": "ecd7ed901dcf604c978e3e97645a24df9c095fd6f6253012ae6f6dc8eab012ce",
+    "output": 16,
+    "peak_physical_bytes": 294669336,
+    "prompt_snapshot": {
+      "logits_sha256": "b9dcec4cddfabaed7e2664b4557d5dddc7706f865b885702ffbe0c8369342a77",
+      "state_bytes": 52691548,
+      "state_sha256": "f76801bb8a1bbb398c640042b61556765e9bad15d749e03394d10616f59126aa"
+    },
+    "resident_bytes": 3034365952,
+    "ttft_s": 2.055063
+  },
+  "groups8": {
+    "context": 256,
+    "decode_tps": 8.326613446347075,
+    "final_snapshot": {
+      "logits_sha256": "5aa748ccc4ce620361ead92c5f6d7edc282fed48cdf879eec69d6f132389c892",
+      "state_bytes": 52691548,
+      "state_sha256": "16d29ae23e2200ff88a2c30c90f96ba4aab98524194158ce9e26790476d54aa8"
+    },
+    "ids": [
+      225505,
+      905,
+      12,
+      19,
+      16,
+      22,
+      198,
+      14162,
+      25,
+      3437,
+      369,
+      279,
+      7193,
+      314,
+      279,
+      92342
+    ],
+    "input": 240,
+    "input_sha256": "ecd7ed901dcf604c978e3e97645a24df9c095fd6f6253012ae6f6dc8eab012ce",
+    "output": 16,
+    "peak_physical_bytes": 295537664,
+    "prompt_snapshot": {
+      "logits_sha256": "b9dcec4cddfabaed7e2664b4557d5dddc7706f865b885702ffbe0c8369342a77",
+      "state_bytes": 52691548,
+      "state_sha256": "f76801bb8a1bbb398c640042b61556765e9bad15d749e03394d10616f59126aa"
+    },
+    "resident_bytes": 3035086848,
+    "ttft_s": 2.21572325
+  },
+  "joined": {
+    "context": 256,
+    "decode_tps": 3.116076876263956,
+    "final_snapshot": {
+      "logits_sha256": "5aa748ccc4ce620361ead92c5f6d7edc282fed48cdf879eec69d6f132389c892",
+      "state_bytes": 52691548,
+      "state_sha256": "16d29ae23e2200ff88a2c30c90f96ba4aab98524194158ce9e26790476d54aa8"
+    },
+    "ids": [
+      225505,
+      905,
+      12,
+      19,
+      16,
+      22,
+      198,
+      14162,
+      25,
+      3437,
+      369,
+      279,
+      7193,
+      314,
+      279,
+      92342
+    ],
+    "input": 240,
+    "input_sha256": "ecd7ed901dcf604c978e3e97645a24df9c095fd6f6253012ae6f6dc8eab012ce",
+    "output": 16,
+    "peak_physical_bytes": 289917928,
+    "prompt_snapshot": {
+      "logits_sha256": "b9dcec4cddfabaed7e2664b4557d5dddc7706f865b885702ffbe0c8369342a77",
+      "state_bytes": 52691548,
+      "state_sha256": "f76801bb8a1bbb398c640042b61556765e9bad15d749e03394d10616f59126aa"
+    },
+    "resident_bytes": 3030401024,
+    "ttft_s": 6.335444416
+  }
+}

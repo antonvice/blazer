@@ -1,0 +1,23 @@
+We cut the median wait for Qwen’s first token from 844 ms to 397 ms on an Apple M4.
+
+Here’s a sneak peek at the local inference engine we’re building in Mojo 👇
+
+We’ve tried everything from handwritten Arm assembly to custom GPU kernels. This win came from a simple question.
+
+Why are we loading the same weights over and over?
+
+Our earlier kernel did a separate matrix-vector multiply for each prompt token. We rewrote it so up to 32 tokens can share one load of the same block of weights.
+
+We tested 4-bit Qwen3.5-4B on 12 chats with the Mac in Low Power Mode. The new build started answering sooner on 11 of them. For the full 32-token replies, we saved a median 17.3% versus our previous build.
+
+How close are we to MLX-LM? It still finished 8 of those 12 replies faster than we did.
+
+Then we tried speeding up generation. In replay, we cut time per step by a median 10.7%. So we ran 18 full chats back to back.
+
+Every reply matched our previous build, token for token. The new code generated tokens faster on exactly 9 of the 18 chats.
+
+We left that optimization off by default.
+
+Can we get two correct tokens out of a single pass through the weights? That’s what we want to test next.
+
+#Mojo #AppleSilicon #LLMInference

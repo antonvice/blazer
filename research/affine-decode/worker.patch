@@ -1,0 +1,136 @@
+--- worker.mm
++++ worker.mm
+@@ -150,6 +150,9 @@
+     std::unique_ptr<Affine> affine;
+     const bool tiled=!getenv("LAB_AFFINE_GEMV");
+     StageTimer stages;
++    bool packed4=false,overlap=false;
++    id<MTLCommandBuffer> prepared=nil;
++    bool fastStep()const{return packed4&&pos>=promptSize&&count==1;}
+     const char *projection=nullptr;
+     id<MTLCommandQueue> queue=[gpu newCommandQueue];
+     id<MTLComputeCommandEncoder> enc;
+@@ -216,8 +219,8 @@
+         if(reuse<0||reuse>15||(reuse&&(!lean||plan!=fusedPreset)))
+             throw std::runtime_error("invalid row reuse");
+     }
+-    bool skipAdd()const{return (plan&Residual)&&count==1&&!prompt();}
+-    bool fuse()const{return (plan&Gate)&&count==1&&!prompt();}
++    bool skipAdd()const{return fastStep()||((plan&Residual)&&count==1&&!prompt());}
++    bool fuse()const{return fastStep()||((plan&Gate)&&count==1&&!prompt());}
+     bool useSME=false;
+     int smeCalls=0,cpuRows=0;
+     struct Span{double start,end;id<MTLCommandBuffer> projection;};
+@@ -289,7 +292,7 @@
+         }
+         if(fastDecode)for(string op:{"x26","x46","x47","x48","w46","w47","w48"})
+             pipes[op]=pipeline([NSString stringWithFormat:@".cache/uzu/air/fast%s.metallib",op.c_str()]);
+-        if(lean&&(experiment||fusedCLI)){
++        if(lean&&(experiment||fusedCLI||getenv("LAB_AFFINE_FAST"))){
+             lut=alloc(65536*2);
+             auto cb=[queue commandBuffer];auto e=[cb computeCommandEncoder];
+             [e setComputePipelineState:pipeline(state,@"gateTable")];
+@@ -310,6 +313,10 @@
+                 !cfg.at("tie_word_embeddings").get<bool>()||cfg.at("model_type")!="qwen3_5")
+                 throw std::runtime_error("expected Qwen3.5 affine 2 or 4-bit group 64");
+             affine.reset(new Affine{t,bits});
++            packed4=bits==4&&getenv("LAB_AFFINE_FAST");
++            overlap=bits==4&&getenv("LAB_AFFINE_OVERLAP")&&!stages.buffer&&!trace;
++            if(packed4||overlap)for(auto op:{"hp8","hg4","hr8","hr4","embed4"})
++                pipes[op]=pipeline([NSString stringWithFormat:@".cache/affine-decode/%s.metallib",op]);
+             for(auto op:{"a","short","shared"})
+                 pipes[op]=pipeline([NSString stringWithFormat:@".cache/affine-tile/%s%d.metallib",op,bits]);
+             lastNorm=affine->vector("norm.weight",K,true);
+@@ -354,6 +361,13 @@
+         if(stages.buffer)projection=final?"head":&m==&layer->in?"in":&m==&layer->out?"out":&m==&layer->up?"up":"down";
+         int batch=final?1:count;
+         if(affine){
++            if(fastStep()){
++                bool up=&m==&layer->up, out=&m==&layer->out, down=&m==&layer->down;
++                auto op=up?"hg4":out?"hr4":down?"hr8":"hp8";
++                bind(op,{m.tape,m.scales,m.biases,input,output,lut},true);
++                arg(6,m.k);launch(m.n*(up||out?8:4),64);
++                return;
++            }
+             const int tile=tiled&&batch>=16&&m.n%64==0 ? (batch==16?16:32) : 0;
+             bind(tile==32?"shared":tile?"short":"a",{m.tape,m.scales,m.biases,input,output},true);
+             arg(5,m.k);arg(6,m.n);arg(7,tile?batch:final?count-1:0);
+@@ -629,32 +643,52 @@
+         default:throw std::runtime_error("unsupported graph node");
+         }
+     }
++    int lastDecode=0;
++    id<MTLCommandBuffer> finish(bool output){
++        auto first=blocks();
++        if(output){
++            bind("rms",{x,lastNorm,norm});launch(1024*count,1024);
++            linear(head,norm,logits,true);
++            bind("best",{logits,winner});launch(512,512);
++        }
++        [enc endEncoding];enc=nil;
++        return first;
++    }
+     int step(const int *ids,int n,bool output){
+         @autoreleasepool{
+             reserve(n);
+             count=n;
+             if(!rows&&count==1)return cpuStep(*ids,output);
+-            cmd=[queue commandBuffer];
+-            enc=[cmd computeCommandEncoder];
+-            if(affine){
+-                for(int i=0;i<n;i++)affine->lookup(head,ids[i],ptr(x)+i*K);
+-            }else if(lean){
+-                // Only touch the selected 5 KiB rows of the mapped BF16 embedding table.
+-                for(int i=0;i<n;i++){
+-                    auto row=embeddings+size_t(ids[i])*K;
+-                    auto dst=ptr(x)+i*K;
+-                    for(int j=0;j<K;j++)dst[j]=std::bit_cast<float>(unsigned(row[j])<<16);
++            id<MTLCommandBuffer> first=nil;
++            if(prepared)cmd=prepared;
++            else{
++                cmd=[queue commandBuffer];enc=[cmd computeCommandEncoder];
++                if(affine){
++                    for(int i=0;i<n;i++)affine->lookup(head,ids[i],ptr(x)+i*K);
++                }else if(lean){
++                    // Only touch the selected 5 KiB rows of the mapped BF16 embedding table.
++                    for(int i=0;i<n;i++){
++                        auto row=embeddings+size_t(ids[i])*K;
++                        auto dst=ptr(x)+i*K;
++                        for(int j=0;j<K;j++)dst[j]=std::bit_cast<float>(unsigned(row[j])<<16);
++                    }
++                }else{
++                    bind("lookup",{table,x});[enc setBytes:ids length:n*4 atIndex:2];launch(K*n);
+                 }
+-            }else{
+-                bind("lookup",{table,x});[enc setBytes:ids length:n*4 atIndex:2];launch(K*n);
++                first=finish(output);
+             }
+-            auto first=blocks();
+-            if(output){
+-                bind("rms",{x,lastNorm,norm});launch(1024*count,1024);
+-                linear(head,norm,logits,true);
+-                bind("best",{logits,winner});launch(512,512);
++            prepared=nil;
++            [cmd commit];
++            if(overlap&&output&&pos+n<lastDecode){
++                // Record the next step while the GPU is busy. Wait for EOS
++                // before submitting, so it cannot mutate state after a stop.
++                auto active=cmd;
++                pos+=n;count=1;
++                cmd=[queue commandBuffer];enc=[cmd computeCommandEncoder];
++                bind("embed4",{head.tape,head.scales,head.biases,winner,x},true);launch(K);
++                finish(true);prepared=cmd;
++                pos-=n;count=n;cmd=active;
+             }
+-            [enc endEncoding];enc=nil;[cmd commit];
+             auto submitted=profile?Clock::now():Clock::time_point{};
+             [cmd waitUntilCompleted];
+             if(first.error)throw std::runtime_error(first.error.localizedDescription.UTF8String);
+@@ -778,6 +812,7 @@
+                     throw std::runtime_error("empty or over 1024 tokens including output");
+                 string key=chat?"chat":req.value("session","");
+                 if(!key.empty()&&!layered)throw std::runtime_error("sessions require layered prefill");
++                run.prepared=nil;run.lastDecode=n+cap-1;
+                 run.promptSize=n;run.pos=0;run.gpuMs=0;run.splitSteps=0;run.splitGap=0;
+                 auto cache=key.empty()?nullptr:&sessions.get(key,run,ids);
+                 int next=cache?cache->restore(run,ids):-1;

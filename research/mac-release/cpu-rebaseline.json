@@ -1,0 +1,45 @@
+{
+  "binary": "mapped-repack",
+  "previous_signature": {
+    "research.py": "4d383819b11059278d274dfad641078c3f01c660b26bfc7029c61a9830a74865",
+    "efficiency.py": "9f135cafbad19e8d0b324655e7e8d1b9410d32cd650664ab57ca36ac3d98cdd0",
+    "context.py": "0c900305482657d8e96d6a4b1544e228a12850a98f125db9979bf27d51efd69b",
+    "probe.cpp": "98a60d8ac7c9818816eb61959bfa598dd7fe9d891cfcedb9416878e57796c4a0",
+    "footprint.cpp": "af731c02978745e9ec4c28877846d3c8e53b99dab503d89b49bb9352a0391411",
+    "launch.py": "401de9afd5bde0e72adb1f9e3703bfb2b5a84ec514ed5a043782481db821dfc3"
+  },
+  "signature": {
+    "research.py": "4d383819b11059278d274dfad641078c3f01c660b26bfc7029c61a9830a74865",
+    "efficiency.py": "9f135cafbad19e8d0b324655e7e8d1b9410d32cd650664ab57ca36ac3d98cdd0",
+    "context.py": "0c900305482657d8e96d6a4b1544e228a12850a98f125db9979bf27d51efd69b",
+    "probe.cpp": "98a60d8ac7c9818816eb61959bfa598dd7fe9d891cfcedb9416878e57796c4a0",
+    "footprint.cpp": "af731c02978745e9ec4c28877846d3c8e53b99dab503d89b49bb9352a0391411",
+    "launch.py": "c9abeb1092e5891cf021580adcf2e1a8cd6a46aeafe6bee346ed5536717dc842"
+  },
+  "unchanged_http_functions": [
+    "UnixHTTP",
+    "request",
+    "session"
+  ],
+  "same_benchmark_command_arguments": true,
+  "same_generated_ids": true,
+  "latency_pct": [
+    -11.424420822195625,
+    -0.7534154457244591,
+    -8.919035169407719,
+    -1.8223616547805022,
+    -17.06474996596956,
+    -2.4262407666841734
+  ],
+  "memory_pct": [
+    -69.03658327447422,
+    -61.58261659120332,
+    -70.01190989926522,
+    -60.251410479603585,
+    -66.68472369114401,
+    -59.230239909403934
+  ],
+  "median_latency_pct": -5.672637968045946,
+  "median_peak_memory_pct": -64.13367014117367,
+  "decision": "speed"
+}

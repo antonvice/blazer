@@ -1,0 +1,65 @@
+--- trellis.metal
++++ trellis.metal
+@@ -202,6 +202,30 @@
+         }
+         SYNC;
+     }
++}
++// Diagnostic simulation of Uzu 0.7.5's signed Hadamard INT8 attention.
++// Keep the existing floating storage so this only changes arithmetic.
++constant uint signs256[8]={0x9e3779b9,0x85ebca6b,0xc2b2ae35,0x27d4eb2f,
++                            0x165667b1,0xbf58476d,0x94d049bb,0xd6e8feb8};
++inline float sign256(int j,uint lane){return (signs256[j]>>lane)&1?-1.f:1.f;}
++inline void had256(thread float *v,uint lane){
++    for(int b=1;b<8;b*=2)for(int j=0;j<8;j++)if(!(j&b)){
++        float x=v[j],y=v[j+b];v[j]=x+y;v[j+b]=x-y;
++    }
++    for(ushort b=1;b<32;b*=2)for(int j=0;j<8;j++){
++        float p=simd_shuffle_xor(v[j],b);
++        v[j]=(lane&b)?p-v[j]:p+v[j];
++    }
++    for(int j=0;j<8;j++)v[j]*=.0625f;
++}
++inline void kv8(thread float *v,uint lane){
++    for(int j=0;j<8;j++)v[j]*=sign256(j,lane);
++    had256(v,lane);
++    float peak=0;
++    for(int j=0;j<8;j++)peak=max(peak,abs(v[j]));
++    peak=simd_max(peak);
++    float scale=peak>0?bf(precise::divide(peak,127.f)):1.f;
++    for(int j=0;j<8;j++)v[j]=clamp(rint(precise::divide(v[j],scale)),-127.f,127.f)*scale;
+ }
+ // One SIMD group normalizes and rotates one Q or K head. K and V are cached together.
+ kernel void prepare(device const float *p,device const float *wq,device const float *wk,
+@@ -215,11 +239,17 @@
+     float cs,sn=precise::sincos(float(pos+t)*pow(1e7f,-float(l)/32),cs);
+     float x=a[0];
+     a[0]=bf(x*cs-a[1]*sn); a[1]=bf(x*sn+a[1]*cs);
++    kv8(a,l);
++    float val[8];
++    if(h>=16){
++        for(int j=0;j<8;j++)val[j]=bf(p[idx+1024+j*32]);
++        kv8(val,l);
++    }
+     for(int j=0;j<8;j++){
+         if(h<16)queries[t*4096+h*256+l+j*32]=a[j];
+         else{
+             uint z=(pos+t)*2048+(h-16)*256+l+j*32;
+-            cache[z]=a[j]; cache[z+1024]=bf(p[idx+1024+j*32]);
++            cache[z]=a[j]; cache[z+1024]=val[j];
+         }
+     }
+ }
+@@ -236,9 +266,11 @@
+         for(int m=0;m<8;m++)s[m]=r*s[m]+a*cache[j+1024+32*m];
+         den=r*den+a; peak=next;
+     }
++    for(int m=0;m<8;m++)s[m]/=den;
++    had256(s,l);
+     for(int m=0;m<8;m++){
+         float gate=bf(p[t*10240+6144+h*256+l+32*m]);
+-        out[b+32*m]=bf((s[m]/den)/(1+exp(-gate)));
++        out[b+32*m]=bf(bf(s[m]*sign256(m,l))/(1+exp(-gate)));
+     }
+ }
+ kernel void best(device const float *logits,device uint *token,TG){

@@ -1,0 +1,974 @@
+{
+  "throughput": [
+    {
+      "quant": "Q4_0",
+      "device": "cpu",
+      "engine": "stock",
+      "phase": "prefill",
+      "median": 264.97950000000003,
+      "rounds": [
+        370.159,
+        233.2345,
+        296.72450000000003,
+        196.5745
+      ],
+      "paired_pct": 0.0,
+      "paired_min": 0.0,
+      "paired_max": 0.0,
+      "wins": 0,
+      "peak_rss_mib": 1146.8515625
+    },
+    {
+      "quant": "Q4_0",
+      "device": "cpu",
+      "engine": "stock",
+      "phase": "decode",
+      "median": 45.24335,
+      "rounds": [
+        39.1417,
+        44.9939,
+        46.63375,
+        45.4928
+      ],
+      "paired_pct": 0.0,
+      "paired_min": 0.0,
+      "paired_max": 0.0,
+      "wins": 0,
+      "peak_rss_mib": 1146.8515625
+    },
+    {
+      "quant": "Q4_0",
+      "device": "cpu",
+      "engine": "mojo",
+      "phase": "prefill",
+      "median": 266.12225,
+      "rounds": [
+        411.4175,
+        288.9685,
+        243.276,
+        206.961
+      ],
+      "paired_pct": 8.21495174730017,
+      "paired_min": -18.012836823383317,
+      "paired_max": 23.89612171441189,
+      "wins": 3,
+      "peak_rss_mib": 1146.4296875
+    },
+    {
+      "quant": "Q4_0",
+      "device": "cpu",
+      "engine": "mojo",
+      "phase": "decode",
+      "median": 42.201775,
+      "rounds": [
+        40.7858,
+        43.61775,
+        45.6188,
+        36.903999999999996
+      ],
+      "paired_pct": -2.617476863726531,
+      "paired_min": -18.879471037175122,
+      "paired_max": 4.200379646259611,
+      "wins": 1,
+      "peak_rss_mib": 1146.4296875
+    },
+    {
+      "quant": "Q4_0",
+      "device": "cpu",
+      "engine": "mojo-packed",
+      "phase": "prefill",
+      "median": 249.1515,
+      "rounds": [
+        264.9565,
+        233.3465,
+        302.0585,
+        231.71249999999998
+      ],
+      "paired_pct": 0.9228237159206398,
+      "paired_min": -28.42089480466502,
+      "paired_max": 17.875156747187447,
+      "wins": 3,
+      "peak_rss_mib": 1146.46875
+    },
+    {
+      "quant": "Q4_0",
+      "device": "cpu",
+      "engine": "mojo-packed",
+      "phase": "decode",
+      "median": 41.076675,
+      "rounds": [
+        41.3695,
+        40.78385,
+        41.992599999999996,
+        36.99395
+      ],
+      "paired_pct": -9.654638217425182,
+      "paired_min": -18.68174744135337,
+      "paired_max": 5.691628110174074,
+      "wins": 1,
+      "peak_rss_mib": 1146.46875
+    },
+    {
+      "quant": "Q4_0",
+      "device": "metal",
+      "engine": "stock",
+      "phase": "prefill",
+      "median": 1109.88225,
+      "rounds": [
+        1171.019,
+        1035.9385,
+        1067.5545,
+        1152.21
+      ],
+      "paired_pct": 0.0,
+      "paired_min": 0.0,
+      "paired_max": 0.0,
+      "wins": 0,
+      "peak_rss_mib": 703.0
+    },
+    {
+      "quant": "Q4_0",
+      "device": "metal",
+      "engine": "stock",
+      "phase": "decode",
+      "median": 57.7011,
+      "rounds": [
+        58.30695,
+        56.758399999999995,
+        57.09525,
+        58.32295
+      ],
+      "paired_pct": 0.0,
+      "paired_min": 0.0,
+      "paired_max": 0.0,
+      "wins": 0,
+      "peak_rss_mib": 703.0
+    },
+    {
+      "quant": "Q4_0",
+      "device": "metal",
+      "engine": "mojo",
+      "phase": "prefill",
+      "median": 868.5182500000001,
+      "rounds": [
+        1096.92,
+        1126.2005,
+        640.1165000000001,
+        313.4735
+      ],
+      "paired_pct": -23.183361541544592,
+      "paired_min": -72.79371815901615,
+      "paired_max": 8.71306549568338,
+      "wins": 1,
+      "peak_rss_mib": 700.796875
+    },
+    {
+      "quant": "Q4_0",
+      "device": "metal",
+      "engine": "mojo",
+      "phase": "decode",
+      "median": 47.800599999999996,
+      "rounds": [
+        55.151349999999994,
+        59.32525,
+        26.9966,
+        40.44985
+      ],
+      "paired_pct": -18.028551305829623,
+      "paired_min": -52.716556981535234,
+      "paired_max": 4.522414303433497,
+      "wins": 1,
+      "peak_rss_mib": 700.796875
+    },
+    {
+      "quant": "Q4_K_M",
+      "device": "cpu",
+      "engine": "stock",
+      "phase": "prefill",
+      "median": 204.58800000000002,
+      "rounds": [
+        211.3615,
+        190.3095,
+        197.8145,
+        244.641
+      ],
+      "paired_pct": 0.0,
+      "paired_min": 0.0,
+      "paired_max": 0.0,
+      "wins": 0,
+      "peak_rss_mib": 1203.5859375
+    },
+    {
+      "quant": "Q4_K_M",
+      "device": "cpu",
+      "engine": "stock",
+      "phase": "decode",
+      "median": 45.138374999999996,
+      "rounds": [
+        44.9285,
+        39.7371,
+        46.36095,
+        45.34825
+      ],
+      "paired_pct": 0.0,
+      "paired_min": 0.0,
+      "paired_max": 0.0,
+      "wins": 0,
+      "peak_rss_mib": 1203.5859375
+    },
+    {
+      "quant": "Q4_K_M",
+      "device": "cpu",
+      "engine": "mojo",
+      "phase": "prefill",
+      "median": 202.106,
+      "rounds": [
+        271.3555,
+        198.78300000000002,
+        205.429,
+        169.29950000000002
+      ],
+      "paired_pct": 4.150898675957071,
+      "paired_min": -30.79675933306354,
+      "paired_max": 28.38454496206735,
+      "wins": 3,
+      "peak_rss_mib": 1206.0234375
+    },
+    {
+      "quant": "Q4_K_M",
+      "device": "cpu",
+      "engine": "mojo",
+      "phase": "decode",
+      "median": 46.177525,
+      "rounds": [
+        48.81335,
+        41.394800000000004,
+        47.331649999999996,
+        45.0234
+      ],
+      "paired_pct": 3.132728136520313,
+      "paired_min": -0.7163451731874937,
+      "paired_max": 8.646738707056766,
+      "wins": 3,
+      "peak_rss_mib": 1206.0234375
+    },
+    {
+      "quant": "Q4_K_M",
+      "device": "cpu",
+      "engine": "mojo-packed",
+      "phase": "prefill",
+      "median": 208.34199999999998,
+      "rounds": [
+        255.13600000000002,
+        180.0335,
+        236.6505,
+        170.3125
+      ],
+      "paired_pct": 7.116454586923032,
+      "paired_min": -30.38268319701113,
+      "paired_max": 20.710725463246614,
+      "wins": 2,
+      "peak_rss_mib": 1205.515625
+    },
+    {
+      "quant": "Q4_K_M",
+      "device": "cpu",
+      "engine": "mojo-packed",
+      "phase": "decode",
+      "median": 42.9739,
+      "rounds": [
+        45.206450000000004,
+        37.784000000000006,
+        44.63905,
+        41.30875
+      ],
+      "paired_pct": -4.314585677395094,
+      "paired_min": -8.907730728308138,
+      "paired_max": 0.6186496321933799,
+      "wins": 1,
+      "peak_rss_mib": 1205.515625
+    },
+    {
+      "quant": "Q4_K_M",
+      "device": "metal",
+      "engine": "stock",
+      "phase": "prefill",
+      "median": 889.9535,
+      "rounds": [
+        881.1389999999999,
+        1079.474,
+        766.6030000000001,
+        898.768
+      ],
+      "paired_pct": 0.0,
+      "paired_min": 0.0,
+      "paired_max": 0.0,
+      "wins": 0,
+      "peak_rss_mib": 727.5625
+    },
+    {
+      "quant": "Q4_K_M",
+      "device": "metal",
+      "engine": "stock",
+      "phase": "decode",
+      "median": 54.326925,
+      "rounds": [
+        56.441,
+        52.21285,
+        57.51405,
+        51.2003
+      ],
+      "paired_pct": 0.0,
+      "paired_min": 0.0,
+      "paired_max": 0.0,
+      "wins": 0,
+      "peak_rss_mib": 727.5625
+    },
+    {
+      "quant": "Q4_K_M",
+      "device": "metal",
+      "engine": "mojo",
+      "phase": "prefill",
+      "median": 722.068,
+      "rounds": [
+        589.721,
+        641.5375,
+        1198.08,
+        802.5985000000001
+      ],
+      "paired_pct": -21.886511153758512,
+      "paired_min": -40.56943474321753,
+      "paired_max": 56.284282738262156,
+      "wins": 1,
+      "peak_rss_mib": 727.2734375
+    },
+    {
+      "quant": "Q4_K_M",
+      "device": "metal",
+      "engine": "mojo",
+      "phase": "decode",
+      "median": 57.0287,
+      "rounds": [
+        59.841499999999996,
+        61.79845,
+        54.215900000000005,
+        51.20425
+      ],
+      "paired_pct": 3.0162951661446447,
+      "paired_min": -5.734511827979416,
+      "paired_max": 18.358699055883744,
+      "wins": 3,
+      "peak_rss_mib": 727.2734375
+    },
+    {
+      "quant": "Q8_0",
+      "device": "cpu",
+      "engine": "stock",
+      "phase": "prefill",
+      "median": 276.71524999999997,
+      "rounds": [
+        280.95,
+        257.63149999999996,
+        309.648,
+        272.4805
+      ],
+      "paired_pct": 0.0,
+      "paired_min": 0.0,
+      "paired_max": 0.0,
+      "wins": 0,
+      "peak_rss_mib": 1742.359375
+    },
+    {
+      "quant": "Q8_0",
+      "device": "cpu",
+      "engine": "stock",
+      "phase": "decode",
+      "median": 40.819,
+      "rounds": [
+        40.9541,
+        41.4568,
+        40.6839,
+        40.6552
+      ],
+      "paired_pct": 0.0,
+      "paired_min": 0.0,
+      "paired_max": 0.0,
+      "wins": 0,
+      "peak_rss_mib": 1742.359375
+    },
+    {
+      "quant": "Q8_0",
+      "device": "cpu",
+      "engine": "mojo",
+      "phase": "prefill",
+      "median": 418.29575,
+      "rounds": [
+        396.7085,
+        439.88300000000004,
+        463.054,
+        366.68100000000004
+      ],
+      "paired_pct": 45.37229390124506,
+      "paired_min": 34.571464747018595,
+      "paired_max": 70.741155487586,
+      "wins": 4,
+      "peak_rss_mib": 1740.28125
+    },
+    {
+      "quant": "Q8_0",
+      "device": "cpu",
+      "engine": "mojo",
+      "phase": "decode",
+      "median": 39.984449999999995,
+      "rounds": [
+        41.95825000000001,
+        40.00755,
+        37.18405,
+        39.961349999999996
+      ],
+      "paired_pct": -2.601238716823323,
+      "paired_min": -8.602543020703523,
+      "paired_max": 2.451891263634187,
+      "wins": 1,
+      "peak_rss_mib": 1740.28125
+    },
+    {
+      "quant": "Q8_0",
+      "device": "cpu",
+      "engine": "mojo-packed",
+      "phase": "prefill",
+      "median": 326.2315,
+      "rounds": [
+        348.5855,
+        303.8775,
+        377.45550000000003,
+        262.9365
+      ],
+      "paired_pct": 19.924348466652265,
+      "paired_min": -3.5026359684454444,
+      "paired_max": 24.07385655810643,
+      "wins": 3,
+      "peak_rss_mib": 1741.34375
+    },
+    {
+      "quant": "Q8_0",
+      "device": "cpu",
+      "engine": "mojo-packed",
+      "phase": "decode",
+      "median": 38.984925000000004,
+      "rounds": [
+        41.87125,
+        42.289,
+        35.259550000000004,
+        36.0986
+      ],
+      "paired_pct": -4.600261768312697,
+      "paired_min": -13.332915477621366,
+      "paired_max": 2.239458320412391,
+      "wins": 2,
+      "peak_rss_mib": 1741.34375
+    },
+    {
+      "quant": "Q8_0",
+      "device": "metal",
+      "engine": "stock",
+      "phase": "prefill",
+      "median": 1083.7345,
+      "rounds": [
+        1332.87,
+        221.4325,
+        1022.6765,
+        1144.7925
+      ],
+      "paired_pct": 0.0,
+      "paired_min": 0.0,
+      "paired_max": 0.0,
+      "wins": 0,
+      "peak_rss_mib": 989.0078125
+    },
+    {
+      "quant": "Q8_0",
+      "device": "metal",
+      "engine": "stock",
+      "phase": "decode",
+      "median": 38.663475000000005,
+      "rounds": [
+        39.07455,
+        26.842,
+        39.2338,
+        38.2524
+      ],
+      "paired_pct": 0.0,
+      "paired_min": 0.0,
+      "paired_max": 0.0,
+      "wins": 0,
+      "peak_rss_mib": 989.0078125
+    },
+    {
+      "quant": "Q8_0",
+      "device": "metal",
+      "engine": "mojo",
+      "phase": "prefill",
+      "median": 1193.21675,
+      "rounds": [
+        859.25,
+        1201.94,
+        1229.9850000000001,
+        1184.4935
+      ],
+      "paired_pct": 11.86956775697693,
+      "paired_min": -35.53384801218423,
+      "paired_max": 442.801982545471,
+      "wins": 3,
+      "peak_rss_mib": 990.625
+    },
+    {
+      "quant": "Q8_0",
+      "device": "metal",
+      "engine": "mojo",
+      "phase": "decode",
+      "median": 39.59595,
+      "rounds": [
+        36.7739,
+        29.531149999999997,
+        42.82695,
+        42.418
+      ],
+      "paired_pct": 9.588371764482995,
+      "paired_min": -5.887847716736349,
+      "paired_max": 10.889774236387773,
+      "wins": 3,
+      "peak_rss_mib": 990.625
+    }
+  ],
+  "speculative": [
+    {
+      "device": "cpu",
+      "prompt": "prose",
+      "engine": "stock",
+      "mtp": false,
+      "tg": 40.782458019757975,
+      "min": 38.975682243231574,
+      "max": 41.15143663877658,
+      "accepted_pct": null,
+      "greedy_parity": true
+    },
+    {
+      "device": "cpu",
+      "prompt": "prose",
+      "engine": "stock",
+      "mtp": true,
+      "tg": 34.692571910599156,
+      "min": 28.217487954798695,
+      "max": 36.61078669085477,
+      "accepted_pct": 39.884393063583815,
+      "greedy_parity": false
+    },
+    {
+      "device": "cpu",
+      "prompt": "prose",
+      "engine": "mojo",
+      "mtp": false,
+      "tg": 49.32301252532659,
+      "min": 43.09201128399943,
+      "max": 50.48880718801594,
+      "accepted_pct": null,
+      "greedy_parity": true
+    },
+    {
+      "device": "cpu",
+      "prompt": "prose",
+      "engine": "mojo",
+      "mtp": true,
+      "tg": 31.022824982412256,
+      "min": 29.230586517472524,
+      "max": 31.167946393095537,
+      "accepted_pct": 39.884393063583815,
+      "greedy_parity": false
+    },
+    {
+      "device": "cpu",
+      "prompt": "code",
+      "engine": "stock",
+      "mtp": false,
+      "tg": 43.0947310413723,
+      "min": 35.15429830498153,
+      "max": 43.54536037900236,
+      "accepted_pct": null,
+      "greedy_parity": true
+    },
+    {
+      "device": "cpu",
+      "prompt": "code",
+      "engine": "stock",
+      "mtp": true,
+      "tg": 49.0865078196353,
+      "min": 44.29671123078586,
+      "max": 52.22155426148443,
+      "accepted_pct": 78.76106194690266,
+      "greedy_parity": false
+    },
+    {
+      "device": "cpu",
+      "prompt": "code",
+      "engine": "mojo",
+      "mtp": false,
+      "tg": 47.49542061869704,
+      "min": 44.89633013155332,
+      "max": 50.5446082036685,
+      "accepted_pct": null,
+      "greedy_parity": true
+    },
+    {
+      "device": "cpu",
+      "prompt": "code",
+      "engine": "mojo",
+      "mtp": true,
+      "tg": 46.42756349609058,
+      "min": 43.974871304249675,
+      "max": 52.406078609943215,
+      "accepted_pct": 78.76106194690266,
+      "greedy_parity": false
+    },
+    {
+      "device": "MTL0",
+      "prompt": "prose",
+      "engine": "stock",
+      "mtp": false,
+      "tg": 55.3627305073057,
+      "min": 53.62885789957299,
+      "max": 69.48783634574959,
+      "accepted_pct": null,
+      "greedy_parity": true
+    },
+    {
+      "device": "MTL0",
+      "prompt": "prose",
+      "engine": "stock",
+      "mtp": true,
+      "tg": 47.75170317541306,
+      "min": 40.50871288189828,
+      "max": 56.038921899392925,
+      "accepted_pct": 41.666666666666664,
+      "greedy_parity": true
+    },
+    {
+      "device": "MTL0",
+      "prompt": "prose",
+      "engine": "mojo",
+      "mtp": false,
+      "tg": 58.96938235376058,
+      "min": 57.74543629177905,
+      "max": 70.58461288786106,
+      "accepted_pct": null,
+      "greedy_parity": true
+    },
+    {
+      "device": "MTL0",
+      "prompt": "prose",
+      "engine": "mojo",
+      "mtp": true,
+      "tg": 45.45994728077925,
+      "min": 34.56821711017871,
+      "max": 54.2353541056163,
+      "accepted_pct": 41.666666666666664,
+      "greedy_parity": true
+    },
+    {
+      "device": "MTL0",
+      "prompt": "code",
+      "engine": "stock",
+      "mtp": false,
+      "tg": 61.653598045726575,
+      "min": 53.951547262405036,
+      "max": 61.808667619266394,
+      "accepted_pct": null,
+      "greedy_parity": true
+    },
+    {
+      "device": "MTL0",
+      "prompt": "code",
+      "engine": "stock",
+      "mtp": true,
+      "tg": 56.870365568979054,
+      "min": 56.36400674415312,
+      "max": 59.69854584683797,
+      "accepted_pct": 71.07438016528926,
+      "greedy_parity": true
+    },
+    {
+      "device": "MTL0",
+      "prompt": "code",
+      "engine": "mojo",
+      "mtp": false,
+      "tg": 53.296917969328675,
+      "min": 51.366240893109286,
+      "max": 54.1304287598804,
+      "accepted_pct": null,
+      "greedy_parity": true
+    },
+    {
+      "device": "MTL0",
+      "prompt": "code",
+      "engine": "mojo",
+      "mtp": true,
+      "tg": 61.552151393089964,
+      "min": 51.34003556611283,
+      "max": 66.88811724696937,
+      "accepted_pct": 71.07438016528926,
+      "greedy_parity": true
+    }
+  ],
+  "context": [
+    {
+      "engine": "stock",
+      "prompt": 128,
+      "phase": "pp",
+      "median": 648.4690052080167,
+      "min": 628.1468685897121,
+      "max": 1446.8999039168032
+    },
+    {
+      "engine": "stock",
+      "prompt": 1024,
+      "phase": "pp",
+      "median": 543.6877533271673,
+      "min": 514.3893384772267,
+      "max": 665.1341732817422
+    },
+    {
+      "engine": "stock",
+      "prompt": 4096,
+      "phase": "pp",
+      "median": 480.9848917196854,
+      "min": 475.4784414754644,
+      "max": 552.3432176608508
+    },
+    {
+      "engine": "mojo",
+      "prompt": 128,
+      "phase": "pp",
+      "median": 535.2065562803144,
+      "min": 336.1415155780584,
+      "max": 1203.663651238457
+    },
+    {
+      "engine": "mojo",
+      "prompt": 1024,
+      "phase": "pp",
+      "median": 355.1630264190653,
+      "min": 335.25921856445535,
+      "max": 788.1512542303481
+    },
+    {
+      "engine": "mojo",
+      "prompt": 4096,
+      "phase": "pp",
+      "median": 478.34077412494054,
+      "min": 223.33281589475354,
+      "max": 490.5838091054079
+    },
+    {
+      "engine": "mlx",
+      "prompt": 128,
+      "phase": "pp",
+      "median": 367.0023767216438,
+      "min": 308.85860129607215,
+      "max": 624.1031813161738
+    },
+    {
+      "engine": "mlx",
+      "prompt": 1024,
+      "phase": "pp",
+      "median": 805.4718336639472,
+      "min": 473.50490917118606,
+      "max": 942.9380878338869
+    },
+    {
+      "engine": "mlx",
+      "prompt": 4096,
+      "phase": "pp",
+      "median": 708.4613559139412,
+      "min": 647.0186101874875,
+      "max": 740.443013290199
+    },
+    {
+      "engine": "stock",
+      "prompt": 128,
+      "phase": "tg",
+      "median": 45.72592242147203,
+      "min": 45.65970362178522,
+      "max": 49.78646701901373
+    },
+    {
+      "engine": "stock",
+      "prompt": 1024,
+      "phase": "tg",
+      "median": 50.600351254091855,
+      "min": 28.554989377319107,
+      "max": 52.652788441925225
+    },
+    {
+      "engine": "stock",
+      "prompt": 4096,
+      "phase": "tg",
+      "median": 37.289439454575884,
+      "min": 20.119815879921134,
+      "max": 44.54783595732949
+    },
+    {
+      "engine": "mojo",
+      "prompt": 128,
+      "phase": "tg",
+      "median": 38.77333383809904,
+      "min": 26.287404959129294,
+      "max": 46.71449937137733
+    },
+    {
+      "engine": "mojo",
+      "prompt": 1024,
+      "phase": "tg",
+      "median": 33.94962143498901,
+      "min": 20.326741973777864,
+      "max": 43.535269567303985
+    },
+    {
+      "engine": "mojo",
+      "prompt": 4096,
+      "phase": "tg",
+      "median": 35.06084851670525,
+      "min": 12.111563329123532,
+      "max": 39.070623690211185
+    },
+    {
+      "engine": "mlx",
+      "prompt": 128,
+      "phase": "tg",
+      "median": 58.79298686126512,
+      "min": 52.779321790274125,
+      "max": 62.512164885095444
+    },
+    {
+      "engine": "mlx",
+      "prompt": 1024,
+      "phase": "tg",
+      "median": 69.71579622987484,
+      "min": 47.352774140967185,
+      "max": 70.457396925662
+    },
+    {
+      "engine": "mlx",
+      "prompt": 4096,
+      "phase": "tg",
+      "median": 61.956875224246296,
+      "min": 60.85998970086502,
+      "max": 67.3748645049735
+    }
+  ],
+  "operators": [
+    {
+      "format": "Q4_0",
+      "rows": 3584,
+      "columns": 1024,
+      "paired_change": 1.1438627364716236,
+      "min": -4.206811796620236,
+      "max": 42.31696014828545
+    },
+    {
+      "format": "Q4_0",
+      "rows": 1024,
+      "columns": 3584,
+      "paired_change": 0.8566325419298693,
+      "min": -32.08498217711243,
+      "max": 1.6546452888205554
+    },
+    {
+      "format": "Q4_0",
+      "rows": 248320,
+      "columns": 1024,
+      "paired_change": 1.136593193746549,
+      "min": -2.3181982080952013,
+      "max": 5.399025922500145
+    },
+    {
+      "format": "Q4_K",
+      "rows": 3584,
+      "columns": 1024,
+      "paired_change": 14.484701888393815,
+      "min": 3.870953871952043,
+      "max": 19.060677966101693
+    },
+    {
+      "format": "Q4_K",
+      "rows": 1024,
+      "columns": 3584,
+      "paired_change": 14.395086869669328,
+      "min": 13.068505747126435,
+      "max": 14.678510065588736
+    },
+    {
+      "format": "Q5_K",
+      "rows": 3584,
+      "columns": 1024,
+      "paired_change": 14.188625253368325,
+      "min": -27.631281934281716,
+      "max": 176.36279665781217
+    },
+    {
+      "format": "Q5_K",
+      "rows": 1024,
+      "columns": 3584,
+      "paired_change": 13.567532929868275,
+      "min": 0.17066443794400143,
+      "max": 22.656642603976373
+    },
+    {
+      "format": "Q6_K",
+      "rows": 3584,
+      "columns": 1024,
+      "paired_change": 10.940202742993431,
+      "min": -3.1039136302294157,
+      "max": 27.976381609747424
+    },
+    {
+      "format": "Q6_K",
+      "rows": 1024,
+      "columns": 3584,
+      "paired_change": 10.166612489704342,
+      "min": -21.040623061265297,
+      "max": 14.745736543142218
+    },
+    {
+      "format": "Q6_K",
+      "rows": 248320,
+      "columns": 1024,
+      "paired_change": 14.642957455596871,
+      "min": 6.8375910690422925,
+      "max": 26.939319036308685
+    },
+    {
+      "format": "Q8_0",
+      "rows": 3584,
+      "columns": 1024,
+      "paired_change": 3.066066771872089,
+      "min": -19.185584873238714,
+      "max": 41.962305986696215
+    },
+    {
+      "format": "Q8_0",
+      "rows": 1024,
+      "columns": 3584,
+      "paired_change": 3.053696145124718,
+      "min": -25.777024299669016,
+      "max": 14.886934673366836
+    },
+    {
+      "format": "Q8_0",
+      "rows": 248320,
+      "columns": 1024,
+      "paired_change": -5.371130790415412,
+      "min": -17.762671394588423,
+      "max": 32.86369617316176
+    }
+  ]
+}

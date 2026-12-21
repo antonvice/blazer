@@ -1,0 +1,60 @@
+--- worker.mm
++++ worker.mm
+@@ -148,6 +148,7 @@
+ #include "affine.h"
+ struct Run {
+     std::unique_ptr<Affine> affine;
++    const bool tiled=!getenv("LAB_AFFINE_GEMV");
+     StageTimer stages;
+     const char *projection=nullptr;
+     id<MTLCommandQueue> queue=[gpu newCommandQueue];
+@@ -309,7 +310,8 @@
+                 !cfg.at("tie_word_embeddings").get<bool>()||cfg.at("model_type")!="qwen3_5")
+                 throw std::runtime_error("expected Qwen3.5 affine 2 or 4-bit group 64");
+             affine.reset(new Affine{t,bits});
+-            pipes["affine"]=pipeline([NSString stringWithFormat:@".cache/affine/a%d.metallib",bits]);
++            for(auto op:{"a","short","shared"})
++                pipes[op]=pipeline([NSString stringWithFormat:@".cache/affine-tile/%s%d.metallib",op,bits]);
+             lastNorm=affine->vector("norm.weight",K,true);
+             affine->matrix(head,K,{"embed_tokens"});
+             if(head.n!=N)throw std::runtime_error("vocab size mismatch");
+@@ -352,9 +354,11 @@
+         if(stages.buffer)projection=final?"head":&m==&layer->in?"in":&m==&layer->out?"out":&m==&layer->up?"up":"down";
+         int batch=final?1:count;
+         if(affine){
+-            bind("affine",{m.tape,m.scales,m.biases,input,output},true);
+-            arg(5,m.k);arg(6,m.n);arg(7,final?count-1:0);
+-            launch(m.n*8,64,batch);
++            const int tile=tiled&&batch>=16&&m.n%64==0 ? (batch==16?16:32) : 0;
++            bind(tile==32?"shared":tile?"short":"a",{m.tape,m.scales,m.biases,input,output},true);
++            arg(5,m.k);arg(6,m.n);arg(7,tile?batch:final?count-1:0);
++            if(tile)launch(m.n*2,128,(batch+tile-1)/tile);
++            else launch(m.n*8,64,batch);
+             return;
+         }
+         bind("rotateQ",{input,m.signs,m.mix,q,meta});
+@@ -714,12 +718,12 @@
+         auto dir=getenv("LAB_MLX");
+         Tape t(dir?(string(dir)+"/model.safetensors").c_str():".cache/uzu/split/model.safetensors");
+         // The one-shot M4 CLI uses the measured preset. Research workers select modes explicitly.
+-        const bool packed=cli&&[gpu.name isEqualToString:@"Apple M4"];
++        const bool packed=!dir&&cli&&[gpu.name isEqualToString:@"Apple M4"];
+         kv8|=packed||lean;
+         direct=packed||lean||getenv("LAB_QTIP");
+         if(dir){
+-            if(cli||layered||experiment||smeEnabled||rowCLI||getenv("LAB_ROW_REUSE"))
+-                throw std::runtime_error("affine experiment expects plain JSON input");
++            if((cli&&argc!=4)||layered||experiment||smeEnabled||rowCLI||getenv("LAB_ROW_REUSE"))
++                throw std::runtime_error("affine expects a single prompt or JSON lines");
+             lean=true;kv8=false;direct=true;
+         }
+         Run run(t,packed);
+@@ -740,7 +744,7 @@
+                 auto start=Clock::now();
+                 Json req=cli?Json{{"user",chat?line:string(argv[2])},{"limit",std::stoi(argv[3])}}:Json::parse(line);
+                 // Preserve the original 16-token control for JSON experiment requests.
+-                if(dir&&(req.size()!=2||!req.contains("limit")||!req.contains("prompt")))
++                if(dir&&!cli&&(req.size()!=2||!req.contains("limit")||!req.contains("prompt")))
+                     throw std::runtime_error("use prompt and limit");
+                 int batch=req.value("batch",layered?CTX:lean?B:cli?32:16),cap=req.value("limit",32);
+                 run.rows=req.value("rows",packed||lean?14:2);

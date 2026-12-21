@@ -1,0 +1,397 @@
+{
+  "dataset": "https://huggingface.co/datasets/OpenAssistant/oasst1",
+  "split": "train",
+  "sha256": "65b2218c5e8ee1be8a5f9e99d5ce19d89ec8c745ffae0e49d2bf674270ef6da6",
+  "list": [
+    {
+      "index": 12,
+      "lang": "es",
+      "id": "5249c721-e6d7-45f3-9680-f211d7be308e",
+      "hash": "def33d27f6ff57907ba914dfe0e662069bf6485c30d9017cc21fae27282dfe34",
+      "block": 0,
+      "cap": 128,
+      "order": [
+        "lab",
+        "prior",
+        "uzu"
+      ]
+    },
+    {
+      "index": 702,
+      "lang": "ja",
+      "id": "88f10f38-99be-4105-b838-fe33a5d48cbf",
+      "hash": "3a1dbba72142d02cc8b0c8d8e611ac35ee4a3e9ac61ae38227cbeb459350b808",
+      "block": 0,
+      "cap": 256,
+      "order": [
+        "lab",
+        "prior",
+        "uzu"
+      ]
+    },
+    {
+      "index": 360,
+      "lang": "en",
+      "id": "82421023-b29d-46e6-a031-95f2ee0ee308",
+      "hash": "dd8ae656477572bbbd37cba033343370e89a329b18f123c4394870a31a3bb942",
+      "block": 0,
+      "cap": 512,
+      "order": [
+        "lab",
+        "prior",
+        "uzu"
+      ]
+    },
+    {
+      "index": 323,
+      "lang": "es",
+      "id": "11adeff8-427e-4b99-94e6-3e71368b3d1f",
+      "hash": "2d643af9e5ebfdecb01f24c238ac1f44792a9035051781be69587e4046ca9e25",
+      "block": 0,
+      "cap": 128,
+      "order": [
+        "lab",
+        "prior",
+        "uzu"
+      ]
+    },
+    {
+      "index": 94,
+      "lang": "es",
+      "id": "c9a840de-0675-4cee-a64e-e2c49303eabd",
+      "hash": "b5907e4f8c922267411fc141c303f0e7c564d572078e30f000067b08cdf3bf13",
+      "block": 0,
+      "cap": 256,
+      "order": [
+        "lab",
+        "prior",
+        "uzu"
+      ]
+    },
+    {
+      "index": 303,
+      "lang": "en",
+      "id": "c522beae-5a33-48c1-aee3-19f32fc3f0af",
+      "hash": "762da89fa4b7d552ef1c0ff21268ee04debaabdccacc1ffd28e5cdcdb5982736",
+      "block": 1,
+      "cap": 512,
+      "order": [
+        "prior",
+        "uzu",
+        "lab"
+      ]
+    },
+    {
+      "index": 257,
+      "lang": "es",
+      "id": "33591801-506b-466c-8a28-26194b867b64",
+      "hash": "86954381ee2cd9a8091138eedd9b38791b9a254ae1bccf4c33fda821888c943c",
+      "block": 1,
+      "cap": 128,
+      "order": [
+        "prior",
+        "uzu",
+        "lab"
+      ]
+    },
+    {
+      "index": 1103,
+      "lang": "en",
+      "id": "5f9037f4-7273-4acd-8796-9220255c54c3",
+      "hash": "4d219b1a1762ab1ee0b39626c16810d31865dc07bce0bf309e124b37c2915592",
+      "block": 1,
+      "cap": 256,
+      "order": [
+        "prior",
+        "uzu",
+        "lab"
+      ]
+    },
+    {
+      "index": 265,
+      "lang": "es",
+      "id": "452e0f79-7472-4428-a6cb-569719ce30a4",
+      "hash": "e5c379bb69980a7ecbdadcb2ec8a37ce77b6dfd606abeeeac337daacdf58211e",
+      "block": 1,
+      "cap": 512,
+      "order": [
+        "prior",
+        "uzu",
+        "lab"
+      ]
+    },
+    {
+      "index": 628,
+      "lang": "en",
+      "id": "9a20cf67-77b5-49b1-bbf7-509c6e958972",
+      "hash": "c4d8dbfae3c149d97fe59e1108923557e9554ee4b652792607055168e0aaf479",
+      "block": 1,
+      "cap": 128,
+      "order": [
+        "prior",
+        "uzu",
+        "lab"
+      ]
+    },
+    {
+      "index": 153,
+      "lang": "en",
+      "id": "af04d707-6006-4447-a797-8134c6f13272",
+      "hash": "31dd229e4a9b82118c2f3c8efb6749e5de39ddab7dd9a7afbaa56ca06d5c5193",
+      "block": 2,
+      "cap": 256,
+      "order": [
+        "uzu",
+        "lab",
+        "prior"
+      ]
+    },
+    {
+      "index": 603,
+      "lang": "es",
+      "id": "b3a47f90-871a-414f-a61d-ba16322c531a",
+      "hash": "dfb0f331ee553fe152b38ecb4580b434370babdcf840a83985f508d837401fc5",
+      "block": 2,
+      "cap": 512,
+      "order": [
+        "uzu",
+        "lab",
+        "prior"
+      ]
+    },
+    {
+      "index": 1173,
+      "lang": "en",
+      "id": "2f0980cf-61d9-4cfe-9b67-fc16afc24ba5",
+      "hash": "626a2708f51730924abab3055097ab7a74f0edecfe7a61f9a3445f3474d9dd5d",
+      "block": 2,
+      "cap": 128,
+      "order": [
+        "uzu",
+        "lab",
+        "prior"
+      ]
+    },
+    {
+      "index": 327,
+      "lang": "ru",
+      "id": "e321f8f6-01f8-4975-afe6-73db989f538e",
+      "hash": "fe06fa40f1c8db08eab5e09d98e544623f9473041ff59977cb295bf3a0c13e22",
+      "block": 2,
+      "cap": 256,
+      "order": [
+        "uzu",
+        "lab",
+        "prior"
+      ]
+    },
+    {
+      "index": 58,
+      "lang": "en",
+      "id": "710feb81-be4c-4fde-9a3b-7fa5df007d53",
+      "hash": "b76dde79c51d911277b2237db0cda9fda8b25ca1ffb8a3e1d42c1b6c0ceff1bb",
+      "block": 2,
+      "cap": 512,
+      "order": [
+        "uzu",
+        "lab",
+        "prior"
+      ]
+    },
+    {
+      "index": 829,
+      "lang": "en",
+      "id": "1afa90e5-821e-4ba6-9409-abf125c7f911",
+      "hash": "ad7dabb8943adac7ba336888f48a90d65ef6145f0f30379e7816c21110055bf4",
+      "block": 3,
+      "cap": 128,
+      "order": [
+        "uzu",
+        "prior",
+        "lab"
+      ]
+    },
+    {
+      "index": 206,
+      "lang": "de",
+      "id": "400a7aba-2fee-4378-8d58-8aaeed3ca78b",
+      "hash": "c4ea361da43ce5d8f426f77baa9f323641e52fb9c1a365dbcf3a3bcf000acd78",
+      "block": 3,
+      "cap": 256,
+      "order": [
+        "uzu",
+        "prior",
+        "lab"
+      ]
+    },
+    {
+      "index": 418,
+      "lang": "es",
+      "id": "bab0c755-2ca3-495b-b11c-138e8af1014c",
+      "hash": "61663f7b77b7b066a749fe7092a4c41267ba2b5b4695e23a4b94ac1a3e35b067",
+      "block": 3,
+      "cap": 512,
+      "order": [
+        "uzu",
+        "prior",
+        "lab"
+      ]
+    },
+    {
+      "index": 210,
+      "lang": "en",
+      "id": "ca4d0c93-220b-4861-87c1-bdb44cd13f72",
+      "hash": "1fd662e38838888b4d730bc35842bf18df2c781dd551e3ec0d90f5773661833a",
+      "block": 3,
+      "cap": 128,
+      "order": [
+        "uzu",
+        "prior",
+        "lab"
+      ]
+    },
+    {
+      "index": 809,
+      "lang": "es",
+      "id": "c5030cf1-324a-4f4c-9623-79e3b90c3671",
+      "hash": "599f2e427b2493432f394c8bb6eb02dd30758881e032d4660a071477f4a64107",
+      "block": 3,
+      "cap": 256,
+      "order": [
+        "uzu",
+        "prior",
+        "lab"
+      ]
+    },
+    {
+      "index": 962,
+      "lang": "en",
+      "id": "d43afcea-d147-443d-965d-906bbd4cf65e",
+      "hash": "58cef2a6e19e91d550803c1c4ed34bae74eec2581c3f2795ab334ebb0ffcb134",
+      "block": 4,
+      "cap": 512,
+      "order": [
+        "prior",
+        "lab",
+        "uzu"
+      ]
+    },
+    {
+      "index": 945,
+      "lang": "en",
+      "id": "6371394f-0f6f-4fb4-a327-c6503d1210ff",
+      "hash": "71377b5ad7226e0bbaa0e14df12beec617b023df8967db6f1cf0912eb9ef19c6",
+      "block": 4,
+      "cap": 128,
+      "order": [
+        "prior",
+        "lab",
+        "uzu"
+      ]
+    },
+    {
+      "index": 427,
+      "lang": "ru",
+      "id": "5083658c-e251-4259-b180-77afaf907d66",
+      "hash": "c6401eee00797c855c950f9b6ca8576f86caafd897317943f5d3c4f7a50046ef",
+      "block": 4,
+      "cap": 256,
+      "order": [
+        "prior",
+        "lab",
+        "uzu"
+      ]
+    },
+    {
+      "index": 987,
+      "lang": "es",
+      "id": "bc3d40ff-d35e-4651-88c5-7d59c4fb1877",
+      "hash": "c1991ecd10ced3d4805a579dbceb4fd94a17bd572e93eb70c2460bae6f6e085f",
+      "block": 4,
+      "cap": 512,
+      "order": [
+        "prior",
+        "lab",
+        "uzu"
+      ]
+    },
+    {
+      "index": 1724,
+      "lang": "en",
+      "id": "e41fdaa8-77d0-4aea-b02b-56a4038b7161",
+      "hash": "b0c0f5cbb5e230498aa9c88f43ad4260b477376ca022defed3b2a72e12417977",
+      "block": 4,
+      "cap": 128,
+      "order": [
+        "prior",
+        "lab",
+        "uzu"
+      ]
+    },
+    {
+      "index": 70,
+      "lang": "en",
+      "id": "c866c106-86e0-4d63-97fe-03b896b0473c",
+      "hash": "abfb7bcd45d40700938f8d18f6f0e88074b067c6940742033918b565337ce6cd",
+      "block": 5,
+      "cap": 256,
+      "order": [
+        "lab",
+        "uzu",
+        "prior"
+      ]
+    },
+    {
+      "index": 640,
+      "lang": "ca",
+      "id": "af38663c-df38-45e6-858c-635254235d93",
+      "hash": "10af73b51bbbe6af8e4f9ce5ad6b8a6988e4cc3008ae268f7bea83bb263628d2",
+      "block": 5,
+      "cap": 512,
+      "order": [
+        "lab",
+        "uzu",
+        "prior"
+      ]
+    },
+    {
+      "index": 777,
+      "lang": "ru",
+      "id": "6f115ab2-1631-4ac1-9273-1246568694ee",
+      "hash": "f68802291182d5b8b1a83828e34a857ca080a0a003cee8e8d39124791860dc61",
+      "block": 5,
+      "cap": 128,
+      "order": [
+        "lab",
+        "uzu",
+        "prior"
+      ]
+    },
+    {
+      "index": 1033,
+      "lang": "en",
+      "id": "23c4b363-879d-4a09-b1fc-959cef8a9212",
+      "hash": "ff9683b9842af2157aaf7b4fe7f50f2d5f3378eb7a901a35ea4f38c81c20194e",
+      "block": 5,
+      "cap": 256,
+      "order": [
+        "lab",
+        "uzu",
+        "prior"
+      ]
+    },
+    {
+      "index": 1273,
+      "lang": "es",
+      "id": "d812b08c-61d9-48b7-8e43-169586f5ce7e",
+      "hash": "176795a8588932fd67f180b7385f2a06f05e5afb2b539319b0d4109e787db5b8",
+      "block": 5,
+      "cap": 512,
+      "order": [
+        "lab",
+        "uzu",
+        "prior"
+      ]
+    }
+  ]
+}

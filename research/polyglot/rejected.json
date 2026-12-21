@@ -1,0 +1,20 @@
+[
+  {
+    "task": "ar_chat",
+    "prompt_tokens": 88,
+    "reference": 87,
+    "prompt_ids_match": false
+  },
+  {
+    "task": "hi_chat",
+    "prompt_tokens": 189,
+    "reference": 125,
+    "prompt_ids_match": false
+  },
+  {
+    "task": "th_chat",
+    "prompt_tokens": 126,
+    "reference": 68,
+    "prompt_ids_match": false
+  }
+]

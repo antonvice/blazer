@@ -1,0 +1,972 @@
+{
+  "initial": {
+    "swizzle": {
+      "ttft": {
+        "n": 16,
+        "wins": 10,
+        "saved": 2.061,
+        "prior": 618.069,
+        "candidate": 593.06
+      },
+      "request": {
+        "n": 16,
+        "wins": 10,
+        "saved": 1.967,
+        "prior": 673.269,
+        "candidate": 648.783
+      }
+    },
+    "tiles": {
+      "ttft": {
+        "n": 16,
+        "wins": 6,
+        "saved": -4.66,
+        "prior": 618.069,
+        "candidate": 566.061
+      },
+      "request": {
+        "n": 16,
+        "wins": 8,
+        "saved": -1.658,
+        "prior": 673.269,
+        "candidate": 615.57
+      }
+    },
+    "metal": {
+      "ttft": {
+        "n": 16,
+        "wins": 9,
+        "saved": 1.18,
+        "prior": 618.069,
+        "candidate": 589.216
+      },
+      "request": {
+        "n": 16,
+        "wins": 9,
+        "saved": 4.01,
+        "prior": 673.269,
+        "candidate": 636.132
+      }
+    },
+    "mojo": {
+      "ttft": {
+        "n": 16,
+        "wins": 11,
+        "saved": 9.376,
+        "prior": 618.069,
+        "candidate": 567.392
+      },
+      "request": {
+        "n": 16,
+        "wins": 11,
+        "saved": 8.402,
+        "prior": 673.269,
+        "candidate": 616.994
+      }
+    }
+  },
+  "profile": {
+    "base": {
+      "scan": {
+        "n": 16,
+        "wins": 0,
+        "saved": 0,
+        "prior": 35.681,
+        "candidate": 35.681
+      },
+      "byLength": [
+        {
+          "n": 19,
+          "ms": 16.604,
+          "projection": 170.56
+        },
+        {
+          "n": 24,
+          "ms": 13.271,
+          "projection": 165.07
+        },
+        {
+          "n": 33,
+          "ms": 15.83,
+          "projection": 285.698
+        },
+        {
+          "n": 53,
+          "ms": 31.986,
+          "projection": 507.178
+        },
+        {
+          "n": 83,
+          "ms": 44.869,
+          "projection": 555.783
+        },
+        {
+          "n": 108,
+          "ms": 56.595,
+          "projection": 695.018
+        },
+        {
+          "n": 128,
+          "ms": 68.072,
+          "projection": 712.946
+        },
+        {
+          "n": 256,
+          "ms": 141.54,
+          "projection": 1341.385
+        }
+      ]
+    },
+    "mojo": {
+      "scan": {
+        "n": 16,
+        "wins": 14,
+        "saved": 27.531,
+        "prior": 35.681,
+        "candidate": 26.835
+      },
+      "byLength": [
+        {
+          "n": 19,
+          "ms": 6.59,
+          "projection": 134.219
+        },
+        {
+          "n": 24,
+          "ms": 7.965,
+          "projection": 129.61
+        },
+        {
+          "n": 33,
+          "ms": 13.502,
+          "projection": 307.446
+        },
+        {
+          "n": 53,
+          "ms": 21.801,
+          "projection": 346.775
+        },
+        {
+          "n": 83,
+          "ms": 48.731,
+          "projection": 658.13
+        },
+        {
+          "n": 108,
+          "ms": 49.784,
+          "projection": 779.779
+        },
+        {
+          "n": 128,
+          "ms": 48.345,
+          "projection": 659.531
+        },
+        {
+          "n": 256,
+          "ms": 92.426,
+          "projection": 1308.431
+        }
+      ]
+    },
+    "metal": {
+      "scan": {
+        "n": 16,
+        "wins": 15,
+        "saved": 52.023,
+        "prior": 35.681,
+        "candidate": 19.676
+      },
+      "byLength": [
+        {
+          "n": 19,
+          "ms": 5.598,
+          "projection": 146.904
+        },
+        {
+          "n": 24,
+          "ms": 15.093,
+          "projection": 177.767
+        },
+        {
+          "n": 33,
+          "ms": 8.299,
+          "projection": 261.467
+        },
+        {
+          "n": 53,
+          "ms": 13.336,
+          "projection": 329.592
+        },
+        {
+          "n": 83,
+          "ms": 19.676,
+          "projection": 472.467
+        },
+        {
+          "n": 108,
+          "ms": 25.391,
+          "projection": 628.974
+        },
+        {
+          "n": 128,
+          "ms": 31.944,
+          "projection": 658.051
+        },
+        {
+          "n": 256,
+          "ms": 84.765,
+          "projection": 1612.638
+        }
+      ]
+    }
+  },
+  "wide": {
+    "base": {
+      "scan": {
+        "n": 16,
+        "wins": 0,
+        "saved": 0,
+        "prior": 32.382,
+        "candidate": 32.382
+      },
+      "byLength": [
+        {
+          "n": 19,
+          "ms": 12.667,
+          "projection": 219.687
+        },
+        {
+          "n": 24,
+          "ms": 11.586,
+          "projection": 149.561
+        },
+        {
+          "n": 33,
+          "ms": 14.779,
+          "projection": 245.843
+        },
+        {
+          "n": 53,
+          "ms": 25.035,
+          "projection": 334.339
+        },
+        {
+          "n": 83,
+          "ms": 38.538,
+          "projection": 467.972
+        },
+        {
+          "n": 108,
+          "ms": 58.405,
+          "projection": 694.185
+        },
+        {
+          "n": 128,
+          "ms": 89.655,
+          "projection": 932.535
+        },
+        {
+          "n": 256,
+          "ms": 130.29,
+          "projection": 1248.91
+        }
+      ]
+    },
+    "one": {
+      "scan": {
+        "n": 16,
+        "wins": 11,
+        "saved": 6.216,
+        "prior": 32.382,
+        "candidate": 32.495
+      },
+      "byLength": [
+        {
+          "n": 19,
+          "ms": 11.461,
+          "projection": 185.944
+        },
+        {
+          "n": 24,
+          "ms": 19.736,
+          "projection": 217.144
+        },
+        {
+          "n": 33,
+          "ms": 14.206,
+          "projection": 255.225
+        },
+        {
+          "n": 53,
+          "ms": 23.067,
+          "projection": 394.799
+        },
+        {
+          "n": 83,
+          "ms": 39.597,
+          "projection": 549.454
+        },
+        {
+          "n": 108,
+          "ms": 52.715,
+          "projection": 721.659
+        },
+        {
+          "n": 128,
+          "ms": 70.637,
+          "projection": 800.347
+        },
+        {
+          "n": 256,
+          "ms": 120.04,
+          "projection": 1437.815
+        }
+      ]
+    },
+    "pair": {
+      "scan": {
+        "n": 16,
+        "wins": 16,
+        "saved": 27.624,
+        "prior": 32.382,
+        "candidate": 24.956
+      },
+      "byLength": [
+        {
+          "n": 19,
+          "ms": 9.615,
+          "projection": 182.532
+        },
+        {
+          "n": 24,
+          "ms": 8.584,
+          "projection": 137.439
+        },
+        {
+          "n": 33,
+          "ms": 12.945,
+          "projection": 338.435
+        },
+        {
+          "n": 53,
+          "ms": 22.52,
+          "projection": 406.537
+        },
+        {
+          "n": 83,
+          "ms": 28.378,
+          "projection": 488.872
+        },
+        {
+          "n": 108,
+          "ms": 37.223,
+          "projection": 656.242
+        },
+        {
+          "n": 128,
+          "ms": 51.175,
+          "projection": 779.194
+        },
+        {
+          "n": 256,
+          "ms": 87.294,
+          "projection": 1264.907
+        }
+      ]
+    },
+    "four": {
+      "scan": {
+        "n": 16,
+        "wins": 16,
+        "saved": 38.859,
+        "prior": 32.382,
+        "candidate": 19.076
+      },
+      "byLength": [
+        {
+          "n": 19,
+          "ms": 7.25,
+          "projection": 172.509
+        },
+        {
+          "n": 24,
+          "ms": 7.238,
+          "projection": 133.102
+        },
+        {
+          "n": 33,
+          "ms": 9.286,
+          "projection": 239.383
+        },
+        {
+          "n": 53,
+          "ms": 15.131,
+          "projection": 324.989
+        },
+        {
+          "n": 83,
+          "ms": 29.999,
+          "projection": 600.348
+        },
+        {
+          "n": 108,
+          "ms": 40.266,
+          "projection": 776.269
+        },
+        {
+          "n": 128,
+          "ms": 47.575,
+          "projection": 846.427
+        },
+        {
+          "n": 256,
+          "ms": 79.204,
+          "projection": 1368.225
+        }
+      ]
+    },
+    "eight": {
+      "scan": {
+        "n": 16,
+        "wins": 16,
+        "saved": 36.401,
+        "prior": 32.382,
+        "candidate": 19.686
+      },
+      "byLength": [
+        {
+          "n": 19,
+          "ms": 7.786,
+          "projection": 166.107
+        },
+        {
+          "n": 24,
+          "ms": 9.377,
+          "projection": 174.445
+        },
+        {
+          "n": 33,
+          "ms": 9.291,
+          "projection": 248.904
+        },
+        {
+          "n": 53,
+          "ms": 15.476,
+          "projection": 326.168
+        },
+        {
+          "n": 83,
+          "ms": 25.43,
+          "projection": 525.342
+        },
+        {
+          "n": 108,
+          "ms": 39.26,
+          "projection": 801.759
+        },
+        {
+          "n": 128,
+          "ms": 40.972,
+          "projection": 711.873
+        },
+        {
+          "n": 256,
+          "ms": 89.872,
+          "projection": 1602.836
+        }
+      ]
+    },
+    "metal": {
+      "scan": {
+        "n": 16,
+        "wins": 16,
+        "saved": 47,
+        "prior": 32.382,
+        "candidate": 15.526
+      },
+      "byLength": [
+        {
+          "n": 19,
+          "ms": 6.266,
+          "projection": 176.14
+        },
+        {
+          "n": 24,
+          "ms": 6.641,
+          "projection": 152.823
+        },
+        {
+          "n": 33,
+          "ms": 8.905,
+          "projection": 302.299
+        },
+        {
+          "n": 53,
+          "ms": 12.043,
+          "projection": 315.161
+        },
+        {
+          "n": 83,
+          "ms": 20.847,
+          "projection": 511.644
+        },
+        {
+          "n": 108,
+          "ms": 32.792,
+          "projection": 793.117
+        },
+        {
+          "n": 128,
+          "ms": 32.477,
+          "projection": 705.43
+        },
+        {
+          "n": 256,
+          "ms": 69.485,
+          "projection": 1371.953
+        }
+      ]
+    }
+  },
+  "vector": {
+    "base": {
+      "scan": {
+        "n": 16,
+        "wins": 0,
+        "saved": 0,
+        "prior": 36.978,
+        "candidate": 36.978
+      },
+      "byLength": [
+        {
+          "n": 19,
+          "ms": 13.201,
+          "projection": 215.271
+        },
+        {
+          "n": 24,
+          "ms": 10.701,
+          "projection": 137.002
+        },
+        {
+          "n": 33,
+          "ms": 14.234,
+          "projection": 237.415
+        },
+        {
+          "n": 53,
+          "ms": 29.876,
+          "projection": 379.725
+        },
+        {
+          "n": 83,
+          "ms": 38.819,
+          "projection": 480.691
+        },
+        {
+          "n": 108,
+          "ms": 50.867,
+          "projection": 624.678
+        },
+        {
+          "n": 128,
+          "ms": 62.254,
+          "projection": 647.395
+        },
+        {
+          "n": 256,
+          "ms": 160.339,
+          "projection": 1433.412
+        }
+      ]
+    },
+    "four": {
+      "scan": {
+        "n": 16,
+        "wins": 15,
+        "saved": 50.708,
+        "prior": 36.978,
+        "candidate": 19.186
+      },
+      "byLength": [
+        {
+          "n": 19,
+          "ms": 7.762,
+          "projection": 158.909
+        },
+        {
+          "n": 24,
+          "ms": 7.499,
+          "projection": 164.447
+        },
+        {
+          "n": 33,
+          "ms": 14.544,
+          "projection": 306.862
+        },
+        {
+          "n": 53,
+          "ms": 13.417,
+          "projection": 368.292
+        },
+        {
+          "n": 83,
+          "ms": 19.186,
+          "projection": 518.13
+        },
+        {
+          "n": 108,
+          "ms": 26.12,
+          "projection": 687.11
+        },
+        {
+          "n": 128,
+          "ms": 29.997,
+          "projection": 638.741
+        },
+        {
+          "n": 256,
+          "ms": 64.981,
+          "projection": 1447.909
+        }
+      ]
+    },
+    "eight": {
+      "scan": {
+        "n": 16,
+        "wins": 13,
+        "saved": 53.338,
+        "prior": 36.978,
+        "candidate": 21.049
+      },
+      "byLength": [
+        {
+          "n": 19,
+          "ms": 13.008,
+          "projection": 207.022
+        },
+        {
+          "n": 24,
+          "ms": 6.008,
+          "projection": 154.974
+        },
+        {
+          "n": 33,
+          "ms": 12.554,
+          "projection": 271.881
+        },
+        {
+          "n": 53,
+          "ms": 25.923,
+          "projection": 549.885
+        },
+        {
+          "n": 83,
+          "ms": 20.245,
+          "projection": 536.29
+        },
+        {
+          "n": 108,
+          "ms": 22.677,
+          "projection": 632.949
+        },
+        {
+          "n": 128,
+          "ms": 30.146,
+          "projection": 731.505
+        },
+        {
+          "n": 256,
+          "ms": 57.071,
+          "projection": 1383.765
+        }
+      ]
+    },
+    "metal": {
+      "scan": {
+        "n": 16,
+        "wins": 15,
+        "saved": 47.959,
+        "prior": 36.978,
+        "candidate": 16.777
+      },
+      "byLength": [
+        {
+          "n": 19,
+          "ms": 10.161,
+          "projection": 204.908
+        },
+        {
+          "n": 24,
+          "ms": 5.951,
+          "projection": 133.65
+        },
+        {
+          "n": 33,
+          "ms": 7.906,
+          "projection": 257.882
+        },
+        {
+          "n": 53,
+          "ms": 14.083,
+          "projection": 349.671
+        },
+        {
+          "n": 83,
+          "ms": 19.102,
+          "projection": 478.989
+        },
+        {
+          "n": 108,
+          "ms": 25.028,
+          "projection": 625.058
+        },
+        {
+          "n": 128,
+          "ms": 33.589,
+          "projection": 691.56
+        },
+        {
+          "n": 256,
+          "ms": 68.004,
+          "projection": 1421.651
+        }
+      ]
+    }
+  },
+  "confirm": {
+    "mojo": {
+      "ttft": {
+        "n": 24,
+        "wins": 12,
+        "saved": 0.258,
+        "prior": 607.643,
+        "candidate": 547.132
+      },
+      "request": {
+        "n": 24,
+        "wins": 14,
+        "saved": 1.487,
+        "prior": 990.95,
+        "candidate": 951.338
+      }
+    },
+    "both": {
+      "ttft": {
+        "n": 24,
+        "wins": 12,
+        "saved": 0.428,
+        "prior": 607.643,
+        "candidate": 627.995
+      },
+      "request": {
+        "n": 24,
+        "wins": 12,
+        "saved": 0.422,
+        "prior": 990.95,
+        "candidate": 983.25
+      }
+    }
+  },
+  "choice": {
+    "four": {
+      "ttft": {
+        "n": 16,
+        "wins": 7,
+        "saved": -0.676,
+        "prior": 591.424,
+        "candidate": 579.987
+      },
+      "request": {
+        "n": 16,
+        "wins": 10,
+        "saved": 3.512,
+        "prior": 1117.121,
+        "candidate": 984.996
+      }
+    },
+    "metal": {
+      "ttft": {
+        "n": 16,
+        "wins": 8,
+        "saved": 2.819,
+        "prior": 591.424,
+        "candidate": 515.107
+      },
+      "request": {
+        "n": 16,
+        "wins": 7,
+        "saved": -0.589,
+        "prior": 1117.121,
+        "candidate": 884.859
+      }
+    }
+  },
+  "history": {
+    "all": {
+      "n": 48,
+      "before": 6,
+      "after": 26,
+      "tokens": 7398,
+      "cached": [
+        1326,
+        3870
+      ],
+      "ttft": {
+        "n": 48,
+        "wins": 38,
+        "saved": 19.306,
+        "prior": 890.716,
+        "candidate": 480.071
+      },
+      "ttftTotal": [
+        45588.686,
+        27379.074
+      ]
+    },
+    "turns": {
+      "n": 40,
+      "before": 6,
+      "after": 26,
+      "tokens": 6726,
+      "cached": [
+        1326,
+        3870
+      ],
+      "ttft": {
+        "n": 40,
+        "wins": 33,
+        "saved": 30.985,
+        "prior": 951.773,
+        "candidate": 480.071
+      },
+      "ttftTotal": [
+        40273.539,
+        22513.01
+      ]
+    },
+    "recovered": {
+      "n": 20,
+      "before": 0,
+      "after": 20,
+      "tokens": 3736,
+      "cached": [
+        0,
+        2544
+      ],
+      "ttft": {
+        "n": 20,
+        "wins": 20,
+        "saved": 63.63,
+        "prior": 1243.416,
+        "candidate": 460.791
+      },
+      "ttftTotal": [
+        26899.504,
+        9618.427
+      ]
+    }
+  },
+  "cacheOnly": {
+    "all": {
+      "n": 48,
+      "before": 6,
+      "after": 26,
+      "tokens": 7398,
+      "cached": [
+        1326,
+        3870
+      ],
+      "ttft": {
+        "n": 48,
+        "wins": 33,
+        "saved": 17.933,
+        "prior": 932.187,
+        "candidate": 532.031
+      },
+      "ttftTotal": [
+        47348.74,
+        30596.988
+      ]
+    },
+    "turns": {
+      "n": 40,
+      "before": 6,
+      "after": 26,
+      "tokens": 6726,
+      "cached": [
+        1326,
+        3870
+      ],
+      "ttft": {
+        "n": 40,
+        "wins": 29,
+        "saved": 26.969,
+        "prior": 976.039,
+        "candidate": 532.031
+      },
+      "ttftTotal": [
+        41538.803,
+        25419.993
+      ]
+    },
+    "recovered": {
+      "n": 20,
+      "before": 0,
+      "after": 20,
+      "tokens": 3736,
+      "cached": [
+        0,
+        2544
+      ],
+      "ttft": {
+        "n": 20,
+        "wins": 20,
+        "saved": 63.686,
+        "prior": 1336.015,
+        "candidate": 495.389
+      },
+      "ttftTotal": [
+        27853.031,
+        11032.898
+      ]
+    }
+  },
+  "stages": {
+    "prompt": {
+      "steps": 8,
+      "pct": [
+        36.972,
+        19.148,
+        23.974,
+        8.8,
+        1.011,
+        3.748,
+        6.347
+      ]
+    },
+    "decode": {
+      "steps": 248,
+      "pct": [
+        29.653,
+        16.364,
+        19.3,
+        8.913,
+        13.647,
+        3.058,
+        9.064
+      ]
+    }
+  },
+  "warp": {
+    "prompts": 8,
+    "firstLayerMismatch": 8,
+    "changed": [
+      [
+        "ethics",
+        760,
+        1919
+      ]
+    ]
+  }
+}

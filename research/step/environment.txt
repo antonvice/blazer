@@ -1,0 +1,43 @@
+Thu Dec 17 06:57:48 UTC 2026
+ProductName:		macOS
+ProductVersion:		26.6.2
+BuildVersion:		25G83
+hw.model: Mac16,13
+hw.memsize: 34359738368
+machdep.cpu.brand_string: Apple M4
+v26.3.0
+Mojo 1.2.0 (2016d0cd)
+Mojo 1.2.0 (2016d0cd)
+Version: 26.7.0
+{"repo":"https://github.com/unslothai/llama.cpp","revision":"963971fd8d6e3a8f3c9fb980c1f4a4aea3cf499a","tag":"b13146-mix-b2e591c","archive":"https://github.com/unslothai/llama.cpp/releases/download/b13146-mix-b2e591c/llama.cpp-source-commit-963971fd8d6e3a8f3c9fb980c1f4a4aea3cf499a.tar.gz","archive_sha256":"5d52bd803181897725f57827593b4f49d93a8c6a01d458604cb0faeab4a83eed"}
+.cache/step/bf/0/max-bf16.log
+01:39:07.187 INFO: devices: gpu[0]
+01:39:07.624 INFO:     pipeline             : OverlapTextGenerationPipeline
+01:39:07.625 INFO:     quantization_encoding : bfloat16
+01:39:07.625 INFO:     prefix_caching     : False
+.cache/step/bf/1/max-bf16.log
+01:42:01.961 INFO: devices: gpu[0]
+01:42:02.404 INFO:     pipeline             : OverlapTextGenerationPipeline
+01:42:02.405 INFO:     quantization_encoding : bfloat16
+01:42:02.405 INFO:     prefix_caching     : False
+Thu Dec 17 06:21:36 UTC 2026
+vm.swapusage: total = 11264.00M  used = 10024.62M  free = 1239.38M  (encrypted)
+Thu Dec 17 06:36:26 UTC 2026
+vm.swapusage: total = 11264.00M  used = 10016.62M  free = 1247.38M  (encrypted)
+dyld[56791]: <DBF89950-D3AD-3AE9-9EAA-FD351E5A76DF> .cache/step/metal/libggml-metal.1.2.0.dylib
+18982 .cache/stock-build/bin/libggml-metal.1.2.0.dylib
+18983 .cache/step/metal/libggml-metal.1.2.0.dylib
+.cache/step/chats/stock-q4.log:dyld[56769]: <C8010A98-E226-3C00-AB1B-6FBF8C3B88C1> .cache/stock-build/bin/libggml-metal.1.2.0.dylib
+.cache/step/chats/native-q4.log:dyld[56780]: <DDBD7467-39AC-3B1A-B732-2DF37F758680> .cache/native/build/bin/libggml-metal.1.2.0.dylib
+f9d3d3a23f1a1381abb77b4ff24046f1f30b6c41eb564eaaa5192aab31be1557  .cache/stock-bin/llama-server
+c017ea9feb1ae0a7a4cea5c3ce29324d1203cfae5919098d67a891867e71cdc9  .cache/stock-bin/libllama-server-impl.dylib
+7c07e41e206f6336f0952c7250a36a3fa179e4dfd098de07649119066706a538  .cache/stock-bin/libggml-metal.dylib
+7c07e41e206f6336f0952c7250a36a3fa179e4dfd098de07649119066706a538  .cache/stock-build/bin/libggml-metal.dylib
+243cffcb7d969b56a4aea498413edce1e2c0134e2ee849c2da46683268b75488  .cache/native/build/bin/llama-server
+47ebba345b2d7b7e7e96e6e7f52415996b89261b2c150a94c0b97cc64f60c485  .cache/native/build/bin/libllama-server-impl.dylib
+fd1bf2cd4d9653036105891ac3a17933b1de7a1a3e8ab0e6075357b12b9471ac  .cache/native/build/bin/libggml-metal.dylib
+ca3f60b7e5045e2c738184495b99f5a67998c543d963e0774355a17150e29847  .cache/native/qwen
+8a1dfad34e7bc6f2414488f66c08e7701fb5762d0fe7f8456e7321b9ff32bd10  .cache/step/metal/libggml-metal.dylib
+646446b6f9d1da59637bdade1610a8f1bf6708002b4a1e18b95226031ae339b5  .cache/step/metal/qkv2.metallib
+12af428980136385154d7174940f75d99827fad6e19ec85eed7c5f9e01f686cd  .cache/solo/render/prompts.json
+06d500f8a4fa425d07a158f2d1031a3bdf60368dbbd05f2e466b4c20db878a0b  .cache/step/longer2/prompts.json

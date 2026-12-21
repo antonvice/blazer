@@ -1,0 +1,199 @@
+--- experiments/build_trellis.sh
++++ experiments/build_trellis.sh
+@@ -17,10 +17,8 @@
+         xcrun metallib "${kernel[0]}" -o "$b/$op.metallib"
+     done
+ done
+-metal=(xcrun -sdk macosx metal -fmodules-cache-path=.cache/uzu/modules -std=metal4.0)
+-"${metal[@]}" -o "$b/state.metallib" experiments/trellis.metal
+-"${metal[@]}" -DLAB_PACKED_ROTATION=1 -o "$b/packed.metallib" experiments/trellis.metal
+-"${metal[@]}" -o "$b/kv8.metallib" experiments/trellis_attention.metal
++xcrun -sdk macosx metal -fmodules-cache-path=.cache/uzu/modules -std=metal4.0 -o .cache/uzu/air/state.metallib experiments/trellis.metal
++xcrun -sdk macosx metal -fmodules-cache-path=.cache/uzu/modules -std=metal4.0 -o "$b/kv8.metallib" experiments/trellis_attention.metal
+ lib="$PWD/.cache/stock-bin"
+ clang -c -mcpu=apple-m4 experiments/trellis_dot.S -o .cache/uzu/dot.o
+ link_worker() {
+--- experiments/trellis.mm
++++ experiments/trellis.mm
+@@ -195,8 +195,7 @@
+             if(!ready||!finished||!listener)throw std::runtime_error("Metal shared events unavailable");
+             packed.resize(16*K);tile.resize(16*18432);
+         }
+-        const char *path=lean?".cache/uzu/air/packed.metallib":".cache/uzu/air/state.metallib";
+-        NSString *state=[NSString stringWithUTF8String:getenv("LAB_STATE")?:path];
++        NSString *state=[NSString stringWithUTF8String:getenv("LAB_STATE")?:".cache/uzu/air/state.metallib"];
+         for(NSString *op in @[@"lookup",@"rotateQ",@"rms",@"residual",@"swiglu",@"prefill",@"splitK",@"combine",@"conv",@"delta",@"best"])
+             pipes[op.UTF8String]=pipeline(state,op);
+         for(NSString *op in @[@"prepare",@"attention"])
+@@ -529,9 +528,7 @@
+ }
+ #ifndef LAB_REPLAY
+ int main(int argc,char **argv)try{
+-    if(argc==5&&!strcmp(argv[4],"--packed"))lean=true;
+-    else if(argc!=1&&argc!=4)throw std::runtime_error("invalid worker arguments");
+-    bool cli=argc!=1;
++    bool cli=argc==4;
+     if(cli&&chdir(argv[1]))throw std::runtime_error("cannot open project root");
+     @autoreleasepool{
+         gpu=MTLCreateSystemDefaultDevice();
+@@ -546,7 +543,7 @@
+         Tape t(".cache/uzu/split/model.safetensors");
+         // The one-shot M4 CLI uses the measured preset. Research workers select modes explicitly.
+         const bool packed=cli&&[gpu.name isEqualToString:@"Apple M4"];
+-        kv8|=packed||lean;
++        kv8|=packed;
+         direct=packed||lean||getenv("LAB_QTIP");
+         Run run(t,packed);
+         if(getenv("LAB_QTIP_CHECK")&&direct){run.check();llama_model_free(model);return 0;}
+--- experiments/trellis.metal
++++ experiments/trellis.metal
+@@ -30,38 +30,51 @@
+     if(i<640)for(uint j=0;j<4;j++)y[first+j]=bf(bf(x[first+j]*r)*bf(1+w[i*4+j]));
+ }
+ 
+-#ifdef LAB_PACKED_ROTATION
+-#include "trellis_rotate.h"
+-#else
+-// One group per token. Fuse signs and the small orthogonal factor before Walsh-Hadamard.
+-kernel void rotateQ(device const float *x,device const int *signs,device const float *mix,
+-    device char *q,device float2 *meta,constant uint &k,constant float4 &offset,TG){
+-    threadgroup float a[4096],partial[16];
+-    uint h=k&(-k),d=k/h;
+-    float v[18],peak=0;
+-    for(uint m=0;m<d;m++){
+-        for(uint j=i;j<h;j+=512){
++// Transform 32 adjacent values, transpose once through padded storage, then
++// finish the high bits with lane shuffles and (for 4096) register butterflies.
++template<uint H,uint D,uint cols>
++inline void rotate(device const float *x,device const int *signs,device const float *mix,
++    device char *q,device float2 *meta,float4 offset,uint i,threadgroup float *a,
++    threadgroup float *partial,threadgroup int4 *groups){
++    constexpr uint rows=H/512,high=H==512?16:32,pitch=H+H/32;
++    float src[rows][D],v[rows][D],peak=0;
++    for(uint p=0;p<rows;p++)for(uint z=0;z<D;z++){
++        uint j=(i+p*512)*D+z;
++        src[p][z]=x[j]*signs[j];
++    }
++    for(uint m=0;m<D;m+=cols){
++        for(uint p=0;p<rows;p++)for(uint c=0;c<cols;c++){
+             float s=0;
+-            for(uint z=0;z<d;z++)s=fma(x[t*k+j*d+z]*signs[j*d+z],mix[m*d+z],s);
++            for(uint z=0;z<D;z++)s=fma(src[p][z],mix[(m+c)*D+z],s);
+             for(ushort b=1;b<32;b*=2){
+-                float p=simd_shuffle_xor(s,b);
+-                s=(j&b)?p-s:p+s;
++                float u=simd_shuffle_xor(s,b);
++                s=(i&b)?u-s:u+s;
+             }
+-            a[j]=s;
++            uint j=i+512*p;
++            a[c*pitch+j+j/32]=s;
+         }
+         SYNC;
+-        for(uint b=32;b<h;b*=2){
+-            for(uint j=i;j<h/2;j+=512){
+-                uint l=j+(j&~(b-1));
+-                float p=a[l],r=a[l+b];a[l]=p+r;a[l+b]=p-r;
++        for(uint c=0;c<cols;c++){
++            float col[rows];
++            for(uint p=0;p<rows;p++){
++                uint j=(i%high)*32+i/high+(p%2)*16+(p/2)*1024;
++                float s=a[c*pitch+j+j/32];
++                for(ushort b=1;b<high;b*=2){
++                    float u=simd_shuffle_xor(s,b);
++                    s=(i&b)?u-s:u+s;
++                }
++                col[p]=s;
+             }
+-            SYNC;
++            for(uint b=2;b<rows;b*=2)for(uint p=0;p<rows;p++)if(!(p&b)){
++                float l=col[p],r=col[p+b];
++                col[p]=l+r;col[p+b]=l-r;
++            }
++            for(uint p=0;p<rows;p++){
++                float value=bf(col[p]*rsqrt(float(H)));
++                v[p][m+c]=value;
++                peak=max(peak,abs(value));
++            }
+         }
+-        for(uint j=i;j<h;j+=512){
+-            float z=bf(a[j]*rsqrt(float(h)));
+-            v[(j/512)*d+m]=z;
+-            peak=max(peak,abs(z));
+-        }
+         SYNC;
+     }
+     peak=simd_max(peak);
+@@ -69,24 +82,29 @@
+     SYNC;
+     peak=simd_max(i%32<16?partial[i%32]:0.f);
+     float scale=peak>0?precise::divide(peak,127.f):1.f;
+-    // Uzu reduces the four integer column groups before applying codebook offsets.
+-    threadgroup int4 groups[16];
+     int4 sum=0;
+-    for(uint j=0;j<k/512;j++){
+-        uint z=(j/d*512+i)*d+j%d;
+-        char val=char(clamp(round(v[j]/scale),-127.f,127.f));
+-        q[t*k+z]=val;
++    for(uint p=0;p<rows;p++)for(uint m=0;m<D;m++){
++        uint j=(i%high)*32+i/high+(p%2)*16+(p/2)*1024;
++        uint z=j*D+m;
++        char val=char(clamp(round(v[p][m]/scale),-127.f,127.f));
++        q[z]=val;
+         sum[z%4]+=int(val);
+     }
+     sum=simd_sum(sum);
+     if(!(i%32))groups[i/32]=sum;
+     SYNC;
+     sum=simd_sum(i%32<16?groups[i%32]:int4(0));
+-    if(i==0)meta[t]=float2(scale,dot(float4(sum),offset));
++    if(!i)*meta=float2(scale,dot(float4(sum),offset));
+ }
++kernel void rotateQ(device const float *x,device const int *signs,device const float *mix,
++    device char *q,device float2 *meta,constant uint &k,constant float4 &offset,TG){
++    threadgroup float a[4224],partial[16];
++    threadgroup int4 groups[16];
++    if(k==2560)rotate<512,5,5>(x+t*k,signs,mix,q+t*k,meta+t,offset,i,a,partial,groups);
++    if(k==4096)rotate<4096,1,1>(x+t*k,signs,mix,q+t*k,meta+t,offset,i,a,partial,groups);
++    if(k==9216)rotate<1024,9,3>(x+t*k,signs,mix,q+t*k,meta+t,offset,i,a,partial,groups);
++}
+ 
+-#endif
+-
+ // The two Uzu prefill epilogues associate scales differently before BF16 rounding.
+ inline float scaled(float v,float level,float2 meta,float scale,bool reduce){
+     #pragma clang fp reassociate(off)
+--- engine/cli.mojo
++++ engine/cli.mojo
+@@ -8,8 +8,7 @@
+   ./qwen run "PROMPT" [options]     Print one answer
+   ./qwen chat [options]             Interactive chat
+   ./qwen serve [--port N] [options] Local OpenAI API on 127.0.0.1 (default 8080)
+-  ./qwen mirai [--packed] "PROMPT" [N]  Experimental M4 Qwen3.5-4B-S, 1024 total tokens
+-  --packed         Use low-memory Mojo GPU prefill with mirai
++  ./qwen mirai "PROMPT" [N]        Experimental M4 Qwen3.5-4B-S, 1024 total tokens
+ 
+ Options
+   --model FILE     Local GGUF (default Qwen3.5-4B Q4_K_M)
+@@ -51,17 +50,12 @@
+     var root = args[1]
+     var mode = args[2]
+     if mode == "mirai":
+-        var packed = len(args) > 3 and args[3] == "--packed"
+-        var i = 4 if packed else 3
+-        if len(args) <= i or len(args) > i + 2 or not args[i]:
+-            raise Error('Usage: ./qwen mirai [--packed] "PROMPT" [N]')
+-        var cap = Int(args[i + 1]) if len(args) == i + 2 else 32
++        if len(args) < 4 or len(args) > 5 or not args[3]:
++            raise Error('Usage: ./qwen mirai "PROMPT" [N]')
++        var cap = Int(args[4]) if len(args) == 5 else 32
+         if cap < 1 or cap >= 1024:
+             raise Error("Expected 1 to 1023 generated tokens")
+-        var worker: List[String] = [root + "/.cache/uzu/qwen-s", root, args[i], String(cap)]
+-        if packed:
+-            worker.append("--packed")
+-        launch(worker^, "bash experiments/build_trellis.sh")
++        launch([root + "/.cache/uzu/qwen-s", root, args[3], String(cap)], "bash experiments/build_trellis.sh")
+         return
+     var serve = mode == "serve"
+     if not serve and mode != "run" and mode != "chat":

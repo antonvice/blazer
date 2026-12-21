@@ -1,0 +1,34 @@
+{
+  "projector_sha256": {
+    "Qwen3.5-0.8B-Q4_K_M.gguf": "ea8519d0c6240e465a0265d6912f73d750a17ca7d42150281b778b8b59f05798",
+    "Qwen3.5-4B-Q4_K_M.gguf": "cd88edcf8d031894960bb0c9c5b9b7e1fea6ebee02b9f7ce925a00d12891f864"
+  },
+  "unsupported_mtp": "checkpoint has no supported MTP head",
+  "routing": {
+    "Qwen/Qwen3.5-0.8B": "MTL0",
+    "Qwen/Qwen3.5-4B": "MTL0"
+  },
+  "baseline_0_8b": {
+    "cpu": {
+      "same_as_release": true,
+      "same_as_reference": true,
+      "tokens": 32
+    },
+    "MTL0": {
+      "same_as_release": true,
+      "same_as_reference": true,
+      "tokens": 32
+    }
+  },
+  "evaluator": {
+    "previous_launcher_sha256": "c9abeb1092e5891cf021580adcf2e1a8cd6a46aeafe6bee346ed5536717dc842",
+    "launcher_sha256": "fd57298b4e2aa645d4078674c1ff3b82f1b6bc3a4c096f38977d1065d1ca02f0",
+    "changed_functions": [
+      "matching_projector",
+      "preferred_gguf",
+      "resolve"
+    ],
+    "same_cpu_evaluator_input_and_output_hashes": true,
+    "same_binaries": true
+  }
+}

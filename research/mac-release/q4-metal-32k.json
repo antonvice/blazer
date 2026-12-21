@@ -1,0 +1,22 @@
+{
+  "context": 32768,
+  "samples": [
+    {
+      "series": "matrix",
+      "project": 123.361112208,
+      "reference": 123.502604666
+    },
+    {
+      "series": "q4-metal-32k-repeat-1",
+      "project": 104.8715905,
+      "reference": 85.083816541
+    },
+    {
+      "series": "q4-metal-32k-repeat-2",
+      "project": 86.853200583,
+      "reference": 99.705312625
+    }
+  ],
+  "project_median_s": 104.8715905,
+  "within_60s": 0
+}

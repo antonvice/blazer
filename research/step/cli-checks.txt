@@ -1,0 +1,10 @@
+  --mojo-qkv       Experimental M4 recurrent Q5_K projection (plain or --mtp-smart)
+Correctly rejected --device cpu
+Correctly rejected --model other.gguf
+Correctly rejected --draft
+Correctly rejected --stock-lookup
+Correctly rejected --mojo-ffn
+Correctly rejected --mtp
+Correctly rejected --mtp-compact
+Correctly rejected --mtp-adaptive
+Correctly rejected --mtp-cost

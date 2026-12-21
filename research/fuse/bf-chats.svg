@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="885"><rect width="100%" height="100%" fill="white"/><g font-family="Helvetica Neue,Arial,sans-serif">
+<text x="42" y="40" font-size="16" fill="#087662" font-weight="700" text-anchor="start">QWEN3.5-4B    /    APPLE M4    /    BF16   /   CONTROL</text>
+<text x="42" y="92" font-size="34" fill="#142b40" font-weight="700" text-anchor="start">Native BF16 vs Modular MAX</text>
+<text x="42" y="130" font-size="19" fill="#54697b" font-weight="400" text-anchor="start">−133.2% median saved with MAX first   /   −15.3% with native first   /   0 of 12 faster in both orders   /   6 of 24 pairs with matching text</text>
+<path d="M42 153L1197 153" stroke="#d6e1e9" stroke-width="1"/>
+<circle cx="49" cy="184" r="6" fill="#4765b3"/>
+<text x="65" y="190" font-size="17" fill="#142b40" font-weight="400" text-anchor="start">MAX first</text>
+<circle cx="365" cy="184" r="6" fill="#087662"/>
+<text x="381" y="190" font-size="17" fill="#142b40" font-weight="400" text-anchor="start">Native first</text>
+<text x="1197" y="190" font-size="17" fill="#54697b" font-weight="400" text-anchor="end">Positive values mean less time</text>
+<path d="M345 239L345 709" stroke="#d6e1e9" stroke-width="1"/>
+<text x="345" y="226" font-size="16" fill="#54697b" font-weight="700" text-anchor="middle">-200%</text>
+<path d="M473.4 239L473.4 709" stroke="#d6e1e9" stroke-width="1"/>
+<text x="473.4" y="226" font-size="16" fill="#54697b" font-weight="700" text-anchor="middle">-150%</text>
+<path d="M601.8 239L601.8 709" stroke="#d6e1e9" stroke-width="1"/>
+<text x="601.8" y="226" font-size="16" fill="#54697b" font-weight="700" text-anchor="middle">-100%</text>
+<path d="M730.2 239L730.2 709" stroke="#d6e1e9" stroke-width="1"/>
+<text x="730.2" y="226" font-size="16" fill="#54697b" font-weight="700" text-anchor="middle">-50%</text>
+<path d="M858.6 239L858.6 709" stroke="#54697b" stroke-width="2"/>
+<text x="858.6" y="226" font-size="16" fill="#54697b" font-weight="700" text-anchor="middle">0%</text>
+<path d="M987 239L987 709" stroke="#d6e1e9" stroke-width="1"/>
+<text x="987" y="226" font-size="16" fill="#54697b" font-weight="700" text-anchor="middle">50%</text>
+<text x="42" y="226" font-size="16" fill="#54697b" font-weight="700" text-anchor="start">Topic · language</text>
+<text x="1197" y="226" font-size="16" fill="#54697b" font-weight="700" text-anchor="end">Two-order mean</text>
+<text x="42" y="265" font-size="17" fill="#142b40" font-weight="400" text-anchor="start">Guitar · EN</text>
+<path d="M920.3878813096774 259L816.2451955627986 259" stroke="#b0c1cc" stroke-width="3"/>
+<circle cx="816.2451955627986" cy="259" r="6" fill="#087662"/>
+<circle cx="920.3878813096774" cy="259" r="6" fill="#4765b3"/>
+<text x="1197" y="265" font-size="17" fill="#087662" font-weight="700" text-anchor="end">+3.8%</text>
+<text x="42" y="303" font-size="17" fill="#142b40" font-weight="400" text-anchor="start">Snake game · EN *</text>
+<path d="M851.6549125353667 297L826.629440724834 297" stroke="#b0c1cc" stroke-width="3"/>
+<circle cx="826.629440724834" cy="297" r="6" fill="#087662"/>
+<circle cx="851.6549125353667" cy="297" r="6" fill="#4765b3"/>
+<text x="1197" y="303" font-size="17" fill="#ae452c" font-weight="700" text-anchor="end">−7.6%</text>
+<text x="42" y="341" font-size="17" fill="#142b40" font-weight="400" text-anchor="start">Ethics · EN</text>
+<path d="M785.5305157496587 335L826.8488816855452 335" stroke="#b0c1cc" stroke-width="3"/>
+<circle cx="826.8488816855452" cy="335" r="6" fill="#087662"/>
+<circle cx="785.5305157496587" cy="335" r="6" fill="#4765b3"/>
+<text x="1197" y="341" font-size="17" fill="#ae452c" font-weight="700" text-anchor="end">−20.4%</text>
+<text x="42" y="379" font-size="17" fill="#142b40" font-weight="400" text-anchor="start">Vectors · EN *</text>
+<path d="M474.8333901054092 373L812.5133545033336 373" stroke="#b0c1cc" stroke-width="3"/>
+<circle cx="812.5133545033336" cy="373" r="6" fill="#087662"/>
+<circle cx="474.8333901054092" cy="373" r="6" fill="#4765b3"/>
+<text x="1197" y="379" font-size="17" fill="#ae452c" font-weight="700" text-anchor="end">−83.7%</text>
+<text x="42" y="417" font-size="17" fill="#142b40" font-weight="400" text-anchor="start">Dyson sphere · EN</text>
+<path d="M741.2098333964386 411L840.208162195858 411" stroke="#b0c1cc" stroke-width="3"/>
+<circle cx="840.208162195858" cy="411" r="6" fill="#087662"/>
+<circle cx="741.2098333964386" cy="411" r="6" fill="#4765b3"/>
+<text x="1197" y="417" font-size="17" fill="#ae452c" font-weight="700" text-anchor="end">−26.4%</text>
+<text x="42" y="455" font-size="17" fill="#142b40" font-weight="400" text-anchor="start">Eulogy · EN *</text>
+<path d="M413.44513549063305 449L823.1881721058544 449" stroke="#b0c1cc" stroke-width="3"/>
+<circle cx="823.1881721058544" cy="449" r="6" fill="#087662"/>
+<circle cx="413.44513549063305" cy="449" r="6" fill="#4765b3"/>
+<text x="1197" y="455" font-size="17" fill="#ae452c" font-weight="700" text-anchor="end">−93.6%</text>
+<text x="42" y="493" font-size="17" fill="#142b40" font-weight="400" text-anchor="start">Home heating · EN</text>
+<path d="M530.0528397465657 487L822.3923986172421 487" stroke="#b0c1cc" stroke-width="3"/>
+<circle cx="822.3923986172421" cy="487" r="6" fill="#087662"/>
+<circle cx="530.0528397465657" cy="487" r="6" fill="#4765b3"/>
+<text x="1197" y="493" font-size="17" fill="#ae452c" font-weight="700" text-anchor="end">−71.0%</text>
+<text x="42" y="531" font-size="17" fill="#142b40" font-weight="400" text-anchor="start">Chaos theory · RU *</text>
+<path d="M501.6623228939153 525L832.9180069196153 525" stroke="#b0c1cc" stroke-width="3"/>
+<circle cx="832.9180069196153" cy="525" r="6" fill="#087662"/>
+<circle cx="501.6623228939153" cy="525" r="6" fill="#4765b3"/>
+<text x="1197" y="531" font-size="17" fill="#ae452c" font-weight="700" text-anchor="end">−74.5%</text>
+<text x="42" y="569" font-size="17" fill="#142b40" font-weight="400" text-anchor="start">Electric circuit · IT</text>
+<path d="M503.75970760887617 563L778.8249409417807 563" stroke="#b0c1cc" stroke-width="3"/>
+<circle cx="778.8249409417807" cy="563" r="6" fill="#087662"/>
+<circle cx="503.75970760887617" cy="563" r="6" fill="#4765b3"/>
+<text x="1197" y="569" font-size="17" fill="#ae452c" font-weight="700" text-anchor="end">−84.6%</text>
+<text x="42" y="607" font-size="17" fill="#142b40" font-weight="400" text-anchor="start">Inventions · FR *</text>
+<path d="M529.0692684839764 601L753.5525133734659 601" stroke="#b0c1cc" stroke-width="3"/>
+<circle cx="753.5525133734659" cy="601" r="6" fill="#087662"/>
+<circle cx="529.0692684839764" cy="601" r="6" fill="#4765b3"/>
+<text x="1197" y="607" font-size="17" fill="#ae452c" font-weight="700" text-anchor="end">−84.6%</text>
+<text x="42" y="645" font-size="17" fill="#142b40" font-weight="400" text-anchor="start">Human biology · FR</text>
+<path d="M478.5904691002176 639L745.0832764604975 639" stroke="#b0c1cc" stroke-width="3"/>
+<circle cx="745.0832764604975" cy="639" r="6" fill="#087662"/>
+<circle cx="478.5904691002176" cy="639" r="6" fill="#4765b3"/>
+<text x="1197" y="645" font-size="17" fill="#ae452c" font-weight="700" text-anchor="end">−96.1%</text>
+<text x="42" y="683" font-size="17" fill="#142b40" font-weight="400" text-anchor="start">Travel · ES *</text>
+<path d="M496.6198103680533 677L788.0913138982053 677" stroke="#b0c1cc" stroke-width="3"/>
+<circle cx="788.0913138982053" cy="677" r="6" fill="#087662"/>
+<circle cx="496.6198103680533" cy="677" r="6" fill="#4765b3"/>
+<text x="1197" y="683" font-size="17" fill="#ae452c" font-weight="700" text-anchor="end">−84.2%</text>
+<path d="M42 715L1197 715" stroke="#d6e1e9" stroke-width="1"/>
+<text x="42" y="752" font-size="17" fill="#142b40" font-weight="700" text-anchor="start">MAX   /   1668 ms to first text   /   4.03 tok/s decode   /   17.74 s per request   /   428.6 s total</text>
+<text x="42" y="784" font-size="17" fill="#54697b" font-weight="400" text-anchor="start">Native BF16   /   1585 ms to first text   /   2.37 tok/s decode   /   21.91 s per request   /   704.9 s total</text>
+<text x="42" y="816" font-size="17" fill="#54697b" font-weight="400" text-anchor="start">* Follow-up. OpenAssistant validation, greedy, 64-token limit. Median client times and pooled decode rates.</text>
+<text x="42" y="848" font-size="17" fill="#54697b" font-weight="400" text-anchor="start">Separate BF16 models. First block overlapped compilation and high system load. No Q4 kernels here.</text>
+</g></svg>

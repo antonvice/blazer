@@ -1,0 +1,161 @@
+--- experiments/trellis.mm
++++ experiments/trellis.mm
+@@ -101,7 +101,7 @@
+         for(NSString *op in @[@"one",@"two",@"four",@"aligned"])
+             pipes[op.UTF8String]=pipeline([NSString stringWithFormat:@".cache/uzu/air/%@.metallib",op]);
+         if(direct){
+-            for(NSString *op in @[@"q26",@"q46",@"q47",@"q48"])
++            for(NSString *op in @[@"q26",@"q46",@"q47",@"q48",@"h26",@"h46",@"h47",@"h48"])
+                 pipes[op.UTF8String]=pipeline([NSString stringWithFormat:@".cache/uzu/air/%@.metallib",op]);
+             lut=alloc(4*65536);
+             auto p=(int8_t*)lut.contents;
+@@ -136,8 +136,10 @@
+     }
+     void project(Matrix &m,int batch,Buffer output){
+         bool air=batch==1;
+-        if(air&&rows==5){
+-            bind(m.op.c_str(),{m.tape,q,m.scales,meta,output},true);
++        if(air&&rows>=5){
++            auto op=m.op;
++            if(rows==6)op[0]='h';
++            bind(op.c_str(),{m.tape,q,m.scales,meta,output},true);
+             arg(5,m.k);arg(6,m.level);arg(7,m.stride);
+             [enc useResource:lut usage:MTLResourceUsageRead];
+             arg(8,lut.gpuAddress);launch(m.n*32);return;
+@@ -149,12 +151,12 @@
+         if(!air){arg(7,m.n);arg(8,batch);}
+         launch(air?m.n*32/tile[rows]:m.n*4);
+     }
+-    // Check both Mojo paths against ARM SDOT on the same signed inputs, separately
++    // Check all Mojo paths against ARM SDOT on the same signed inputs, separately
+     // from BF16 rounding, token choice, recurrent math and timing.
+     void check(){
+         for(int j=0;j<9216;j++)((int8_t*)q.contents)[j]=(j*73+j/127)%255-127;
+         ptr(meta)[0]=1;ptr(meta)[1]=0;
+-        auto tempCheck=alloc(N*4);
++        auto tempCheck=alloc(N*4),hashCheck=alloc(N*4);
+         size_t matrices=0,products=0,bytes=0,packedBytes=0;
+         auto test=[&](Matrix &m){
+             auto cmd=[queue commandBuffer];
+@@ -165,6 +167,7 @@
+             float f=m.level;m.level=1;
+             rows=2;project(m,1,logits);
+             rows=5;project(m,1,tempCheck);
++            rows=6;project(m,1,hashCheck);
+             [enc endEncoding];enc=nil;[cmd commit];[cmd waitUntilCompleted];
+             if(cmd.error)throw std::runtime_error(cmd.error.localizedDescription.UTF8String);
+             auto w=(int8_t*)m.levels.contents;
+@@ -178,7 +181,7 @@
+                         for(int z=0;z<m.k;z++)ref+=w[j*m.k+z]*input[z];
+                         if(ref!=exact[j])throw std::runtime_error("SDOT");
+                     }
+-                    if(exact[j]!=ptr(logits)[i+j]||exact[j]!=ptr(tempCheck)[i+j])
++                    if(exact[j]!=ptr(logits)[i+j]||exact[j]!=ptr(tempCheck)[i+j]||exact[j]!=ptr(hashCheck)[i+j])
+                         throw std::runtime_error(m.op+" row "+std::to_string(i+j));
+                 }
+             }
+@@ -187,7 +190,7 @@
+         };
+         for(auto &l:layers){test(l.in);test(l.out);test(l.up);test(l.down);}
+         test(head);
+-        std::cout<<Json{{"matrices",matrices},{"outputs",products},{"scalar",4*matrices},
++        std::cout<<Json{{"kernels",{"expanded","packed","hash","sdot"}},{"matrices",matrices},{"outputs",products},{"scalar",4*matrices},
+             {"expanded",bytes},{"packed",packedBytes},{"ok",true}}.dump()<<std::endl;
+     }
+     // Fixed scratch slots implement engine/graph.mojo's node order.
+@@ -295,7 +298,7 @@
+                 Json req=cli?Json{{"user",argv[2]},{"limit",std::stoi(argv[3])}}:Json::parse(line);
+                 int batch=req.value("batch",16),cap=req.value("limit",32);
+                 run.rows=req.value("rows",2);
+-                if((run.rows<0||run.rows>(direct?5:4))||batch>B||batch<1||cap<=0||cap>=CTX)throw std::runtime_error("invalid rows, batch or limit");
++                if((run.rows<0||run.rows>(direct?6:4))||batch>B||batch<1||cap<=0||cap>=CTX)throw std::runtime_error("invalid rows, batch or limit");
+                 string prompt=req.contains("prompt")?req.at("prompt").get<string>():
+                     "<|im_start|>user\n"+req.at("user").get<string>()+"<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n";
+                 int ids[CTX];
+--- experiments/qtip.mojo
++++ experiments/qtip.mojo
+@@ -1,5 +1,4 @@
+ """Direct tape-2 GEMV. Decode a 16-column window with one aligned 8-byte load."""
+-from std.memory import bitcast
+ from std.ffi import external_call
+ from max.gpu import global_idx
+ from max.gpu.host import DeviceContext
+@@ -11,7 +10,17 @@
+ 
+ 
+ @always_inline
+-def tape[v: Int, bits: Int](w: Codes, x: Input, scales: F, meta: F, y: Out,
++def levels(state: UInt32) -> UInt32:
++    var x = state * 0xcfccb83f + 0x584b4aa3
++    x = (x ^ (x >> 16)) * 0x85ebca6b
++    x ^= x >> 16
++    var pairs = x - 3 * ((x >> 2) & 0x33333333)
++    var sums = (pairs + (pairs >> 4)) & 0x0f0f0f0f
++    return (sums << 3) + ((3 * (x & 0x0f0f0f0f)) & 0x0f0f0f0f)
++
++
++@always_inline
++def tape[v: Int, bits: Int, hashed: Bool = False](w: Codes, x: Input, scales: F, meta: F, y: Out,
+                            k: Int32, level: Float32, stride: Int32, lut: Input):
+     var l = global_idx.x % 32
+     var r = global_idx.x // 32
+@@ -30,9 +39,15 @@
+             var state = (UInt32(p[b // 16]) | (UInt32(p[b // 16 + 1]) << 16)) >> shift
+             comptime if v == 4 and b % 16 != 0:
+                 state |= (UInt32(p[b // 16 + 2]) << (32 - shift))
+-            var weights = lut.unsafe_load[width=v, alignment=4](Int(state & 65535) * 4)
+-            comptime for z in range(v):
+-                dot += a[j * v + z] * Float32(weights[z])
++            state &= 65535
++            comptime if hashed:
++                var word = levels(state)
++                comptime for z in range(v):
++                    dot += a[j * v + z] * (Float32((word >> UInt32(8 * z)) & 255) - 54)
++            else:
++                var weights = lut.unsafe_load[width=v, alignment=4](Int(state) * 4)
++                comptime for z in range(v):
++                    dot += a[j * v + z] * Float32(weights[z])
+     dot = external_call["air.simd_sum.f32", Float32](dot)
+     if l == 0:
+         y.unsafe_store(r, (dot * level + meta.unsafe_load(1)) * scales.unsafe_load(r) * meta.unsafe_load())
+@@ -54,9 +69,29 @@
+     tape[4, 8](w, x, s, m, y, k, level, stride, lut)
+ 
+ 
++def h26(w: Codes, x: Input, s: F, m: F, y: Out, k: Int32, level: Float32, stride: Int32, lut: Input):
++    tape[2, 6, True](w, x, s, m, y, k, level, stride, lut)
++
++
++def h46(w: Codes, x: Input, s: F, m: F, y: Out, k: Int32, level: Float32, stride: Int32, lut: Input):
++    tape[4, 6, True](w, x, s, m, y, k, level, stride, lut)
++
++
++def h47(w: Codes, x: Input, s: F, m: F, y: Out, k: Int32, level: Float32, stride: Int32, lut: Input):
++    tape[4, 7, True](w, x, s, m, y, k, level, stride, lut)
++
++
++def h48(w: Codes, x: Input, s: F, m: F, y: Out, k: Int32, level: Float32, stride: Int32, lut: Input):
++    tape[4, 8, True](w, x, s, m, y, k, level, stride, lut)
++
++
+ def main() raises:
+     var ctx = DeviceContext()
+     _ = ctx.compile_function[q26]()
+     _ = ctx.compile_function[q46]()
+     _ = ctx.compile_function[q47]()
+     _ = ctx.compile_function[q48]()
++    _ = ctx.compile_function[h26]()
++    _ = ctx.compile_function[h46]()
++    _ = ctx.compile_function[h47]()
++    _ = ctx.compile_function[h48]()
+--- experiments/build_trellis.sh
++++ experiments/build_trellis.sh
+@@ -7,7 +7,7 @@
+ for unit in trellis qtip; do
+     .cache/max/bin/mojo build --target-accelerator=apple-m4 --emit air -O3 "experiments/$unit.mojo" -o "$b/k.bc"
+     ops=(one two four aligned)
+-    if [[ $unit == qtip ]]; then ops=(q26 q46 q47 q48); fi
++    if [[ $unit == qtip ]]; then ops=(q26 q46 q47 q48 h26 h46 h47 h48); fi
+     for op in "${ops[@]}"; do
+         xcrun metallib "$b"/k_${unit}_${op}_*.air -o "$b/$op.metallib"
+     done

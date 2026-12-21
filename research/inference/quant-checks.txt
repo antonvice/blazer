@@ -1,0 +1,5 @@
+Q4_K: 36 random matrices matched exactly
+Q5_K: 36 random matrices matched exactly
+Q6_K: 36 random matrices matched exactly
+Q4_0: 36 random matrices matched exactly
+Q8_0: 36 random matrices matched exactly

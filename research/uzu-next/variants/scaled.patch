@@ -1,0 +1,36 @@
+--- trellis.metal
++++ trellis.metal
+@@ -80,12 +80,10 @@
+     if(i==0)meta[t]=float2(scale,dot(float4(sum),offset));
+ }
+ 
+-// For this checkpoint Uzu reduces partials on projections back to the
+-// residual width. Reproduce each epilogue's FP32 order before BF16 rounding.
+-inline float scaled(float v,float level,float2 meta,float scale,uint n){
++// Keep row scaling ahead of activation scaling at BF16 rounding boundaries.
++inline float scaled(float v,float level,float2 meta,float scale){
+     #pragma clang fp reassociate(off)
+-    float d=fma(v,level,meta.y);
+-    return n==2560?(d*scale)*meta.x:d*(scale*meta.x);
++    return fma(v,level,meta.y)*scale*meta.x;
+ }
+ // Split long rows across SIMD groups. Each 8x8 weight tile serves up to 32 tokens.
+ template<int tiles, bool partial>
+@@ -110,7 +108,7 @@
+         if(tok>=count)continue;
+         float v=acc[p].thread_elements()[z];
+         if(partial)y[(i/32%parts*count+tok)*n+row]=v;
+-        else y[tok*n+row]=scaled(v,level,meta[tok],scales[row],n);
++        else y[tok*n+row]=scaled(v,level,meta[tok],scales[row]);
+     }
+ }
+ kernel void prefill(device const char *w,device const char *x,device const float *scales,
+@@ -130,7 +128,7 @@
+     device float *y,constant uint &n,constant uint &count,constant float &level,constant uint &parts,ID){
+     float dot=0;
+     for(uint j=0;j<parts;j++)dot+=v[j*n*count+i];
+-    y[i]=scaled(dot,level,meta[i/n],scales[i%n],n);
++    y[i]=scaled(dot,level,meta[i/n],scales[i%n]);
+ }
+ kernel void conv(device float *p,device const float4 *w,device float3 *state,constant uint &count,ID){
+     float3 h=state[i];

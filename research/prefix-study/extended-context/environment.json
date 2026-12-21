@@ -1,0 +1,45 @@
+{
+  "model": "Qwen3.5-4B-Q4_K_M.gguf",
+  "repository": "unsloth/Qwen3.5-4B-GGUF",
+  "revision": "e87f176479d0855a907a41277aca2f8ee7a09523",
+  "sha256": "00fe7986ff5f6b463e62455821146049db6f9313603938a70800d1fb69ef11a4",
+  "bytes": 2740937888,
+  "machine": [
+    "26.6.2",
+    "25.6.0",
+    "Mac16,13",
+    "Apple M4",
+    "34359738368",
+    "10"
+  ],
+  "corpus": "603cfd8c934670be7a24cae678f7d7f660194fcee29aaebb28ac54068a742be3",
+  "probe": "7975023de52d01d92ffc2424f6b7533c159a445affb9e1de450e38d3b5f0e8e7",
+  "build": {
+    "libggml-base.1.2.0.dylib": "7364ee30a66735fd9c083490e49969054cb0a70d617d9dc4b0b2efc24de926bf",
+    "libggml-blas.1.2.0.dylib": "f94fc630a11fd36e88235d06939c39836842ed74695553f7e32f2a2b6b0c624b",
+    "libggml-cpu.1.2.0.dylib": "198745ba0cbbccea5dfe683ab529ec3c229173502b49053d4bd547dfa99cb999",
+    "libggml-metal.1.2.0.dylib": "ee9e0a581352fa05596f9db8f4114a0177c6812f246eaec5db13094f0f06ffc6",
+    "libggml.1.2.0.dylib": "398263eb04dd045aabf585bc646de3375ce6b1de23cadc276dd6cbaaff2df519",
+    "libllama-bench-impl.dylib": "45d606765e387ec7835477816cf6fbd234906a2ea4783bf106616a2e6cda54d4",
+    "libllama-common.1.1.1.dylib": "7916c70ae302475c46e7f0227a63057856638ce14791eb715a012b325dc47844",
+    "libllama-server-impl.dylib": "3375c6291a5c8a725e6da8385e46381a1b9d332c2256820b50bea8ae06d0c5cc",
+    "libllama.1.1.1.dylib": "e85c2d5f52a5f335dce3d2d560ba658a255c608cd4fe98c67705d1e7c9555744",
+    "libmtmd.1.1.1.dylib": "47824cf08b431dd6087d655873c27781d9ea46f17694f42afd3dbe383b7f9b26",
+    "llama-bench": "0551c47e48017434338ea04c4b6de58cd2e79c25bea46de2fc499ab7ca7c0463",
+    "llama-server": "550066354ce6446828e33a34f52998387438e7feb167025b1fa56f07ede9f9a7"
+  },
+  "reference": {
+    "libggml-base.1.2.0.dylib": "885435b51d6ee380be7a83826339c22a378a33b60d92573983170a14d62dd13e",
+    "libggml-blas.1.2.0.dylib": "493de6d56fb6b7b13cc360e667796cb785359c7426ab589a857cf2e03122cbc7",
+    "libggml-cpu.1.2.0.dylib": "05a068c9abd2327b4eecf5be678ef1cfa4cba7c6ca9dfc87efc62c06a97f1532",
+    "libggml-metal.1.2.0.dylib": "7c07e41e206f6336f0952c7250a36a3fa179e4dfd098de07649119066706a538",
+    "libggml.1.2.0.dylib": "353cb2e7c4774c966236556e308fb02c01a6f2ac2af6e2b2af19e4819bc89e6b",
+    "libllama-bench-impl.dylib": "3f65619e139c486aed088f7830b61e2e4b94116583d7b6a0de467271f0fc9168",
+    "libllama-common.1.1.1.dylib": "c5b3f1c36fa7d968a0ba1b5c9a295580edcc970e2b1978c0aeca8e1661d0d74c",
+    "libllama-server-impl.dylib": "c017ea9feb1ae0a7a4cea5c3ce29324d1203cfae5919098d67a891867e71cdc9",
+    "libllama.1.1.1.dylib": "290268dba3ae9783ffefa0fd6a59febed66aa2c3a922094041083e93119e6189",
+    "libmtmd.1.1.1.dylib": "fc85dd8a4bb2fe4f145d6ace90b87fc68b9a6deaee1e191a1e5b62b86b89ff62",
+    "llama-bench": "451a8275cba00363d8b6fb4ca009b858258a72d4828a61e6ca1b670abbbb97a1",
+    "llama-server": "f9d3d3a23f1a1381abb77b4ff24046f1f30b6c41eb564eaaa5192aab31be1557"
+  }
+}

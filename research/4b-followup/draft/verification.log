@@ -1,0 +1,189 @@
+0.01.006.074 I slot launch_slot_: id  0 | task 0 | processing task, is_child = 0
+0.02.318.247 D slot get_n_draft_: id  0 | task 0 | max possible draft: 158
+0.02.423.689 D slot get_n_draft_: id  0 | task 0 | max possible draft: 157
+0.02.431.611 D slot handle_last_: id  0 | task 0 | generate_draft: id=2081, #tokens=133, #draft=12, pos_next=133
+0.02.674.112 D slot get_n_draft_: id  0 | task 0 | max possible draft: 144
+0.02.682.676 D slot handle_last_: id  0 | task 0 | generate_draft: id=413, #tokens=146, #draft=16, pos_next=146
+0.02.986.199 D slot get_n_draft_: id  0 | task 0 | max possible draft: 127
+0.02.988.465 D slot handle_last_: id  0 | task 0 | generate_draft: id=491, #tokens=163, #draft=16, pos_next=163
+0.03.396.732 D slot get_n_draft_: id  0 | task 0 | max possible draft: 110
+0.03.399.714 D slot handle_last_: id  0 | task 0 | generate_draft: id=2799, #tokens=180, #draft=16, pos_next=180
+0.03.828.628 D slot get_n_draft_: id  0 | task 0 | max possible draft: 93
+0.03.831.065 D slot handle_last_: id  0 | task 0 | generate_draft: id=13366, #tokens=197, #draft=16, pos_next=197
+0.04.241.450 D slot   operator(): id  0 | task 0 | restoring speculative checkpoint (pos_min = 196, pos_max = 196, size = 52691548)
+0.04.243.842 D slot get_n_draft_: id  0 | task 0 | max possible draft: 93
+0.04.243.844 D slot handle_last_: id  0 | task 0 | generate_draft: id=13366, #tokens=197, #draft=10, pos_next=197
+0.04.514.476 D slot get_n_draft_: id  0 | task 0 | max possible draft: 82
+0.04.517.468 D slot handle_last_: id  0 | task 0 | generate_draft: id=198, #tokens=208, #draft=12, pos_next=208
+0.04.732.477 D slot   operator(): id  0 | task 0 | restoring speculative checkpoint (pos_min = 207, pos_max = 207, size = 52691548)
+0.04.734.781 D slot get_n_draft_: id  0 | task 0 | max possible draft: 82
+0.04.734.782 D slot handle_last_: id  0 | task 0 | generate_draft: id=198, #tokens=208, #draft=2, pos_next=208
+0.04.836.577 D slot get_n_draft_: id  0 | task 0 | max possible draft: 79
+0.04.838.821 D slot handle_last_: id  0 | task 0 | generate_draft: id=9861, #tokens=211, #draft=7, pos_next=211
+0.04.976.135 I slot print_timing: id  0 | task 0 | prompt eval time =    1312.13 ms /   132 tokens (    9.94 ms per token,   100.60 tokens per second)
+0.04.976.136 I slot print_timing: id  0 | task 0 |        eval time =    2657.89 ms /    88 tokens (   30.55 ms per token,    32.73 tokens per second)
+0.04.976.148 I slot print_timing: id  0 | task 0 | draft acceptance = 0.81053 (   77 accepted /    95 generated), mean len = 12.00
+0.05.027.078 I slot launch_slot_: id  0 | task 13 | processing task, is_child = 0
+0.06.265.314 D slot get_n_draft_: id  0 | task 13 | max possible draft: 158
+0.06.357.920 D slot get_n_draft_: id  0 | task 13 | max possible draft: 157
+0.06.359.839 D slot handle_last_: id  0 | task 13 | generate_draft: id=25, #tokens=142, #draft=12, pos_next=142
+0.06.622.790 D slot get_n_draft_: id  0 | task 13 | max possible draft: 144
+0.06.626.484 D slot handle_last_: id  0 | task 13 | generate_draft: id=2534, #tokens=155, #draft=16, pos_next=155
+0.07.104.391 D slot get_n_draft_: id  0 | task 13 | max possible draft: 127
+0.07.191.499 D slot get_n_draft_: id  0 | task 13 | max possible draft: 126
+0.07.193.494 D slot handle_last_: id  0 | task 13 | generate_draft: id=15, #tokens=173, #draft=12, pos_next=173
+0.07.486.118 D slot   operator(): id  0 | task 13 | restoring speculative checkpoint (pos_min = 172, pos_max = 172, size = 52691548)
+0.07.489.275 D slot get_n_draft_: id  0 | task 13 | max possible draft: 126
+0.07.489.276 D slot handle_last_: id  0 | task 13 | generate_draft: id=15, #tokens=173, #draft=3, pos_next=173
+0.07.655.849 D slot get_n_draft_: id  0 | task 13 | max possible draft: 122
+0.07.659.345 D slot handle_last_: id  0 | task 13 | generate_draft: id=220, #tokens=177, #draft=12, pos_next=177
+0.07.970.221 D slot get_n_draft_: id  0 | task 13 | max possible draft: 109
+0.07.973.605 D slot handle_last_: id  0 | task 13 | generate_draft: id=262, #tokens=190, #draft=16, pos_next=190
+0.08.361.926 D slot get_n_draft_: id  0 | task 13 | max possible draft: 92
+0.08.365.213 D slot handle_last_: id  0 | task 13 | generate_draft: id=19, #tokens=207, #draft=16, pos_next=207
+0.08.757.902 D slot   operator(): id  0 | task 13 | restoring speculative checkpoint (pos_min = 206, pos_max = 206, size = 52691548)
+0.08.760.201 D slot get_n_draft_: id  0 | task 13 | max possible draft: 92
+0.08.760.203 D slot handle_last_: id  0 | task 13 | generate_draft: id=19, #tokens=207, #draft=9, pos_next=207
+0.09.008.028 D slot get_n_draft_: id  0 | task 13 | max possible draft: 82
+0.09.085.039 D slot get_n_draft_: id  0 | task 13 | max possible draft: 81
+0.09.155.830 D slot get_n_draft_: id  0 | task 13 | max possible draft: 80
+0.09.157.625 D slot handle_last_: id  0 | task 13 | generate_draft: id=3443, #tokens=219, #draft=9, pos_next=219
+0.09.391.068 I slot print_timing: id  0 | task 13 | prompt eval time =    1238.21 ms /   141 tokens (    8.78 ms per token,   113.87 tokens per second)
+0.09.391.069 I slot print_timing: id  0 | task 13 |        eval time =    3125.73 ms /    89 tokens (   35.52 ms per token,    28.15 tokens per second)
+0.09.391.087 I slot print_timing: id  0 | task 13 | draft acceptance = 0.80645 (   75 accepted /    93 generated), mean len = 11.71
+0.09.448.840 I slot launch_slot_: id  0 | task 29 | processing task, is_child = 0
+0.10.413.404 D slot get_n_draft_: id  0 | task 29 | max possible draft: 158
+0.10.497.480 D slot get_n_draft_: id  0 | task 29 | max possible draft: 157
+0.10.569.308 D slot get_n_draft_: id  0 | task 29 | max possible draft: 156
+0.10.648.504 D slot get_n_draft_: id  0 | task 29 | max possible draft: 155
+0.10.658.501 D slot handle_last_: id  0 | task 29 | generate_draft: id=48352, #tokens=133, #draft=12, pos_next=133
+0.10.900.031 D slot get_n_draft_: id  0 | task 29 | max possible draft: 142
+0.10.908.380 D slot handle_last_: id  0 | task 29 | generate_draft: id=10263, #tokens=146, #draft=16, pos_next=146
+0.11.204.825 D slot get_n_draft_: id  0 | task 29 | max possible draft: 125
+0.11.212.970 D slot handle_last_: id  0 | task 29 | generate_draft: id=321, #tokens=163, #draft=16, pos_next=163
+0.11.608.825 D slot get_n_draft_: id  0 | task 29 | max possible draft: 108
+0.11.613.170 D slot handle_last_: id  0 | task 29 | generate_draft: id=6716, #tokens=180, #draft=8, pos_next=180
+0.12.044.236 I slot print_timing: id  0 | task 29 | prompt eval time =     964.53 ms /   130 tokens (    7.42 ms per token,   134.78 tokens per second)
+0.12.044.237 I slot print_timing: id  0 | task 29 |        eval time =    1630.81 ms /    60 tokens (   27.64 ms per token,    36.18 tokens per second)
+0.12.044.253 I slot print_timing: id  0 | task 29 | draft acceptance = 1.00000 (   52 accepted /    52 generated), mean len = 14.00
+0.12.106.100 I slot launch_slot_: id  0 | task 39 | processing task, is_child = 0
+0.13.024.272 D slot get_n_draft_: id  0 | task 39 | max possible draft: 158
+0.13.119.305 D slot get_n_draft_: id  0 | task 39 | max possible draft: 157
+0.13.122.597 D slot handle_last_: id  0 | task 39 | generate_draft: id=25, #tokens=106, #draft=12, pos_next=106
+0.13.405.407 D slot   operator(): id  0 | task 39 | restoring speculative checkpoint (pos_min = 105, pos_max = 105, size = 52691548)
+0.13.408.958 D slot get_n_draft_: id  0 | task 39 | max possible draft: 157
+0.13.408.959 D slot handle_last_: id  0 | task 39 | generate_draft: id=25, #tokens=106, #draft=11, pos_next=106
+0.13.687.646 D slot get_n_draft_: id  0 | task 39 | max possible draft: 145
+0.13.769.823 D slot get_n_draft_: id  0 | task 39 | max possible draft: 144
+0.13.878.605 D slot get_n_draft_: id  0 | task 39 | max possible draft: 143
+0.13.881.863 D slot handle_last_: id  0 | task 39 | generate_draft: id=9412, #tokens=120, #draft=12, pos_next=120
+0.14.157.045 D slot   operator(): id  0 | task 39 | restoring speculative checkpoint (pos_min = 119, pos_max = 119, size = 52691548)
+0.14.159.417 D slot get_n_draft_: id  0 | task 39 | max possible draft: 143
+0.14.159.420 D slot handle_last_: id  0 | task 39 | generate_draft: id=9412, #tokens=120, #draft=12, pos_next=120
+0.14.333.393 D slot get_n_draft_: id  0 | task 39 | max possible draft: 130
+0.14.335.635 D slot handle_last_: id  0 | task 39 | generate_draft: id=12, #tokens=133, #draft=12, pos_next=133
+0.14.510.765 D slot   operator(): id  0 | task 39 | restoring speculative checkpoint (pos_min = 132, pos_max = 132, size = 52691548)
+0.14.513.501 D slot get_n_draft_: id  0 | task 39 | max possible draft: 130
+0.14.513.502 D slot handle_last_: id  0 | task 39 | generate_draft: id=12, #tokens=133, #draft=2, pos_next=133
+0.14.788.079 D slot get_n_draft_: id  0 | task 39 | max possible draft: 127
+0.14.971.896 D slot get_n_draft_: id  0 | task 39 | max possible draft: 126
+0.14.975.025 D slot handle_last_: id  0 | task 39 | generate_draft: id=8978, #tokens=137, #draft=12, pos_next=137
+0.15.259.477 D slot get_n_draft_: id  0 | task 39 | max possible draft: 113
+0.15.262.663 D slot handle_last_: id  0 | task 39 | generate_draft: id=25, #tokens=150, #draft=9, pos_next=150
+0.15.424.064 I slot print_timing: id  0 | task 39 | prompt eval time =     918.15 ms /   105 tokens (    8.74 ms per token,   114.36 tokens per second)
+0.15.424.065 I slot print_timing: id  0 | task 39 |        eval time =    2399.78 ms /    56 tokens (   43.63 ms per token,    22.92 tokens per second)
+0.15.424.077 I slot print_timing: id  0 | task 39 | draft acceptance = 0.75439 (   43 accepted /    57 generated), mean len =  9.60
+0.15.481.586 I slot launch_slot_: id  0 | task 54 | processing task, is_child = 0
+0.16.212.618 D slot get_n_draft_: id  0 | task 54 | max possible draft: 158
+0.16.281.026 D slot get_n_draft_: id  0 | task 54 | max possible draft: 157
+0.16.349.397 D slot get_n_draft_: id  0 | task 54 | max possible draft: 156
+0.16.422.508 D slot get_n_draft_: id  0 | task 54 | max possible draft: 155
+0.16.424.306 D slot handle_last_: id  0 | task 54 | generate_draft: id=279, #tokens=94, #draft=12, pos_next=94
+0.16.640.170 D slot get_n_draft_: id  0 | task 54 | max possible draft: 142
+0.16.643.772 D slot handle_last_: id  0 | task 54 | generate_draft: id=22235, #tokens=107, #draft=16, pos_next=107
+0.16.971.337 I slot print_timing: id  0 | task 54 | prompt eval time =     731.01 ms /    91 tokens (    8.03 ms per token,   124.49 tokens per second)
+0.16.971.338 I slot print_timing: id  0 | task 54 |        eval time =     758.69 ms /    34 tokens (   22.99 ms per token,    43.50 tokens per second)
+0.16.971.349 I slot print_timing: id  0 | task 54 | draft acceptance = 1.00000 (   28 accepted /    28 generated), mean len = 15.00
+0.17.027.001 I slot launch_slot_: id  0 | task 62 | processing task, is_child = 0
+0.17.566.809 D slot get_n_draft_: id  0 | task 62 | max possible draft: 158
+0.17.628.750 D slot get_n_draft_: id  0 | task 62 | max possible draft: 157
+0.17.698.572 D slot get_n_draft_: id  0 | task 62 | max possible draft: 156
+0.17.774.929 D slot get_n_draft_: id  0 | task 62 | max possible draft: 155
+0.17.856.762 D slot get_n_draft_: id  0 | task 62 | max possible draft: 154
+0.17.939.475 D slot get_n_draft_: id  0 | task 62 | max possible draft: 153
+0.18.038.992 D slot get_n_draft_: id  0 | task 62 | max possible draft: 152
+0.18.173.770 D slot get_n_draft_: id  0 | task 62 | max possible draft: 151
+0.18.273.516 D slot get_n_draft_: id  0 | task 62 | max possible draft: 150
+0.18.379.817 D slot get_n_draft_: id  0 | task 62 | max possible draft: 149
+0.18.479.731 D slot get_n_draft_: id  0 | task 62 | max possible draft: 148
+0.18.584.316 D slot get_n_draft_: id  0 | task 62 | max possible draft: 147
+0.18.687.017 D slot get_n_draft_: id  0 | task 62 | max possible draft: 146
+0.18.787.132 D slot get_n_draft_: id  0 | task 62 | max possible draft: 145
+0.18.889.182 D slot get_n_draft_: id  0 | task 62 | max possible draft: 144
+0.18.991.103 D slot get_n_draft_: id  0 | task 62 | max possible draft: 143
+0.19.091.698 D slot get_n_draft_: id  0 | task 62 | max possible draft: 142
+0.19.192.261 D slot get_n_draft_: id  0 | task 62 | max possible draft: 141
+0.19.279.516 D slot get_n_draft_: id  0 | task 62 | max possible draft: 140
+0.19.356.527 D slot get_n_draft_: id  0 | task 62 | max possible draft: 139
+0.19.423.168 D slot get_n_draft_: id  0 | task 62 | max possible draft: 138
+0.19.499.562 D slot get_n_draft_: id  0 | task 62 | max possible draft: 137
+0.19.581.043 D slot get_n_draft_: id  0 | task 62 | max possible draft: 136
+0.19.664.318 D slot get_n_draft_: id  0 | task 62 | max possible draft: 135
+0.19.739.618 D slot get_n_draft_: id  0 | task 62 | max possible draft: 134
+0.19.820.188 D slot get_n_draft_: id  0 | task 62 | max possible draft: 133
+0.19.902.452 D slot get_n_draft_: id  0 | task 62 | max possible draft: 132
+0.20.106.945 D slot get_n_draft_: id  0 | task 62 | max possible draft: 131
+0.20.271.153 D slot get_n_draft_: id  0 | task 62 | max possible draft: 130
+0.20.343.647 D slot get_n_draft_: id  0 | task 62 | max possible draft: 129
+0.20.423.420 D slot get_n_draft_: id  0 | task 62 | max possible draft: 128
+0.20.500.474 D slot get_n_draft_: id  0 | task 62 | max possible draft: 127
+0.20.576.115 D slot get_n_draft_: id  0 | task 62 | max possible draft: 126
+0.20.654.178 D slot get_n_draft_: id  0 | task 62 | max possible draft: 125
+0.20.738.026 D slot get_n_draft_: id  0 | task 62 | max possible draft: 124
+0.20.818.904 D slot get_n_draft_: id  0 | task 62 | max possible draft: 123
+0.20.900.702 D slot get_n_draft_: id  0 | task 62 | max possible draft: 122
+0.20.980.488 D slot get_n_draft_: id  0 | task 62 | max possible draft: 121
+0.21.062.410 D slot get_n_draft_: id  0 | task 62 | max possible draft: 120
+0.21.141.696 D slot get_n_draft_: id  0 | task 62 | max possible draft: 119
+0.21.223.213 D slot get_n_draft_: id  0 | task 62 | max possible draft: 118
+0.21.304.319 D slot get_n_draft_: id  0 | task 62 | max possible draft: 117
+0.21.386.554 D slot get_n_draft_: id  0 | task 62 | max possible draft: 116
+0.21.467.523 D slot get_n_draft_: id  0 | task 62 | max possible draft: 115
+0.21.549.801 D slot get_n_draft_: id  0 | task 62 | max possible draft: 114
+0.21.630.526 D slot get_n_draft_: id  0 | task 62 | max possible draft: 113
+0.21.716.704 D slot get_n_draft_: id  0 | task 62 | max possible draft: 112
+0.21.812.232 D slot get_n_draft_: id  0 | task 62 | max possible draft: 111
+0.21.895.812 D slot get_n_draft_: id  0 | task 62 | max possible draft: 110
+0.21.981.117 D slot get_n_draft_: id  0 | task 62 | max possible draft: 109
+0.22.064.159 D slot get_n_draft_: id  0 | task 62 | max possible draft: 108
+0.22.143.368 D slot get_n_draft_: id  0 | task 62 | max possible draft: 107
+0.22.228.610 D slot get_n_draft_: id  0 | task 62 | max possible draft: 106
+0.22.353.571 D slot get_n_draft_: id  0 | task 62 | max possible draft: 105
+0.22.424.964 D slot get_n_draft_: id  0 | task 62 | max possible draft: 104
+0.22.505.096 D slot get_n_draft_: id  0 | task 62 | max possible draft: 103
+0.22.589.425 D slot get_n_draft_: id  0 | task 62 | max possible draft: 102
+0.22.669.924 D slot get_n_draft_: id  0 | task 62 | max possible draft: 101
+0.22.759.637 D slot get_n_draft_: id  0 | task 62 | max possible draft: 100
+0.22.845.780 D slot get_n_draft_: id  0 | task 62 | max possible draft: 99
+0.22.921.523 D slot get_n_draft_: id  0 | task 62 | max possible draft: 98
+0.23.006.948 D slot get_n_draft_: id  0 | task 62 | max possible draft: 97
+0.23.136.521 D slot get_n_draft_: id  0 | task 62 | max possible draft: 96
+0.23.255.368 D slot get_n_draft_: id  0 | task 62 | max possible draft: 95
+0.23.365.291 D slot get_n_draft_: id  0 | task 62 | max possible draft: 94
+0.23.488.641 D slot get_n_draft_: id  0 | task 62 | max possible draft: 93
+0.23.598.022 D slot get_n_draft_: id  0 | task 62 | max possible draft: 92
+0.23.705.766 D slot get_n_draft_: id  0 | task 62 | max possible draft: 91
+0.23.807.573 D slot get_n_draft_: id  0 | task 62 | max possible draft: 90
+0.23.911.969 D slot get_n_draft_: id  0 | task 62 | max possible draft: 89
+0.24.015.357 D slot get_n_draft_: id  0 | task 62 | max possible draft: 88
+0.24.113.316 D slot get_n_draft_: id  0 | task 62 | max possible draft: 87
+0.24.193.762 D slot get_n_draft_: id  0 | task 62 | max possible draft: 86
+0.24.270.963 D slot get_n_draft_: id  0 | task 62 | max possible draft: 85
+0.24.355.240 D slot get_n_draft_: id  0 | task 62 | max possible draft: 84
+0.24.449.445 D slot get_n_draft_: id  0 | task 62 | max possible draft: 83
+0.24.547.995 D slot get_n_draft_: id  0 | task 62 | max possible draft: 82
+0.24.821.660 D slot get_n_draft_: id  0 | task 62 | max possible draft: 81
+0.24.949.967 D slot get_n_draft_: id  0 | task 62 | max possible draft: 80
+0.25.045.956 D slot get_n_draft_: id  0 | task 62 | max possible draft: 79
+0.25.156.625 I slot print_timing: id  0 | task 62 | prompt eval time =     539.79 ms /    52 tokens (   10.38 ms per token,    96.33 tokens per second)
+0.25.156.626 I slot print_timing: id  0 | task 62 |        eval time =    7589.82 ms /    81 tokens (   94.87 ms per token,    10.54 tokens per second)

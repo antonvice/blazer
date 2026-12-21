@@ -1,0 +1,1095 @@
+{
+  "sha256": "034bc6df0284ab39570c5e9f955fd15e5041f9ee254e74a7a6307aec16c1e337",
+  "metrics": [
+    {
+      "arm": "stock-q4",
+      "ms": 8287.30479199998,
+      "first": 1027.4991874999541,
+      "total": 206.23590412700008,
+      "decode": 9.143588950102425,
+      "tokens": 1536
+    },
+    {
+      "arm": "native-q4",
+      "ms": 8292.283958500018,
+      "first": 1123.1267080000252,
+      "total": 213.2665049580002,
+      "decode": 8.837496368797018,
+      "tokens": 1536
+    },
+    {
+      "arm": "prior-q4",
+      "ms": 7905.139146000001,
+      "first": 1038.5212289999836,
+      "total": 204.787230002,
+      "decode": 9.206729023734527,
+      "tokens": 1536
+    },
+    {
+      "arm": "mojo-q4",
+      "ms": 7904.712208500074,
+      "first": 1266.4556665000418,
+      "total": 202.40748554400025,
+      "decode": 9.541921680096264,
+      "tokens": 1536
+    }
+  ],
+  "comparisons": [
+    {
+      "summary": {
+        "control": "stock-q4",
+        "saved": 1.6591544440705737,
+        "interval": [
+          0.46214828656671314,
+          6.308253387467075
+        ],
+        "ten": 1,
+        "order": [
+          2.4731243841018546,
+          2.9815693700635526
+        ],
+        "goal": false,
+        "wins": 15,
+        "chatWins": 9,
+        "both": 3,
+        "rate": 4.535582752976905,
+        "exact": 24,
+        "full": 24,
+        "sameText": 1.6591544440705737,
+        "fullSaved": 1.6591544440705737
+      },
+      "byChat": [
+        {
+          "task": "guitar",
+          "saved": -13.50608549839526,
+          "rate": 2.0715292268886074,
+          "match": true,
+          "full": true,
+          "controlFirst": -40.671993059488855,
+          "candidateFirst": 13.659822062698336
+        },
+        {
+          "task": "snake",
+          "saved": 1.6988285772039036,
+          "rate": 2.6030940207932893,
+          "match": true,
+          "full": true,
+          "controlFirst": -1.8405289486741028,
+          "candidateFirst": 5.23818610308191
+        },
+        {
+          "task": "ethics",
+          "saved": -0.12053740131931501,
+          "rate": 1.9233796854593754,
+          "match": true,
+          "full": true,
+          "controlFirst": 0.7451104089427951,
+          "candidateFirst": -0.9861852115814251
+        },
+        {
+          "task": "vector",
+          "saved": 4.354155686901734,
+          "rate": 8.29530827891911,
+          "match": true,
+          "full": true,
+          "controlFirst": 5.0988797207379815,
+          "candidateFirst": 3.609431653065487
+        },
+        {
+          "task": "sphere",
+          "saved": 8.821915141093246,
+          "rate": 8.888905630172573,
+          "match": true,
+          "full": true,
+          "controlFirst": 11.165186534856542,
+          "candidateFirst": 6.478643747329949
+        },
+        {
+          "task": "eulogy",
+          "saved": -5.098986370856506,
+          "rate": 6.46807148516052,
+          "match": true,
+          "full": true,
+          "controlFirst": -10.458554215064385,
+          "candidateFirst": 0.2605814733513734
+        },
+        {
+          "task": "heating",
+          "saved": 1.0448339744527413,
+          "rate": 1.746921255016315,
+          "match": true,
+          "full": true,
+          "controlFirst": -6.265580925175218,
+          "candidateFirst": 8.3552488740807
+        },
+        {
+          "task": "chaos",
+          "saved": 1.6194803109372438,
+          "rate": 0.9811115169232554,
+          "match": true,
+          "full": true,
+          "controlFirst": 4.201138359260915,
+          "candidateFirst": -0.9621777373864271
+        },
+        {
+          "task": "circuit",
+          "saved": 1.930693838725328,
+          "rate": 1.1870408679423234,
+          "match": true,
+          "full": true,
+          "controlFirst": 8.246646863821416,
+          "candidateFirst": -4.38525918637076
+        },
+        {
+          "task": "chemistry",
+          "saved": 8.262351088032416,
+          "rate": 8.132616105053291,
+          "match": true,
+          "full": true,
+          "controlFirst": 18.197035813556028,
+          "candidateFirst": -1.6723336374911968
+        },
+        {
+          "task": "facts",
+          "saved": 10.250856730050566,
+          "rate": 11.633292113422423,
+          "match": true,
+          "full": true,
+          "controlFirst": 18.148006373039514,
+          "candidateFirst": 2.3537070870616184
+        },
+        {
+          "task": "travel",
+          "saved": 1.6091709999099257,
+          "rate": 7.653083125533827,
+          "match": true,
+          "full": true,
+          "controlFirst": -0.5438005073705288,
+          "candidateFirst": 3.7621425071903802
+        }
+      ],
+      "pairs": [
+        {
+          "task": "guitar",
+          "round": 1,
+          "controlFirst": true,
+          "saved": -40.671993059488855,
+          "rate": -15.790450057019168,
+          "match": true,
+          "full": true
+        },
+        {
+          "task": "guitar",
+          "round": 2,
+          "controlFirst": false,
+          "saved": 13.659822062698336,
+          "rate": 19.933508510796383,
+          "match": true,
+          "full": true
+        },
+        {
+          "task": "snake",
+          "round": 1,
+          "controlFirst": false,
+          "saved": 5.23818610308191,
+          "rate": 5.299596832330744,
+          "match": true,
+          "full": true
+        },
+        {
+          "task": "snake",
+          "round": 2,
+          "controlFirst": true,
+          "saved": -1.8405289486741028,
+          "rate": -0.09340879074416497,
+          "match": true,
+          "full": true
+        },
+        {
+          "task": "ethics",
+          "round": 1,
+          "controlFirst": false,
+          "saved": -0.9861852115814251,
+          "rate": -0.12105925903130865,
+          "match": true,
+          "full": true
+        },
+        {
+          "task": "ethics",
+          "round": 2,
+          "controlFirst": true,
+          "saved": 0.7451104089427951,
+          "rate": 3.9678186299500595,
+          "match": true,
+          "full": true
+        },
+        {
+          "task": "vector",
+          "round": 1,
+          "controlFirst": false,
+          "saved": 3.609431653065487,
+          "rate": 3.365294104245309,
+          "match": true,
+          "full": true
+        },
+        {
+          "task": "vector",
+          "round": 2,
+          "controlFirst": true,
+          "saved": 5.0988797207379815,
+          "rate": 13.225322453592913,
+          "match": true,
+          "full": true
+        },
+        {
+          "task": "sphere",
+          "round": 1,
+          "controlFirst": true,
+          "saved": 11.165186534856542,
+          "rate": 12.274709065552836,
+          "match": true,
+          "full": true
+        },
+        {
+          "task": "sphere",
+          "round": 2,
+          "controlFirst": false,
+          "saved": 6.478643747329949,
+          "rate": 5.503102194792309,
+          "match": true,
+          "full": true
+        },
+        {
+          "task": "eulogy",
+          "round": 1,
+          "controlFirst": false,
+          "saved": 0.2605814733513734,
+          "rate": 22.830592769324486,
+          "match": true,
+          "full": true
+        },
+        {
+          "task": "eulogy",
+          "round": 2,
+          "controlFirst": true,
+          "saved": -10.458554215064385,
+          "rate": -9.894449799003446,
+          "match": true,
+          "full": true
+        },
+        {
+          "task": "heating",
+          "round": 1,
+          "controlFirst": false,
+          "saved": 8.3552488740807,
+          "rate": 7.159250999116118,
+          "match": true,
+          "full": true
+        },
+        {
+          "task": "heating",
+          "round": 2,
+          "controlFirst": true,
+          "saved": -6.265580925175218,
+          "rate": -3.665408489083488,
+          "match": true,
+          "full": true
+        },
+        {
+          "task": "chaos",
+          "round": 1,
+          "controlFirst": false,
+          "saved": -0.9621777373864271,
+          "rate": 4.7551113729565,
+          "match": true,
+          "full": true
+        },
+        {
+          "task": "chaos",
+          "round": 2,
+          "controlFirst": true,
+          "saved": 4.201138359260915,
+          "rate": -2.792888339109989,
+          "match": true,
+          "full": true
+        },
+        {
+          "task": "circuit",
+          "round": 1,
+          "controlFirst": true,
+          "saved": 8.246646863821416,
+          "rate": 8.680587891663748,
+          "match": true,
+          "full": true
+        },
+        {
+          "task": "circuit",
+          "round": 2,
+          "controlFirst": false,
+          "saved": -4.38525918637076,
+          "rate": -6.306506155779101,
+          "match": true,
+          "full": true
+        },
+        {
+          "task": "chemistry",
+          "round": 1,
+          "controlFirst": false,
+          "saved": -1.6723336374911968,
+          "rate": 2.1093325220158166,
+          "match": true,
+          "full": true
+        },
+        {
+          "task": "chemistry",
+          "round": 2,
+          "controlFirst": true,
+          "saved": 18.197035813556028,
+          "rate": 14.155899688090766,
+          "match": true,
+          "full": true
+        },
+        {
+          "task": "facts",
+          "round": 1,
+          "controlFirst": false,
+          "saved": 2.3537070870616184,
+          "rate": 4.782675501383271,
+          "match": true,
+          "full": true
+        },
+        {
+          "task": "facts",
+          "round": 2,
+          "controlFirst": true,
+          "saved": 18.148006373039514,
+          "rate": 18.483908725461575,
+          "match": true,
+          "full": true
+        },
+        {
+          "task": "travel",
+          "round": 1,
+          "controlFirst": false,
+          "saved": 3.7621425071903802,
+          "rate": 16.086363438610718,
+          "match": true,
+          "full": true
+        },
+        {
+          "task": "travel",
+          "round": 2,
+          "controlFirst": true,
+          "saved": -0.5438005073705288,
+          "rate": -0.7801971875430636,
+          "match": true,
+          "full": true
+        }
+      ]
+    },
+    {
+      "summary": {
+        "control": "native-q4",
+        "saved": 5.676455963719798,
+        "interval": [
+          2.8210540959046377,
+          7.152968534588832
+        ],
+        "ten": 1,
+        "order": [
+          7.612700145261247,
+          5.440019892555831
+        ],
+        "goal": false,
+        "wins": 19,
+        "chatWins": 11,
+        "both": 7,
+        "rate": 7.851487683736927,
+        "exact": 24,
+        "full": 24,
+        "sameText": 5.676455963719798,
+        "fullSaved": 5.676455963719798
+      },
+      "byChat": [
+        {
+          "task": "guitar",
+          "saved": -12.609694504074787,
+          "rate": -0.49462164714430035,
+          "match": true,
+          "full": true,
+          "controlFirst": -31.603614123619717,
+          "candidateFirst": 6.3842251154701435
+        },
+        {
+          "task": "snake",
+          "saved": 4.875162683312611,
+          "rate": 8.993206558171241,
+          "match": true,
+          "full": true,
+          "controlFirst": 9.032507111053455,
+          "candidateFirst": 0.7178182555717671
+        },
+        {
+          "task": "ethics",
+          "saved": 3.6445955017951563,
+          "rate": 4.498492500868534,
+          "match": true,
+          "full": true,
+          "controlFirst": 7.128725193485764,
+          "candidateFirst": 0.16046581010454863
+        },
+        {
+          "task": "vector",
+          "saved": 6.769305229385214,
+          "rate": 11.413529039161197,
+          "match": true,
+          "full": true,
+          "controlFirst": 7.456225195639088,
+          "candidateFirst": 6.08238526313134
+        },
+        {
+          "task": "sphere",
+          "saved": 8.38429692227688,
+          "rate": 6.709768809302613,
+          "match": true,
+          "full": true,
+          "controlFirst": 11.970939322573438,
+          "candidateFirst": 4.797654521980322
+        },
+        {
+          "task": "eulogy",
+          "saved": 6.955547989711791,
+          "rate": 18.202576749196073,
+          "match": true,
+          "full": true,
+          "controlFirst": 20.343282382031703,
+          "candidateFirst": -6.43218640260812
+        },
+        {
+          "task": "heating",
+          "saved": 4.555236320750566,
+          "rate": 5.061367840123171,
+          "match": true,
+          "full": true,
+          "controlFirst": -5.8894868719796545,
+          "candidateFirst": 14.999959513480787
+        },
+        {
+          "task": "chaos",
+          "saved": 1.9211697021245588,
+          "rate": 5.130313128388053,
+          "match": true,
+          "full": true,
+          "controlFirst": 4.264500345537581,
+          "candidateFirst": -0.42216094128846304
+        },
+        {
+          "task": "circuit",
+          "saved": 1.9975126900141191,
+          "rate": -0.5814213256475798,
+          "match": true,
+          "full": true,
+          "controlFirst": 7.769175094883407,
+          "candidateFirst": -3.7741497148551684
+        },
+        {
+          "task": "chemistry",
+          "saved": 7.350389079465874,
+          "rate": 9.123893217173162,
+          "match": true,
+          "full": true,
+          "controlFirst": 7.882644312039466,
+          "candidateFirst": 6.818133846892282
+        },
+        {
+          "task": "facts",
+          "saved": 16.513279509746432,
+          "rate": 19.952003848451447,
+          "match": true,
+          "full": true,
+          "controlFirst": 11.580772427691699,
+          "candidateFirst": 21.445786591801163
+        },
+        {
+          "task": "travel",
+          "saved": 6.477749244126985,
+          "rate": 16.461561454236318,
+          "match": true,
+          "full": true,
+          "controlFirst": 3.501988857135385,
+          "candidateFirst": 9.453509631118584
+        }
+      ],
+      "pairs": [
+        {
+          "task": "guitar",
+          "round": 1,
+          "controlFirst": true,
+          "saved": -31.603614123619717,
+          "rate": -9.73523661403406,
+          "match": true,
+          "full": true
+        },
+        {
+          "task": "guitar",
+          "round": 2,
+          "controlFirst": false,
+          "saved": 6.3842251154701435,
+          "rate": 8.745993319745459,
+          "match": true,
+          "full": true
+        },
+        {
+          "task": "snake",
+          "round": 1,
+          "controlFirst": true,
+          "saved": 9.032507111053455,
+          "rate": 19.28997232724894,
+          "match": true,
+          "full": true
+        },
+        {
+          "task": "snake",
+          "round": 2,
+          "controlFirst": false,
+          "saved": 0.7178182555717671,
+          "rate": -1.3035592109064575,
+          "match": true,
+          "full": true
+        },
+        {
+          "task": "ethics",
+          "round": 1,
+          "controlFirst": false,
+          "saved": 0.16046581010454863,
+          "rate": -1.1246923010383103,
+          "match": true,
+          "full": true
+        },
+        {
+          "task": "ethics",
+          "round": 2,
+          "controlFirst": true,
+          "saved": 7.128725193485764,
+          "rate": 10.121677302775378,
+          "match": true,
+          "full": true
+        },
+        {
+          "task": "vector",
+          "round": 1,
+          "controlFirst": false,
+          "saved": 6.08238526313134,
+          "rate": 7.506260524704422,
+          "match": true,
+          "full": true
+        },
+        {
+          "task": "vector",
+          "round": 2,
+          "controlFirst": true,
+          "saved": 7.456225195639088,
+          "rate": 15.320797553617972,
+          "match": true,
+          "full": true
+        },
+        {
+          "task": "sphere",
+          "round": 1,
+          "controlFirst": true,
+          "saved": 11.970939322573438,
+          "rate": 13.698211365900903,
+          "match": true,
+          "full": true
+        },
+        {
+          "task": "sphere",
+          "round": 2,
+          "controlFirst": false,
+          "saved": 4.797654521980322,
+          "rate": -0.27867374729567684,
+          "match": true,
+          "full": true
+        },
+        {
+          "task": "eulogy",
+          "round": 1,
+          "controlFirst": true,
+          "saved": 20.343282382031703,
+          "rate": 38.07412358499877,
+          "match": true,
+          "full": true
+        },
+        {
+          "task": "eulogy",
+          "round": 2,
+          "controlFirst": false,
+          "saved": -6.43218640260812,
+          "rate": -1.6689700866066248,
+          "match": true,
+          "full": true
+        },
+        {
+          "task": "heating",
+          "round": 1,
+          "controlFirst": false,
+          "saved": 14.999959513480787,
+          "rate": 17.448038088149964,
+          "match": true,
+          "full": true
+        },
+        {
+          "task": "heating",
+          "round": 2,
+          "controlFirst": true,
+          "saved": -5.8894868719796545,
+          "rate": -7.325302407903623,
+          "match": true,
+          "full": true
+        },
+        {
+          "task": "chaos",
+          "round": 1,
+          "controlFirst": false,
+          "saved": -0.42216094128846304,
+          "rate": 6.227463400592526,
+          "match": true,
+          "full": true
+        },
+        {
+          "task": "chaos",
+          "round": 2,
+          "controlFirst": true,
+          "saved": 4.264500345537581,
+          "rate": 4.033162856183581,
+          "match": true,
+          "full": true
+        },
+        {
+          "task": "circuit",
+          "round": 1,
+          "controlFirst": true,
+          "saved": 7.769175094883407,
+          "rate": 7.797616759210246,
+          "match": true,
+          "full": true
+        },
+        {
+          "task": "circuit",
+          "round": 2,
+          "controlFirst": false,
+          "saved": -3.7741497148551684,
+          "rate": -8.960459410505406,
+          "match": true,
+          "full": true
+        },
+        {
+          "task": "chemistry",
+          "round": 1,
+          "controlFirst": true,
+          "saved": 7.882644312039466,
+          "rate": 11.70773348750651,
+          "match": true,
+          "full": true
+        },
+        {
+          "task": "chemistry",
+          "round": 2,
+          "controlFirst": false,
+          "saved": 6.818133846892282,
+          "rate": 6.540052946839814,
+          "match": true,
+          "full": true
+        },
+        {
+          "task": "facts",
+          "round": 1,
+          "controlFirst": false,
+          "saved": 21.445786591801163,
+          "rate": 26.068060371093704,
+          "match": true,
+          "full": true
+        },
+        {
+          "task": "facts",
+          "round": 2,
+          "controlFirst": true,
+          "saved": 11.580772427691699,
+          "rate": 13.835947325809194,
+          "match": true,
+          "full": true
+        },
+        {
+          "task": "travel",
+          "round": 1,
+          "controlFirst": false,
+          "saved": 9.453509631118584,
+          "rate": 23.125770414414216,
+          "match": true,
+          "full": true
+        },
+        {
+          "task": "travel",
+          "round": 2,
+          "controlFirst": true,
+          "saved": 3.501988857135385,
+          "rate": 9.79735249405842,
+          "match": true,
+          "full": true
+        }
+      ]
+    },
+    {
+      "summary": {
+        "control": "prior-q4",
+        "saved": 1.347779075751737,
+        "interval": [
+          -1.6298971249298329,
+          5.2837918090700375
+        ],
+        "ten": 1,
+        "order": [
+          4.632799348499878,
+          0.2683849414761519
+        ],
+        "goal": false,
+        "wins": 15,
+        "chatWins": 9,
+        "both": 4,
+        "rate": 2.5917084814365556,
+        "exact": 24,
+        "full": 24,
+        "sameText": 1.347779075751737,
+        "fullSaved": 1.347779075751737
+      },
+      "byChat": [
+        {
+          "task": "guitar",
+          "saved": -9.273504732153208,
+          "rate": 1.2625185917978063,
+          "match": true,
+          "full": true,
+          "controlFirst": -22.085291059443655,
+          "candidateFirst": 3.538281595137238
+        },
+        {
+          "task": "snake",
+          "saved": 0.020647000241730273,
+          "rate": 2.1342151332456094,
+          "match": true,
+          "full": true,
+          "controlFirst": -0.2901907850417329,
+          "candidateFirst": 0.33148478552519345
+        },
+        {
+          "task": "ethics",
+          "saved": 7.043680090138427,
+          "rate": 9.85100194994769,
+          "match": true,
+          "full": true,
+          "controlFirst": 4.89987693877032,
+          "candidateFirst": 9.187483241506534
+        },
+        {
+          "task": "vector",
+          "saved": -3.2804412501013958,
+          "rate": -4.09503496431528,
+          "match": true,
+          "full": true,
+          "controlFirst": -3.1999680385396134,
+          "candidateFirst": -3.360914461663178
+        },
+        {
+          "task": "sphere",
+          "saved": 5.301839695734278,
+          "rate": 3.67551023678982,
+          "match": true,
+          "full": true,
+          "controlFirst": 10.64558520011516,
+          "candidateFirst": -0.04190580864660287
+        },
+        {
+          "task": "eulogy",
+          "saved": -4.707485845449632,
+          "rate": 3.049201829627502,
+          "match": true,
+          "full": true,
+          "controlFirst": 5.771150136948933,
+          "candidateFirst": -15.186121827848197
+        },
+        {
+          "task": "heating",
+          "saved": 1.7259607729835422,
+          "rate": 1.503731756906518,
+          "match": true,
+          "full": true,
+          "controlFirst": 11.436362274693634,
+          "candidateFirst": -7.9844407287265495
+        },
+        {
+          "task": "chaos",
+          "saved": 0.9695973785199319,
+          "rate": -1.7389442570170668,
+          "match": true,
+          "full": true,
+          "controlFirst": -0.3187892613708554,
+          "candidateFirst": 2.257984018410719
+        },
+        {
+          "task": "circuit",
+          "saved": 0.6601231166688311,
+          "rate": 1.0810013940408645,
+          "match": true,
+          "full": true,
+          "controlFirst": 9.29068452123325,
+          "candidateFirst": -7.970438287895587
+        },
+        {
+          "task": "chemistry",
+          "saved": 5.265743922405797,
+          "rate": 7.49279186721159,
+          "match": true,
+          "full": true,
+          "controlFirst": 2.7385273360367557,
+          "candidateFirst": 7.792960508774838
+        },
+        {
+          "task": "facts",
+          "saved": 11.071070642938945,
+          "rate": 14.292757875647089,
+          "match": true,
+          "full": true,
+          "controlFirst": 11.827207328860567,
+          "candidateFirst": 10.314933957017324
+        },
+        {
+          "task": "travel",
+          "saved": 2.2855034278282726,
+          "rate": 12.187251708378412,
+          "match": true,
+          "full": true,
+          "controlFirst": 4.365721758229435,
+          "candidateFirst": 0.20528509742711032
+        }
+      ],
+      "pairs": [
+        {
+          "task": "guitar",
+          "round": 1,
+          "controlFirst": true,
+          "saved": -22.085291059443655,
+          "rate": -4.485201930126992,
+          "match": true,
+          "full": true
+        },
+        {
+          "task": "guitar",
+          "round": 2,
+          "controlFirst": false,
+          "saved": 3.538281595137238,
+          "rate": 7.010239113722605,
+          "match": true,
+          "full": true
+        },
+        {
+          "task": "snake",
+          "round": 1,
+          "controlFirst": true,
+          "saved": -0.2901907850417329,
+          "rate": 2.2443214528699906,
+          "match": true,
+          "full": true
+        },
+        {
+          "task": "snake",
+          "round": 2,
+          "controlFirst": false,
+          "saved": 0.33148478552519345,
+          "rate": 2.024108813621228,
+          "match": true,
+          "full": true
+        },
+        {
+          "task": "ethics",
+          "round": 1,
+          "controlFirst": true,
+          "saved": 4.89987693877032,
+          "rate": 6.545787758529298,
+          "match": true,
+          "full": true
+        },
+        {
+          "task": "ethics",
+          "round": 2,
+          "controlFirst": false,
+          "saved": 9.187483241506534,
+          "rate": 13.156216141366084,
+          "match": true,
+          "full": true
+        },
+        {
+          "task": "vector",
+          "round": 1,
+          "controlFirst": false,
+          "saved": -3.360914461663178,
+          "rate": -9.05215261151171,
+          "match": true,
+          "full": true
+        },
+        {
+          "task": "vector",
+          "round": 2,
+          "controlFirst": true,
+          "saved": -3.1999680385396134,
+          "rate": 0.862082682881149,
+          "match": true,
+          "full": true
+        },
+        {
+          "task": "sphere",
+          "round": 1,
+          "controlFirst": true,
+          "saved": 10.64558520011516,
+          "rate": 10.080518760881452,
+          "match": true,
+          "full": true
+        },
+        {
+          "task": "sphere",
+          "round": 2,
+          "controlFirst": false,
+          "saved": -0.04190580864660287,
+          "rate": -2.7294982873018125,
+          "match": true,
+          "full": true
+        },
+        {
+          "task": "eulogy",
+          "round": 1,
+          "controlFirst": true,
+          "saved": 5.771150136948933,
+          "rate": 18.242677675458886,
+          "match": true,
+          "full": true
+        },
+        {
+          "task": "eulogy",
+          "round": 2,
+          "controlFirst": false,
+          "saved": -15.186121827848197,
+          "rate": -12.144274016203882,
+          "match": true,
+          "full": true
+        },
+        {
+          "task": "heating",
+          "round": 1,
+          "controlFirst": true,
+          "saved": 11.436362274693634,
+          "rate": 14.947812753752832,
+          "match": true,
+          "full": true
+        },
+        {
+          "task": "heating",
+          "round": 2,
+          "controlFirst": false,
+          "saved": -7.9844407287265495,
+          "rate": -11.940349239939795,
+          "match": true,
+          "full": true
+        },
+        {
+          "task": "chaos",
+          "round": 1,
+          "controlFirst": false,
+          "saved": 2.257984018410719,
+          "rate": 0.5604856355138077,
+          "match": true,
+          "full": true
+        },
+        {
+          "task": "chaos",
+          "round": 2,
+          "controlFirst": true,
+          "saved": -0.3187892613708554,
+          "rate": -4.038374149547941,
+          "match": true,
+          "full": true
+        },
+        {
+          "task": "circuit",
+          "round": 1,
+          "controlFirst": true,
+          "saved": 9.29068452123325,
+          "rate": 11.515825321878737,
+          "match": true,
+          "full": true
+        },
+        {
+          "task": "circuit",
+          "round": 2,
+          "controlFirst": false,
+          "saved": -7.970438287895587,
+          "rate": -9.353822533797008,
+          "match": true,
+          "full": true
+        },
+        {
+          "task": "chemistry",
+          "round": 1,
+          "controlFirst": true,
+          "saved": 2.7385273360367557,
+          "rate": 6.1718103978772865,
+          "match": true,
+          "full": true
+        },
+        {
+          "task": "chemistry",
+          "round": 2,
+          "controlFirst": false,
+          "saved": 7.792960508774838,
+          "rate": 8.813773336545893,
+          "match": true,
+          "full": true
+        },
+        {
+          "task": "facts",
+          "round": 1,
+          "controlFirst": true,
+          "saved": 11.827207328860567,
+          "rate": 16.174429713024274,
+          "match": true,
+          "full": true
+        },
+        {
+          "task": "facts",
+          "round": 2,
+          "controlFirst": false,
+          "saved": 10.314933957017324,
+          "rate": 12.411086038269904,
+          "match": true,
+          "full": true
+        },
+        {
+          "task": "travel",
+          "round": 1,
+          "controlFirst": false,
+          "saved": 0.20528509742711032,
+          "rate": 13.21173795836752,
+          "match": true,
+          "full": true
+        },
+        {
+          "task": "travel",
+          "round": 2,
+          "controlFirst": true,
+          "saved": 4.365721758229435,
+          "rate": 11.162765458389302,
+          "match": true,
+          "full": true
+        }
+      ]
+    }
+  ]
+}

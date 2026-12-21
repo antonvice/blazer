@@ -1,0 +1,197 @@
+{
+  "ids": [
+    248045,
+    846,
+    198,
+    4199,
+    310,
+    1151,
+    6618,
+    16488,
+    321,
+    3512,
+    264,
+    7110,
+    506,
+    424,
+    30,
+    248046,
+    198,
+    248045,
+    74455,
+    198,
+    248068,
+    271,
+    248069,
+    271
+  ],
+  "traceReplyMatchesRelease": true,
+  "labReplyMatchesRelease": null,
+  "matchedScales": 24,
+  "matchedSums": 96,
+  "state": {
+    "n": 249770,
+    "values": 524288,
+    "max": 4.76837158203125e-7,
+    "rms": 3.0789998404297844e-9
+  },
+  "trace": [
+    {
+      "name": "embedding",
+      "id": 1,
+      "n": 61440,
+      "count": 0,
+      "first": null,
+      "ours": "0e6d93ea354a39ea32151b8f82782a45e526c451acd641d73ae3fcf5501da5f5",
+      "uzu": "0e6d93ea354a39ea32151b8f82782a45e526c451acd641d73ae3fcf5501da5f5"
+    },
+    {
+      "name": "pre",
+      "id": 2,
+      "n": 61440,
+      "count": 0,
+      "first": null,
+      "ours": "0e53e70cc9410f7e0506cbf3d5716998220aa2f3d0cb945ef40d7d36bed93f1b",
+      "uzu": "0e53e70cc9410f7e0506cbf3d5716998220aa2f3d0cb945ef40d7d36bed93f1b"
+    },
+    {
+      "name": "in.q",
+      "id": 3,
+      "n": 61440,
+      "count": 0,
+      "first": null,
+      "ours": "bbd6347eb036dce8269d9a832ef35c2a20dbc0f057ae55ab2e2d1e926914edd6",
+      "uzu": "bbd6347eb036dce8269d9a832ef35c2a20dbc0f057ae55ab2e2d1e926914edd6"
+    },
+    {
+      "name": "in",
+      "id": 6,
+      "n": 296448,
+      "count": 0,
+      "first": null,
+      "ours": "b7ef631cff8318e8f2499b438e1f7ebdee87c51d93256dddd99fc10b6a73216e",
+      "uzu": "b7ef631cff8318e8f2499b438e1f7ebdee87c51d93256dddd99fc10b6a73216e"
+    },
+    {
+      "name": "conv",
+      "id": 8,
+      "n": 296448,
+      "count": 0,
+      "first": null,
+      "ours": "aafb66ac3fbd48ab66f895e4677b69ec768967e255bed0c55f7ac750059489f1",
+      "uzu": "aafb66ac3fbd48ab66f895e4677b69ec768967e255bed0c55f7ac750059489f1"
+    },
+    {
+      "name": "delta",
+      "id": 16,
+      "n": 98304,
+      "count": 4,
+      "first": {
+        "token": 3,
+        "channel": 1630,
+        "ourBits": 15098,
+        "uzuBits": 15100
+      },
+      "ours": "6467270aecb672be44d08baf41df8735808ed7c36082f1156c62cd6124730ac9",
+      "uzu": "a7894484152e6f797bc62a3595f83d47a026fe779ff7bde7240673945ff20547"
+    },
+    {
+      "name": "out.q",
+      "id": 17,
+      "n": 98304,
+      "count": 4,
+      "first": {
+        "token": 3,
+        "channel": 2865,
+        "ourBits": 51,
+        "uzuBits": 52
+      },
+      "ours": "24a94161c89c53fc6713a5bfbc0cddd682f01c665fb48f017f14c4b36b015466",
+      "uzu": "c74c55d01d7c0362f2e5fd582f8a93a5e0db4f1a21869ef52f6686adec728457"
+    },
+    {
+      "name": "out",
+      "id": 21,
+      "n": 61440,
+      "count": 2218,
+      "first": {
+        "token": 3,
+        "channel": 2,
+        "ourBits": 48242,
+        "uzuBits": 48241
+      },
+      "ours": "67ab72107519de680f1bdd3a730aac75d05b1ceeaa23e870ac10bc2dc9d9212e",
+      "uzu": "77dc6c8849ee206691fac7043afb4ec3ef95e0c08ec76f280b279a5b7c70d6dc"
+    },
+    {
+      "name": "post",
+      "id": 23,
+      "n": 61440,
+      "count": 1286,
+      "first": {
+        "token": 3,
+        "channel": 5,
+        "ourBits": 15844,
+        "uzuBits": 15841
+      },
+      "ours": "b73cff77aeeb1f42bca8e7f9c2f3e0b0ef462b7297f67391562b44e7ea328d2f",
+      "uzu": "b10ac03f4e7da208095b170d91d576b710be7fe3522e0a32dd3ecfeb05dd9eea"
+    },
+    {
+      "name": "up.q",
+      "id": 24,
+      "n": 61440,
+      "count": 619,
+      "first": {
+        "token": 3,
+        "channel": 2,
+        "ourBits": 106,
+        "uzuBits": 107
+      },
+      "ours": "1244cdd9da2fa4c0f3440a13fac6d43d6c214fc7cdbd3577bf8ea94a4aa152e0",
+      "uzu": "a97c49c8f8c43ddbd70e699a3c8bf2e0442157de9ec9b04e3aa2b95700c6bb92"
+    },
+    {
+      "name": "up",
+      "id": 27,
+      "n": 442368,
+      "count": 36899,
+      "first": {
+        "token": 3,
+        "channel": 0,
+        "ourBits": 48119,
+        "uzuBits": 48109
+      },
+      "ours": "d61950d9abb879f3bc5a4f6596b014da73997029bc6fce8b30a9af46910c9480",
+      "uzu": "9923cabb3cfaff024efd8d89b62ae8e6620821ab2fd1628e8662e64df8747b06"
+    },
+    {
+      "name": "down.q",
+      "id": 29,
+      "n": 221184,
+      "count": 5895,
+      "first": {
+        "token": 3,
+        "channel": 14,
+        "ourBits": -30,
+        "uzuBits": -31
+      },
+      "ours": "015a75a57e4822724a2f381b06b470e8e4a9b7a7983e66028c990c0af28aa252",
+      "uzu": "23c4d3ee526dab9bdad3243a164f8cdbf591b908c89fa169f2856a70625888ec"
+    },
+    {
+      "name": "down",
+      "id": 33,
+      "n": 61440,
+      "count": 6357,
+      "first": {
+        "token": 3,
+        "channel": 0,
+        "ourBits": 48494,
+        "uzuBits": 48497
+      },
+      "ours": "b88afdc77541376f0b5c1a4259946d5c4d994c583cc709d574a24275101b751b",
+      "uzu": "75b1e8cdb460088f09683d9418e9fe694f7720422626cd9cb943139cf74745eb"
+    }
+  ]
+}

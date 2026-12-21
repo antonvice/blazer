@@ -1,0 +1,50 @@
+[
+  {
+    "task": "guitar",
+    "buffers": 850,
+    "bytes": 904189088,
+    "sha256": "77721821d1a4ceb11c83989e8653ae04e0b3ffda67ace5058ff17ee12250ba38"
+  },
+  {
+    "task": "sphere",
+    "buffers": 850,
+    "bytes": 904189068,
+    "sha256": "7c928e468654053d2eaafd4915c5ab8425bc0a55b88082fb95e3ee73fe6b4325"
+  },
+  {
+    "task": "circuit",
+    "buffers": 850,
+    "bytes": 904189124,
+    "sha256": "69e8853672ac2f79eda6fe604226aa4866051487cf4f750489573ef56611ffea"
+  },
+  {
+    "task": "facts",
+    "buffers": 850,
+    "bytes": 904189204,
+    "sha256": "3b195ba9a89036e378120d383bb59cc23f641bd74b04157bcbd4ece556436982"
+  },
+  {
+    "task": "travel",
+    "buffers": 850,
+    "bytes": 904189292,
+    "sha256": "1b7b8ab297c7c397f5e9fecd368731db838df6527659bf8cfa64b1c203c4372a"
+  },
+  {
+    "task": "ethics",
+    "buffers": 850,
+    "bytes": 904189324,
+    "sha256": "f6d89d606c515428754696e1d6376497c6310930261ae74b42e53b9ff5d26650"
+  },
+  {
+    "task": "1766",
+    "buffers": 6450,
+    "bytes": 6861198988,
+    "sha256": "a90207e2d7d331155a1ca4e19650ac57f3f878154c951d427af681c2658c8e76"
+  },
+  {
+    "task": "1753",
+    "buffers": 25650,
+    "bytes": 27285232780,
+    "sha256": "35278bec07feab6d5cb557b8995baca6bd7a6ba9813d04b2b5418712d021f4b4"
+  }
+]

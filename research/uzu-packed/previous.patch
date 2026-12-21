@@ -1,0 +1,391 @@
+--- experiments/build_trellis.sh
++++ experiments/build_trellis.sh
+@@ -4,23 +4,16 @@
+ b=.cache/uzu/air
+ mkdir -p "$b"
+ clang++ -O3 -std=c++20 -I.cache/llama-src/vendor/nlohmann experiments/uzu_table.cpp -o .cache/uzu/convert
+-# Mojo encodes the signature in each filename. Keep stale ABIs out of the link.
+-air=$(mktemp -d "$b/build-XXXXXX")
+-for unit in trellis qtip trellis_prefill; do
+-    .cache/max/bin/mojo build --target-accelerator=apple-m4 --emit air -O3 "experiments/$unit.mojo" -o "$air/k.bc"
++for unit in trellis qtip; do
++    .cache/max/bin/mojo build --target-accelerator=apple-m4 --emit air -O3 "experiments/$unit.mojo" -o "$b/k.bc"
+     ops=(one two four aligned)
+     if [[ $unit == qtip ]]; then ops=({q,h,d,f,b,l,u,p,s,t,v}{26,46,47,48}); fi
+-    if [[ $unit == trellis_prefill ]]; then ops=({e,g,j}{26,46,47,48}); fi
+     for op in "${ops[@]}"; do
+-        kernel=("$air"/k_${unit}_${op}_*.air)
+-        [[ ${#kernel[@]} == 1 && -s ${kernel[0]} ]] || { echo "Expected one kernel for $op" >&2; exit 1; }
+-        xcrun metallib "${kernel[0]}" -o "$b/$op.metallib"
++        xcrun metallib "$b"/k_${unit}_${op}_*.air -o "$b/$op.metallib"
+     done
+ done
+-metal=(xcrun -sdk macosx metal -fmodules-cache-path=.cache/uzu/modules -std=metal4.0)
+-"${metal[@]}" -o "$b/state.metallib" experiments/trellis.metal
+-"${metal[@]}" -DLAB_PACKED_ROTATION=1 -o "$b/packed.metallib" experiments/trellis.metal
+-"${metal[@]}" -o "$b/kv8.metallib" experiments/trellis_attention.metal
++xcrun -sdk macosx metal -fmodules-cache-path=.cache/uzu/modules -std=metal4.0 -o .cache/uzu/air/state.metallib experiments/trellis.metal
++xcrun -sdk macosx metal -fmodules-cache-path=.cache/uzu/modules -std=metal4.0 -o "$b/kv8.metallib" experiments/trellis_attention.metal
+ lib="$PWD/.cache/stock-bin"
+ clang -c -mcpu=apple-m4 experiments/trellis_dot.S -o .cache/uzu/dot.o
+ link_worker() {
+--- experiments/fused_air.mojo
++++ experiments/fused_air.mojo
+@@ -31,11 +31,7 @@
+         "air.simdgroup_matrix_8x8_multiply_accumulate.v64f32.v64f16.v64f16.v64f32",
+         FloatMatrix,
+     ](a, b, c)
+-    # Direct lane writes avoid constructing two stack pointers per MMA in AIR.
+-    var pair = SIMD[DType.float32, 2](0)
+-    pair[0] = d[0]
+-    pair[1] = d[1]
+-    return pair
++    return SIMD[DType.float32, 2](d[0], d[1])
+ 
+ 
+ @always_inline
+--- experiments/trellis.mm
++++ experiments/trellis.mm
+@@ -12,12 +12,11 @@
+ using Pipeline=id<MTLComputePipelineState>;
+ using Clock=std::chrono::steady_clock;
+ using Ms=std::chrono::duration<double,std::milli>;
+-constexpr int K=2560,N=248320,B=64,CTX=1024;
++constexpr int K=2560,N=248320,B=32,CTX=1024;
+ static id<MTLDevice> gpu;
+-static bool lean=getenv("LAB_PACKED_PREFILL");
+ static bool direct;
+ static const bool smeEnabled=getenv("LAB_SME")!=nullptr;
+-static bool kv8=lean||getenv("LAB_KV8")!=nullptr;
++static bool kv8=getenv("LAB_KV8")!=nullptr;
+ static size_t headBytes(){return kv8?260:256*sizeof(float);}
+ static Buffer alloc(size_t bytes,const void *src=nullptr){
+     auto b=[gpu newBufferWithLength:bytes options:MTLResourceStorageModeShared];
+@@ -74,7 +73,6 @@
+         signs=alloc(4*k,t.get<int>(name+".incoherence_signs.signs",k));
+         int d=k/(k&-k);
+         mix=alloc(4*d*d,t.get<float>(name+".incoherence_signs.orthogonal_factor",d*d));
+-        if(lean)return;
+         levels=alloc(size_t(n)*k);
+         if(loader.mojo){
+             loader.expand(op,tape,levels,k,stride);
+@@ -129,17 +127,13 @@
+ static Pipeline pipeline(NSString *path,NSString *name){
+     NSError *err=nil;
+     auto lib=[gpu newLibraryWithURL:[NSURL fileURLWithPath:path] error:&err];
+-    if(lib&&!name&&lib.functionNames.count!=1)throw std::runtime_error("expected one Mojo kernel per metallib");
+     auto fn=[lib newFunctionWithName:name?:lib.functionNames.firstObject];
+     auto p=fn?[gpu newComputePipelineStateWithFunction:fn error:&err]:nil;
+     if(!p||p.threadExecutionWidth!=32)throw std::runtime_error(err.localizedDescription.UTF8String?:"Metal function missing");
+     return p;
+ }
+ 
+-#include "trellis_profile.h"
+ struct Run {
+-    StageTimer stages;
+-    const char *projection=nullptr;
+     id<MTLCommandQueue> queue=[gpu newCommandQueue];
+     id<MTLComputeCommandEncoder> enc;
+     std::map<string,Pipeline> pipes;
+@@ -147,7 +141,6 @@
+     Matrix head;
+     Layer *layer;
+     Buffer table,lastNorm,lut;
+-    const uint16_t *embeddings;
+     Buffer x=alloc(B*K*4),norm=alloc(B*K*4),temp=alloc(B*18432*4),mix=alloc(B*9216*4),proj=alloc(B*K*4);
+     Buffer q=alloc(B*9216),meta=alloc(B*8),query=alloc(B*16*headBytes()),logits=alloc(N*4),winner=alloc(4);
+     int pos=0,count=0,rows=2,promptSize=0;
+@@ -184,9 +177,6 @@
+         cmd=[queue commandBuffer];enc=[cmd computeCommandEncoder];
+     }
+     Run(const Tape &t,bool unpack=false){
+-        if(stages.buffer&&(smeEnabled||trace||getenv("LAB_QTIP_CHECK")))throw std::runtime_error("profile GPU inference alone");
+-        if(lean&&(smeEnabled||getenv("LAB_QTIP_CHECK")||getenv("LAB_UNPACK_CHECK")))
+-            throw std::runtime_error("packed prefill requires GPU-only projections");
+         if(smeEnabled){
+             if(!hasSME())throw std::runtime_error("SME with 512-bit streaming vectors required");
+             ready=[gpu newSharedEvent];finished=[gpu newSharedEvent];
+@@ -195,30 +185,26 @@
+             if(!ready||!finished||!listener)throw std::runtime_error("Metal shared events unavailable");
+             packed.resize(16*K);tile.resize(16*18432);
+         }
+-        const char *path=lean?".cache/uzu/air/packed.metallib":".cache/uzu/air/state.metallib";
+-        NSString *state=[NSString stringWithUTF8String:getenv("LAB_STATE")?:path];
++        NSString *state=[NSString stringWithUTF8String:getenv("LAB_STATE")?:".cache/uzu/air/state.metallib"];
+         for(NSString *op in @[@"lookup",@"rotateQ",@"rms",@"residual",@"swiglu",@"prefill",@"splitK",@"combine",@"conv",@"delta",@"best"])
+             pipes[op.UTF8String]=pipeline(state,op);
+         for(NSString *op in @[@"prepare",@"attention"])
+             pipes[op.UTF8String]=pipeline(kv8?@".cache/uzu/air/kv8.metallib":state,op);
+         if(kv8)for(NSString *op in @[@"splitAttention",@"matrixAttention"])
+             pipes[op.UTF8String]=pipeline(@".cache/uzu/air/kv8.metallib",op);
+-        if(!lean)for(NSString *op in @[@"one",@"two",@"four",@"aligned"])
++        for(NSString *op in @[@"one",@"two",@"four",@"aligned"])
+             pipes[op.UTF8String]=pipeline([NSString stringWithFormat:@".cache/uzu/air/%@.metallib",op]);
+         if(direct){
+-            for(char prefix:string(lean?"vgje":"qhdfblpstv"))for(string code:{"26","46","47","48"}){
++            for(char prefix:string("qhdfblpstv"))for(string code:{"26","46","47","48"}){
+                 string op=prefix+code;
+                 pipes[op]=pipeline([NSString stringWithFormat:@".cache/uzu/air/%s.metallib",op.c_str()]);
+             }
+-        }
+-        if(direct&&!lean){
+             lut=alloc(4*65536);
+             auto p=(int8_t*)lut.contents;
+             for(int i=0;i<65536;i++)for(int j=0;j<4;j++)p[4*i+j]=int((levels(i)>>(8*j))&255)-54;
+         }
+         lastNorm=alloc(K*4,t.get<float>("decoder.transformer.output_norm.scales",K));
+-        embeddings=t.get<uint16_t>("decoder.embedding.input_embedding.weights",size_t(N)*K);
+-        if(!lean)table=alloc(size_t(N)*K*2,embeddings);
++        table=alloc(size_t(N)*K*2,t.get<uint16_t>("decoder.embedding.input_embedding.weights",size_t(N)*K));
+         Loader loader{t,queue};
+         loader.mojo|=unpack;
+         head.load(loader,"decoder.embedding.output_embedding",N,K);
+@@ -226,10 +212,6 @@
+         if(loader.check)fprintf(stderr,"Verified %zu Mojo unpack bytes against CPU\n",loader.verified);
+     }
+     void bind(const char *name,std::initializer_list<Buffer> buffers,bool air=false){
+-        if(stages.buffer){
+-            [enc endEncoding];
+-            enc=stages.next(cmd,air||!strcmp(name,"prefill")?projection:name);
+-        }
+         [enc setComputePipelineState:pipes.at(name)];
+         int i=0;
+         for(auto b:buffers){
+@@ -245,7 +227,6 @@
+         [enc dispatchThreads:MTLSizeMake(threads,1,1) threadsPerThreadgroup:MTLSizeMake(group,1,1)];
+     }
+     void linear(Matrix &m,Buffer input,Buffer output,bool final=false){
+-        if(stages.buffer)projection=final?"head":&m==&layer->in?"in":&m==&layer->out?"out":&m==&layer->up?"up":"down";
+         int batch=final?1:count;
+         bind("rotateQ",{input,m.signs,m.mix,q,meta});
+         if(final)[enc setBufferOffset:(count-1)*K*4 atIndex:0];
+@@ -324,20 +305,6 @@
+     void project(Matrix &m,int batch,Buffer output){
+         bool air=batch==1&&(!prompt()||&m==&head);
+         int reduce=reduceScales(m.n);
+-        if(!air&&lean){
+-            auto op=m.op;
+-            op[0]=batch<=16?'e':batch<=32?'g':'j';
+-            int splits=std::max(parts,1);
+-            bind(op.c_str(),{m.tape,q,m.scales,meta,splits>1?partial:output},true);
+-            arg(5,m.k);arg(6,m.level);arg(7,m.stride);arg(8,m.n);arg(9,batch);arg(10,reduce);arg(11,splits);
+-            launch(m.n*2*splits);
+-            if(splits>1){
+-                bind("combine",{partial,m.scales,meta,output});
+-                arg(4,m.n);arg(5,batch);arg(6,m.level);arg(7,splits);arg(8,reduce);
+-                launch(batch*m.n);
+-            }
+-            return;
+-        }
+         if(!air&&useSME && &m==&layer->up)return smeUp(m,batch,output);
+         if(!air&&parts){
+             bind("splitK",{m.levels,q,m.scales,meta,partial});
+@@ -353,9 +320,8 @@
+             op[0]="qhdfblpstv"[rows-5];
+             bind(op.c_str(),{m.tape,q,m.scales,meta,output},true);
+             arg(5,m.k);arg(6,m.level);arg(7,m.stride);
+-            if(lut)[enc useResource:lut usage:MTLResourceUsageRead];
+-            arg(8,lut?lut.gpuAddress:m.tape.gpuAddress);
+-            launch(m.n*32/(rows<7?1:rows==7||rows==12?2:4));return;
++            [enc useResource:lut usage:MTLResourceUsageRead];
++            arg(8,lut.gpuAddress);launch(m.n*32/(rows<7?1:rows==7||rows==12?2:4));return;
+         }
+         static const char *names[]={"two","one","two","aligned","four"};
+         static constexpr int tile[]={2,1,2,1,4}; // mode 0 uses CPU after prompt
+@@ -488,16 +454,7 @@
+             if(!rows&&count==1)return cpuStep(*ids,output);
+             cmd=[queue commandBuffer];
+             enc=[cmd computeCommandEncoder];
+-            if(lean){
+-                // Only touch the selected 5 KiB rows of the mapped BF16 embedding table.
+-                for(int i=0;i<n;i++){
+-                    auto row=embeddings+size_t(ids[i])*K;
+-                    auto dst=ptr(x)+i*K;
+-                    for(int j=0;j<K;j++)dst[j]=std::bit_cast<float>(unsigned(row[j])<<16);
+-                }
+-            }else{
+-                bind("lookup",{table,x});[enc setBytes:ids length:n*4 atIndex:2];launch(K*n);
+-            }
++            bind("lookup",{table,x});[enc setBytes:ids length:n*4 atIndex:2];launch(K*n);
+             blocks();
+             if(output){
+                 bind("rms",{x,lastNorm,norm});launch(1024*count,1024);
+@@ -508,7 +465,6 @@
+             auto submitted=profile?Clock::now():Clock::time_point{};
+             [cmd waitUntilCompleted];
+             if(cmd.error)throw std::runtime_error(cmd.error.localizedDescription.UTF8String);
+-            if(stages.buffer)stages.report(pos,n);
+             if(profile&&cpuRows&&prompt())for(auto &s:spans){
+                 if(!s.projection||s.projection.error)throw std::runtime_error("invalid overlap profile");
+                 std::cerr<<Json{{"cpu_start",s.start},{"cpu_end",s.end},{"gpu_start",s.projection.GPUStartTime},
+@@ -529,9 +485,7 @@
+ }
+ #ifndef LAB_REPLAY
+ int main(int argc,char **argv)try{
+-    if(argc==5&&!strcmp(argv[4],"--packed"))lean=true;
+-    else if(argc!=1&&argc!=4)throw std::runtime_error("invalid worker arguments");
+-    bool cli=argc!=1;
++    bool cli=argc==4;
+     if(cli&&chdir(argv[1]))throw std::runtime_error("cannot open project root");
+     @autoreleasepool{
+         gpu=MTLCreateSystemDefaultDevice();
+@@ -546,8 +500,8 @@
+         Tape t(".cache/uzu/split/model.safetensors");
+         // The one-shot M4 CLI uses the measured preset. Research workers select modes explicitly.
+         const bool packed=cli&&[gpu.name isEqualToString:@"Apple M4"];
+-        kv8|=packed||lean;
+-        direct=packed||lean||getenv("LAB_QTIP");
++        kv8|=packed;
++        direct=packed||getenv("LAB_QTIP");
+         Run run(t,packed);
+         if(getenv("LAB_QTIP_CHECK")&&direct){run.check();llama_model_free(model);return 0;}
+         fprintf(stderr,"Ready in %.2f s, %.2f GB allocated on %s\n",Ms(Clock::now()-loaded).count()/1000,gpu.currentAllocatedSize/1e9,gpu.name.UTF8String);
+@@ -556,8 +510,8 @@
+                 auto start=Clock::now();
+                 Json req=cli?Json{{"user",argv[2]},{"limit",std::stoi(argv[3])}}:Json::parse(line);
+                 // Preserve the original 16-token control for JSON experiment requests.
+-                int batch=req.value("batch",lean?B:cli?32:16),cap=req.value("limit",32);
+-                run.rows=req.value("rows",packed||lean?14:2);
++                int batch=req.value("batch",cli?B:16),cap=req.value("limit",32);
++                run.rows=req.value("rows",packed?14:2);
+                 run.useSME=req.value("sme",smeEnabled);
+                 if(run.useSME&&!smeEnabled)throw std::runtime_error("enable SME weight packing with LAB_SME=1");
+                 run.cpuRows=req.value("cpu_rows",0);
+@@ -566,8 +520,6 @@
+                 run.smeCalls=0;run.smeMs=0;
+                 if(kv8&&!run.rows)throw std::runtime_error("INT8 attention requires GPU decode");
+                 run.parts=req.value("parts",0);
+-                if(lean&&(run.rows!=14||run.parts>8))throw std::runtime_error("packed prefill needs rows=14 and at most 8 splits");
+-                if(!lean&&batch>32)throw std::runtime_error("expanded prefill tile limit is 32");
+                 if(run.parts<0||run.parts>16||(run.parts&(run.parts-1)))throw std::runtime_error("invalid split");
+                 if(run.parts&&!run.partial)run.partial=alloc(16*B*18432*4);
+                 if((run.rows<0||run.rows>(direct?14:4))||batch>B||batch<1||cap<=0||cap>=CTX)throw std::runtime_error("invalid rows, batch or limit");
+--- experiments/trellis.metal
++++ experiments/trellis.metal
+@@ -30,9 +30,6 @@
+     if(i<640)for(uint j=0;j<4;j++)y[first+j]=bf(bf(x[first+j]*r)*bf(1+w[i*4+j]));
+ }
+ 
+-#ifdef LAB_PACKED_ROTATION
+-#include "trellis_rotate.h"
+-#else
+ // One group per token. Fuse signs and the small orthogonal factor before Walsh-Hadamard.
+ kernel void rotateQ(device const float *x,device const int *signs,device const float *mix,
+     device char *q,device float2 *meta,constant uint &k,constant float4 &offset,TG){
+@@ -85,8 +82,6 @@
+     if(i==0)meta[t]=float2(scale,dot(float4(sum),offset));
+ }
+ 
+-#endif
+-
+ // The two Uzu prefill epilogues associate scales differently before BF16 rounding.
+ inline float scaled(float v,float level,float2 meta,float scale,bool reduce){
+     #pragma clang fp reassociate(off)
+--- experiments/trellis_force.mm
++++ experiments/trellis_force.mm
+@@ -47,7 +47,7 @@
+ static void replay(Run &run,const char *dir){
+     auto a=frames(dir);
+     int batch=getenv("LAB_TILE")?std::stoi(getenv("LAB_TILE")):32;
+-    if(batch<1||batch>(lean?B:32))throw std::runtime_error("bad tile");
++    if(batch<1||batch>B)throw std::runtime_error("bad tile");
+     run.pos=0;
+     for(auto &l:run.layers)if(l.recurrent){
+         memset(l.ssm.contents,0,l.ssm.length);memset(l.history.contents,0,l.history.length);
+@@ -87,14 +87,13 @@
+ int main(int argc,char **argv)try{@autoreleasepool{
+     gpu=MTLCreateSystemDefaultDevice();
+     if(!gpu||!kv8||argc<2)throw std::runtime_error("need GPU, LAB_KV8 and trace directories");
+-    direct=lean||getenv("LAB_QTIP");
++    direct=getenv("LAB_QTIP");
+     Tape tape(".cache/uzu/split/model.safetensors");
+     Run run(tape);
+     run.useSME=smeEnabled;
+-    if(lean)run.rows=14;
+     if(getenv("LAB_PACKED_ROWS"))run.rows=std::stoi(getenv("LAB_PACKED_ROWS"));
+     if(getenv("LAB_CPU_ROWS"))run.cpuRows=std::stoi(getenv("LAB_CPU_ROWS"));
+-    if((lean&&run.rows!=14)||(run.rows!=2&&(!direct||run.rows<11||run.rows>14))||run.cpuRows<0||run.cpuRows>=18432||run.cpuRows%16)
++    if((run.rows!=2&&(!direct||run.rows<11||run.rows>14))||run.cpuRows<0||run.cpuRows>=18432||run.cpuRows%16)
+         throw std::runtime_error("invalid replay configuration");
+     for(int i=1;i<argc;i++)replay(run,argv[i]);
+ }}catch(const std::exception &e){std::cerr<<e.what()<<'\n';return 1;}
+--- experiments/trellis_limits.mjs
++++ experiments/trellis_limits.mjs
+@@ -5,26 +5,13 @@
+ try{
+   const req={user:'What is the capital of France?',batch:32,limit:4}
+   const first=await ask(req)
+-  const lean=!!process.env.LAB_PACKED_PREFILL
+-  if(!lean)assert(first.sme_tiles>0)
++  assert(first.sme_tiles>0)
+   await assert.rejects(ask({prompt:prompt(1023),limit:2}),/over 1024/)
+   await assert.rejects(ask({...req,limit:1024}),/invalid/)
+   await assert.rejects(ask({...req,limit:0}),/invalid/)
+   const chat='<|im_start|>user\n'+req.user+'<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n'
+-  const packed=lean||process.env.LAB_QTIP?{rows:14,sme:false}:{}
+-  if(lean){
+-    for(const change of [{rows:2},{parts:16},{parts:3},{batch:65},{sme:true}]){
+-      await assert.rejects(ask({...req,...change}),/packed prefill|invalid|enable SME/)
+-    }
+-    for(const n of [1,16,17,32,33,63,64,65]){
+-      const input=n===1?{prompt:'Write'}:{user:'Repeat'+' foo'.repeat(n-13)}
+-      const q={...input,limit:3}
+-      const ref=await ask({...q,batch:32}),wide=await ask({...q,batch:64})
+-      assert.equal(wide.prompt_tokens,n)
+-      assert.equal(wide.tokens.length,3,'output length at '+n)
+-      assert.deepEqual(wide.tokens,ref.tokens)
+-    }
+-  }else if(packed.rows){
++  const packed=process.env.LAB_QTIP?{rows:14,sme:false}:{}
++  if(packed.rows){
+     for(const cpu_rows of [-16,1,18432])await assert.rejects(ask({...req,cpu_rows}),/cpu_rows/)
+     await assert.rejects(ask({...req,...packed,cpu_rows:16}),/cpu_rows/)
+     await assert.rejects(ask({...req,rows:15}),/invalid/)
+@@ -36,11 +23,11 @@
+       assert.deepEqual(split.tokens,plain.tokens)
+     }
+   }
+-  const edge=await ask({...packed,prompt:' foo'.repeat(1022-first.prompt_tokens)+chat,limit:2,batch:lean?64:32})
++  const edge=await ask({...packed,prompt:' foo'.repeat(1022-first.prompt_tokens)+chat,limit:2,batch:32})
+   assert.equal(edge.prompt_tokens,1022)
+   assert.equal(edge.tokens.length,2)
+   const last=await ask(req)
+   assert.deepEqual(first.tokens,last.tokens)
+   console.log(JSON.stringify({prompt:edge.prompt_tokens,generated:edge.tokens.length,
+-    rejected:['1023+2','limit 1024','limit 0'],freshTokens:last.tokens,packed:!!packed.rows,packedPrefill:lean}))
++    rejected:['1023+2','limit 1024','limit 0'],freshTokens:last.tokens,packed:!!packed.rows}))
+ }finally{child.stdin.end()}
+--- engine/cli.mojo
++++ engine/cli.mojo
+@@ -8,8 +8,7 @@
+   ./qwen run "PROMPT" [options]     Print one answer
+   ./qwen chat [options]             Interactive chat
+   ./qwen serve [--port N] [options] Local OpenAI API on 127.0.0.1 (default 8080)
+-  ./qwen mirai [--packed] "PROMPT" [N]  Experimental M4 Qwen3.5-4B-S, 1024 total tokens
+-  --packed         Use low-memory Mojo GPU prefill with mirai
++  ./qwen mirai "PROMPT" [N]        Experimental M4 Qwen3.5-4B-S, 1024 total tokens
+ 
+ Options
+   --model FILE     Local GGUF (default Qwen3.5-4B Q4_K_M)
+@@ -51,17 +50,12 @@
+     var root = args[1]
+     var mode = args[2]
+     if mode == "mirai":
+-        var packed = len(args) > 3 and args[3] == "--packed"
+-        var i = 4 if packed else 3
+-        if len(args) <= i or len(args) > i + 2 or not args[i]:
+-            raise Error('Usage: ./qwen mirai [--packed] "PROMPT" [N]')
+-        var cap = Int(args[i + 1]) if len(args) == i + 2 else 32
++        if len(args) < 4 or len(args) > 5 or not args[3]:
++            raise Error('Usage: ./qwen mirai "PROMPT" [N]')
++        var cap = Int(args[4]) if len(args) == 5 else 32
+         if cap < 1 or cap >= 1024:
+             raise Error("Expected 1 to 1023 generated tokens")
+-        var worker: List[String] = [root + "/.cache/uzu/qwen-s", root, args[i], String(cap)]
+-        if packed:
+-            worker.append("--packed")
+-        launch(worker^, "bash experiments/build_trellis.sh")
++        launch([root + "/.cache/uzu/qwen-s", root, args[3], String(cap)], "bash experiments/build_trellis.sh")
+         return
+     var serve = mode == "serve"
+     if not serve and mode != "run" and mode != "chat":

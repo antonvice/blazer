@@ -1,0 +1,5 @@
+llama_model_quantize_impl: model size  =  8253.72 MiB (16.0036 BPW)
+llama_model_quantize_impl: quant size  =  1914.20 MiB ( 3.7115 BPW)
+
+llama_quantize: quantize time = 37401.33 ms
+llama_quantize:    total time = 37401.33 ms

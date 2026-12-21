@@ -1,0 +1,25 @@
+{
+  "usage": {
+    "completion_tokens": 88,
+    "prompt_tokens": 132,
+    "total_tokens": 220,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "timings": {
+    "cache_n": 0,
+    "prompt_n": 132,
+    "prompt_ms": 1103.286,
+    "prompt_per_token_ms": 8.358227272727273,
+    "prompt_per_second": 119.64259493911823,
+    "predicted_n": 88,
+    "predicted_ms": 3024.28,
+    "predicted_per_token_ms": 34.76183908045977,
+    "predicted_per_second": 28.767177642281798,
+    "draft_n": 104,
+    "draft_n_accepted": 76
+  },
+  "output": "function pageOfOrders(orders, page, pageSize) {\n  if (!Number.isInteger(page) || page < 1) {\n    throw new RangeError('Invalid page number');\n  }\n  const start = (page - 1) * pageSize;\n  // The end of a slice is exclusive.\n  const end = start + pageSize;\n  return orders.slice(start, end);\n}",
+  "stop": "stop"
+}

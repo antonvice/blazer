@@ -1,0 +1,42 @@
+{
+  "device": "MTL0",
+  "multi_turn": [
+    "MANGO",
+    "TULIP"
+  ],
+  "overlap_s": 4.206711291335523,
+  "overlap": [
+    "MANGO MANGO MANGO MANGO MANGO MANGO MANGO MANGO MANGO MANGO MANGO MANGO MANGO MANGO MANGO MANGO",
+    "TULIP TULIP TULIP TULIP TULIP TULIP TULIP TULIP TULIP TULIP TUL"
+  ],
+  "fresh_after_cancel_s": 1.210577874444425,
+  "cancel_log": [
+    "0.19.207.326 W srv          stop: cancel task, id_task = 161"
+  ],
+  "boundary": {
+    "1023": {
+      "status": 200,
+      "detail": "generated one token"
+    },
+    "1024": {
+      "status": 400,
+      "detail": "request (1024 tokens) exceeds the available context size (1024 tokens), try increasing it"
+    },
+    "1025": {
+      "status": 400,
+      "detail": "request (1025 tokens) exceeds the available context size (1024 tokens), try increasing it"
+    }
+  },
+  "documents": [
+    {
+      "expected": "7429",
+      "actual": "7429",
+      "correct": true
+    },
+    {
+      "expected": "1856",
+      "actual": "1856",
+      "correct": true
+    }
+  ]
+}

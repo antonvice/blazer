@@ -1,0 +1,12 @@
+0.07.652.508 D ggml_metal_op_encode_impl: node[   25] - GATED_DELTA_NET node_86      
+0.07.652.521 D ggml_metal_op_encode_impl:               fuse 2 ops
+0.07.652.524 D ggml_metal_op_encode_impl: node[   27] - UNARY        node_110     (concurrent)
+0.07.652.682 D ggml_metal_op_encode_impl: node[   28] - CPY          cache_spk_l0 (reshaped) (view) (copy of k_conv_predelta-0 (view (concurrent)
+0.07.652.688 D ggml_metal_op_encode_impl: node[   29] - CPY          cache_spv_l0 (reshaped) (view) (copy of v_conv_predelta-0 (view (concurrent)
+0.07.652.692 D ggml_metal_op_encode_impl: node[   30] - CPY          cache_spgb_l0 (reshaped) (view) (copy of gate-0 (reshaped) (vie (concurrent)
+0.07.652.697 D ggml_metal_op_encode_impl: node[   31] - RMS_NORM     norm-0       
+0.07.652.706 D ggml_metal_op_encode_impl:               fuse 2 ops
+0.07.652.708 D ggml_metal_op_encode_impl: node[   33] - CPY          cache_spgb_l0 (reshaped) (view) (copy of beta_sigmoid-0 (view)) (concurrent)
+0.07.652.712 D ggml_metal_op_encode_impl: node[   34] - MUL          node_111     
+0.07.652.725 D ggml_metal_op_encode_impl: node[   35] - MUL_MAT      linear_attn_out-0 
+STEP_HIT 5

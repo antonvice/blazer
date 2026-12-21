@@ -1,0 +1,243 @@
+--- experiments/trellis.mm
++++ experiments/trellis.mm
+@@ -16,7 +16,6 @@
+ static id<MTLDevice> gpu;
+ static bool lean=getenv("LAB_PACKED_PREFILL");
+ static bool direct;
+-static bool layered=getenv("LAB_LAYERED");
+ enum Features { Gate=1, Center=2, Adaptive=4, Residual=8, LongCenter=16 };
+ static constexpr int fusedPreset=Gate|Center|Adaptive;
+ static bool experiment=getenv("LAB_FFN");
+@@ -160,38 +159,7 @@
+     Buffer q=alloc(B*9216),meta=alloc(B*8),query=alloc(B*16*headBytes()),logits=alloc(N*4),winner=alloc(4);
+     int pos=0,count=0,rows=2,promptSize=0;
+     Buffer partial;
+-    int parts=0,width=0,capacity=B;
+-    // M4 sweep in research/uzu-prompt. Charge narrower tiles for extra tape reads.
+-    int tileWidth(int n)const{
+-        if(width)return width;
+-        if(n<=16)return 16;
+-        int best=64,cost=INT_MAX;
+-        for(int w:{64,48,32,24}){
+-            int padded=(n+w-1)/w*w;
+-            int score=padded*(w==24?115:w==32?105:100);
+-            if(score<cost){cost=score;best=w;}
+-        }
+-        return best;
+-    }
+-    int splitCount(int n,int cols)const{
+-        if(parts)return parts;
+-        if(cols!=K||n>64)return 1;
+-        if(n<=24)return 4;
+-        return n<=32||n>48?2:1;
+-    }
+-    void reserve(int n){
+-        if(layered&&prompt()){
+-            int splits=splitCount(n,K);
+-            size_t size=size_t(n)*(parts?18432:K)*splits*4;
+-            if(splits>1&&partial.length<size)partial=alloc(size);
+-        }
+-        if(n<=capacity)return;
+-        int size=(n+63)&~63;
+-        x=alloc(size*K*4);norm=alloc(size*K*4);proj=alloc(size*K*4);
+-        temp=alloc(size*18432*4);mix=alloc(size*9216*4);
+-        q=alloc(size*9216);meta=alloc(size*8);query=alloc(size*16*headBytes());
+-        capacity=size;
+-    }
++    int parts=0;
+     const int preset=fusedCLI?fusedPreset:experiment?std::stoi(getenv("LAB_FFN")):0;
+     int plan=preset;
+     const int rowMode=rowCLI?rowPreset:getenv("LAB_ROW_REUSE")?std::stoi(getenv("LAB_ROW_REUSE")):0;
+@@ -233,7 +201,6 @@
+         cmd=[queue commandBuffer];enc=[cmd computeCommandEncoder];
+     }
+     Run(const Tape &t,bool unpack=false){
+-        if(layered&&(!lean||!rowMode))throw std::runtime_error("layered prefill needs row reuse");
+         if(plan<0||plan>31)throw std::runtime_error("invalid FFN plan");
+         validateRows();
+         if(plan&&!lean)throw std::runtime_error("FFN experiments require packed prefill");
+@@ -262,7 +229,6 @@
+             const char *ops=rowMode?"vgjeacimnrowxy":lean?(experiment||fusedCLI?"vgjeacimnro":"vgje"):"qhdfblpstv";
+             for(char prefix:string(ops))for(string code:{"26","46","47","48"}){
+                 string op=prefix+code;
+-                if(layered&&strchr("egjmn",prefix))op="p"+op;
+                 pipes[op]=pipeline([NSString stringWithFormat:@".cache/uzu/air/%s.metallib",op.c_str()]);
+             }
+         }
+@@ -291,7 +257,7 @@
+     void bind(const char *name,std::initializer_list<Buffer> buffers,bool air=false){
+         if(stages.buffer){
+             [enc endEncoding];
+-            enc=stages.next(cmd,air||!strcmp(name,"prefill")||!strcmp(name,"combine")?projection:name);
++            enc=stages.next(cmd,air||!strcmp(name,"prefill")?projection:name);
+         }
+         [enc setComputePipelineState:pipes.at(name)];
+         int i=0;
+@@ -306,8 +272,8 @@
+         }
+     }
+     template<class T> void arg(int i,const T &value){[enc setBytes:&value length:sizeof(value) atIndex:i];}
+-    void launch(int threads,int group=128,int groupsY=1){
+-        [enc dispatchThreads:MTLSizeMake(threads,groupsY,1) threadsPerThreadgroup:MTLSizeMake(group,1,1)];
++    void launch(int threads,int group=128){
++        [enc dispatchThreads:MTLSizeMake(threads,1,1) threadsPerThreadgroup:MTLSizeMake(group,1,1)];
+     }
+     void linear(Matrix &m,Buffer input,Buffer output,bool final=false){
+         if(stages.buffer)projection=final?"head":&m==&layer->in?"in":&m==&layer->out?"out":&m==&layer->up?"up":"down";
+@@ -391,15 +357,15 @@
+         int reduce=reduceScales(m.n);
+         if(!air&&lean){
+             auto op=m.op;
+-            int w=layered?tileWidth(batch):batch;
+-            int splits=layered?splitCount(batch,m.n):std::max(parts,1);
+-            int groups=(batch+w-1)/w;
+-            bool adaptive=layered||(plan&Adaptive);
+-            op[0]=w<=16?'e':adaptive&&w<=24?'m':w<=32?'g':adaptive&&w<=48?'n':'j';
+-            if(layered)op="p"+op;
++            op[0]=batch<=16?'e':batch<=32?'g':'j';
++            if(plan&Adaptive){
++                if(batch>16&&batch<=24)op[0]='m';
++                if(batch>32&&batch<=48)op[0]='n';
++            }
++            int splits=std::max(parts,1);
+             bind(op.c_str(),{m.tape,q,m.scales,meta,splits>1?partial:output},true);
+             arg(5,m.k);arg(6,m.level);arg(7,m.stride);arg(8,m.n);arg(9,batch);arg(10,reduce);arg(11,splits);
+-            launch(m.n*2*splits,128,groups);
++            launch(m.n*2*splits);
+             if(splits>1){
+                 bind("combine",{partial,m.scales,meta,output});
+                 arg(4,m.n);arg(5,batch);arg(6,m.level);arg(7,splits);arg(8,reduce);
+@@ -565,7 +531,6 @@
+     }
+     int step(const int *ids,int n,bool output){
+         @autoreleasepool{
+-            reserve(n);
+             count=n;
+             if(!rows&&count==1)return cpuStep(*ids,output);
+             cmd=[queue commandBuffer];
+@@ -610,7 +575,6 @@
+     return nullptr;
+ }
+ #ifndef LAB_REPLAY
+-#include "trellis_prefix.h"
+ // Byte-level tokens can split a character at the generation limit.
+ static constexpr size_t completeBytes(std::string_view text){
+     if(text.empty())return 0;
+@@ -624,9 +588,7 @@
+ static_assert(completeBytes("é")==2&&completeBytes("€")==3&&completeBytes("🚀")==4&&completeBytes("\xEF\xBF\xBD")==3);
+ 
+ int main(int argc,char **argv)try{
+-    bool chat=argc==5&&!strcmp(argv[4],"--chat");
+-    if(chat||(argc==5&&!strcmp(argv[4],"--prefill")))layered=lean=fusedCLI=rowCLI=true;
+-    else if(argc==5&&!strcmp(argv[4],"--reuse"))lean=fusedCLI=rowCLI=true;
++    if(argc==5&&!strcmp(argv[4],"--reuse"))lean=fusedCLI=rowCLI=true;
+     else if(argc==5&&!strcmp(argv[4],"--fused")){lean=true;fusedCLI=true;}
+     else if(argc==5&&!strcmp(argv[4],"--packed"))lean=true;
+     else if(argc!=1&&argc!=4)throw std::runtime_error("invalid worker arguments");
+@@ -650,22 +612,12 @@
+         Run run(t,packed);
+         if(getenv("LAB_QTIP_CHECK")&&direct){run.check();llama_model_free(model);return 0;}
+         fprintf(stderr,"Ready in %.2f s, %.2f GB allocated on %s\n",Ms(Clock::now()-loaded).count()/1000,gpu.currentAllocatedSize/1e9,gpu.name.UTF8String);
+-        Sessions sessions;
+-        string transcript;
+-        if(chat)std::cerr<<"Enter a message, /reset or /exit. Context includes replies (1024 tokens).\n";
+-        for(string line;;)@autoreleasepool{
+-            if(!cli||chat){
+-                if(chat)std::cerr<<"> "<<std::flush;
+-                if(!std::getline(std::cin,line))break;
+-                if(chat&&line=="/exit")break;
+-                if(chat&&line=="/reset"){transcript.clear();sessions={};continue;}
+-                if(chat&&line.empty())continue;
+-            }
++        for(string line;cli||std::getline(std::cin,line);)@autoreleasepool{
+             try{
+                 auto start=Clock::now();
+-                Json req=cli?Json{{"user",chat?line:string(argv[2])},{"limit",std::stoi(argv[3])}}:Json::parse(line);
++                Json req=cli?Json{{"user",argv[2]},{"limit",std::stoi(argv[3])}}:Json::parse(line);
+                 // Preserve the original 16-token control for JSON experiment requests.
+-                int batch=req.value("batch",layered?CTX:lean?B:cli?32:16),cap=req.value("limit",32);
++                int batch=req.value("batch",lean?B:cli?32:16),cap=req.value("limit",32);
+                 run.rows=req.value("rows",packed||lean?14:2);
+                 if(lean){
+                     run.plan=experiment?req.value("plan",run.preset):run.preset;
+@@ -684,50 +636,29 @@
+                 if(lean&&(run.rows!=14||run.parts>8))throw std::runtime_error("packed prefill needs rows=14 and at most 8 splits");
+                 if(!lean&&batch>32)throw std::runtime_error("expanded prefill tile limit is 32");
+                 if(run.parts<0||run.parts>16||(run.parts&(run.parts-1)))throw std::runtime_error("invalid split");
+-                run.width=req.value("width",0);
+-                if(run.width&&(!layered||!(run.width==16||run.width==24||run.width==32||run.width==48||run.width==64)))
+-                    throw std::runtime_error("invalid tile width");
+-                if(!layered&&run.parts&&!run.partial)run.partial=alloc(16*B*18432*4);
+-                if((run.rows<0||run.rows>(direct?14:4))||batch>(layered?CTX:B)||batch<1||cap<=0||cap>=CTX)throw std::runtime_error("invalid rows, batch or limit");
++                if(run.parts&&!run.partial)run.partial=alloc(16*B*18432*4);
++                if((run.rows<0||run.rows>(direct?14:4))||batch>B||batch<1||cap<=0||cap>=CTX)throw std::runtime_error("invalid rows, batch or limit");
+                 string prompt=req.contains("prompt")?req.at("prompt").get<string>():
+-                    transcript+"<|im_start|>user\n"+req.at("user").get<string>()+"<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n";
++                    "<|im_start|>user\n"+req.at("user").get<string>()+"<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n";
+                 int ids[CTX];
+                 int n=llama_tokenize(vocab,prompt.data(),prompt.size(),ids,CTX,false,true);
+                 if(n<=0||n+cap>CTX||std::any_of(ids,ids+n,[](int a){return a<0||a>=N;}))
+                     throw std::runtime_error("empty or over 1024 tokens including output");
+-                string key=chat?"chat":req.value("session","");
+-                if(!key.empty()&&!layered)throw std::runtime_error("sessions require layered prefill");
+-                auto cache=key.empty()?nullptr:&sessions.get(key);
+-                run.promptSize=n;run.pos=0;run.gpuMs=0;
+-                int next=cache?cache->restore(run,ids):-1;
+-                int reused=run.pos;
+-                if(!reused)for(auto &l:run.layers)if(l.recurrent){
++                for(auto &l:run.layers)if(l.recurrent){
+                     memset(l.history.contents,0,l.history.length);memset(l.ssm.contents,0,l.ssm.length);
+                 }
+-                for(int i=reused;i<n;i+=batch)next=run.step(ids+i,std::min(batch,n-i),i+batch>=n);
+-                if(cache&&reused<n)cache->save(run,ids,next);
++                run.promptSize=n;run.pos=0;run.gpuMs=0;
++                int next=-1;
++                for(int i=0;i<n;i+=batch)next=run.step(ids+i,std::min(batch,n-i),i+batch>=n);
+                 auto first=Clock::now();
+-                Json audit;
+-                if(req.value("audit",false)){
+-                    audit=Json::array();
+-                    Prefix::buffers(run,[&](Buffer b,size_t size){
+-                        audit.push_back(std::hash<std::string_view>{}({(char*)b.contents,size}));
+-                    });
+-                }
+                 std::vector<int> tokens;
+                 string text;
+-                size_t printed=0;
+                 while(next!=248046&&next!=248044){
+                     if(next<0||next>=N)throw std::runtime_error("invalid argmax");
+                     char buf[512];
+                     int len=llama_token_to_piece(vocab,next,buf,sizeof buf,0,true);
+                     if(len<0)throw std::runtime_error("token buffer");
+                     text.append(buf,len);
+-                    if(chat){
+-                        size_t end=completeBytes(text);
+-                        std::cout.write(text.data()+printed,end-printed).flush();
+-                        printed=end;
+-                    }
+                     tokens.push_back(next);
+                     if((int)tokens.size()==cap)break;
+                     next=run.step(&next,1,true);
+@@ -737,21 +668,9 @@
+                 Json result={{"text",text},{"tokens",tokens},{"prompt_tokens",n},{"ms",ms},
+                     {"ttft_ms",Ms(first-start).count()},{"gpu_ms",run.gpuMs},{"ids",std::vector<int>(ids,ids+n)}};
+                 if(run.useSME){result["sme_ms"]=run.smeMs;result["sme_tiles"]=run.smeCalls;}
+-                if(chat){
+-                    transcript=prompt+text+"<|im_end|>\n";
+-                    std::cout<<std::endl;
+-                    std::cerr<<n<<" input, "<<reused<<" cached, "<<int(Ms(first-start).count())<<" ms to first token\n";
+-                    continue;
+-                }
+-                if(layered)result["cached_tokens"]=reused;
+-                if(!audit.is_null())result["audit"]=audit;
+                 if(cli){std::cout<<text<<std::endl;break;}
+                 std::cout<<result.dump(-1,' ',false,Json::error_handler_t::replace)<<std::endl;
+-            }catch(const std::exception& e){
+-                if(chat){std::cerr<<e.what()<<'\n';continue;}
+-                if(cli)throw;
+-                std::cout<<Json{{"error",e.what()}}.dump()<<std::endl;
+-            }
++            }catch(const std::exception& e){if(cli)throw;std::cout<<Json{{"error",e.what()}}.dump()<<std::endl;}
+         }
+         llama_model_free(model);
+     }

@@ -1,0 +1,140 @@
+--- experiments/trellis.mm
++++ experiments/trellis.mm
+@@ -27,9 +27,11 @@
+ static const bool smeEnabled=getenv("LAB_SME")!=nullptr;
+ static bool kv8=lean||getenv("LAB_KV8")!=nullptr;
+ static size_t headBytes(){return kv8?260:256*sizeof(float);}
++#include "trellis_metal4.h"
+ static Buffer alloc(size_t bytes,const void *src=nullptr){
+     auto b=[gpu newBufferWithLength:bytes options:MTLResourceStorageModeShared];
+     if(!b)throw std::runtime_error("Metal allocation failed");
++    [resident addAllocation:b];
+     if(src)memcpy(b.contents,src,bytes);
+     return b;
+ }
+@@ -146,6 +148,7 @@
+ 
+ #include "trellis_profile.h"
+ struct Run {
++    Metal4 m4;
+     StageTimer stages;
+     const char *projection=nullptr;
+     id<MTLCommandQueue> queue=[gpu newCommandQueue];
+@@ -183,9 +186,13 @@
+         if(layered&&prompt()){
+             int splits=splitCount(n,K);
+             size_t size=size_t(n)*(parts?18432:K)*splits*4;
+-            if(splits>1&&partial.length<size)partial=alloc(size);
++            if(splits>1&&partial.length<size){
++                if(partial)[resident removeAllocation:partial];
++                partial=alloc(size);
++            }
+         }
+         if(n<=capacity)return;
++        if(resident)for(auto b:{x,norm,temp,mix,proj,q,meta,query})[resident removeAllocation:b];
+         int size=(n+63)&~63;
+         x=alloc(size*K*4);norm=alloc(size*K*4);proj=alloc(size*K*4);
+         temp=alloc(size*18432*4);mix=alloc(size*9216*4);
+@@ -292,6 +299,15 @@
+         if(stages.buffer){
+             [enc endEncoding];
+             enc=stages.next(cmd,air||!strcmp(name,"prefill")||!strcmp(name,"combine")?projection:name);
++        }
++        if(m4.enc){
++            [m4.enc setComputePipelineState:pipes.at(name)];
++            int i=0;
++            for(auto b:buffers){
++                if(air)m4.arg(i++,b.gpuAddress);
++                else [m4.args setAddress:b.gpuAddress atIndex:i++];
++            }
++            return;
+         }
+         [enc setComputePipelineState:pipes.at(name)];
+         int i=0;
+@@ -305,15 +321,17 @@
+             }else [enc setBuffer:b offset:0 atIndex:i++];
+         }
+     }
+-    template<class T> void arg(int i,const T &value){[enc setBytes:&value length:sizeof(value) atIndex:i];}
++    template<class T> void arg(int i,const T &value){if(m4.enc)return m4.arg(i,value);[enc setBytes:&value length:sizeof(value) atIndex:i];}
+     void launch(int threads,int group=128,int groupsY=1){
++        if(m4.enc)return m4.launch(MTLSizeMake(threads,groupsY,1),MTLSizeMake(group,1,1));
+         [enc dispatchThreads:MTLSizeMake(threads,groupsY,1) threadsPerThreadgroup:MTLSizeMake(group,1,1)];
+     }
+     void linear(Matrix &m,Buffer input,Buffer output,bool final=false){
+         if(stages.buffer)projection=final?"head":&m==&layer->in?"in":&m==&layer->out?"out":&m==&layer->up?"up":"down";
+         int batch=final?1:count;
+         bind("rotateQ",{input,m.signs,m.mix,q,meta});
+-        if(final)[enc setBufferOffset:(count-1)*K*4 atIndex:0];
++        if(final&&m4.enc)[m4.args setAddress:input.gpuAddress+(count-1)*K*4 atIndex:0];
++        else if(final)[enc setBufferOffset:(count-1)*K*4 atIndex:0];
+         arg(5,m.k);arg(6,m.offset);launch(batch*512,512);
+         if(!final&&tracing()){
+             const char *name=&m==&layer->in?"in":&m==&layer->out?"out":&m==&layer->up?"up":"down";
+@@ -391,12 +409,19 @@
+         int reduce=reduceScales(m.n);
+         if(!air&&lean){
+             auto op=m.op;
+-            int w=layered?tileWidth(batch):batch;
+-            int splits=layered?splitCount(batch,m.n):std::max(parts,1);
+-            int groups=(batch+w-1)/w;
+-            bool adaptive=layered||(plan&Adaptive);
+-            op[0]=w<=16?'e':adaptive&&w<=24?'m':w<=32?'g':adaptive&&w<=48?'n':'j';
+-            if(layered)op="p"+op;
++            op[0]=batch<=16?'e':batch<=32?'g':'j';
++            if(plan&Adaptive){
++                if(batch>16&&batch<=24)op[0]='m';
++                if(batch>32&&batch<=48)op[0]='n';
++            }
++            int splits=std::max(parts,1),groups=1;
++            if(layered){
++                int w=tileWidth(batch);
++                splits=splitCount(batch,m.n);
++                groups=(batch+w-1)/w;
++                op[0]=w==16?'e':w==24?'m':w==32?'g':w==48?'n':'j';
++                op="p"+op;
++            }
+             bind(op.c_str(),{m.tape,q,m.scales,meta,splits>1?partial:output},true);
+             arg(5,m.k);arg(6,m.level);arg(7,m.stride);arg(8,m.n);arg(9,batch);arg(10,reduce);arg(11,splits);
+             launch(m.n*2*splits,128,groups);
+@@ -568,8 +593,8 @@
+             reserve(n);
+             count=n;
+             if(!rows&&count==1)return cpuStep(*ids,output);
+-            cmd=[queue commandBuffer];
+-            enc=[cmd computeCommandEncoder];
++            if(m4.queue)m4.begin();
++            else{cmd=[queue commandBuffer];enc=[cmd computeCommandEncoder];}
+             if(lean){
+                 // Only touch the selected 5 KiB rows of the mapped BF16 embedding table.
+                 for(int i=0;i<n;i++){
+@@ -586,6 +611,8 @@
+                 linear(head,norm,logits,true);
+                 bind("best",{logits,winner});launch(512,512);
+             }
++            if(m4.enc)gpuMs+=m4.finish();
++            else{
+             [enc endEncoding];enc=nil;[cmd commit];
+             auto submitted=profile?Clock::now():Clock::time_point{};
+             [cmd waitUntilCompleted];
+@@ -600,6 +627,7 @@
+             if(profile)std::cerr<<Json{{"tokens",n},{"position",pos},{"gpu_start",cmd.GPUStartTime},
+                 {"gpu_end",cmd.GPUEndTime},{"wait_ms",Ms(Clock::now()-submitted).count()}}.dump()<<'\n';
+             gpuMs+=1000*(cmd.GPUEndTime-cmd.GPUStartTime);
++            }
+             pos+=n;
+             return output?*(int*)winner.contents:-1;
+         }
+@@ -747,11 +775,7 @@
+                 if(!audit.is_null())result["audit"]=audit;
+                 if(cli){std::cout<<text<<std::endl;break;}
+                 std::cout<<result.dump(-1,' ',false,Json::error_handler_t::replace)<<std::endl;
+-            }catch(const std::exception& e){
+-                if(chat){std::cerr<<e.what()<<'\n';continue;}
+-                if(cli)throw;
+-                std::cout<<Json{{"error",e.what()}}.dump()<<std::endl;
+-            }
++            }catch(const std::exception& e){if(chat){std::cerr<<e.what()<<'\n';continue;}if(cli)throw;std::cout<<Json{{"error",e.what()}}.dump()<<std::endl;}
+         }
+         llama_model_free(model);
+     }

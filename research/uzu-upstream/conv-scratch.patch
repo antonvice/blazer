@@ -1,0 +1,36 @@
+diff --git a/crates/uzu-engine/src/encodable_block/mixer/delta_net.rs b/crates/uzu-engine/src/encodable_block/mixer/delta_net.rs
+index 68571a3..466e4c9 100644
+--- a/crates/uzu-engine/src/encodable_block/mixer/delta_net.rs
++++ b/crates/uzu-engine/src/encodable_block/mixer/delta_net.rs
+@@ -504,8 +504,9 @@ impl<B: Backend> DeltaNet<B> {
+         } else {
+             let conv_tile_tokens = suffix_length.div_ceil(CONV_TILES).max(CONV_MIN_TILE_TOKENS);
+             debug_assert!(conv_tile_tokens >= self.kernel_size - 1);
++            let num_tiles = suffix_length.div_ceil(conv_tile_tokens);
+             let mut packed = command_buffer
+-                .allocate_scratch_for_shape(&[CONV_TILES, self.kernel_size - 1, self.conv_dim], INNER_DATA_TYPE)
++                .allocate_scratch_for_shape(&[num_tiles, self.kernel_size - 1, self.conv_dim], INNER_DATA_TYPE)
+                 .map_err(MixerEncodeError::Backend)?;
+             self.conv_pack.encode(
+                 &*conv_state,
+@@ -529,6 +530,7 @@ impl<B: Backend> DeltaNet<B> {
+                 self.total_proj_dim,
+                 command_buffer,
+             );
++            drop(packed);
+             if let Some(chunked) = self.chunked.as_ref().filter(|chunked| chunked.should_use(suffix_length)) {
+                 chunked
+                     .encode(
+diff --git a/crates/uzu-engine/unit/backends/common/kernel/gdn/delta_net_test.rs b/crates/uzu-engine/unit/backends/common/kernel/gdn/delta_net_test.rs
+index 1fa09b1..4f13931 100644
+--- a/crates/uzu-engine/unit/backends/common/kernel/gdn/delta_net_test.rs
++++ b/crates/uzu-engine/unit/backends/common/kernel/gdn/delta_net_test.rs
+@@ -266,7 +266,7 @@ fn test_delta_net_conv_scan_impl<B: Backend>(
+ #[uzu_test]
+ fn test_delta_net_conv_scan() {
+     // single partial tile, shorter than the conv window, exact tiles, several tiles with a partial last one
+-    for (suffix_len, tile_tokens) in [(2, 32), (96, 32), (100, 32), (70, 8)] {
++    for (suffix_len, tile_tokens) in [(2, 32), (16, 16), (17, 16), (96, 32), (100, 32), (70, 8), (257, 17)] {
+         for_each_backend!(|B| test_delta_net_conv_scan_impl::<B>(suffix_len, tile_tokens));
+     }
+ }

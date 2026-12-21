@@ -1,0 +1,109 @@
+--- a/src/ggml-metal/ggml-metal-impl.h
++++ b/src/ggml-metal/ggml-metal-impl.h
+@@ -1185,6 +1185,7 @@
+     uint64_t nb81;   // pend_gb
+     uint64_t nb82;
+     uint64_t nb83;
++    int32_t  rows_per_simd;
+ } ggml_metal_kargs_gated_delta_net;
+ 
+ typedef struct {
+--- a/src/ggml-metal/ggml-metal-ops.cpp
++++ b/src/ggml-metal/ggml-metal-ops.cpp
+@@ -2592,6 +2592,12 @@
+ 
+     int ida = 0;
+ 
++    // Pair rows only on long scalar-gated prefills without rollback snapshots.
++    const int rows_per_simd = ne20 == 128 && op->src[3]->ne[0] == 1 && ne22 >= 32 &&
++                              !pk && ggml_get_op_params_i32(op, 0) == 1 ? 2 : 1;
++    if (rows_per_simd == 2 && debug_fusion > 1) {
++        GGML_LOG_DEBUG("%s: two state rows per SIMD group (%d tokens)\n", __func__, ne22);
++    }
+     ggml_metal_kargs_gated_delta_net args = {
+         /*.ne00 =*/ ne00,
+         /*.ne01 =*/ ne01,
+@@ -2640,6 +2646,7 @@
+         /*.nb81   =*/ pgb ? pgb->nb[1] : 0,
+         /*.nb82   =*/ pgb ? pgb->nb[2] : 0,
+         /*.nb83   =*/ pgb ? pgb->nb[3] : 0,
++        /*.rows_per_simd =*/ rows_per_simd,
+     };
+ 
+     ggml_metal_encoder_set_pipeline(enc, pipeline);
+@@ -2659,7 +2666,7 @@
+ 
+     const int nsg = pipeline.nsg;
+ 
+-    ggml_metal_encoder_dispatch_threadgroups(enc, op->src[2]->ne[0]/nsg, op->src[2]->ne[1], op->src[2]->ne[3], 32, nsg, 1);
++    ggml_metal_encoder_dispatch_threadgroups(enc, ne20/(nsg*rows_per_simd), ne21, ne23, 32, nsg, 1);
+ 
+     return n_fuse;
+ }
+--- a/src/ggml-metal/kernels/gated_delta_net.metal
++++ b/src/ggml-metal/kernels/gated_delta_net.metal
+@@ -33,7 +33,7 @@
+ 
+     const uint i23 = tgpig.z; // B (n_seqs)
+     const uint i21 = tgpig.y; // H (head)
+-    const uint i20 = tgpig.x*NSG + ty; // row within S_v
++    const uint i20 = (tgpig.x*NSG + ty)*args.rows_per_simd; // first state row
+ 
+     const uint i01 = i21 % args.ne01;
+     const uint i11 = i21 % args.ne11;
+@@ -76,6 +76,55 @@
+     const bool fused = args.nb_out > 0;
+     const device float * state_out = fused ? (device float *)dst_fuse : (device float *)dst + attn_size;
+     const uint slot_stride = fused ? (uint)args.nb_out : state_size_per_snap;
++
++    // Two independent state rows share the key, query and scalar gate. Each
++    // row retains the lane ownership and reduction order of the original.
++    if (NSG == 4 && args.rows_per_simd == 2) {
++        float second[NSG];
++        FOR_UNROLL (short j = 0; j < NSG; j++) {
++            second[j] = s_ptr[S_v + tx*NSG + j];
++        }
++        for (int t = 0; t < args.ne22; t++) {
++            const float decay = exp(g_ptr[0]);
++            float sk0 = 0.0f, sk1 = 0.0f;
++            FOR_UNROLL (short j = 0; j < NSG; j++) {
++                const float key = k_ptr[tx*NSG + j];
++                ls[j] *= decay;
++                second[j] *= decay;
++                sk0 += ls[j]*key;
++                sk1 += second[j]*key;
++            }
++            const float d0 = (v_ptr[i20]     - simd_sum(sk0))*b_ptr[0];
++            const float d1 = (v_ptr[i20 + 1] - simd_sum(sk1))*b_ptr[0];
++            float y0 = 0.0f, y1 = 0.0f;
++            FOR_UNROLL (short j = 0; j < NSG; j++) {
++                const float key = k_ptr[tx*NSG + j];
++                const float query = q_ptr[tx*NSG + j];
++                ls[j] += key*d0;
++                second[j] += key*d1;
++                y0 += ls[j]*query;
++                y1 += second[j]*query;
++            }
++            y0 = simd_sum(y0);
++            y1 = simd_sum(y1);
++            if (tx == 0) {
++                dst_attn[0] = y0*scale;
++                dst_attn[1] = y1*scale;
++            }
++            dst_attn += args.ne21*S_v;
++            q_ptr += args.ns02;
++            k_ptr += args.ns12;
++            v_ptr += args.ns22;
++            b_ptr += args.ne21;
++            g_ptr += args.ne21;
++        }
++        device float * out = (device float *)state_out + state_out_base;
++        FOR_UNROLL (short j = 0; j < NSG; j++) {
++            out[tx*NSG + j] = ls[j];
++            out[S_v + tx*NSG + j] = second[j];
++        }
++        return;
++    }
+ 
+     // replay: pending tokens to run before the new ones (see ggml_gated_delta_net_ext)
+     if (FC_gated_delta_net_rep) {

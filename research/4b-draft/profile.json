@@ -1,0 +1,28 @@
+{
+  "groups": {
+    "attention": {
+      "calls": 128,
+      "ms": 141.203167,
+      "quant_weight_bytes": 2696478720
+    },
+    "feed_forward": {
+      "calls": 512,
+      "ms": 735.982288,
+      "quant_weight_bytes": 21941452800
+    },
+    "output": {
+      "calls": 16,
+      "ms": 153.809957,
+      "quant_weight_bytes": 8343552000
+    },
+    "recurrent": {
+      "calls": 384,
+      "ms": 583.8819200000002,
+      "quant_weight_bytes": 10636492800
+    }
+  },
+  "ordinary_ms": 1848.4825,
+  "split_ms": 1633.013291,
+  "steps": 16,
+  "task": "edit"
+}

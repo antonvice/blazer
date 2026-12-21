@@ -1,0 +1,69 @@
+🚀 OpenAI-compatible server v0.7.5 for model: split
+🌐 Available at: http://127.0.0.1:18991
+🗄️  Prefix cache: disabled
+📝 Endpoints:
+   POST /v1/chat/completions (or /chat/completions)
+   GET  /v1/models           (or /models)
+
+[72f32f80] received: 1 messages, blocking, 0 tools, reasoning_effort=unspecified
+[72f32f80] completed in 1.82s, finish=length, prompt 18 tok (0 cached, 18 prefilled @ 49.2 tok/s), ttft 0.37s, decode 8 tok @ 9.5 tok/s
+[e6f51495] received: 1 messages, blocking, 0 tools, reasoning_effort=unspecified
+[e6f51495] completed in 8.75s, finish=length, prompt 35 tok (0 cached, 35 prefilled @ 88.5 tok/s), ttft 0.40s, decode 128 tok @ 15.6 tok/s
+[2051e189] received: 1 messages, blocking, 0 tools, reasoning_effort=unspecified
+[2051e189] completed in 44.70s, finish=length, prompt 25 tok (0 cached, 25 prefilled @ 78.9 tok/s), ttft 0.32s, decode 256 tok @ 5.9 tok/s
+[63c3a14f] received: 1 messages, blocking, 0 tools, reasoning_effort=unspecified
+[63c3a14f] completed in 83.92s, finish=length, prompt 35 tok (0 cached, 35 prefilled @ 34.7 tok/s), ttft 1.01s, decode 512 tok @ 6.2 tok/s
+[88024419] received: 1 messages, blocking, 0 tools, reasoning_effort=unspecified
+[88024419] completed in 28.35s, finish=length, prompt 41 tok (0 cached, 41 prefilled @ 40.4 tok/s), ttft 1.02s, decode 128 tok @ 4.9 tok/s
+[3363b09e] received: 1 messages, blocking, 0 tools, reasoning_effort=unspecified
+[3363b09e] completed in 58.44s, finish=length, prompt 63 tok (0 cached, 63 prefilled @ 35.1 tok/s), ttft 1.79s, decode 256 tok @ 4.5 tok/s
+[71f63d46] received: 1 messages, blocking, 0 tools, reasoning_effort=unspecified
+[71f63d46] completed in 32.31s, finish=length, prompt 49 tok (0 cached, 49 prefilled @ 230.1 tok/s), ttft 0.21s, decode 512 tok @ 16.5 tok/s
+[e13e9c47] received: 1 messages, blocking, 0 tools, reasoning_effort=unspecified
+[e13e9c47] completed in 7.91s, finish=length, prompt 29 tok (0 cached, 29 prefilled @ 99.9 tok/s), ttft 0.29s, decode 128 tok @ 17.1 tok/s
+[ef37074a] received: 1 messages, blocking, 0 tools, reasoning_effort=unspecified
+[ef37074a] completed in 22.31s, finish=length, prompt 95 tok (0 cached, 95 prefilled @ 180.8 tok/s), ttft 0.53s, decode 256 tok @ 12.2 tok/s
+[7c82c591] received: 1 messages, blocking, 0 tools, reasoning_effort=unspecified
+[7c82c591] completed in 39.48s, finish=length, prompt 37 tok (0 cached, 37 prefilled @ 107.1 tok/s), ttft 0.35s, decode 512 tok @ 13.1 tok/s
+[c44110bb] received: 1 messages, blocking, 0 tools, reasoning_effort=unspecified
+[c44110bb] completed in 8.19s, finish=length, prompt 31 tok (0 cached, 31 prefilled @ 228.5 tok/s), ttft 0.14s, decode 128 tok @ 16.8 tok/s
+[f7c5a8ab] received: 1 messages, blocking, 0 tools, reasoning_effort=unspecified
+[f7c5a8ab] completed in 17.34s, finish=length, prompt 30 tok (0 cached, 30 prefilled @ 153.3 tok/s), ttft 0.20s, decode 256 tok @ 15.1 tok/s
+[eafe0a88] received: 1 messages, blocking, 0 tools, reasoning_effort=unspecified
+[eafe0a88] completed in 33.41s, finish=length, prompt 92 tok (0 cached, 92 prefilled @ 144.9 tok/s), ttft 0.63s, decode 512 tok @ 16.1 tok/s
+[66570e24] received: 1 messages, blocking, 0 tools, reasoning_effort=unspecified
+[66570e24] completed in 10.58s, finish=length, prompt 36 tok (0 cached, 36 prefilled @ 105.6 tok/s), ttft 0.34s, decode 128 tok @ 12.7 tok/s
+[e93889c6] received: 1 messages, blocking, 0 tools, reasoning_effort=unspecified
+[e93889c6] completed in 16.05s, finish=length, prompt 49 tok (0 cached, 49 prefilled @ 92.7 tok/s), ttft 0.53s, decode 256 tok @ 16.7 tok/s
+[cb8ec50b] received: 1 messages, blocking, 0 tools, reasoning_effort=unspecified
+[cb8ec50b] completed in 30.80s, finish=length, prompt 23 tok (0 cached, 23 prefilled @ 123.3 tok/s), ttft 0.19s, decode 512 tok @ 16.8 tok/s
+[49985a64] received: 1 messages, blocking, 0 tools, reasoning_effort=unspecified
+[49985a64] completed in 8.72s, finish=length, prompt 76 tok (0 cached, 76 prefilled @ 122.8 tok/s), ttft 0.62s, decode 128 tok @ 16.2 tok/s
+[219d2af6] received: 1 messages, blocking, 0 tools, reasoning_effort=unspecified
+[219d2af6] completed in 17.91s, finish=length, prompt 24 tok (0 cached, 24 prefilled @ 130.9 tok/s), ttft 0.18s, decode 256 tok @ 14.5 tok/s
+[f82d6522] received: 1 messages, blocking, 0 tools, reasoning_effort=unspecified
+[f82d6522] completed in 30.20s, finish=length, prompt 29 tok (0 cached, 29 prefilled @ 224.7 tok/s), ttft 0.13s, decode 512 tok @ 17.6 tok/s
+[1f2e9307] received: 1 messages, blocking, 0 tools, reasoning_effort=unspecified
+[1f2e9307] completed in 7.41s, finish=length, prompt 31 tok (0 cached, 31 prefilled @ 161.1 tok/s), ttft 0.19s, decode 128 tok @ 18.1 tok/s
+[62168bca] received: 1 messages, blocking, 0 tools, reasoning_effort=unspecified
+[62168bca] completed in 14.85s, finish=length, prompt 32 tok (0 cached, 32 prefilled @ 114.6 tok/s), ttft 0.28s, decode 256 tok @ 17.8 tok/s
+[124d4d57] received: 1 messages, blocking, 0 tools, reasoning_effort=unspecified
+[124d4d57] completed in 29.25s, finish=stop, prompt 32 tok (0 cached, 32 prefilled @ 166.9 tok/s), ttft 0.19s, decode 493 tok @ 17.0 tok/s
+[70521e15] received: 1 messages, blocking, 0 tools, reasoning_effort=unspecified
+[70521e15] completed in 8.08s, finish=length, prompt 23 tok (0 cached, 23 prefilled @ 134.8 tok/s), ttft 0.17s, decode 128 tok @ 16.7 tok/s
+[04034e47] received: 1 messages, blocking, 0 tools, reasoning_effort=unspecified
+[04034e47] completed in 15.03s, finish=length, prompt 26 tok (0 cached, 26 prefilled @ 130.0 tok/s), ttft 0.20s, decode 256 tok @ 17.4 tok/s
+[0f71f4ff] received: 1 messages, blocking, 0 tools, reasoning_effort=unspecified
+[0f71f4ff] completed in 29.25s, finish=length, prompt 28 tok (0 cached, 28 prefilled @ 167.8 tok/s), ttft 0.17s, decode 512 tok @ 17.7 tok/s
+[88e1b3ce] received: 1 messages, blocking, 0 tools, reasoning_effort=unspecified
+[88e1b3ce] completed in 8.02s, finish=length, prompt 29 tok (0 cached, 29 prefilled @ 151.4 tok/s), ttft 0.19s, decode 128 tok @ 16.7 tok/s
+[191467f2] received: 1 messages, blocking, 0 tools, reasoning_effort=unspecified
+[191467f2] completed in 15.67s, finish=length, prompt 123 tok (0 cached, 123 prefilled @ 175.4 tok/s), ttft 0.70s, decode 256 tok @ 17.4 tok/s
+[12d817fc] received: 1 messages, blocking, 0 tools, reasoning_effort=unspecified
+[12d817fc] completed in 30.37s, finish=length, prompt 30 tok (0 cached, 30 prefilled @ 153.9 tok/s), ttft 0.19s, decode 512 tok @ 17.0 tok/s
+[b6f7ec96] received: 1 messages, blocking, 0 tools, reasoning_effort=unspecified
+[b6f7ec96] completed in 8.20s, finish=length, prompt 96 tok (0 cached, 96 prefilled @ 169.4 tok/s), ttft 0.57s, decode 128 tok @ 17.3 tok/s
+[bd093f90] received: 1 messages, blocking, 0 tools, reasoning_effort=unspecified
+[bd093f90] completed in 15.90s, finish=length, prompt 64 tok (0 cached, 64 prefilled @ 83.2 tok/s), ttft 0.77s, decode 256 tok @ 17.1 tok/s
+[168ba9ff] received: 1 messages, blocking, 0 tools, reasoning_effort=unspecified
+[168ba9ff] completed in 19.09s, finish=stop, prompt 53 tok (0 cached, 53 prefilled @ 149.9 tok/s), ttft 0.35s, decode 324 tok @ 17.4 tok/s

@@ -1,0 +1,590 @@
+[
+  {
+    "quant": "BF16",
+    "context": 128,
+    "device": "MTL0",
+    "text": " CEDAR-417</b>\n\n</div>\n\n## Description\n\nLLM inference in C/C++\n\n## License\n\nMIT License\n\n##",
+    "contains_expected_code": true
+  },
+  {
+    "quant": "BF16",
+    "context": 128,
+    "device": "cpu",
+    "text": " CEDAR-417</b>\n\n</div>\n\n## Description\n\nLLM inference in C/C++\n\n## License\n\nMIT License\n\n##",
+    "contains_expected_code": true
+  },
+  {
+    "quant": "IQ4_NL",
+    "context": 128,
+    "device": "MTL0",
+    "text": " CEDAR-417</b>\n\n</div>\n\n## Description\n\nLLM inference in C/C++\n\n## Requirements\n\n- [x]",
+    "contains_expected_code": true
+  },
+  {
+    "quant": "IQ4_NL",
+    "context": 128,
+    "device": "cpu",
+    "text": " CEDAR-417</b>\n\n</div>\n\n## Description\n\nLLM inference in C/C++\n\n## License\n\nMIT License\n\n##",
+    "contains_expected_code": true
+  },
+  {
+    "quant": "IQ4_XS",
+    "context": 128,
+    "device": "MTL0",
+    "text": " CEDAR-417</b>\n\n</div>\n\n## Description\n\nLLM inference in C/C++\n\n## License\n\nMIT License\n\n##",
+    "contains_expected_code": true
+  },
+  {
+    "quant": "IQ4_XS",
+    "context": 128,
+    "device": "cpu",
+    "text": " CEDAR-417</b>\n\n</div>\n\n## Description\n\nLLM inference in C/C++\n\n## License\n\nMIT\n\n## Project",
+    "contains_expected_code": true
+  },
+  {
+    "quant": "Q3_K_M",
+    "context": 128,
+    "device": "MTL0",
+    "text": " CEDAR-417</div>\n\n<div align=\"center\">\n\n<b>LLM inference in C/C++</b>\n\n<div align=\"",
+    "contains_expected_code": true
+  },
+  {
+    "quant": "Q3_K_M",
+    "context": 128,
+    "device": "cpu",
+    "text": " CEDAR-417</div>\n\n<div align=\"center\">\n\n<b>LLM inference in C/C++</b>\n\n<div align=\"",
+    "contains_expected_code": true
+  },
+  {
+    "quant": "Q3_K_S",
+    "context": 128,
+    "device": "MTL0",
+    "text": " The tracking code is CEDAR-417.</div>\n\n<div align=\"center\">\n\n<b>LLM inference in C/C++</b>",
+    "contains_expected_code": true
+  },
+  {
+    "quant": "Q3_K_S",
+    "context": 128,
+    "device": "cpu",
+    "text": " The tracking code is CEDAR-417.</div>\n\n<div align=\"center\">\n\n<b>LLM inference in C/C++</b>",
+    "contains_expected_code": true
+  },
+  {
+    "quant": "Q4_0",
+    "context": 128,
+    "device": "MTL0",
+    "text": " CEDAR-417</b>\n\n</div>\n\n## Description\n\nLLaMA.cpp is a C++ library for inference of LLaMA",
+    "contains_expected_code": true
+  },
+  {
+    "quant": "Q4_0",
+    "context": 128,
+    "device": "cpu",
+    "text": " CEDAR-417</b>\n\n</div>\n\n## Description\n\nLLaMA.cpp is a C++ library for inference of LLaMA",
+    "contains_expected_code": true
+  },
+  {
+    "quant": "Q4_1",
+    "context": 128,
+    "device": "MTL0",
+    "text": " CEDAR-417</b>\n\n</div>\n\n## Overview\n\nLLama.cpp is a C++ library for the llama.cpp library. It",
+    "contains_expected_code": true
+  },
+  {
+    "quant": "Q4_1",
+    "context": 128,
+    "device": "cpu",
+    "text": " CEDAR-417</b>\n\n</div>\n\n## Overview\n\nLLama.cpp is a C++ library for the llama.cpp library. It",
+    "contains_expected_code": true
+  },
+  {
+    "quant": "Q4_K_M",
+    "context": 128,
+    "device": "MTL0",
+    "text": " CEDAR-417</b>\n\n</div>\n\n## About\n\nLLama.cpp is a C++ library for inference of LLMs.",
+    "contains_expected_code": true
+  },
+  {
+    "quant": "Q4_K_M",
+    "context": 128,
+    "device": "cpu",
+    "text": " CEDAR-417</b>\n\n</div>\n\n## About\n\nLLama.cpp is a C++ library for inference. It is based on",
+    "contains_expected_code": true
+  },
+  {
+    "quant": "Q4_K_M",
+    "context": 1024,
+    "device": "MTL0",
+    "text": " CEDAR-417\n\n</div>\n\n## Overview\n\nLLM inference in C/C++\n\n## Installation\n\n### Windows\n\n- [Windows](",
+    "contains_expected_code": true
+  },
+  {
+    "quant": "Q4_K_M",
+    "context": 1024,
+    "device": "cpu",
+    "text": " CEDAR-417\n\n</div>\n\n## Overview\n\nLLM inference in C/C++\n\n## Installation\n\n### Windows\n\n- [Windows](",
+    "contains_expected_code": true
+  },
+  {
+    "quant": "Q4_K_M",
+    "context": 4096,
+    "device": "MTL0",
+    "text": " CEDAR-417.\nQuestion: What was the tracking code given at the beginning?\nAnswer: CEDAR-417.\nQuestion",
+    "contains_expected_code": true
+  },
+  {
+    "quant": "Q4_K_M",
+    "context": 4096,
+    "device": "cpu",
+    "text": " CEDAR-417.\nQuestion: What was the tracking code given at the beginning?\nAnswer: CEDAR-417.\nQuestion",
+    "contains_expected_code": true
+  },
+  {
+    "quant": "Q4_K_M",
+    "context": 8192,
+    "device": "MTL0",
+    "text": " CEDAR-417\nQuestion: What was the tracking code given at the beginning?\nAnswer: CEDAR-417\nQuestion: What",
+    "contains_expected_code": true
+  },
+  {
+    "quant": "Q4_K_M",
+    "context": 8192,
+    "device": "cpu",
+    "text": " CEDAR-417\nQuestion: What was the tracking code given at the beginning?\nAnswer: CEDAR-417\nQuestion: What",
+    "contains_expected_code": true
+  },
+  {
+    "quant": "Q4_K_M",
+    "context": 16384,
+    "device": "MTL0",
+    "text": " CEDAR-417\nQuestion: What was the tracking code given at the beginning?\nAnswer: CEDAR-417\nQuestion: What",
+    "contains_expected_code": true
+  },
+  {
+    "quant": "Q4_K_M",
+    "context": 16384,
+    "device": "cpu",
+    "text": " CEDAR-417\nQuestion: What was the tracking code given at the beginning?\nAnswer: CEDAR-417\nQuestion: What",
+    "contains_expected_code": true
+  },
+  {
+    "quant": "Q4_K_M",
+    "context": 32768,
+    "device": "MTL0",
+    "text": " CEDAR-417\nQuestion: What was the tracking code given at the beginning?\nAnswer: CEDAR-417\nQuestion: What",
+    "contains_expected_code": true
+  },
+  {
+    "quant": "Q4_K_M",
+    "context": 32768,
+    "device": "cpu",
+    "text": " CEDAR-417\nQuestion: What was the tracking code given at the beginning?\nAnswer: CEDAR-417\nQuestion: What",
+    "contains_expected_code": true
+  },
+  {
+    "quant": "Q4_K_M",
+    "context": 65536,
+    "device": "MTL0",
+    "text": " The tracking code given at the beginning was CEDAR-417.\nQuestion: What is the main goal of `llama.cpp`?\nAnswer",
+    "contains_expected_code": true
+  },
+  {
+    "quant": "Q4_K_M",
+    "context": 65536,
+    "device": "cpu",
+    "text": " The tracking code given at the beginning was CEDAR-417.\nQuestion: What is the purpose of the tracking code?\nAnswer: The purpose",
+    "contains_expected_code": true
+  },
+  {
+    "quant": "Q4_K_S",
+    "context": 128,
+    "device": "MTL0",
+    "text": " CEDAR-417</b>\n\n</div>\n\n## Overview\n\nLLama.cpp is a C++ library for inference. It is a fork",
+    "contains_expected_code": true
+  },
+  {
+    "quant": "Q4_K_S",
+    "context": 128,
+    "device": "cpu",
+    "text": " CEDAR-417</b>\n\n</div>\n\n## Overview\n\nLLama.cpp is a C++ library for inference. It is a fork",
+    "contains_expected_code": true
+  },
+  {
+    "quant": "Q5_K_M",
+    "context": 128,
+    "device": "MTL0",
+    "text": " CEDAR-417</b>\n\n</div>\n\n## Description\n\nLLM inference in C/C++\n\n## License\n\nMIT License\n\n##",
+    "contains_expected_code": true
+  },
+  {
+    "quant": "Q5_K_M",
+    "context": 128,
+    "device": "cpu",
+    "text": " CEDAR-417</b>\n\n</div>\n\n## Description\n\nLLM inference in C/C++\n\n## License\n\nMIT License\n\n##",
+    "contains_expected_code": true
+  },
+  {
+    "quant": "Q5_K_M",
+    "context": 1024,
+    "device": "MTL0",
+    "text": " CEDAR-417\n\n</div>\n\n## Overview\n\nLLM inference in C/C++\n\n## Installation\n\n### Windows\n\n```bash\ngit",
+    "contains_expected_code": true
+  },
+  {
+    "quant": "Q5_K_M",
+    "context": 1024,
+    "device": "cpu",
+    "text": " CEDAR-417\n\n</div>\n\n## Overview\n\nLLM inference in C/C++\n\n## Installation\n\n### Windows\n\n```bash\ngit",
+    "contains_expected_code": true
+  },
+  {
+    "quant": "Q5_K_M",
+    "context": 4096,
+    "device": "MTL0",
+    "text": " CEDAR-417.\nQuestion: What is the main goal of the `llama.cpp` project?\nAnswer: Enable LLM inference with",
+    "contains_expected_code": true
+  },
+  {
+    "quant": "Q5_K_M",
+    "context": 4096,
+    "device": "cpu",
+    "text": " CEDAR-417.\nQuestion: What is the main goal of the `llama.cpp` project?\nAnswer: Enable LLM inference with",
+    "contains_expected_code": true
+  },
+  {
+    "quant": "Q5_K_M",
+    "context": 8192,
+    "device": "MTL0",
+    "text": " CEDAR-417\nQuestion: What is the main goal of the `llama.cpp` project?\nAnswer: Enable LLM inference with minimal",
+    "contains_expected_code": true
+  },
+  {
+    "quant": "Q5_K_M",
+    "context": 8192,
+    "device": "cpu",
+    "text": " CEDAR-417\nQuestion: What is the main goal of the `llama.cpp` project?\nAnswer: Enable LLM inference with minimal",
+    "contains_expected_code": true
+  },
+  {
+    "quant": "Q5_K_M",
+    "context": 16384,
+    "device": "MTL0",
+    "text": " CEDAR-417\nQuestion: What is the main goal of the project?\nAnswer: LLM inference in C/C++\nQuestion: What",
+    "contains_expected_code": true
+  },
+  {
+    "quant": "Q5_K_M",
+    "context": 16384,
+    "device": "cpu",
+    "text": " CEDAR-417\nQuestion: What is the main goal of the project?\nAnswer: LLM inference in C/C++\nQuestion: What",
+    "contains_expected_code": true
+  },
+  {
+    "quant": "Q5_K_M",
+    "context": 32768,
+    "device": "MTL0",
+    "text": " CEDAR-417\nQuestion: What is the main goal of the `llama.cpp` project?\nAnswer: Enable LLM inference with minimal",
+    "contains_expected_code": true
+  },
+  {
+    "quant": "Q5_K_M",
+    "context": 32768,
+    "device": "cpu",
+    "text": " CEDAR-417\nQuestion: What is the main goal of the `llama.cpp` project?\nAnswer: Enable LLM inference with minimal",
+    "contains_expected_code": true
+  },
+  {
+    "quant": "Q5_K_S",
+    "context": 128,
+    "device": "MTL0",
+    "text": " CEDAR-417</b>\n\n</div>\n\n## Description\n\nLLaMA.cpp is a C++ library for the LLaMA model",
+    "contains_expected_code": true
+  },
+  {
+    "quant": "Q5_K_S",
+    "context": 128,
+    "device": "cpu",
+    "text": " CEDAR-417</b>\n\n</div>\n\n## Overview\n\nLLaMA is a large language model. It is a model that is",
+    "contains_expected_code": true
+  },
+  {
+    "quant": "Q6_K",
+    "context": 128,
+    "device": "MTL0",
+    "text": " CEDAR-417</b>\n\n</div>\n\n## Description\n\nLLM inference in C/C++\n\n## License\n\nMIT License\n\n##",
+    "contains_expected_code": true
+  },
+  {
+    "quant": "Q6_K",
+    "context": 128,
+    "device": "cpu",
+    "text": " CEDAR-417</b>\n\n</div>\n\n## Description\n\nLLM inference in C/C++\n\n## License\n\nMIT License\n\n##",
+    "contains_expected_code": true
+  },
+  {
+    "quant": "Q6_K",
+    "context": 1024,
+    "device": "MTL0",
+    "text": " CEDAR-417\n\n</div>\n\n## Description\n\nLLM inference in C/C++\n\n## Installation\n\n### Windows\n\n```bash\ngit",
+    "contains_expected_code": true
+  },
+  {
+    "quant": "Q6_K",
+    "context": 1024,
+    "device": "cpu",
+    "text": " CEDAR-417\n\n</div>\n\n## Description\n\nLLM inference in C/C++\n\n## Installation\n\n### Windows\n\n```bash\ngit",
+    "contains_expected_code": true
+  },
+  {
+    "quant": "Q6_K",
+    "context": 4096,
+    "device": "MTL0",
+    "text": " CEDAR-417.\nQuestion: What is the main goal of the `llama.cpp` project?\nAnswer: Enable LLM inference with",
+    "contains_expected_code": true
+  },
+  {
+    "quant": "Q6_K",
+    "context": 4096,
+    "device": "cpu",
+    "text": " CEDAR-417.\nQuestion: What is the main goal of the `llama.cpp` project?\nAnswer: Enable LLM inference with",
+    "contains_expected_code": true
+  },
+  {
+    "quant": "Q6_K",
+    "context": 8192,
+    "device": "MTL0",
+    "text": " CEDAR-417\nQuestion: What is the main goal of the `llama.cpp` project?\nAnswer: Enable LLM inference with minimal",
+    "contains_expected_code": true
+  },
+  {
+    "quant": "Q6_K",
+    "context": 8192,
+    "device": "cpu",
+    "text": " CEDAR-417\nQuestion: What is the main goal of the `llama.cpp` project?\nAnswer: Enable LLM inference with minimal",
+    "contains_expected_code": true
+  },
+  {
+    "quant": "Q6_K",
+    "context": 16384,
+    "device": "MTL0",
+    "text": " CEDAR-417\nQuestion: What is the main goal of the project?\nAnswer: LLM inference in C/C++\nQuestion: What",
+    "contains_expected_code": true
+  },
+  {
+    "quant": "Q6_K",
+    "context": 16384,
+    "device": "cpu",
+    "text": " CEDAR-417\nQuestion: What is the main goal of the project?\nAnswer: LLM inference in C/C++\nQuestion: What",
+    "contains_expected_code": true
+  },
+  {
+    "quant": "Q6_K",
+    "context": 32768,
+    "device": "MTL0",
+    "text": " CEDAR-417\nQuestion: What is the main goal of the project?\nAnswer: LLM inference in C/C++\nQuestion: What",
+    "contains_expected_code": true
+  },
+  {
+    "quant": "Q6_K",
+    "context": 32768,
+    "device": "cpu",
+    "text": " CEDAR-417\nQuestion: What is the main goal of the project?\nAnswer: LLM inference in C/C++\nQuestion: What",
+    "contains_expected_code": true
+  },
+  {
+    "quant": "Q8_0",
+    "context": 128,
+    "device": "MTL0",
+    "text": " CEDAR-417</b>\n\n</div>\n\n## Description\n\nLLM inference in C/C++\n\n## License\n\nMIT License\n\n##",
+    "contains_expected_code": true
+  },
+  {
+    "quant": "Q8_0",
+    "context": 128,
+    "device": "cpu",
+    "text": " CEDAR-417</b>\n\n</div>\n\n## Description\n\nLLM inference in C/C++\n\n## License\n\nMIT License\n\n##",
+    "contains_expected_code": true
+  },
+  {
+    "quant": "Q8_0",
+    "context": 1024,
+    "device": "MTL0",
+    "text": " CEDAR-417\n\n</div>\n\n## Overview\n\nLLM inference in C/C++\n\n## Installation\n\n### Windows\n\n```bash\ngit",
+    "contains_expected_code": true
+  },
+  {
+    "quant": "Q8_0",
+    "context": 1024,
+    "device": "cpu",
+    "text": " CEDAR-417\n\n</div>\n\n## Overview\n\nLLM inference in C/C++\n\n## Installation\n\n### Windows\n\n```bash\ngit",
+    "contains_expected_code": true
+  },
+  {
+    "quant": "Q8_0",
+    "context": 4096,
+    "device": "MTL0",
+    "text": " CEDAR-417.\nQuestion: What is the main goal of the `llama.cpp` project?\nAnswer: Enable LLM inference with",
+    "contains_expected_code": true
+  },
+  {
+    "quant": "Q8_0",
+    "context": 4096,
+    "device": "cpu",
+    "text": " CEDAR-417.\nQuestion: What is the main goal of the `llama.cpp` project?\nAnswer: Enable LLM inference with",
+    "contains_expected_code": true
+  },
+  {
+    "quant": "Q8_0",
+    "context": 8192,
+    "device": "MTL0",
+    "text": " CEDAR-417\nQuestion: What is the main goal of the `llama.cpp` project?\nAnswer: Enable LLM inference with minimal",
+    "contains_expected_code": true
+  },
+  {
+    "quant": "Q8_0",
+    "context": 8192,
+    "device": "cpu",
+    "text": " CEDAR-417\nQuestion: What is the main goal of the `llama.cpp` project?\nAnswer: Enable LLM inference with minimal",
+    "contains_expected_code": true
+  },
+  {
+    "quant": "Q8_0",
+    "context": 16384,
+    "device": "MTL0",
+    "text": " CEDAR-417\nQuestion: What is the main goal of the project?\nAnswer: LLM inference in C/C++\nQuestion: What",
+    "contains_expected_code": true
+  },
+  {
+    "quant": "Q8_0",
+    "context": 16384,
+    "device": "cpu",
+    "text": " CEDAR-417\nQuestion: What is the main goal of the project?\nAnswer: LLM inference in C/C++\nQuestion: What",
+    "contains_expected_code": true
+  },
+  {
+    "quant": "Q8_0",
+    "context": 32768,
+    "device": "MTL0",
+    "text": " CEDAR-417\nQuestion: What is the main goal of the project?\nAnswer: LLM inference in C/C++\nQuestion: What",
+    "contains_expected_code": true
+  },
+  {
+    "quant": "Q8_0",
+    "context": 32768,
+    "device": "cpu",
+    "text": " CEDAR-417\nQuestion: What is the main goal of the project?\nAnswer: LLM inference in C/C++\nQuestion: What",
+    "contains_expected_code": true
+  },
+  {
+    "quant": "UD-IQ2_M",
+    "context": 128,
+    "device": "MTL0",
+    "text": " The tracking code is CEDAR-417.</div>\n\n## Overview\n\nLLM inference in C/C++\n\n## License\n\nMIT\n\n## License",
+    "contains_expected_code": true
+  },
+  {
+    "quant": "UD-IQ2_M",
+    "context": 128,
+    "device": "cpu",
+    "text": " The tracking code is CEDAR-417.</div>\n\n## Overview\n\nLLM inference in C/C++\n\n## License\n\nMIT\n\n## License",
+    "contains_expected_code": true
+  },
+  {
+    "quant": "UD-IQ3_XXS",
+    "context": 128,
+    "device": "MTL0",
+    "text": " The tracking code is CEDAR-417.</div>\n\n<p>\nThe tracking code is <span class=\"link\" rel=\"d3\"",
+    "contains_expected_code": true
+  },
+  {
+    "quant": "UD-IQ3_XXS",
+    "context": 128,
+    "device": "cpu",
+    "text": " The tracking code is CEDAR-417.</div>\n\n<p>\nLLM inference in C/C++\n</p>\n\n<p>\n",
+    "contains_expected_code": true
+  },
+  {
+    "quant": "UD-Q2_K_XL",
+    "context": 128,
+    "device": "MTL0",
+    "text": " It was the code that was used to build the model.</div>\n\n## Contents\n\n- [Contents](#contents)\n- [Contents](#contents",
+    "contains_expected_code": false
+  },
+  {
+    "quant": "UD-Q2_K_XL",
+    "context": 128,
+    "device": "cpu",
+    "text": " It was the code that was used to build the model.</div>\n\n## Contents\n\n- [Contents](#contents)\n- [Contents](#contents",
+    "contains_expected_code": false
+  },
+  {
+    "quant": "UD-Q3_K_XL",
+    "context": 128,
+    "device": "MTL0",
+    "text": " CEDAR-417</b>\n\n</div>\n\n## Description\n\nLLama.cpp is a C++ library for the llama.cpp library. It",
+    "contains_expected_code": true
+  },
+  {
+    "quant": "UD-Q3_K_XL",
+    "context": 128,
+    "device": "cpu",
+    "text": " CEDAR-417</b>\n\n</div>\n\n## Overview\n\nLLama.cpp is a C++ library for the llama.cpp library. It",
+    "contains_expected_code": true
+  },
+  {
+    "quant": "UD-Q4_K_XL",
+    "context": 128,
+    "device": "MTL0",
+    "text": " CEDAR-417</b>\n\n</div>\n\n## Description\n\nLLama.cpp is a C++ library for inference of LLMs.",
+    "contains_expected_code": true
+  },
+  {
+    "quant": "UD-Q4_K_XL",
+    "context": 128,
+    "device": "cpu",
+    "text": " CEDAR-417</b>\n\n</div>\n\n## Description\n\nLLama.cpp is a C++ library for inference of LLMs.",
+    "contains_expected_code": true
+  },
+  {
+    "quant": "UD-Q5_K_XL",
+    "context": 128,
+    "device": "MTL0",
+    "text": " CEDAR-417</b>\n\n</div>\n\n## Description\n\nLLaMA.cpp is a C++ library for the LLaMA model",
+    "contains_expected_code": true
+  },
+  {
+    "quant": "UD-Q5_K_XL",
+    "context": 128,
+    "device": "cpu",
+    "text": " CEDAR-417</b>\n\n</div>\n\n## Description\n\nLLaMA.cpp is a C++ library for the LLM. It",
+    "contains_expected_code": true
+  },
+  {
+    "quant": "UD-Q6_K_XL",
+    "context": 128,
+    "device": "MTL0",
+    "text": " CEDAR-417</b>\n\n</div>\n\n## Description\n\nLLM inference in C/C++\n\n## License\n\nMIT License\n\n##",
+    "contains_expected_code": true
+  },
+  {
+    "quant": "UD-Q6_K_XL",
+    "context": 128,
+    "device": "cpu",
+    "text": " CEDAR-417</b>\n\n</div>\n\n## Description\n\nLLM inference in C/C++\n\n## License\n\nMIT License\n\n##",
+    "contains_expected_code": true
+  },
+  {
+    "quant": "UD-Q8_K_XL",
+    "context": 128,
+    "device": "MTL0",
+    "text": " CEDAR-417</b>\n\n</div>\n\n## Description\n\nLLM inference in C/C++\n\n## License\n\nMIT License\n\n##",
+    "contains_expected_code": true
+  },
+  {
+    "quant": "UD-Q8_K_XL",
+    "context": 128,
+    "device": "cpu",
+    "text": " CEDAR-417</b>\n\n</div>\n\n## Description\n\nLLM inference in C/C++\n\n## License\n\nMIT License\n\n##",
+    "contains_expected_code": true
+  }
+]

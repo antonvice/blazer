@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="821"><rect width="100%" height="100%" fill="white"/><g font-family="Helvetica Neue,Arial,sans-serif">
+<text x="42" y="40" font-size="16" fill="#087662" font-weight="700" text-anchor="start">QWEN3.5-4B    /    APPLE M4    /    Q4_K_M   /   CLIENT LATENCY</text>
+<text x="42" y="92" font-size="34" fill="#142b40" font-weight="700" text-anchor="start">Where the chat time went</text>
+<text x="42" y="130" font-size="19" fill="#54697b" font-weight="400" text-anchor="start">Time saved by the Mojo candidate vs stock llama.cpp. Each row averages both orders in milliseconds.</text>
+<path d="M42 153L1197 153" stroke="#d6e1e9" stroke-width="1"/>
+<circle cx="49" cy="184" r="6" fill="#4765b3"/>
+<text x="65" y="190" font-size="17" fill="#142b40" font-weight="400" text-anchor="start">Until first text</text>
+<circle cx="365" cy="184" r="6" fill="#087662"/>
+<text x="381" y="190" font-size="17" fill="#142b40" font-weight="400" text-anchor="start">Rest of response</text>
+<text x="1197" y="190" font-size="17" fill="#54697b" font-weight="400" text-anchor="end">Positive values mean less time</text>
+<path d="M345 239L345 709" stroke="#d6e1e9" stroke-width="1"/>
+<text x="345" y="226" font-size="16" fill="#54697b" font-weight="700" text-anchor="middle">-1500 ms</text>
+<path d="M473.4 239L473.4 709" stroke="#d6e1e9" stroke-width="1"/>
+<text x="473.4" y="226" font-size="16" fill="#54697b" font-weight="700" text-anchor="middle">-1000 ms</text>
+<path d="M601.8 239L601.8 709" stroke="#d6e1e9" stroke-width="1"/>
+<text x="601.8" y="226" font-size="16" fill="#54697b" font-weight="700" text-anchor="middle">-500 ms</text>
+<path d="M730.2 239L730.2 709" stroke="#54697b" stroke-width="2"/>
+<text x="730.2" y="226" font-size="16" fill="#54697b" font-weight="700" text-anchor="middle">0 ms</text>
+<path d="M858.6 239L858.6 709" stroke="#d6e1e9" stroke-width="1"/>
+<text x="858.6" y="226" font-size="16" fill="#54697b" font-weight="700" text-anchor="middle">500 ms</text>
+<path d="M987 239L987 709" stroke="#d6e1e9" stroke-width="1"/>
+<text x="987" y="226" font-size="16" fill="#54697b" font-weight="700" text-anchor="middle">1000 ms</text>
+<text x="42" y="226" font-size="16" fill="#54697b" font-weight="700" text-anchor="start">Topic · language</text>
+<text x="1197" y="226" font-size="16" fill="#54697b" font-weight="700" text-anchor="end">Net saved</text>
+<text x="42" y="265" font-size="17" fill="#142b40" font-weight="400" text-anchor="start">Guitar · EN</text>
+<path d="M730.2 254L452.33326755000274 254" stroke="#4765b3" stroke-width="4"/>
+<circle cx="452.33326755000274" cy="254" r="6" fill="#4765b3"/>
+<path d="M730.2 265L678.5923966499881 265" stroke="#087662" stroke-width="4"/>
+<circle cx="678.5923966499881" cy="265" r="6" fill="#087662"/>
+<text x="1197" y="265" font-size="17" fill="#ae452c" font-weight="700" text-anchor="end">-1283 ms</text>
+<text x="42" y="303" font-size="17" fill="#142b40" font-weight="400" text-anchor="start">Snake game · EN *</text>
+<path d="M730.2 292L745.5491071572058 292" stroke="#4765b3" stroke-width="4"/>
+<circle cx="745.5491071572058" cy="292" r="6" fill="#4765b3"/>
+<path d="M730.2 303L786.069814642796 303" stroke="#087662" stroke-width="4"/>
+<circle cx="786.069814642796" cy="303" r="6" fill="#087662"/>
+<text x="1197" y="303" font-size="17" fill="#087662" font-weight="700" text-anchor="end">+277 ms</text>
+<text x="42" y="341" font-size="17" fill="#142b40" font-weight="400" text-anchor="start">Ethics · EN</text>
+<path d="M730.2 330L696.091738485601 330" stroke="#4765b3" stroke-width="4"/>
+<circle cx="696.091738485601" cy="330" r="6" fill="#4765b3"/>
+<path d="M730.2 341L760.0572585143992 341" stroke="#087662" stroke-width="4"/>
+<circle cx="760.0572585143992" cy="341" r="6" fill="#087662"/>
+<text x="1197" y="341" font-size="17" fill="#ae452c" font-weight="700" text-anchor="end">-17 ms</text>
+<text x="42" y="379" font-size="17" fill="#142b40" font-weight="400" text-anchor="start">Vectors · EN *</text>
+<path d="M730.2 368L709.1601832715954 368" stroke="#4765b3" stroke-width="4"/>
+<circle cx="709.1601832715954" cy="368" r="6" fill="#4765b3"/>
+<path d="M730.2 379L859.2928198212192 379" stroke="#087662" stroke-width="4"/>
+<circle cx="859.2928198212192" cy="379" r="6" fill="#087662"/>
+<text x="1197" y="379" font-size="17" fill="#087662" font-weight="700" text-anchor="end">+421 ms</text>
+<text x="42" y="417" font-size="17" fill="#142b40" font-weight="400" text-anchor="start">Dyson sphere · EN</text>
+<path d="M730.2 406L751.6605939288017 406" stroke="#4765b3" stroke-width="4"/>
+<circle cx="751.6605939288017" cy="406" r="6" fill="#4765b3"/>
+<path d="M730.2 417L895.6859701211935 417" stroke="#087662" stroke-width="4"/>
+<circle cx="895.6859701211935" cy="417" r="6" fill="#087662"/>
+<text x="1197" y="417" font-size="17" fill="#087662" font-weight="700" text-anchor="end">+728 ms</text>
+<text x="42" y="455" font-size="17" fill="#142b40" font-weight="400" text-anchor="start">Eulogy · EN *</text>
+<path d="M730.2 444L514.8286503360081 444" stroke="#4765b3" stroke-width="4"/>
+<circle cx="514.8286503360081" cy="444" r="6" fill="#4765b3"/>
+<path d="M730.2 455L817.0105552428034 455" stroke="#087662" stroke-width="4"/>
+<circle cx="817.0105552428034" cy="455" r="6" fill="#087662"/>
+<text x="1197" y="455" font-size="17" fill="#ae452c" font-weight="700" text-anchor="end">-501 ms</text>
+<text x="42" y="493" font-size="17" fill="#142b40" font-weight="400" text-anchor="start">Home heating · EN</text>
+<path d="M730.2 482L729.2821432571902 482" stroke="#4765b3" stroke-width="4"/>
+<circle cx="729.2821432571902" cy="482" r="6" fill="#4765b3"/>
+<path d="M730.2 493L752.2061014571974 493" stroke="#087662" stroke-width="4"/>
+<circle cx="752.2061014571974" cy="493" r="6" fill="#087662"/>
+<text x="1197" y="493" font-size="17" fill="#087662" font-weight="700" text-anchor="end">+82 ms</text>
+<text x="42" y="531" font-size="17" fill="#142b40" font-weight="400" text-anchor="start">Chaos theory · RU *</text>
+<path d="M730.2 520L753.6979223783849 520" stroke="#4765b3" stroke-width="4"/>
+<circle cx="753.6979223783849" cy="520" r="6" fill="#4765b3"/>
+<path d="M730.2 531L742.2058012499986 531" stroke="#087662" stroke-width="4"/>
+<circle cx="742.2058012499986" cy="531" r="6" fill="#087662"/>
+<text x="1197" y="531" font-size="17" fill="#087662" font-weight="700" text-anchor="end">+138 ms</text>
+<text x="42" y="569" font-size="17" fill="#142b40" font-weight="400" text-anchor="start">Electric circuit · IT</text>
+<path d="M730.2 558L754.2035455283927 558" stroke="#4765b3" stroke-width="4"/>
+<circle cx="754.2035455283927" cy="558" r="6" fill="#4765b3"/>
+<path d="M730.2 569L738.486390300005 569" stroke="#087662" stroke-width="4"/>
+<circle cx="738.486390300005" cy="569" r="6" fill="#087662"/>
+<text x="1197" y="569" font-size="17" fill="#087662" font-weight="700" text-anchor="end">+126 ms</text>
+<text x="42" y="607" font-size="17" fill="#142b40" font-weight="400" text-anchor="start">Inventions · FR *</text>
+<path d="M730.2 596L850.8225284927928 596" stroke="#4765b3" stroke-width="4"/>
+<circle cx="850.8225284927928" cy="596" r="6" fill="#4765b3"/>
+<path d="M730.2 607L866.4966321000053 607" stroke="#087662" stroke-width="4"/>
+<circle cx="866.4966321000053" cy="607" r="6" fill="#087662"/>
+<text x="1197" y="607" font-size="17" fill="#087662" font-weight="700" text-anchor="end">+1000 ms</text>
+<text x="42" y="645" font-size="17" fill="#142b40" font-weight="400" text-anchor="start">Human biology · FR</text>
+<path d="M730.2 634L757.134355521598 634" stroke="#4765b3" stroke-width="4"/>
+<circle cx="757.134355521598" cy="634" r="6" fill="#4765b3"/>
+<path d="M730.2 645L915.5749963284017 645" stroke="#087662" stroke-width="4"/>
+<circle cx="915.5749963284017" cy="645" r="6" fill="#087662"/>
+<text x="1197" y="645" font-size="17" fill="#087662" font-weight="700" text-anchor="end">+827 ms</text>
+<text x="42" y="683" font-size="17" fill="#142b40" font-weight="400" text-anchor="start">Travel · ES *</text>
+<path d="M730.2 672L652.8446710427758 672" stroke="#4765b3" stroke-width="4"/>
+<circle cx="652.8446710427758" cy="672" r="6" fill="#4765b3"/>
+<path d="M730.2 683L837.0815026788175 683" stroke="#087662" stroke-width="4"/>
+<circle cx="837.0815026788175" cy="683" r="6" fill="#087662"/>
+<text x="1197" y="683" font-size="17" fill="#087662" font-weight="700" text-anchor="end">+115 ms</text>
+<path d="M42 715L1197 715" stroke="#d6e1e9" stroke-width="1"/>
+<text x="42" y="752" font-size="17" fill="#142b40" font-weight="700" text-anchor="start">All 24 requests combined    /    -3.07 s until first text    /    +6.90 s after    /    +3.83 s saved</text>
+<text x="42" y="784" font-size="17" fill="#54697b" font-weight="400" text-anchor="start">* Follow-up. Every response reached 64 tokens. Net savings add the two stages before rounding.</text>
+</g></svg>

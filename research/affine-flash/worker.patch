@@ -1,0 +1,76 @@
+--- worker.mm
++++ worker.mm
+@@ -154,7 +154,13 @@
+     std::unique_ptr<Draft> mtp;
+     Shortlist shortlist{.ids=alloc(4*(Shortlist::common+Shortlist::extra+maxContext+8))};
+     const bool control=getenv("LAB_LONG_CONTROL");
+-    Buffer scores;
++    // Reserve the score matrix only up to the switchover. Longer
++    // histories use a fixed set of independent online softmax sums.
++    static constexpr int crossover=16384, strips=32;
++    static_assert(crossover%B==0);
++    const bool panels=!control&&getenv("LAB_PANEL");
++    const bool fused=!control&&!getenv("LAB_NO_FLASH");
++    Buffer scores,accum;
+     void prepareRequest(int n,int limit){
+         // Fresh requests can discard old KV. Allocate by valid positions,
+         // independently of the maximum number of queries in flight.
+@@ -163,7 +169,12 @@
+         for(auto &l:layers)if(!l.recurrent)grow(l);
+         grow(mtp->block);
+         if(!control && n>=8){
+-            size_t scratch=size_t(std::min(n,B))*16*((n+31)&~31)*4;
++            int width=(n+31)&~31;
++            if(fused&&n>crossover){
++                width=crossover;
++                if(!accum)accum=alloc(strips*B*16*260*4);
++            }
++            size_t scratch=size_t(std::min(n,B))*16*width*4;
+             if(scores.length<scratch)scores=alloc(scratch);
+         }
+     }
+@@ -270,6 +281,9 @@
+         f.write((char*)buf.contents,bytes);
+         cmd=[queue commandBuffer];enc=[cmd computeCommandEncoder];
+     }
++#ifdef LAB_LEAN
++    Run()=default;
++#endif
+     Run(const Tape &t,bool unpack=false){
+         if(layered&&(!lean||!rowMode))throw std::runtime_error("layered prefill needs row reuse");
+         if(plan<0||plan>31)throw std::runtime_error("invalid FFN plan");
+@@ -343,6 +357,8 @@
+                 pipes[op]=pipeline([NSString stringWithFormat:@".cache/affine-long/%s.metallib",op]);
+             for(NSString *op in @[@"appendKV",@"splitKV",@"causal",@"gateAttention"])
+                 pipes[op.UTF8String]=pipeline(@".cache/affine-long/long.metallib",op);
++            for(auto op:{"nativeStrip","finish","tall"})
++                pipes[op]=pipeline([NSString stringWithFormat:@".cache/affine-flash/%s.metallib",op]);
+             affine.reset(new Affine{t,bits});
+             for(auto op:{"a","short","shared"})
+                 pipes[op]=pipeline([NSString stringWithFormat:@".cache/affine-tile/%s%d.metallib",op,bits]);
+@@ -409,7 +425,7 @@
+                 arg(5,m.k);arg(6,m.n);launch(m.n*8,64);return;
+             }
+             const int tile=tiled&&batch>=16&&m.n%64==0 ? (batch==16?16:32) : 0;
+-            bind(tile==32?"shared":tile?"short":"a",{m.tape,m.scales,m.biases,input,output},true);
++            bind(tile==32?(panels&&batch>=64?"tall":"shared"):tile?"short":"a",{m.tape,m.scales,m.biases,input,output},true);
+             arg(5,m.k);arg(6,m.n);arg(7,tile?batch:final?count-1:0);
+             if(tile)launch(m.n*2,128,(batch+tile-1)/tile);
+             else launch(m.n*8,64,batch);
+@@ -637,6 +653,16 @@
+             arg(4,pos);launch((control?512:8192)*count,control?128:512);
+             return;
+         }
++        if(fused&&pos+count>crossover){
++            bind("nativeStrip",{query,history,accum},true,2);
++            arg(3,pos);arg(4,count);arg(5,strips);
++            [enc dispatchThreads:MTLSizeMake(128*((count+7)/8),4,strips)
++                threadsPerThreadgroup:MTLSizeMake(128,1,1)];
++            bind("finish",{accum,mix},true,1);
++            arg(2,count*16);arg(3,strips);launch(count*512);
++            bind("gateAttention",{temp,mix});launch(count*4096);
++            return;
++        }
+         int width=(pos+count+31)&~31;
+         auto product=[&](const char *op,Buffer in,Buffer out,int cols){
+             bind(op,{in,history,out},true,2);

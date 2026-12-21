@@ -1,0 +1,146 @@
+{
+  "992": {
+    "medians": {
+      "project/checkpoints-512": {
+        "ttft_s": 8.692739666439593,
+        "total_s": 11.617944145575166,
+        "prompt_tps": 114.54612678415815,
+        "decode_tps": 11.257694141260611,
+        "peak_mib": 483.46407318115234,
+        "rss_mib": 3038.828125
+      },
+      "project/fresh-128": {
+        "ttft_s": 8.489969938062131,
+        "total_s": 13.013285355176777,
+        "prompt_tps": 117.01892380006089,
+        "decode_tps": 8.653642667069224,
+        "peak_mib": 322.096736907959,
+        "rss_mib": 2940.4921875
+      },
+      "reference/checkpoints-512": {
+        "ttft_s": 9.033117874525487,
+        "total_s": 11.935079145245254,
+        "prompt_tps": 110.14781665446671,
+        "decode_tps": 10.161491754494783,
+        "peak_mib": 461.99533462524414,
+        "rss_mib": 3106.125
+      },
+      "reference/fresh-128": {
+        "ttft_s": 8.874100250191987,
+        "total_s": 11.97046516649425,
+        "prompt_tps": 111.98995087060199,
+        "decode_tps": 10.430315818389587,
+        "peak_mib": 301.1514587402344,
+        "rss_mib": 2947.8046875
+      }
+    },
+    "project": {
+      "pairs": 4,
+      "wins": 1,
+      "speedup": 0.9602698135810515,
+      "range": [
+        0.8246666345033318,
+        1.1129905149970718
+      ],
+      "peak_reduction": 0.33328724354983413,
+      "first_token_speedup": 1.1248777741906122,
+      "same_ids": 4
+    },
+    "reference": {
+      "pairs": 4,
+      "wins": 1,
+      "speedup": 0.9943437597063027,
+      "range": [
+        0.9924835580137361,
+        1.1145580621182316
+      ],
+      "peak_reduction": 0.3464958630958285,
+      "first_token_speedup": 1.0090276344426663,
+      "same_ids": 4
+    },
+    "compact_vs_matched_reference": {
+      "pairs": 4,
+      "wins": 1,
+      "speedup": 0.9357235244161054,
+      "range": [
+        0.5277001113220331,
+        1.2250746390942933
+      ],
+      "peak_reduction": -0.06924836739818507,
+      "first_token_speedup": 0.9591161435092355,
+      "same_ids": 4
+    }
+  },
+  "4064": {
+    "medians": {
+      "project/checkpoints-512": {
+        "ttft_s": 37.77253970736638,
+        "total_s": 41.01557722873986,
+        "prompt_tps": 108.28127202665911,
+        "decode_tps": 9.572450221784912,
+        "peak_mib": 588.8860397338867,
+        "rss_mib": 3204.1328125
+      },
+      "project/fresh-128": {
+        "ttft_s": 33.2932821046561,
+        "total_s": 40.9698328548111,
+        "prompt_tps": 122.62129093444157,
+        "decode_tps": 6.3118494809873145,
+        "peak_mib": 421.06557846069336,
+        "rss_mib": 3039.6015625
+      },
+      "reference/checkpoints-512": {
+        "ttft_s": 36.64376620808616,
+        "total_s": 40.05531512526795,
+        "prompt_tps": 110.93776661321715,
+        "decode_tps": 9.161513368226586,
+        "peak_mib": 563.8626365661621,
+        "rss_mib": 3208.8515625
+      },
+      "reference/fresh-128": {
+        "ttft_s": 39.7772448961623,
+        "total_s": 42.7313955007121,
+        "prompt_tps": 102.34432527926504,
+        "decode_tps": 10.538250357592528,
+        "peak_mib": 397.75310134887695,
+        "rss_mib": 3044.609375
+      }
+    },
+    "project": {
+      "pairs": 2,
+      "wins": 1,
+      "speedup": 1.0417483029713783,
+      "range": [
+        0.7954719224942036,
+        1.2880246834485531
+      ],
+      "peak_reduction": 0.2849423531207665,
+      "first_token_speedup": 1.1450320451772324,
+      "same_ids": 2
+    },
+    "reference": {
+      "pairs": 2,
+      "wins": 0,
+      "speedup": 0.9378586153886501,
+      "range": [
+        0.921846869067127,
+        0.9538703617101734
+      ],
+      "peak_reduction": 0.2945929012025766,
+      "first_token_speedup": 0.9222866328970923,
+      "same_ids": 2
+    },
+    "compact_vs_matched_reference": {
+      "pairs": 2,
+      "wins": 1,
+      "speedup": 1.066831442843691,
+      "range": [
+        0.9223640772108451,
+        1.2112988084765366
+      ],
+      "peak_reduction": -0.05861856922492581,
+      "first_token_speedup": 1.1968893538599708,
+      "same_ids": 2
+    }
+  }
+}

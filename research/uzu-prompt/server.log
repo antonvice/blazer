@@ -1,0 +1,204 @@
+Ready in 0.66 s, 1.40 GB allocated on Apple M4
+
+Ready in 0.78 s, 1.40 GB allocated on Apple M4
+
+🚀 OpenAI-compatible server v0.7.5 for model: split
+🌐 Available at: http://127.0.0.1:18991
+🗄️  Prefix cache: disabled
+📝 Endpoints:
+   POST /v1/chat/completions (or /chat/completions)
+   GET  /v1/models           (or /models)
+
+[7e4903d9] received: 1 messages, blocking, 0 tools, reasoning_effort=unspecified
+[7e4903d9] completed in 1.36s, finish=length, prompt 18 tok (0 cached, 18 prefilled @ 58.7 tok/s), ttft 0.31s, decode 8 tok @ 9.0 tok/s
+[ac87b21f] received: 1 messages, blocking, 0 tools, reasoning_effort=unspecified
+[ac87b21f] completed in 1.09s, finish=length, prompt 26 tok (0 cached, 26 prefilled @ 96.4 tok/s), ttft 0.27s, decode 8 tok @ 13.5 tok/s
+[c5b9cc6c] received: 1 messages, blocking, 0 tools, reasoning_effort=unspecified
+[c5b9cc6c] completed in 1.02s, finish=length, prompt 29 tok (0 cached, 29 prefilled @ 122.7 tok/s), ttft 0.24s, decode 8 tok @ 12.2 tok/s
+[6282fba6] received: 1 messages, blocking, 0 tools, reasoning_effort=unspecified
+[6282fba6] completed in 1.73s, finish=length, prompt 91 tok (0 cached, 91 prefilled @ 105.7 tok/s), ttft 0.86s, decode 8 tok @ 11.9 tok/s
+[e94afd23] received: 1 messages, blocking, 0 tools, reasoning_effort=unspecified
+[e94afd23] completed in 1.67s, finish=length, prompt 136 tok (0 cached, 136 prefilled @ 121.6 tok/s), ttft 1.12s, decode 8 tok @ 20.3 tok/s
+[27e32093] received: 1 messages, blocking, 0 tools, reasoning_effort=unspecified
+[27e32093] completed in 0.79s, finish=length, prompt 30 tok (0 cached, 30 prefilled @ 173.0 tok/s), ttft 0.17s, decode 8 tok @ 17.3 tok/s
+[36633a09] received: 1 messages, blocking, 0 tools, reasoning_effort=unspecified
+[36633a09] completed in 0.42s, finish=length, prompt 26 tok (0 cached, 26 prefilled @ 126.4 tok/s), ttft 0.21s, decode 1 tok @ - tok/s
+[6c349a85] received: 1 messages, blocking, 0 tools, reasoning_effort=unspecified
+[6c349a85] completed in 0.52s, finish=length, prompt 29 tok (0 cached, 29 prefilled @ 114.9 tok/s), ttft 0.25s, decode 1 tok @ - tok/s
+[7a21df1e] received: 1 messages, blocking, 0 tools, reasoning_effort=unspecified
+[7a21df1e] completed in 0.96s, finish=length, prompt 91 tok (0 cached, 91 prefilled @ 129.3 tok/s), ttft 0.70s, decode 1 tok @ - tok/s
+[3a8902b3] received: 1 messages, blocking, 0 tools, reasoning_effort=unspecified
+[3a8902b3] completed in 1.46s, finish=length, prompt 136 tok (0 cached, 136 prefilled @ 114.9 tok/s), ttft 1.18s, decode 1 tok @ - tok/s
+[6afe2223] received: 1 messages, blocking, 0 tools, reasoning_effort=unspecified
+[6afe2223] completed in 0.41s, finish=length, prompt 30 tok (0 cached, 30 prefilled @ 155.3 tok/s), ttft 0.19s, decode 1 tok @ - tok/s
+
+Ready in 0.62 s, 1.40 GB allocated on Apple M4
+
+🚀 OpenAI-compatible server v0.7.5 for model: split
+🌐 Available at: http://127.0.0.1:18991
+🗄️  Prefix cache: disabled
+📝 Endpoints:
+   POST /v1/chat/completions (or /chat/completions)
+   GET  /v1/models           (or /models)
+
+[5b1511c3] received: 1 messages, blocking, 0 tools, reasoning_effort=unspecified
+[5b1511c3] completed in 0.71s, finish=length, prompt 18 tok (0 cached, 18 prefilled @ 125.6 tok/s), ttft 0.14s, decode 8 tok @ 19.3 tok/s
+[24a57594] received: 1 messages, blocking, 0 tools, reasoning_effort=unspecified
+[24a57594] completed in 1.53s, finish=length, prompt 76 tok (0 cached, 76 prefilled @ 78.3 tok/s), ttft 0.97s, decode 8 tok @ 19.8 tok/s
+[8599489f] received: 1 messages, blocking, 0 tools, reasoning_effort=unspecified
+[8599489f] completed in 1.27s, finish=length, prompt 48 tok (0 cached, 48 prefilled @ 140.0 tok/s), ttft 0.34s, decode 8 tok @ 10.0 tok/s
+[90608a7c] received: 1 messages, blocking, 0 tools, reasoning_effort=unspecified
+[90608a7c] completed in 0.93s, finish=length, prompt 40 tok (0 cached, 40 prefilled @ 104.5 tok/s), ttft 0.38s, decode 8 tok @ 20.4 tok/s
+[6d5bdc41] received: 1 messages, blocking, 0 tools, reasoning_effort=unspecified
+[6d5bdc41] completed in 0.78s, finish=length, prompt 25 tok (0 cached, 25 prefilled @ 131.4 tok/s), ttft 0.19s, decode 8 tok @ 17.9 tok/s
+[e804be37] received: 1 messages, blocking, 0 tools, reasoning_effort=unspecified
+[e804be37] completed in 1.15s, finish=length, prompt 81 tok (0 cached, 81 prefilled @ 144.7 tok/s), ttft 0.56s, decode 8 tok @ 18.2 tok/s
+[16f61f7f] received: 1 messages, blocking, 0 tools, reasoning_effort=unspecified
+[16f61f7f] completed in 0.82s, finish=length, prompt 76 tok (0 cached, 76 prefilled @ 122.1 tok/s), ttft 0.62s, decode 1 tok @ - tok/s
+[790a2646] received: 1 messages, blocking, 0 tools, reasoning_effort=unspecified
+[790a2646] completed in 0.57s, finish=length, prompt 48 tok (0 cached, 48 prefilled @ 139.2 tok/s), ttft 0.34s, decode 1 tok @ - tok/s
+[b3293682] received: 1 messages, blocking, 0 tools, reasoning_effort=unspecified
+[b3293682] completed in 0.78s, finish=length, prompt 40 tok (0 cached, 40 prefilled @ 69.9 tok/s), ttft 0.57s, decode 1 tok @ - tok/s
+[81d48f2b] received: 1 messages, blocking, 0 tools, reasoning_effort=unspecified
+[81d48f2b] completed in 0.43s, finish=length, prompt 25 tok (0 cached, 25 prefilled @ 107.4 tok/s), ttft 0.23s, decode 1 tok @ - tok/s
+[2cf79b9b] received: 1 messages, blocking, 0 tools, reasoning_effort=unspecified
+[2cf79b9b] completed in 0.79s, finish=length, prompt 81 tok (0 cached, 81 prefilled @ 137.4 tok/s), ttft 0.59s, decode 1 tok @ - tok/s
+
+Ready in 0.62 s, 1.40 GB allocated on Apple M4
+
+🚀 OpenAI-compatible server v0.7.5 for model: split
+🌐 Available at: http://127.0.0.1:18991
+🗄️  Prefix cache: disabled
+📝 Endpoints:
+   POST /v1/chat/completions (or /chat/completions)
+   GET  /v1/models           (or /models)
+
+[e1943773] received: 1 messages, blocking, 0 tools, reasoning_effort=unspecified
+[e1943773] completed in 1.10s, finish=length, prompt 18 tok (0 cached, 18 prefilled @ 73.8 tok/s), ttft 0.24s, decode 8 tok @ 12.8 tok/s
+[54953332] received: 1 messages, blocking, 0 tools, reasoning_effort=unspecified
+[54953332] completed in 1.25s, finish=length, prompt 32 tok (0 cached, 32 prefilled @ 100.3 tok/s), ttft 0.32s, decode 8 tok @ 17.3 tok/s
+[efe9fbca] received: 1 messages, blocking, 0 tools, reasoning_effort=unspecified
+[efe9fbca] completed in 1.55s, finish=length, prompt 61 tok (0 cached, 61 prefilled @ 94.2 tok/s), ttft 0.65s, decode 8 tok @ 11.8 tok/s
+[8026610b] received: 1 messages, blocking, 0 tools, reasoning_effort=unspecified
+[8026610b] completed in 1.36s, finish=length, prompt 52 tok (0 cached, 52 prefilled @ 106.3 tok/s), ttft 0.49s, decode 8 tok @ 12.8 tok/s
+[1656e74a] received: 1 messages, blocking, 0 tools, reasoning_effort=unspecified
+[1656e74a] completed in 1.23s, finish=length, prompt 64 tok (0 cached, 64 prefilled @ 128.4 tok/s), ttft 0.50s, decode 8 tok @ 15.3 tok/s
+[f6a6c719] received: 1 messages, blocking, 0 tools, reasoning_effort=unspecified
+[f6a6c719] completed in 1.17s, finish=length, prompt 39 tok (0 cached, 39 prefilled @ 102.8 tok/s), ttft 0.38s, decode 8 tok @ 13.3 tok/s
+[d6a05e2f] received: 1 messages, blocking, 0 tools, reasoning_effort=unspecified
+[d6a05e2f] completed in 0.54s, finish=length, prompt 32 tok (0 cached, 32 prefilled @ 118.6 tok/s), ttft 0.27s, decode 1 tok @ - tok/s
+[cea9193d] received: 1 messages, blocking, 0 tools, reasoning_effort=unspecified
+[cea9193d] completed in 0.97s, finish=length, prompt 61 tok (0 cached, 61 prefilled @ 104.9 tok/s), ttft 0.58s, decode 1 tok @ - tok/s
+[864d1c1c] received: 1 messages, blocking, 0 tools, reasoning_effort=unspecified
+[864d1c1c] completed in 0.51s, finish=length, prompt 52 tok (0 cached, 52 prefilled @ 165.7 tok/s), ttft 0.31s, decode 1 tok @ - tok/s
+[304ef14a] received: 1 messages, blocking, 0 tools, reasoning_effort=unspecified
+[304ef14a] completed in 0.53s, finish=length, prompt 64 tok (0 cached, 64 prefilled @ 191.6 tok/s), ttft 0.33s, decode 1 tok @ - tok/s
+[b1cc80b7] received: 1 messages, blocking, 0 tools, reasoning_effort=unspecified
+[b1cc80b7] completed in 0.51s, finish=length, prompt 39 tok (0 cached, 39 prefilled @ 123.0 tok/s), ttft 0.32s, decode 1 tok @ - tok/s
+
+Ready in 0.67 s, 1.40 GB allocated on Apple M4
+
+Ready in 0.64 s, 1.40 GB allocated on Apple M4
+
+🚀 OpenAI-compatible server v0.7.5 for model: split
+🌐 Available at: http://127.0.0.1:18991
+🗄️  Prefix cache: disabled
+📝 Endpoints:
+   POST /v1/chat/completions (or /chat/completions)
+   GET  /v1/models           (or /models)
+
+[f5d3d86f] received: 1 messages, blocking, 0 tools, reasoning_effort=unspecified
+[f5d3d86f] completed in 1.15s, finish=length, prompt 18 tok (0 cached, 18 prefilled @ 145.0 tok/s), ttft 0.12s, decode 8 tok @ 8.7 tok/s
+[6e921a34] received: 1 messages, blocking, 0 tools, reasoning_effort=unspecified
+[6e921a34] completed in 1.52s, finish=length, prompt 59 tok (0 cached, 59 prefilled @ 120.1 tok/s), ttft 0.49s, decode 8 tok @ 9.8 tok/s
+[6b4e8f8b] received: 1 messages, blocking, 0 tools, reasoning_effort=unspecified
+[6b4e8f8b] completed in 0.72s, finish=length, prompt 29 tok (0 cached, 29 prefilled @ 189.3 tok/s), ttft 0.15s, decode 8 tok @ 19.1 tok/s
+[b1be64d0] received: 1 messages, blocking, 0 tools, reasoning_effort=unspecified
+[b1be64d0] completed in 1.06s, finish=length, prompt 59 tok (0 cached, 59 prefilled @ 113.7 tok/s), ttft 0.52s, decode 8 tok @ 20.8 tok/s
+[85724a57] received: 1 messages, blocking, 0 tools, reasoning_effort=unspecified
+[85724a57] completed in 1.07s, finish=length, prompt 33 tok (0 cached, 33 prefilled @ 73.6 tok/s), ttft 0.45s, decode 8 tok @ 16.9 tok/s
+[12b16f18] received: 1 messages, blocking, 0 tools, reasoning_effort=unspecified
+[12b16f18] completed in 0.93s, finish=length, prompt 27 tok (0 cached, 27 prefilled @ 157.5 tok/s), ttft 0.17s, decode 8 tok @ 13.2 tok/s
+[7d54faff] received: 1 messages, blocking, 0 tools, reasoning_effort=unspecified
+[7d54faff] completed in 0.77s, finish=length, prompt 59 tok (0 cached, 59 prefilled @ 102.6 tok/s), ttft 0.57s, decode 1 tok @ - tok/s
+[d57f8293] received: 1 messages, blocking, 0 tools, reasoning_effort=unspecified
+[d57f8293] completed in 0.38s, finish=length, prompt 29 tok (0 cached, 29 prefilled @ 166.7 tok/s), ttft 0.17s, decode 1 tok @ - tok/s
+[fec4abc3] received: 1 messages, blocking, 0 tools, reasoning_effort=unspecified
+[fec4abc3] completed in 0.57s, finish=length, prompt 59 tok (0 cached, 59 prefilled @ 156.5 tok/s), ttft 0.38s, decode 1 tok @ - tok/s
+[74682862] received: 1 messages, blocking, 0 tools, reasoning_effort=unspecified
+[74682862] completed in 0.49s, finish=length, prompt 33 tok (0 cached, 33 prefilled @ 109.5 tok/s), ttft 0.30s, decode 1 tok @ - tok/s
+[3f2061d3] received: 1 messages, blocking, 0 tools, reasoning_effort=unspecified
+[3f2061d3] completed in 0.39s, finish=length, prompt 27 tok (0 cached, 27 prefilled @ 161.5 tok/s), ttft 0.17s, decode 1 tok @ - tok/s
+
+Ready in 0.67 s, 1.40 GB allocated on Apple M4
+
+Ready in 0.66 s, 1.40 GB allocated on Apple M4
+
+Ready in 0.65 s, 1.40 GB allocated on Apple M4
+
+Ready in 0.61 s, 1.40 GB allocated on Apple M4
+
+🚀 OpenAI-compatible server v0.7.5 for model: split
+🌐 Available at: http://127.0.0.1:18991
+🗄️  Prefix cache: disabled
+📝 Endpoints:
+   POST /v1/chat/completions (or /chat/completions)
+   GET  /v1/models           (or /models)
+
+[2723adce] received: 1 messages, blocking, 0 tools, reasoning_effort=unspecified
+[2723adce] completed in 0.59s, finish=length, prompt 18 tok (0 cached, 18 prefilled @ 141.0 tok/s), ttft 0.13s, decode 8 tok @ 28.5 tok/s
+[a9392ae5] received: 1 messages, blocking, 0 tools, reasoning_effort=unspecified
+[a9392ae5] completed in 1.27s, finish=length, prompt 42 tok (0 cached, 42 prefilled @ 120.3 tok/s), ttft 0.35s, decode 8 tok @ 9.8 tok/s
+[900877b8] received: 1 messages, blocking, 0 tools, reasoning_effort=unspecified
+[900877b8] completed in 1.22s, finish=length, prompt 38 tok (0 cached, 38 prefilled @ 112.7 tok/s), ttft 0.34s, decode 8 tok @ 11.9 tok/s
+[f4c80173] received: 1 messages, blocking, 0 tools, reasoning_effort=unspecified
+[f4c80173] completed in 0.95s, finish=length, prompt 39 tok (0 cached, 39 prefilled @ 99.5 tok/s), ttft 0.39s, decode 8 tok @ 19.3 tok/s
+[a6b11ea3] received: 1 messages, blocking, 0 tools, reasoning_effort=unspecified
+[a6b11ea3] completed in 1.29s, finish=length, prompt 57 tok (0 cached, 57 prefilled @ 83.0 tok/s), ttft 0.69s, decode 8 tok @ 17.8 tok/s
+[79b2106f] received: 1 messages, blocking, 0 tools, reasoning_effort=unspecified
+[79b2106f] completed in 1.01s, finish=length, prompt 27 tok (0 cached, 27 prefilled @ 144.6 tok/s), ttft 0.19s, decode 8 tok @ 11.2 tok/s
+[8dbe38d0] received: 1 messages, blocking, 0 tools, reasoning_effort=unspecified
+[8dbe38d0] completed in 0.52s, finish=length, prompt 42 tok (0 cached, 42 prefilled @ 129.2 tok/s), ttft 0.33s, decode 1 tok @ - tok/s
+[120ecdc5] received: 1 messages, blocking, 0 tools, reasoning_effort=unspecified
+[120ecdc5] completed in 0.52s, finish=length, prompt 38 tok (0 cached, 38 prefilled @ 115.1 tok/s), ttft 0.33s, decode 1 tok @ - tok/s
+[c428ed44] received: 1 messages, blocking, 0 tools, reasoning_effort=unspecified
+[c428ed44] completed in 0.68s, finish=length, prompt 39 tok (0 cached, 39 prefilled @ 82.7 tok/s), ttft 0.47s, decode 1 tok @ - tok/s
+[69eca623] received: 1 messages, blocking, 0 tools, reasoning_effort=unspecified
+[69eca623] completed in 0.72s, finish=length, prompt 57 tok (0 cached, 57 prefilled @ 108.7 tok/s), ttft 0.52s, decode 1 tok @ - tok/s
+[f997c42c] received: 1 messages, blocking, 0 tools, reasoning_effort=unspecified
+[f997c42c] completed in 0.40s, finish=length, prompt 27 tok (0 cached, 27 prefilled @ 143.4 tok/s), ttft 0.19s, decode 1 tok @ - tok/s
+
+Ready in 0.66 s, 1.40 GB allocated on Apple M4
+
+🚀 OpenAI-compatible server v0.7.5 for model: split
+🌐 Available at: http://127.0.0.1:18991
+🗄️  Prefix cache: disabled
+📝 Endpoints:
+   POST /v1/chat/completions (or /chat/completions)
+   GET  /v1/models           (or /models)
+
+[fcb2b8d3] received: 1 messages, blocking, 0 tools, reasoning_effort=unspecified
+[fcb2b8d3] completed in 1.21s, finish=length, prompt 18 tok (0 cached, 18 prefilled @ 32.7 tok/s), ttft 0.55s, decode 8 tok @ 15.2 tok/s
+[de87b55d] received: 1 messages, blocking, 0 tools, reasoning_effort=unspecified
+[de87b55d] completed in 1.54s, finish=length, prompt 92 tok (0 cached, 92 prefilled @ 92.3 tok/s), ttft 1.00s, decode 8 tok @ 20.6 tok/s
+[9ba2b180] received: 1 messages, blocking, 0 tools, reasoning_effort=unspecified
+[9ba2b180] completed in 1.25s, finish=length, prompt 39 tok (0 cached, 39 prefilled @ 111.0 tok/s), ttft 0.35s, decode 8 tok @ 10.1 tok/s
+[934d6226] received: 1 messages, blocking, 0 tools, reasoning_effort=unspecified
+[934d6226] completed in 1.31s, finish=length, prompt 39 tok (0 cached, 39 prefilled @ 112.7 tok/s), ttft 0.35s, decode 8 tok @ 9.6 tok/s
+[9b4feaf7] received: 1 messages, blocking, 0 tools, reasoning_effort=unspecified
+[9b4feaf7] completed in 0.89s, finish=length, prompt 52 tok (0 cached, 52 prefilled @ 142.3 tok/s), ttft 0.37s, decode 8 tok @ 21.9 tok/s
+[01f53c1d] received: 1 messages, blocking, 0 tools, reasoning_effort=unspecified
+[01f53c1d] completed in 0.73s, finish=length, prompt 24 tok (0 cached, 24 prefilled @ 144.3 tok/s), ttft 0.17s, decode 8 tok @ 19.6 tok/s
+[b04455db] received: 1 messages, blocking, 0 tools, reasoning_effort=unspecified
+[b04455db] completed in 0.79s, finish=length, prompt 92 tok (0 cached, 92 prefilled @ 153.2 tok/s), ttft 0.60s, decode 1 tok @ - tok/s
+[74c404cf] received: 1 messages, blocking, 0 tools, reasoning_effort=unspecified
+[74c404cf] completed in 0.49s, finish=length, prompt 39 tok (0 cached, 39 prefilled @ 128.0 tok/s), ttft 0.30s, decode 1 tok @ - tok/s
+[54f5093d] received: 1 messages, blocking, 0 tools, reasoning_effort=unspecified
+[54f5093d] completed in 0.52s, finish=length, prompt 39 tok (0 cached, 39 prefilled @ 119.7 tok/s), ttft 0.33s, decode 1 tok @ - tok/s
+[b429f9b0] received: 1 messages, blocking, 0 tools, reasoning_effort=unspecified
+[b429f9b0] completed in 0.55s, finish=length, prompt 52 tok (0 cached, 52 prefilled @ 148.4 tok/s), ttft 0.35s, decode 1 tok @ - tok/s
+[d51f7899] received: 1 messages, blocking, 0 tools, reasoning_effort=unspecified
+[d51f7899] completed in 0.35s, finish=length, prompt 24 tok (0 cached, 24 prefilled @ 160.1 tok/s), ttft 0.15s, decode 1 tok @ - tok/s
+
+Ready in 0.65 s, 1.40 GB allocated on Apple M4
+

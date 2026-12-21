@@ -1,0 +1,100 @@
+{
+  "paths": {
+    "direct": {
+      "calls": 184,
+      "codes": 3145728,
+      "scales": 12288,
+      "outputs": 2097152,
+      "maxPosition": 31
+    },
+    "split": {
+      "calls": 600,
+      "codes": 3686400,
+      "scales": 14400,
+      "outputs": 2457600,
+      "maxPosition": 98
+    },
+    "matrix": {
+      "calls": 32,
+      "codes": 11993088,
+      "scales": 46848,
+      "outputs": 7995392,
+      "maxPosition": 82
+    }
+  },
+  "calibrationMatches": [
+    "circuit",
+    "facts",
+    "travel"
+  ],
+  "directMs": {
+    "hash4": 401.5635655,
+    "pair4": 315.79570835714287,
+    "wins": 4,
+    "pairs": 6,
+    "medianSavedPct": 8.648095477917273
+  },
+  "bestMs": {
+    "expanded": 121.64958035714287,
+    "pair4": 315.79570835714287,
+    "wins": 0,
+    "pairs": 6,
+    "medianSavedPct": -141.70891863572817
+  },
+  "loadMs": {
+    "cpu": 4445,
+    "mojo": 2630,
+    "wins": 3,
+    "pairs": 4,
+    "medianSavedPct": 21.33211440511951
+  },
+  "processMs": {
+    "cpu": 6705.677166500001,
+    "mojo": 3946.0404585000024,
+    "wins": 2,
+    "pairs": 4,
+    "medianSavedPct": 19.233642546645022
+  },
+  "extended": {
+    "row": 1753,
+    "calls": 280,
+    "positions": [
+      0,
+      63,
+      64,
+      95,
+      96,
+      127,
+      128,
+      159,
+      160,
+      191,
+      192,
+      223,
+      224,
+      255,
+      256,
+      287,
+      288,
+      319,
+      320,
+      351,
+      352,
+      383,
+      384,
+      415,
+      416,
+      447,
+      448,
+      479,
+      480,
+      511,
+      512,
+      543,
+      544,
+      545,
+      546
+    ],
+    "outputs": 2260992
+  }
+}

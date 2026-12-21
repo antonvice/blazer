@@ -1,0 +1,16 @@
+{
+  "coffee": [
+    {"role":"user","content":"I'm out of coffee filters and only have a small saucepan, a mug and a fine strainer. How can I make one decent cup with ground coffee?"}
+  ],
+  "guest": [
+    {"role":"user","content":"A friend is staying over for two nights in my studio apartment. Help me make the place comfortable."},
+    {"role":"assistant","content":"Clear a shelf, put out a spare towel, and set up an air mattress or a pull-out sofa with fresh sheets."},
+    {"role":"user","content":"I can borrow a folding bed, but it blocks the front door when opened. What would you do instead? Keep it practical."}
+  ],
+  "cloud": [
+    {"role":"user","content":"Explain to a curious ten-year-old why a giant heavy cloud can float above us. Use a simple example from daily life."}
+  ],
+  "note": [
+    {"role":"user","content":"I missed my friend's gallery opening because work ran late. Write a warm, casual apology text that asks to see the paintings this weekend."}
+  ]
+}

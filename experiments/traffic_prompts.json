@@ -1,0 +1,16 @@
+{
+  "move": [
+    {"role":"user","content":"I'm moving apartments in three weeks. What should I start packing now?"},
+    {"role":"assistant","content":"Start with out-of-season clothes, books, decorations and the kitchen equipment you rarely use. Label the boxes with their destination rooms."},
+    {"role":"user","content":"I have no car and almost no space for packed boxes. Can you make me a realistic plan for each weekend, including the move itself?"}
+  ],
+  "piano": [
+    {"role":"user","content":"I want to get back into playing piano after ten years away, but I only have fifteen minutes after dinner. How would you spend that time? Give me a routine with a little detail for each step."}
+  ],
+  "story": [
+    {"role":"user","content":"Write the opening two paragraphs of a funny first-person travel story. My suitcase just rolled past me at the airport with a handwritten note attached, and I recognize the handwriting."}
+  ],
+  "trees": [
+    {"role":"user","content":"请用小学生能理解的语言解释为什么秋天有些树叶会变红或者变黄，而有些树的叶子一年四季都是绿色的。请举两个生活中常见的例子。"}
+  ]
+}

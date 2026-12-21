@@ -1,0 +1,332 @@
+{
+  "sha256": "06d500f8a4fa425d07a158f2d1031a3bdf60368dbbd05f2e466b4c20db878a0b",
+  "metrics": [
+    {
+      "arm": "stock-q4",
+      "seconds": 194.21470237599993,
+      "first": 736.4457494999988,
+      "ms": 11865.660958500004,
+      "decode": 11.10477600225319
+    },
+    {
+      "arm": "mojo-q4",
+      "seconds": 193.7995416260001,
+      "first": 781.0307914999885,
+      "ms": 11908.786146000028,
+      "decode": 11.201720841799387
+    }
+  ],
+  "summary": {
+    "saved": 0.12699082614252044,
+    "winPairs": 7,
+    "interval": [
+      -2.157676672111497,
+      5.7023083723920625
+    ],
+    "alwaysTen": 0,
+    "winChats": 4,
+    "both": 1,
+    "ten": 0,
+    "decode": 0.7247910116175591,
+    "exact": 16,
+    "full": 14,
+    "fullSaved": 0.8451637090123816,
+    "exactSaved": 0.12699082614252044,
+    "byOrder": [
+      3.362374663626494,
+      -2.662453105010454
+    ]
+  },
+  "byChat": [
+    {
+      "task": "language",
+      "saved": 0.8451637090123816,
+      "rate": 2.4382681144126113,
+      "both": false,
+      "first": 10.134816671953962,
+      "second": -8.444489253929198,
+      "full": true,
+      "exact": true
+    },
+    {
+      "task": "variance",
+      "saved": 7.628244568403314,
+      "rate": 9.674933747198212,
+      "both": true,
+      "first": 8.666923033386665,
+      "second": 6.589566103419964,
+      "full": true,
+      "exact": true
+    },
+    {
+      "task": "monologue",
+      "saved": -0.5911820567273407,
+      "rate": -1.1038341615169145,
+      "both": false,
+      "first": 1.4313597355003371,
+      "second": -2.6137238489550185,
+      "full": true,
+      "exact": true
+    },
+    {
+      "task": "friend",
+      "saved": -17.01459589440626,
+      "rate": -16.159825592958416,
+      "both": false,
+      "first": -13.773750753804336,
+      "second": -20.255441035008182,
+      "full": false,
+      "exact": true
+    },
+    {
+      "task": "bears",
+      "saved": -1.1759694803616383,
+      "rate": -0.9886860911774931,
+      "both": false,
+      "first": 5.293389591752651,
+      "second": -7.645328552475927,
+      "full": true,
+      "exact": true
+    },
+    {
+      "task": "quantum",
+      "saved": 3.3816867964148565,
+      "rate": 4.60668021378774,
+      "both": false,
+      "first": 7.487408528598094,
+      "second": -0.7240349357683806,
+      "full": true,
+      "exact": true
+    },
+    {
+      "task": "cooking",
+      "saved": -2.157676672111497,
+      "rate": -1.784909323210948,
+      "both": false,
+      "first": -1.604170983157105,
+      "second": -2.711182361065889,
+      "full": true,
+      "exact": true
+    },
+    {
+      "task": "trails",
+      "saved": 5.7023083723920625,
+      "rate": 11.861608528021018,
+      "both": false,
+      "first": -0.951146881428433,
+      "second": 12.355763626212557,
+      "full": true,
+      "exact": true
+    }
+  ],
+  "pairs": [
+    {
+      "task": "language",
+      "round": 1,
+      "stockFirst": true,
+      "saved": 10.134816671953962,
+      "rate": 12.281168274612874,
+      "same": true,
+      "output": [
+        128,
+        128
+      ],
+      "full": true
+    },
+    {
+      "task": "language",
+      "round": 2,
+      "stockFirst": false,
+      "saved": -8.444489253929198,
+      "rate": -7.404632045787651,
+      "same": true,
+      "output": [
+        128,
+        128
+      ],
+      "full": true
+    },
+    {
+      "task": "variance",
+      "round": 1,
+      "stockFirst": false,
+      "saved": 8.666923033386665,
+      "rate": 9.602267037948998,
+      "same": true,
+      "output": [
+        128,
+        128
+      ],
+      "full": true
+    },
+    {
+      "task": "variance",
+      "round": 2,
+      "stockFirst": true,
+      "saved": 6.589566103419964,
+      "rate": 9.747600456447426,
+      "same": true,
+      "output": [
+        128,
+        128
+      ],
+      "full": true
+    },
+    {
+      "task": "monologue",
+      "round": 1,
+      "stockFirst": true,
+      "saved": 1.4313597355003371,
+      "rate": 0.41371088818271673,
+      "same": true,
+      "output": [
+        128,
+        128
+      ],
+      "full": true
+    },
+    {
+      "task": "monologue",
+      "round": 2,
+      "stockFirst": false,
+      "saved": -2.6137238489550185,
+      "rate": -2.6213792112165457,
+      "same": true,
+      "output": [
+        128,
+        128
+      ],
+      "full": true
+    },
+    {
+      "task": "friend",
+      "round": 1,
+      "stockFirst": false,
+      "saved": -13.773750753804336,
+      "rate": -15.984627971809573,
+      "same": true,
+      "output": [
+        97,
+        97
+      ],
+      "full": false
+    },
+    {
+      "task": "friend",
+      "round": 2,
+      "stockFirst": true,
+      "saved": -20.255441035008182,
+      "rate": -16.33502321410726,
+      "same": true,
+      "output": [
+        97,
+        97
+      ],
+      "full": false
+    },
+    {
+      "task": "bears",
+      "round": 1,
+      "stockFirst": true,
+      "saved": 5.293389591752651,
+      "rate": 5.093266801149632,
+      "same": true,
+      "output": [
+        128,
+        128
+      ],
+      "full": true
+    },
+    {
+      "task": "bears",
+      "round": 2,
+      "stockFirst": false,
+      "saved": -7.645328552475927,
+      "rate": -7.070638983504618,
+      "same": true,
+      "output": [
+        128,
+        128
+      ],
+      "full": true
+    },
+    {
+      "task": "quantum",
+      "round": 1,
+      "stockFirst": false,
+      "saved": 7.487408528598094,
+      "rate": 10.522690180925732,
+      "same": true,
+      "output": [
+        128,
+        128
+      ],
+      "full": true
+    },
+    {
+      "task": "quantum",
+      "round": 2,
+      "stockFirst": true,
+      "saved": -0.7240349357683806,
+      "rate": -1.3093297533502524,
+      "same": true,
+      "output": [
+        128,
+        128
+      ],
+      "full": true
+    },
+    {
+      "task": "cooking",
+      "round": 1,
+      "stockFirst": true,
+      "saved": -1.604170983157105,
+      "rate": -0.9647263600609635,
+      "same": true,
+      "output": [
+        128,
+        128
+      ],
+      "full": true
+    },
+    {
+      "task": "cooking",
+      "round": 2,
+      "stockFirst": false,
+      "saved": -2.711182361065889,
+      "rate": -2.6050922863609327,
+      "same": true,
+      "output": [
+        128,
+        128
+      ],
+      "full": true
+    },
+    {
+      "task": "trails",
+      "round": 1,
+      "stockFirst": false,
+      "saved": -0.951146881428433,
+      "rate": 2.0838969449685996,
+      "same": true,
+      "output": [
+        128,
+        128
+      ],
+      "full": true
+    },
+    {
+      "task": "trails",
+      "round": 2,
+      "stockFirst": true,
+      "saved": 12.355763626212557,
+      "rate": 21.639320111073435,
+      "same": true,
+      "output": [
+        128,
+        128
+      ],
+      "full": true
+    }
+  ]
+}

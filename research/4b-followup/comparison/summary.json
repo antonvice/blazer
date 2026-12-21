@@ -1,0 +1,82 @@
+{
+  "max": {
+    "state": "unavailable",
+    "reason": "MAX executable missing",
+    "model": "/Users/antonvice/Documents/programming/qwen-asm-lab/.cache/models/max-Qwen3.5-4B",
+    "weight_override": ""
+  },
+  "measurements": [
+    {
+      "task": "config",
+      "arm": "mojo",
+      "seconds": 3.88619,
+      "generated": 89,
+      "exact": true,
+      "prompt_length_matches": true,
+      "prompt_ids_verified": false
+    },
+    {
+      "task": "config",
+      "arm": "stock",
+      "seconds": 10.001185,
+      "generated": 89,
+      "exact": true,
+      "prompt_length_matches": true,
+      "prompt_ids_verified": false
+    },
+    {
+      "task": "edit",
+      "arm": "mojo",
+      "seconds": 2.78808,
+      "generated": 88,
+      "exact": true,
+      "prompt_length_matches": true,
+      "prompt_ids_verified": false
+    },
+    {
+      "task": "edit",
+      "arm": "stock",
+      "seconds": 9.166848,
+      "generated": 88,
+      "exact": true,
+      "prompt_length_matches": true,
+      "prompt_ids_verified": false
+    },
+    {
+      "task": "explain",
+      "arm": "mojo",
+      "seconds": 7.51629,
+      "generated": 81,
+      "exact": true,
+      "prompt_length_matches": true,
+      "prompt_ids_verified": false
+    },
+    {
+      "task": "explain",
+      "arm": "stock",
+      "seconds": 7.678025,
+      "generated": 81,
+      "exact": true,
+      "prompt_length_matches": true,
+      "prompt_ids_verified": false
+    },
+    {
+      "task": "extract",
+      "arm": "mojo",
+      "seconds": 1.993044,
+      "generated": 60,
+      "exact": true,
+      "prompt_length_matches": true,
+      "prompt_ids_verified": false
+    },
+    {
+      "task": "extract",
+      "arm": "stock",
+      "seconds": 6.177611,
+      "generated": 60,
+      "exact": true,
+      "prompt_length_matches": true,
+      "prompt_ids_verified": false
+    }
+  ]
+}

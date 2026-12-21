@@ -1,0 +1,21 @@
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    from mlx_lm import load; load(".cache/uzu/model")
+                             ~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/Users/antonvice/Documents/programming/qwen-asm-lab/.cache/bench001/lm/lib/python3.13/site-packages/mlx_lm/utils.py", line 690, in load
+    model, config = load_model(
+                    ~~~~~~~~~~^
+        model_path,
+        ^^^^^^^^^^^
+    ...<2 lines>...
+        trust_remote_code=trust_remote_code,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/antonvice/Documents/programming/qwen-asm-lab/.cache/bench001/lm/lib/python3.13/site-packages/mlx_lm/utils.py", line 474, in load_model
+    model_class, model_args_class = get_model_classes(config=config)
+                                    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/Users/antonvice/Documents/programming/qwen-asm-lab/.cache/bench001/lm/lib/python3.13/site-packages/mlx_lm/utils.py", line 210, in _get_classes
+    model_type = config["model_type"]
+                 ~~~~~~^^^^^^^^^^^^^^
+KeyError: 'model_type'

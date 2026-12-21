@@ -1,0 +1,6 @@
+{
+  "state": "unavailable",
+  "reason": "MAX executable missing",
+  "model": "/Users/antonvice/Documents/programming/qwen-asm-lab/.cache/models/max-Qwen3.5-4B",
+  "weight_override": ""
+}

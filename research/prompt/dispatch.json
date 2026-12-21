@@ -1,0 +1,270 @@
+{
+  "prompt": {
+    "warm": [
+      {
+        "arm": "stock-fresh-q4",
+        "round": 0,
+        "task": "dinner",
+        "ms": 1341.654667,
+        "ttft_ms": 752.421208,
+        "output_tokens": 8,
+        "decode_tps": 11.879841331277827,
+        "prompt_tokens": 48,
+        "prompt_length_match": true,
+        "prompt_ids_match": null,
+        "finish": "length",
+        "sha256": "903bcd52d9779b0f30e1d000432f4b2b5b628e30120b1e91779e02c0ef198838",
+        "text": "**Quick Lemon Chickpea & Egg",
+        "ids": [],
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 48,
+          "prompt_ms": 726.213,
+          "prompt_per_token_ms": 15.1294375,
+          "prompt_per_second": 66.09631058656345,
+          "predicted_n": 8,
+          "predicted_ms": 587.791,
+          "predicted_per_token_ms": 83.97014285714286,
+          "predicted_per_second": 11.908994863820643
+        }
+      },
+      {
+        "arm": "mtp3-kv-q4",
+        "round": 0,
+        "task": "dinner",
+        "ms": 1213.420083,
+        "ttft_ms": 567.750458,
+        "output_tokens": 8,
+        "decode_tps": 10.841457812112502,
+        "prompt_tokens": 48,
+        "prompt_length_match": true,
+        "prompt_ids_match": null,
+        "finish": "length",
+        "sha256": "903bcd52d9779b0f30e1d000432f4b2b5b628e30120b1e91779e02c0ef198838",
+        "text": "**Quick Lemon Chickpea & Egg",
+        "ids": [],
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 48,
+          "prompt_ms": 560.732,
+          "prompt_per_token_ms": 11.681916666666666,
+          "prompt_per_second": 85.60239116012642,
+          "predicted_n": 8,
+          "predicted_ms": 644.974,
+          "predicted_per_token_ms": 92.13914285714286,
+          "predicted_per_second": 10.853150669639394,
+          "draft_n": 10,
+          "draft_n_accepted": 3
+        }
+      },
+      {
+        "arm": "mtp3-delta-q4",
+        "round": 0,
+        "task": "dinner",
+        "ms": 1198.327625,
+        "ttft_ms": 589.9031250000003,
+        "output_tokens": 8,
+        "decode_tps": 11.505125122344685,
+        "prompt_tokens": 48,
+        "prompt_length_match": true,
+        "prompt_ids_match": null,
+        "finish": "length",
+        "sha256": "903bcd52d9779b0f30e1d000432f4b2b5b628e30120b1e91779e02c0ef198838",
+        "text": "**Quick Lemon Chickpea & Egg",
+        "ids": [],
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 48,
+          "prompt_ms": 586.024,
+          "prompt_per_token_ms": 12.208833333333333,
+          "prompt_per_second": 81.90790820853753,
+          "predicted_n": 8,
+          "predicted_ms": 608.098,
+          "predicted_per_token_ms": 86.87114285714286,
+          "predicted_per_second": 11.511302454538578,
+          "draft_n": 10,
+          "draft_n_accepted": 3
+        }
+      },
+      {
+        "arm": "mtp3-expand-q4",
+        "round": 0,
+        "task": "dinner",
+        "ms": 2567.0032499999998,
+        "ttft_ms": 1605.7574169999998,
+        "output_tokens": 8,
+        "decode_tps": 7.282216223661903,
+        "prompt_tokens": 48,
+        "prompt_length_match": true,
+        "prompt_ids_match": null,
+        "finish": "length",
+        "sha256": "903bcd52d9779b0f30e1d000432f4b2b5b628e30120b1e91779e02c0ef198838",
+        "text": "**Quick Lemon Chickpea & Egg",
+        "ids": [],
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 48,
+          "prompt_ms": 1597.672,
+          "prompt_per_token_ms": 33.28483333333333,
+          "prompt_per_second": 30.043713603292794,
+          "predicted_n": 8,
+          "predicted_ms": 965.503,
+          "predicted_per_token_ms": 137.929,
+          "predicted_per_second": 7.250106939077351,
+          "draft_n": 10,
+          "draft_n_accepted": 3
+        }
+      }
+    ],
+    "mtp3-delta-q4": {
+      "delta": 408,
+      "activations": 544
+    },
+    "mtp3-expand-q4": {
+      "bytes": 3019898880,
+      "projections": 1088
+    }
+  },
+  "second": {
+    "warm": [
+      {
+        "arm": "stock-fresh-q4",
+        "round": 0,
+        "task": "garden",
+        "ms": 512.110709,
+        "ttft_ms": 250.36412500000003,
+        "output_tokens": 8,
+        "decode_tps": 26.743424471969423,
+        "prompt_tokens": 50,
+        "prompt_length_match": true,
+        "prompt_ids_match": null,
+        "finish": "length",
+        "sha256": "1459464cbaa0788f4c194fc271b76a37753558b073be277a87f01f2145d76fc0",
+        "text": "That is a fantastic idea! A sunny",
+        "ids": [],
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 50,
+          "prompt_ms": 225.201,
+          "prompt_per_token_ms": 4.50402,
+          "prompt_per_second": 222.02388088862838,
+          "predicted_n": 8,
+          "predicted_ms": 260.918,
+          "predicted_per_token_ms": 37.274,
+          "predicted_per_second": 26.828352202607714
+        }
+      },
+      {
+        "arm": "mtp3-kv-q4",
+        "round": 0,
+        "task": "garden",
+        "ms": 902.920417,
+        "ttft_ms": 547.8485000000001,
+        "output_tokens": 8,
+        "decode_tps": 19.714316071918468,
+        "prompt_tokens": 50,
+        "prompt_length_match": true,
+        "prompt_ids_match": null,
+        "finish": "length",
+        "sha256": "1459464cbaa0788f4c194fc271b76a37753558b073be277a87f01f2145d76fc0",
+        "text": "That is a fantastic idea! A sunny",
+        "ids": [],
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 50,
+          "prompt_ms": 543.346,
+          "prompt_per_token_ms": 10.86692,
+          "prompt_per_second": 92.02239456994255,
+          "predicted_n": 8,
+          "predicted_ms": 354.3,
+          "predicted_per_token_ms": 50.614285714285714,
+          "predicted_per_second": 19.757267852102736,
+          "draft_n": 5,
+          "draft_n_accepted": 4
+        }
+      },
+      {
+        "arm": "mtp3-delta-q4",
+        "round": 0,
+        "task": "garden",
+        "ms": 1499.514417,
+        "ttft_ms": 879.3163750000001,
+        "output_tokens": 8,
+        "decode_tps": 11.286717348262767,
+        "prompt_tokens": 50,
+        "prompt_length_match": true,
+        "prompt_ids_match": null,
+        "finish": "length",
+        "sha256": "1459464cbaa0788f4c194fc271b76a37753558b073be277a87f01f2145d76fc0",
+        "text": "That is a fantastic idea! A sunny",
+        "ids": [],
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 50,
+          "prompt_ms": 874.369,
+          "prompt_per_token_ms": 17.48738,
+          "prompt_per_second": 57.1840950445407,
+          "predicted_n": 8,
+          "predicted_ms": 619.487,
+          "predicted_per_token_ms": 88.49814285714285,
+          "predicted_per_second": 11.299672148083818,
+          "draft_n": 5,
+          "draft_n_accepted": 4
+        }
+      },
+      {
+        "arm": "mtp3-expand-q4",
+        "round": 0,
+        "task": "garden",
+        "ms": 2200.8198340000004,
+        "ttft_ms": 1631.1108749999999,
+        "output_tokens": 8,
+        "decode_tps": 12.28697546250101,
+        "prompt_tokens": 50,
+        "prompt_length_match": true,
+        "prompt_ids_match": null,
+        "finish": "length",
+        "sha256": "1459464cbaa0788f4c194fc271b76a37753558b073be277a87f01f2145d76fc0",
+        "text": "That is a fantastic idea! A sunny",
+        "ids": [],
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 50,
+          "prompt_ms": 1625.428,
+          "prompt_per_token_ms": 32.50856,
+          "prompt_per_second": 30.76112876116321,
+          "predicted_n": 8,
+          "predicted_ms": 569.738,
+          "predicted_per_token_ms": 81.39114285714287,
+          "predicted_per_second": 12.286349164001697,
+          "draft_n": 5,
+          "draft_n_accepted": 4
+        }
+      }
+    ],
+    "mtp3-delta-q4": {
+      "delta": 408,
+      "activations": 544
+    },
+    "mtp3-expand-q4": {
+      "bytes": 3019898880,
+      "projections": 1088
+    }
+  },
+  "live": {
+    "events": [
+      "2 of 16 generated tokens outside the draft head subset, drafting with the full head",
+      "29 of 43 prompt tokens outside the draft head subset, drafting with the full head",
+      "2 of 16 generated tokens outside the draft head subset, drafting with the full head",
+      "29 of 43 prompt tokens outside the draft head subset, drafting with the full head"
+    ]
+  },
+  "coverage": {
+    "events": [
+      "2 of 16 generated tokens outside the draft head subset, drafting with the full head",
+      "29 of 43 prompt tokens outside the draft head subset, drafting with the full head",
+      "2 of 16 generated tokens outside the draft head subset, drafting with the full head",
+      "29 of 43 prompt tokens outside the draft head subset, drafting with the full head"
+    ]
+  }
+}

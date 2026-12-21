@@ -1,0 +1,189 @@
+{
+  "model": {
+    "repo": "unsloth/Qwen3.5-35B-A3B-GGUF",
+    "revision": "bc014a17be43adabd7066b7a86075ff935c6a4e2",
+    "files": {
+      "Qwen3.5-35B-A3B-Q3_K_M.gguf": "5607c8fcc8b04ada7d1a1152b9a5b6c1e67e6768232c16f6b03d9719d5ab1b2d"
+    },
+    "base": "Qwen/Qwen3.5-35B-A3B",
+    "opt_in": true
+  },
+  "backend": "963971fd8d6e3a8f3c9fb980c1f4a4aea3cf499a",
+  "architecture": "qwen35moe",
+  "blocks": 40,
+  "moe": {
+    "experts": 256,
+    "per_token": 8,
+    "shared_ffn_width": 512
+  },
+  "mtp": false,
+  "parity": {
+    "cpu": {
+      "steps": 8,
+      "tokens": [
+        2014,
+        9561,
+        22997,
+        46303,
+        1521,
+        2972,
+        543,
+        369
+      ],
+      "text": "An ice cube floats because **ice is",
+      "identical": {
+        "tokens.txt": {
+          "bytes": 40,
+          "sha256": "0bb64e4d597f9653250b33a356b799e718ba0ea810e72adc5cc01ba5af9c8092"
+        },
+        "logits.f32": {
+          "bytes": 7946240,
+          "sha256": "5290eb5555cdeaf2c60ffd10b059d5333117fddf4dc535955ed167381b92cc07"
+        },
+        "state-0.bin": {
+          "bytes": 65864428,
+          "sha256": "d73eeb03a1081218074be274c649b40be1ef54e93ced14cb44b502e9d15a4408"
+        },
+        "state-7.bin": {
+          "bytes": 65864428,
+          "sha256": "570ebd495be524c6bcc9ae9cd37c70f6cbf9ece2927d35f7ef7b37576f05ed25"
+        }
+      }
+    },
+    "gpu": {
+      "steps": 32,
+      "tokens": [
+        2014,
+        9561,
+        22997,
+        46303,
+        1521,
+        2972,
+        543,
+        369,
+        2599,
+        27044,
+        1056,
+        14058,
+        2919,
+        159034,
+        271,
+        4350,
+        2919,
+        90162,
+        11,
+        1141,
+        33470,
+        29880,
+        5402,
+        1083,
+        264,
+        61323,
+        472,
+        5759,
+        421,
+        39358,
+        1070,
+        9781
+      ],
+      "text": "An ice cube floats because **ice is less dense than liquid water**.\n\nWhen water freezes, its molecules arrange themselves into a crystalline structure that pushes them slightly",
+      "identical": {
+        "tokens.txt": {
+          "bytes": 163,
+          "sha256": "940eaf32eda0858b4c1580d9d450b789eab6b38c0a37cb01bc39a9f6a9531b02"
+        },
+        "logits.f32": {
+          "bytes": 31784960,
+          "sha256": "bbdd826804acc46edd94b36dfb04c00aa1c7e49eeed370777572abd39f8382cc"
+        },
+        "state-0.bin": {
+          "bytes": 65864428,
+          "sha256": "439cd4bc0dae8192e89c51ba56e3f3846d56819aba26841850fd137cb26387eb"
+        },
+        "state-31.bin": {
+          "bytes": 65864428,
+          "sha256": "5274e10c52136e45dffa75d6591c9d0ac537f073bb8a7f8d87e978eb0e60861f"
+        }
+      }
+    }
+  },
+  "server": [
+    {
+      "prompt": "My locker number is 7419. Say OK.",
+      "content": "OK",
+      "ms": 1517.8722080000007,
+      "usage": {
+        "completion_tokens": 2,
+        "prompt_tokens": 25,
+        "total_tokens": 27,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 25,
+        "prompt_ms": 1373.583,
+        "prompt_per_token_ms": 54.94332,
+        "prompt_per_second": 18.20057470134677,
+        "predicted_n": 2,
+        "predicted_ms": 114.822,
+        "predicted_per_token_ms": 114.822,
+        "predicted_per_second": 8.709132396230688
+      }
+    },
+    {
+      "prompt": "What is my locker number? Return only the number.",
+      "content": "7419",
+      "ms": 1378.0544999999984,
+      "usage": {
+        "completion_tokens": 5,
+        "prompt_tokens": 47,
+        "total_tokens": 52,
+        "prompt_tokens_details": {
+          "cached_tokens": 21
+        }
+      },
+      "timings": {
+        "cache_n": 21,
+        "prompt_n": 26,
+        "prompt_ms": 873.407,
+        "prompt_per_token_ms": 33.592576923076926,
+        "prompt_per_second": 29.768481360923374,
+        "predicted_n": 5,
+        "predicted_ms": 472.244,
+        "predicted_per_token_ms": 118.061,
+        "predicted_per_second": 8.470197609710233
+      }
+    },
+    {
+      "prompt": "Why do we see lightning before hearing thunder? Give a clear explanation for a curious child.",
+      "content": "Imagine you are watching a big race between two super-fast friends: **Lightning** and **Thunder**.\n\nEven though they start running at the exact same time (when a storm cloud gets angry and creates a spark), they run at very different speeds!\n\n*   **Lightning** is like a laser beam. It travels incredibly fast—so fast that it can zoom all the way around the Earth seven times in just one second! Because it is so fast, it reaches",
+      "ms": 9677.435084,
+      "usage": {
+        "completion_tokens": 96,
+        "prompt_tokens": 30,
+        "total_tokens": 126,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 30,
+        "prompt_ms": 735.132,
+        "prompt_per_token_ms": 24.504399999999997,
+        "prompt_per_second": 40.80899756778375,
+        "predicted_n": 96,
+        "predicted_ms": 8861.98,
+        "predicted_per_token_ms": 93.28399999999999,
+        "predicted_per_second": 10.719951974615153
+      }
+    }
+  ],
+  "cli": {
+    "metal": "Tokyo",
+    "cpu_moe": "Tokyo",
+    "dense_default": "4"
+  }
+}

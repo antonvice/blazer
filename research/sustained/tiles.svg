@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="653"><g font-family="Helvetica Neue,Arial,sans-serif">
+<rect x="0" y="0" width="1120" height="653" fill="white"/>
+<text x="40" y="38" text-anchor="start" font-size="14" fill="#007267" font-weight="700">QWEN3.5-4B    /    Q4_K_M    /    APPLE M4</text>
+<text x="40" y="81" text-anchor="start" font-size="31" fill="#102f43" font-weight="700">Sharing activations across four SIMD groups</text>
+<text x="40" y="115" text-anchor="start" font-size="17" fill="#596f80" font-weight="400">Q4_K gate multiplication with 2,560 inputs and 9,216 outputs. Each bar is the median of 15 timed runs.</text>
+<text x="233" y="172" text-anchor="start" font-size="18" fill="#102f43" font-weight="700">48 prompt tokens</text>
+<text x="40" y="216" text-anchor="start" font-size="17" fill="#102f43" font-weight="700">llama.cpp</text>
+<rect x="233" y="202" width="111.69227386646064" height="16" fill="#596f80"/>
+<text x="477" y="216" text-anchor="end" font-size="16" fill="#102f43" font-weight="400">2.42 ms</text>
+<text x="40" y="261" text-anchor="start" font-size="17" fill="#102f43" font-weight="700">Registers</text>
+<rect x="233" y="247" width="164.00000000000003" height="16" fill="#4265ac"/>
+<text x="477" y="261" text-anchor="end" font-size="16" fill="#102f43" font-weight="400">3.55 ms</text>
+<text x="40" y="306" text-anchor="start" font-size="17" fill="#102f43" font-weight="700">Shared</text>
+<rect x="233" y="292" width="113.87468256556647" height="16" fill="#007267"/>
+<text x="477" y="306" text-anchor="end" font-size="16" fill="#102f43" font-weight="400">2.46 ms</text>
+<text x="40" y="351" text-anchor="start" font-size="17" fill="#102f43" font-weight="700">Shared + padding</text>
+<rect x="233" y="337" width="117.10491001901859" height="16" fill="#b8cbd9"/>
+<text x="477" y="351" text-anchor="end" font-size="16" fill="#102f43" font-weight="400">2.53 ms</text>
+<text x="40" y="396" text-anchor="start" font-size="17" fill="#102f43" font-weight="700">Two buffers</text>
+<rect x="233" y="382" width="119.34889529011724" height="16" fill="#b8cbd9"/>
+<text x="477" y="396" text-anchor="end" font-size="16" fill="#102f43" font-weight="400">2.58 ms</text>
+<text x="521" y="172" text-anchor="start" font-size="18" fill="#102f43" font-weight="700">112 prompt tokens</text>
+<rect x="521" y="202" width="100.83513817304396" height="16" fill="#596f80"/>
+<text x="765" y="216" text-anchor="end" font-size="16" fill="#102f43" font-weight="400">6.31 ms</text>
+<rect x="521" y="247" width="164" height="16" fill="#4265ac"/>
+<text x="765" y="261" text-anchor="end" font-size="16" fill="#102f43" font-weight="400">10.27 ms</text>
+<rect x="521" y="292" width="105.21221037432518" height="16" fill="#007267"/>
+<text x="765" y="306" text-anchor="end" font-size="16" fill="#102f43" font-weight="400">6.59 ms</text>
+<rect x="521" y="337" width="110.2174577453083" height="16" fill="#b8cbd9"/>
+<text x="765" y="351" text-anchor="end" font-size="16" fill="#102f43" font-weight="400">6.90 ms</text>
+<rect x="521" y="382" width="126.92792336172172" height="16" fill="#b8cbd9"/>
+<text x="765" y="396" text-anchor="end" font-size="16" fill="#102f43" font-weight="400">7.95 ms</text>
+<text x="809" y="172" text-anchor="start" font-size="18" fill="#102f43" font-weight="700">512 prompt tokens</text>
+<rect x="809" y="202" width="100.27819432934703" height="16" fill="#596f80"/>
+<text x="1053" y="216" text-anchor="end" font-size="16" fill="#102f43" font-weight="400">25.81 ms</text>
+<rect x="809" y="247" width="164" height="16" fill="#4265ac"/>
+<text x="1053" y="261" text-anchor="end" font-size="16" fill="#102f43" font-weight="400">42.21 ms</text>
+<rect x="809" y="292" width="101.76011178750062" height="16" fill="#007267"/>
+<text x="1053" y="306" text-anchor="end" font-size="16" fill="#102f43" font-weight="400">26.19 ms</text>
+<rect x="809" y="337" width="115.87888486964063" height="16" fill="#b8cbd9"/>
+<text x="1053" y="351" text-anchor="end" font-size="16" fill="#102f43" font-weight="400">29.82 ms</text>
+<rect x="809" y="382" width="103.49379298462162" height="16" fill="#b8cbd9"/>
+<text x="1053" y="396" text-anchor="end" font-size="16" fill="#102f43" font-weight="400">26.63 ms</text>
+<rect x="40" y="434" width="1040" height="1" fill="#dae5ec"/>
+<text x="40" y="473" text-anchor="start" font-size="21" fill="#102f43" font-weight="700">Shared in the server</text>
+<text x="40" y="509" text-anchor="start" font-size="16" fill="#596f80" font-weight="400">Against fixed depth three with stock Metal, four prompts across four orders, six generated tokens.</text>
+<text x="40" y="555" text-anchor="start" font-size="16" fill="#102f43" font-weight="700">First text time saved</text>
+<text x="387" y="555" text-anchor="start" font-size="16" fill="#102f43" font-weight="700">Full time saved</text>
+<text x="738" y="555" text-anchor="start" font-size="16" fill="#102f43" font-weight="700">Exact replies</text>
+<text x="40" y="587" text-anchor="start" font-size="18" fill="#ad4820" font-weight="700">-16.0%</text>
+<text x="387" y="587" text-anchor="start" font-size="18" fill="#ad4820" font-weight="700">-9.4%</text>
+<text x="738" y="587" text-anchor="start" font-size="18" fill="#102f43" font-weight="700">16 / 16</text>
+<text x="40" y="627" text-anchor="start" font-size="16" fill="#596f80" font-weight="400">Green identifies the selected shared variant. Bar scales are separate for each prompt length. Shorter is faster.</text>
+</g></svg>

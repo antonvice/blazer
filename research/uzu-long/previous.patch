@@ -1,0 +1,947 @@
+--- experiments/trellis.mm
++++ experiments/trellis.mm
+@@ -1,7 +1,6 @@
+ // Experimental single-sequence backend for the pinned Mirai Qwen3.5-4B-S checkpoint.
+ #import <Metal/Metal.h>
+ #include "trellis.h"
+-#include "trellis_pack.h"
+ #include "llama.h"
+ #include "../engine/graph_bridge.h"
+ #include <iostream>
+@@ -12,10 +11,9 @@
+ using Pipeline=id<MTLComputePipelineState>;
+ using Clock=std::chrono::steady_clock;
+ using Ms=std::chrono::duration<double,std::milli>;
+-constexpr int K=2560,N=248320,B=32,CTX=1024;
++constexpr int K=2560,N=248320,B=32,CTX=512;
+ static id<MTLDevice> gpu;
+ static bool direct;
+-static const bool smeEnabled=getenv("LAB_SME")!=nullptr;
+ static const bool kv8=getenv("LAB_KV8")!=nullptr;
+ static const size_t headBytes=kv8?260:256*sizeof(float);
+ static Buffer alloc(size_t bytes,const void *src=nullptr){
+@@ -24,46 +22,20 @@
+     if(src)memcpy(b.contents,src,bytes);
+     return b;
+ }
+-static Pipeline pipeline(NSString *path,NSString *name=nil);
+-// The one-shot path releases its compressed staging buffer before the next matrix.
+-struct Loader {
+-    const Tape &t;
+-    id<MTLCommandQueue> queue;
+-    std::map<string,Pipeline> kernels;
+-    bool check=getenv("LAB_UNPACK_CHECK");
+-    bool mojo=check||getenv("LAB_UNPACK");
+-    size_t verified=0;
+-    void expand(string op,Buffer tape,Buffer dst,int cols,int stride){
+-        op[0]='u';
+-        auto &p=kernels[op];
+-        if(!p)p=pipeline([NSString stringWithFormat:@".cache/uzu/air/%s.metallib",op.c_str()]);
+-        auto cb=[queue commandBuffer];auto e=[cb computeCommandEncoder];
+-        [e setComputePipelineState:p];
+-        [e useResource:tape usage:MTLResourceUsageRead];
+-        [e useResource:dst usage:MTLResourceUsageWrite];
+-        auto src=tape.gpuAddress,out=dst.gpuAddress;
+-        [e setBytes:&src length:8 atIndex:0];[e setBytes:&out length:8 atIndex:1];
+-        [e setBytes:&cols length:4 atIndex:2];[e setBytes:&stride length:4 atIndex:3];
+-        [e dispatchThreads:MTLSizeMake(dst.length/16,1,1) threadsPerThreadgroup:MTLSizeMake(128,1,1)];
+-        [e endEncoding];[cb commit];[cb waitUntilCompleted];
+-        if(cb.error)throw std::runtime_error(cb.error.localizedDescription.UTF8String);
+-    }
+-};
+ struct Matrix{
+     int n,k;
+     float level,offset[4];
+     Buffer levels,scales,signs,mix,tape;
+     string op;
+     int stride;
+-    void load(Loader &loader,string name,int rows,int cols){@autoreleasepool{
+-        auto &t=loader.t;
++    void load(const Tape& t,string name,int rows,int cols){
+         n=rows;k=cols;
+         auto spec=t.spec(name);
+         if(spec.at("incoherence_spec").at("processing_mode")!="input")throw std::runtime_error(name);
+         Format f(spec.at("quantization_spec"),k);
+         level=f.scale;memcpy(offset,f.offsets,sizeof offset);
+         auto codes=t.get<uint8_t>(name+".quantized.codes",size_t(f.stride)*n);
+-        if(direct||loader.mojo){
++        if(direct){
+             stride=f.stride;
+             op="q"+std::to_string(f.width)+std::to_string(f.bits);
+             tape=alloc(size_t(n)*stride+8); // pad the last aligned load
+@@ -74,46 +46,26 @@
+         int d=k/(k&-k);
+         mix=alloc(4*d*d,t.get<float>(name+".incoherence_signs.orthogonal_factor",d*d));
+         levels=alloc(size_t(n)*k);
+-        if(loader.mojo){
+-            loader.expand(op,tape,levels,k,stride);
+-            if(!direct)tape=nil;
+-            if(!loader.check)return;
+-        }
+-        std::vector<int8_t> ref(loader.check?levels.length:0);
+-        auto dst=loader.check?ref.data():(int8_t*)levels.contents;
++        auto dst=(int8_t*)levels.contents;
+         dispatch_apply(n/32,DISPATCH_APPLY_AUTO,^(size_t tile){
+             for(size_t j=32*tile;j<32*tile+32;j++)f.unpack(codes+j*f.stride,dst+j*cols);
+         });
+-        if(loader.check){
+-            if(memcmp(dst,levels.contents,levels.length))throw std::runtime_error("unpack mismatch "+name);
+-            loader.verified+=levels.length;
+-        }
+-    }}
++    }
+ };
+ struct Layer {
+     Matrix in,out,up,down;
+     Buffer pre,post,a,b,c,d,history,ssm;
+-    std::vector<int8_t> up16;
+     bool recurrent;
+-    void load(Loader &loader,int i){
+-        auto &t=loader.t;
++    void load(const Tape& t,int i){
+         string p="decoder.transformer.layers."+std::to_string(i)+".";
+         auto vec=[&](string s,int n){return alloc(4*n,t.get<float>(p+s,n));};
+         pre=vec("mixer.pre_norm.scales",K);post=vec("mlp.pre_norm.scales",K);
+-        up.load(loader,p+"mlp.body.up_projection.weights",18432,K);
+-        if(smeEnabled){
+-            up16.resize(size_t(up.n)*K);
+-            auto src=(const int8_t*)up.levels.contents;
+-            auto dst=up16.data();
+-            dispatch_apply(up.n/16,DISPATCH_APPLY_AUTO,^(size_t tile){
+-                pack16(src+tile*16*K,dst+tile*16*K,K);
+-            });
+-        }
+-        down.load(loader,p+"mlp.body.down_projection.weights",K,9216);
++        up.load(t,p+"mlp.body.up_projection.weights",18432,K);
++        down.load(t,p+"mlp.body.down_projection.weights",K,9216);
+         p+="mixer.body.";
+         recurrent=i%4!=3;
+-        in.load(loader,p+(recurrent?"in_proj":"qkvg_projection")+".weights",recurrent?12352:10240,K);
+-        out.load(loader,p+(recurrent?"out_proj":"out_projection")+".weights",K,4096);
++        in.load(t,p+(recurrent?"in_proj":"qkvg_projection")+".weights",recurrent?12352:10240,K);
++        out.load(t,p+(recurrent?"out_proj":"out_projection")+".weights",K,4096);
+         if(recurrent){
+             a=vec("conv.weights",8192*4); b=vec("a_log",32); c=vec("dt_bias",32);d=vec("norm.scales",128);
+             history=alloc(8192*16); ssm=alloc(32*128*128*4);
+@@ -124,7 +76,7 @@
+     }
+ };
+ #include "trellis_cpu.inc"
+-static Pipeline pipeline(NSString *path,NSString *name){
++static Pipeline pipeline(NSString *path,NSString *name=nil){
+     NSError *err=nil;
+     auto lib=[gpu newLibraryWithURL:[NSURL fileURLWithPath:path] error:&err];
+     auto fn=[lib newFunctionWithName:name?:lib.functionNames.firstObject];
+@@ -143,14 +95,9 @@
+     Buffer table,lastNorm,lut;
+     Buffer x=alloc(B*K*4),norm=alloc(B*K*4),temp=alloc(B*18432*4),mix=alloc(B*9216*4),proj=alloc(B*K*4);
+     Buffer q=alloc(B*9216),meta=alloc(B*8),query=alloc(B*16*headBytes),logits=alloc(N*4),winner=alloc(4);
+-    int pos=0,count=0,rows=2,promptSize=0;
++    int pos=0,count=0,rows=2;
+     Buffer partial;
+     int parts=0;
+-    bool useSME=false;
+-    int smeCalls=0;
+-    double smeMs=0;
+-    std::vector<int8_t> packed;
+-    std::vector<int> tile;
+     double gpuMs=0;
+     const char *trace=getenv("LAB_TRACE_DIR");
+     bool profile=getenv("LAB_STEP_TIMES");
+@@ -168,34 +115,24 @@
+         cmd=[queue commandBuffer];enc=[cmd computeCommandEncoder];
+     }
+     Run(const Tape &t){
+-        if(smeEnabled){
+-            if(!hasSME())throw std::runtime_error("SME with 512-bit streaming vectors required");
+-            packed.resize(16*K);tile.resize(16*18432);
+-        }
+         NSString *state=[NSString stringWithUTF8String:getenv("LAB_STATE")?:".cache/uzu/air/state.metallib"];
+         for(NSString *op in @[@"lookup",@"rotateQ",@"rms",@"residual",@"swiglu",@"prefill",@"splitK",@"combine",@"conv",@"delta",@"best"])
+             pipes[op.UTF8String]=pipeline(state,op);
+         for(NSString *op in @[@"prepare",@"attention"])
+             pipes[op.UTF8String]=pipeline(kv8?@".cache/uzu/air/kv8.metallib":state,op);
+-        if(kv8)for(NSString *op in @[@"splitAttention",@"matrixAttention"])
+-            pipes[op.UTF8String]=pipeline(@".cache/uzu/air/kv8.metallib",op);
+         for(NSString *op in @[@"one",@"two",@"four",@"aligned"])
+             pipes[op.UTF8String]=pipeline([NSString stringWithFormat:@".cache/uzu/air/%@.metallib",op]);
+         if(direct){
+-            for(char prefix:string("qhdfblp"))for(string code:{"26","46","47","48"}){
+-                string op=prefix+code;
+-                pipes[op]=pipeline([NSString stringWithFormat:@".cache/uzu/air/%s.metallib",op.c_str()]);
+-            }
++            for(NSString *op in @[@"q26",@"q46",@"q47",@"q48",@"h26",@"h46",@"h47",@"h48",@"d26",@"d46",@"d47",@"d48",@"f26",@"f46",@"f47",@"f48"])
++                pipes[op.UTF8String]=pipeline([NSString stringWithFormat:@".cache/uzu/air/%@.metallib",op]);
+             lut=alloc(4*65536);
+             auto p=(int8_t*)lut.contents;
+             for(int i=0;i<65536;i++)for(int j=0;j<4;j++)p[4*i+j]=int((levels(i)>>(8*j))&255)-54;
+         }
+         lastNorm=alloc(K*4,t.get<float>("decoder.transformer.output_norm.scales",K));
+         table=alloc(size_t(N)*K*2,t.get<uint16_t>("decoder.embedding.input_embedding.weights",size_t(N)*K));
+-        Loader loader{t,queue};
+-        head.load(loader,"decoder.embedding.output_embedding",N,K);
+-        for(int i=0;i<32;i++)layers[i].load(loader,i);
+-        if(loader.check)fprintf(stderr,"Verified %zu Mojo unpack bytes against CPU\n",loader.verified);
++        head.load(t,"decoder.embedding.output_embedding",N,K);
++        for(int i=0;i<32;i++)layers[i].load(t,i);
+     }
+     void bind(const char *name,std::initializer_list<Buffer> buffers,bool air=false){
+         [enc setComputePipelineState:pipes.at(name)];
+@@ -225,31 +162,8 @@
+             sample(name,output,batch*m.n*4);
+         }else project(m,batch,output);
+     }
+-    // Flush the GPU activation quantizer, run the real prompt gate/up on
+-    // shared memory, then resume Metal for SwiGLU, down and subsequent layers.
+-    void smeUp(Matrix &m,int batch,Buffer output){
+-        [enc endEncoding];[cmd commit];[cmd waitUntilCompleted];
+-        if(cmd.error)throw std::runtime_error(cmd.error.localizedDescription.UTF8String);
+-        gpuMs+=1000*(cmd.GPUEndTime-cmd.GPUStartTime);
+-        auto start=Clock::now();
+-        auto xq=(const int8_t*)q.contents;
+-        auto dst=ptr(output),scale=ptr(m.scales),aux=ptr(meta);
+-        for(int t=0;t<batch;t+=16){
+-            int n=std::min(16,batch-t);
+-            pack16(xq+t*K,packed.data(),K,n);
+-            sme_prompt(layer->up16.data(),packed.data(),tile.data(),K,m.n);
+-            for(int i=0;i<m.n;i++)for(int j=0;j<n;j++){
+-                float dot=std::fma(float(tile[16*i+j]),m.level,aux[2*(t+j)+1]);
+-                dst[(t+j)*m.n+i]=dot*(scale[i]*aux[2*(t+j)]);
+-            }
+-            smeCalls++;
+-        }
+-        smeMs+=Ms(Clock::now()-start).count();
+-        cmd=[queue commandBuffer];enc=[cmd computeCommandEncoder];
+-    }
+     void project(Matrix &m,int batch,Buffer output){
+         bool air=batch==1;
+-        if(!air&&useSME && &m==&layer->up)return smeUp(m,batch,output);
+         if(!air&&parts){
+             bind("splitK",{m.levels,q,m.scales,meta,partial});
+             arg(5,m.k);arg(6,m.level);arg(7,m.n);arg(8,batch);arg(9,parts);
+@@ -260,7 +174,7 @@
+         }
+         if(air&&rows>=5){
+             auto op=m.op;
+-            op[0]="qhdfblp"[rows-5];
++            op[0]="qhdf"[rows-5];
+             bind(op.c_str(),{m.tape,q,m.scales,meta,output},true);
+             arg(5,m.k);arg(6,m.level);arg(7,m.stride);
+             [enc useResource:lut usage:MTLResourceUsageRead];
+@@ -278,8 +192,7 @@
+     void check(){
+         for(int j=0;j<9216;j++)((int8_t*)q.contents)[j]=(j*73+j/127)%255-127;
+         ptr(meta)[0]=1;ptr(meta)[1]=0;
+-        std::array<Buffer,8> results;
+-        for(auto &r:results)r=alloc(N*4);
++        std::array<Buffer,5> results{logits,alloc(N*4),alloc(N*4),alloc(N*4),alloc(N*4)};
+         size_t matrices=0,products=0,bytes=0,packedBytes=0;
+         auto test=[&](Matrix &m){
+             auto cmd=[queue commandBuffer];
+@@ -288,7 +201,7 @@
+             m.scales=alloc(m.n*4);
+             std::fill_n(ptr(m.scales),m.n,1.f);
+             float f=m.level;m.level=1;
+-            for(int b=0;b<results.size();b++){rows=b?b+4:2;project(m,1,results[b]);}
++            for(int b=0;b<5;b++){rows=b?b+4:2;project(m,1,results[b]);}
+             [enc endEncoding];enc=nil;[cmd commit];[cmd waitUntilCompleted];
+             if(cmd.error)throw std::runtime_error(cmd.error.localizedDescription.UTF8String);
+             auto w=(int8_t*)m.levels.contents;
+@@ -302,7 +215,7 @@
+                         for(int z=0;z<m.k;z++)ref+=w[j*m.k+z]*input[z];
+                         if(ref!=exact[j])throw std::runtime_error("SDOT");
+                     }
+-                    for(int b=0;b<results.size();b++)if(exact[j]!=ptr(results[b])[i+j])
++                    for(int b=0;b<5;b++)if(exact[j]!=ptr(results[b])[i+j])
+                         throw std::runtime_error(m.op+" row "+std::to_string(i+j)+" kernel "+std::to_string(b));
+                 }
+             }
+@@ -311,7 +224,7 @@
+         };
+         for(auto &l:layers){test(l.in);test(l.out);test(l.up);test(l.down);}
+         test(head);
+-        std::cout<<Json{{"kernels",{"expanded","packed","hash","hash2","hash4","center4","lookup4","pair4","sdot"}},{"matrices",matrices},{"outputs",products},{"scalar",4*matrices},
++        std::cout<<Json{{"kernels",{"expanded","packed","hash","hash2","hash4","sdot"}},{"matrices",matrices},{"outputs",products},{"scalar",4*matrices},
+             {"expanded",bytes},{"packed",packedBytes},{"ok",true}}.dump()<<std::endl;
+     }
+     // Fixed scratch slots implement engine/graph.mojo's node order.
+@@ -355,7 +268,7 @@
+         if(!rows&&count==1)return cpuNode(op);
+         auto &l=*layer;
+         switch(op){
+-        case 0:case 5:bind("rms",{x,op==0?l.pre:l.post,norm}); launch(1024*count,1024);
++        case 0:case 5:bind("rms",{x,op==0?l.pre:l.post,norm}); launch(512*count,512);
+             sample(op==0?"pre":"post",norm,count*K*4);break;
+         case 1:case 2:
+             linear(l.in,norm,temp);
+@@ -366,20 +279,10 @@
+                 sample("delta",mix,count*4096*4);
+                 sample("state",l.ssm,l.ssm.length);
+             }else{
+-                bind("prepare",{temp,l.a,l.b,query,l.history});arg(5,pos);
+-                if(kv8)arg(6,ropeFrequencies);
+-                launch(20*32*count);
++                bind("prepare",{temp,l.a,l.b,query,l.history});arg(5,pos);launch(20*32*count);
+                 sample("query",query,count*16*headBytes);
+                 sample("kv",l.history,count*8*headBytes);
+-                if(kv8&&promptSize>32&&pos<promptSize){
+-                    bind("matrixAttention",{temp,query,l.history,mix});arg(4,pos);arg(5,count);
+-                    launch(((count+7)/8)*512,32);
+-                }else if(kv8&&count==1&&pos>=32){
+-                    int threads=32*std::min(20,pos/32+1);
+-                    bind("splitAttention",{temp,query,l.history,mix});arg(4,pos);launch(16*threads,threads);
+-                }else{
+-                    bind("attention",{temp,query,l.history,mix});arg(4,pos);launch(512*count);
+-                }
++                bind("attention",{temp,query,l.history,mix});arg(4,pos);launch(512*count);
+                 sample("attention",mix,count*4096*4);
+             }
+             linear(l.out,mix,proj);break;
+@@ -400,7 +303,7 @@
+             bind("lookup",{table,x});[enc setBytes:ids length:n*4 atIndex:2];launch(K*n);
+             blocks();
+             if(output){
+-                bind("rms",{x,lastNorm,norm});launch(1024*count,1024);
++                bind("rms",{x,lastNorm,norm});launch(512*count,512);
+                 linear(head,norm,logits,true);
+                 bind("best",{logits,winner});launch(512,512);
+             }
+@@ -445,24 +348,21 @@
+                 // Preserve the original 16-token control for JSON experiment requests.
+                 int batch=req.value("batch",cli?B:16),cap=req.value("limit",32);
+                 run.rows=req.value("rows",2);
+-                run.useSME=req.value("sme",smeEnabled);
+-                if(run.useSME&&!smeEnabled)throw std::runtime_error("enable SME weight packing with LAB_SME=1");
+-                run.smeCalls=0;run.smeMs=0;
+                 if(kv8&&!run.rows)throw std::runtime_error("INT8 attention requires GPU decode");
+                 run.parts=req.value("parts",0);
+                 if(run.parts<0||run.parts>16||(run.parts&(run.parts-1)))throw std::runtime_error("invalid split");
+                 if(run.parts&&!run.partial)run.partial=alloc(16*B*18432*4);
+-                if((run.rows<0||run.rows>(direct?11:4))||batch>B||batch<1||cap<=0||cap>=CTX)throw std::runtime_error("invalid rows, batch or limit");
++                if((run.rows<0||run.rows>(direct?8:4))||batch>B||batch<1||cap<=0||cap>=CTX)throw std::runtime_error("invalid rows, batch or limit");
+                 string prompt=req.contains("prompt")?req.at("prompt").get<string>():
+                     "<|im_start|>user\n"+req.at("user").get<string>()+"<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n";
+                 int ids[CTX];
+                 int n=llama_tokenize(vocab,prompt.data(),prompt.size(),ids,CTX,false,true);
+                 if(n<=0||n+cap>CTX||std::any_of(ids,ids+n,[](int a){return a<0||a>=N;}))
+-                    throw std::runtime_error("empty or over 1024 tokens including output");
++                    throw std::runtime_error("empty or over 512 tokens including output");
+                 for(auto &l:run.layers)if(l.recurrent){
+                     memset(l.history.contents,0,l.history.length);memset(l.ssm.contents,0,l.ssm.length);
+                 }
+-                run.promptSize=n;run.pos=0;run.gpuMs=0;
++                run.pos=0;run.gpuMs=0;
+                 int next=-1;
+                 for(int i=0;i<n;i+=batch)next=run.step(ids+i,std::min(batch,n-i),i+batch>=n);
+                 auto first=Clock::now();
+@@ -481,7 +381,6 @@
+                 double ms=Ms(Clock::now()-start).count();
+                 Json result={{"text",text},{"tokens",tokens},{"prompt_tokens",n},{"ms",ms},
+                     {"ttft_ms",Ms(first-start).count()},{"gpu_ms",run.gpuMs},{"ids",std::vector<int>(ids,ids+n)}};
+-                if(run.useSME){result["sme_ms"]=run.smeMs;result["sme_tiles"]=run.smeCalls;}
+                 if(cli){std::cout<<text<<std::endl;break;}
+                 std::cout<<result.dump(-1,' ',false,Json::error_handler_t::replace)<<std::endl;
+             }catch(const std::exception& e){if(cli)throw;std::cout<<Json{{"error",e.what()}}.dump()<<std::endl;}
+--- experiments/trellis.h
++++ experiments/trellis.h
+@@ -36,13 +36,6 @@
+     Json spec(const string& name)const{return Json::parse(header.at("__metadata__").at(name+".spec").get<string>());}
+ };
+ 
+-// Match the host-rounded inverse frequencies used by Uzu for this checkpoint.
+-inline const auto ropeFrequencies=[]{
+-    std::array<float,32> f;
+-    for(int i=0;i<32;i++)f[i]=1.f/std::pow(1e7f,i/32.f);
+-    return f;
+-}();
+-
+ // Each byte gives a signed level. Two-column vectors use only the low two bytes.
+ inline uint32_t levels(uint32_t state){
+     uint32_t x=state*0xcfccb83fu+0x584b4aa3u;
+--- experiments/trellis.metal
++++ experiments/trellis.metal
+@@ -18,16 +18,14 @@
+     y[i]=bf(bf(u[j])*bf(silu(bf(u[j+9216]))));
+ }
+ kernel void rms(device const float *x,device const float *w,device float *y,TG){
+-    // Match the reference's contiguous four-element RMS reduction tree.
+-    threadgroup float a[32];
++    threadgroup float a[16];
+     float s=0;
+-    uint first=t*2560+i*4;
+-    if(i<640)for(uint j=0;j<4;j++){float v=x[first+j];s+=v*v;}
++    for(uint j=i;j<2560;j+=512){float v=x[t*2560+j];s+=v*v;}
+     s=simd_sum(s);
+     if(i%32==0)a[i/32]=s;
+     SYNC;
+-    float r=rsqrt(simd_sum(a[i%32])/2560+1e-6f);
+-    if(i<640)for(uint j=0;j<4;j++)y[first+j]=bf(bf(x[first+j]*r)*bf(1+w[i*4+j]));
++    float r=rsqrt(simd_sum(i%32<16?a[i%32]:0.f)/2560+1e-6f);
++    for(uint j=i;j<2560;j+=512)y[t*2560+j]=bf(bf(x[t*2560+j]*r)*bf(1+w[j]));
+ }
+ 
+ // One group per token. Fuse signs and the small orthogonal factor before Walsh-Hadamard.
+--- experiments/trellis_attention.metal
++++ experiments/trellis_attention.metal
+@@ -29,20 +29,16 @@
+ }
+ // One SIMD group normalizes and rotates one Q or K head. K and V are cached together.
+ kernel void prepare(device const float *p,device const float *wq,device const float *wk,
+-    device Head *queries,device Head *cache,constant uint &pos,constant float *freq,ID){
++    device Head *queries,device Head *cache,constant uint &pos,ID){
+     uint t=i/(32*20),h=i/32%20,l=i%32;
+     uint idx=t*10240+h*256+l;
+     float a[8],s=0;
+-    for(int j=0;j<8;j++){
+-        float v=bf(p[idx-l+l*4+(j/4)*128+j%4]);
+-        s+=v*v;
+-        a[j]=bf(p[idx+j*32]);
+-    }
++    for(int j=0;j<8;j++){a[j]=bf(p[idx+j*32]);s+=a[j]*a[j];}
+     float inv=rsqrt(simd_sum(s)/256+1e-6f);
+     for(int j=0;j<8;j++)a[j]=bf(bf(a[j]*inv)*bf(1+(h<16?wq:wk)[l+j*32]));
+-    float cs,sn=precise::sincos(float(pos+t)*freq[l],cs);
++    float cs,sn=precise::sincos(float(pos+t)*pow(1e7f,-float(l)/32),cs);
+     float x=a[0];
+-    a[0]=bf(fma(-a[1],sn,x*cs)); a[1]=bf(fma(x,sn,a[1]*cs));
++    a[0]=bf(x*cs-a[1]*sn); a[1]=bf(x*sn+a[1]*cs);
+     if(h<16)kv8(queries[t*16+h],a,l);
+     else{
+         uint row=(pos+t)*8+h-16;
+@@ -57,8 +53,6 @@
+     uint t=i/512,h=i/32%16,l=i%32,b=t*4096+h*256+l;
+     device const Head &query=q[t*16+h];
+     float qs=query.scale*(M_LOG2E_F/16);
+-    // Accumulate two contiguous vectors per lane before the inverse rotation.
+-    float4 v0=0,v1=0;
+     float s[8]={},den=0,peak=-INFINITY;
+     for(uint z=0;z<=pos+t;z+=4){
+         uint j=z+l/8;
+@@ -70,167 +64,21 @@
+         }
+         for(ushort a=1;a<8;a*=2)d+=simd_shuffle_xor(d,a);
+         float score=j<=pos+t?d*qs*key.scale:-INFINITY;
+-        float next=max(peak,simd_max(score)),r=den>0?fast::exp2(peak-next):0;
++        float next=max(peak,simd_max(score)),r=fast::exp2(peak-next);
+         float weight=fast::exp2(score-next);
+         den=r*den+simd_sum(weight)*.125f;
+-        weight*=cache[min(j,pos+t)*8+h/4+4].scale;
+-        v0*=r;v1*=r;
+-        for(uint k=0;k<4;k++){
+-            auto v=(device const char4*)cache[min(z+k,pos+t)*8+h/4+4].x;
+-            float a=simd_shuffle(weight,ushort(8*k));
+-            v0+=a*float4(v[l]);
+-            v1+=a*float4(v[l+32]);
++        for(int m=0;m<8;m++)s[m]*=r;
++        for(uint k=0;k<4&&z+k<=pos+t;k++){
++            device const Head &v=cache[(z+k)*8+h/4+4];
++            float a=simd_shuffle(weight,ushort(8*k))*v.scale;
++            for(int m=0;m<8;m++)s[m]+=a*float(v.x[32*m+l]);
+         }
+         peak=next;
+     }
+-    float inv=den>0?1.f/den:0.f;
+-    v0*=inv;v1*=inv;
+-    for(int m=0;m<8;m++)s[m]=simd_shuffle(m<4?v0:v1,ushort(m%4*8+l/4))[l%4];
++    for(int m=0;m<8;m++)s[m]*=1.f/den;
+     had256(s,l);
+     for(int m=0;m<8;m++){
+         float gate=bf(p[t*10240+6144+h*256+l+32*m]);
+         out[b+32*m]=bf(bf(s[m]*sign256(m,l))/(1+exp(-gate)));
+     }
+ }
+-// One threadgroup per decode head. Uzu rounds each normalized split to BF16
+-// before weighting it by its share of the full softmax (M4, 10 GPU cores).
+-kernel void splitAttention(device const float *p,device const Head *q,device const Head *cache,
+-    device float *out,constant uint &pos,uint h [[threadgroup_position_in_grid]],
+-    uint tid [[thread_index_in_threadgroup]]){
+-    threadgroup bfloat means[20*256];
+-    threadgroup float peaks[20],sums[20];
+-    uint l=tid%32,g=tid/32,blocks=pos/32+1,parts=min(blocks,20u);
+-    float scale=q[h].scale*(M_LOG2E_F/16),peak=-INFINITY,den=0;
+-    float4 lo=0,hi=0;
+-    for(uint block=g*blocks/parts;block<(g+1)*blocks/parts;block++){
+-        uint base=block*32;
+-        float4 dots=0,vs;
+-        for(int c=l%4;c<64;c+=4){
+-            float4 x=float4(((device const char4*)q[h].x)[c]);
+-            for(int j=0;j<4;j++){
+-                uint row=min(base+l/4+8*j,pos)*8+h/4;
+-                dots[j]+=dot(x,float4(((device const char4*)cache[row].x)[c]));
+-            }
+-        }
+-        for(ushort d=1;d<4;d*=2)dots+=simd_shuffle_xor(dots,d);
+-        for(int j=0;j<4;j++){
+-            uint t=base+l/4+8*j,row=min(t,pos)*8+h/4;
+-            dots[j]=t<=pos?dots[j]*scale*cache[row].scale:-INFINITY;
+-            vs[j]=t<=pos?cache[row+4].scale:0;
+-        }
+-        float next=max(peak,simd_max(max(max(dots.x,dots.y),max(dots.z,dots.w))));
+-        float r=den>0?fast::exp2(peak-next):0;
+-        float4 w=fast::exp2(dots-next);
+-        den=den*r+simd_sum(w.x+w.y+w.z+w.w)*.25f;
+-        w*=vs;lo*=r;hi*=r;
+-        for(int k=0;k<32;k++){
+-            float a=simd_shuffle(w[k/8],ushort(k%8*4));
+-            auto v=(device const char4*)cache[min(base+k,pos)*8+h/4+4].x;
+-            lo+=a*float4(v[l]);hi+=a*float4(v[l+32]);
+-        }
+-        peak=next;
+-    }
+-    if(!l){peaks[g]=peak;sums[g]=den;}
+-    float inv=den>0?1.f/den:0;
+-    auto v=(threadgroup bfloat4*)(means+g*256);
+-    v[l]=bfloat4(lo*inv);v[l+32]=bfloat4(hi*inv);
+-    threadgroup_barrier(mem_flags::mem_threadgroup);
+-    // Materialize FP32 means before the butterfly to keep division in place.
+-    threadgroup float finalMean[256];
+-    if(g)return;
+-    float top=simd_max(l<parts?peaks[l]:-INFINITY),total=0,s[8]={};
+-    for(uint j=0;j<parts;j++){
+-        float w=fast::exp2(peaks[j]-top)*sums[j];
+-        total+=w;
+-        for(int m=0;m<8;m++)s[m]+=w*float(means[j*256+32*m+l]);
+-    }
+-    for(int m=0;m<8;m++)finalMean[m*32+l]=s[m]/total;
+-    simdgroup_barrier(mem_flags::mem_threadgroup);
+-    for(int m=0;m<8;m++)s[m]=finalMean[m*32+l];
+-    had256(s,l);
+-    for(int m=0;m<8;m++){
+-        uint c=h*256+l+32*m;
+-        out[c]=bf(bf(s[m]*sign256(m,l))/(1+exp(-bf(p[6144+c]))));
+-    }
+-}
+-// Long prompts take a different rounding path, including the first tile.
+-// Eight causal queries per SIMD group. The query scale is folded into FP16
+-// before MMA, and the two 128-channel dot products are summed in FP32.
+-kernel void matrixAttention(device const float *p,device const Head *q,device const Head *cache,
+-    device float *out,constant uint &pos,constant uint &n,ID){
+-    threadgroup float result[8*256];
+-    uint h=i/32%16,tile=i/512*8,l=i%32,r=(l/4&4)+l/2%4,c=(l/4&2)*2+l%2*2;
+-    uint t=min(tile+r,n-1),last=pos+n-1;
+-    device const Head &query=q[t*16+h];
+-    float qs=query.scale*(M_LOG2E_F/16),den=0,peak=-INFINITY;
+-    simdgroup_float8x8 y[32];
+-    for(int m=0;m<32;m++)y[m]=make_filled_simdgroup_matrix<float,8>(0);
+-    for(uint b=0;b<=min(last,pos+tile+7);b+=32){
+-        simdgroup_float8x8 score[4];
+-        for(int j=0;j<4;j++)score[j]=make_filled_simdgroup_matrix<float,8>(0);
+-        for(int slice=0;slice<256;slice+=128){
+-            simdgroup_float8x8 part[4];
+-            for(int j=0;j<4;j++)part[j]=make_filled_simdgroup_matrix<float,8>(0);
+-            for(int d=slice;d<slice+128;d+=8){
+-                simdgroup_half8x8 x,k;
+-                for(int z=0;z<2;z++)x.thread_elements()[z]=half(float(query.x[d+c+z])*qs);
+-                for(int j=0;j<4;j++){
+-                    for(int z=0;z<2;z++)
+-                        k.thread_elements()[z]=half(cache[min(b+8*j+c+z,last)*8+h/4].x[d+r]);
+-                    simdgroup_multiply_accumulate(part[j],x,k,part[j]);
+-                }
+-            }
+-            for(int j=0;j<4;j++)for(int z=0;z<2;z++)
+-                score[j].thread_elements()[z]+=part[j].thread_elements()[z];
+-        }
+-        float top=-INFINITY;
+-        for(int j=0;j<4;j++)for(int z=0;z<2;z++){
+-            uint u=b+8*j+c+z;
+-            float v=u<=pos+t?score[j].thread_elements()[z]*cache[min(u,last)*8+h/4].scale:-INFINITY;
+-            score[j].thread_elements()[z]=v;
+-            top=max(top,v);
+-        }
+-        top=max(top,simd_shuffle_xor(top,1));top=max(top,simd_shuffle_xor(top,8));
+-        top=max(top,peak);
+-        float rescale=den>0?fast::exp2(peak-top):0,sum=0;
+-        peak=top;
+-        for(int j=0;j<4;j++)for(int z=0;z<2;z++){
+-            float w=fast::exp2(score[j].thread_elements()[z]-top);
+-            sum+=w;
+-            score[j].thread_elements()[z]=w*cache[min(b+8*j+c+z,last)*8+h/4+4].scale;
+-        }
+-        // Preserve the reference FMA order across 32-key blocks.
+-        sum+=simd_shuffle_xor(sum,1);
+-        float other=simd_shuffle_xor(sum,8);
+-        den=fma(den,rescale,sum)+other;
+-        for(int m=0;m<32;m++){
+-            for(int z=0;z<2;z++)y[m].thread_elements()[z]*=rescale;
+-            for(int j=0;j<4;j++){
+-                simdgroup_half8x8 v;
+-                device const Head &value=cache[min(b+8*j+r,last)*8+h/4+4];
+-                for(int z=0;z<2;z++)v.thread_elements()[z]=half(value.x[8*m+c+z]);
+-                simdgroup_multiply_accumulate(y[m],score[j],v,y[m]);
+-            }
+-        }
+-    }
+-    threadgroup float weighted[2048];
+-    // All columns use the weight written by column zero in the combine pass.
+-    float weight=simd_shuffle(den,ushort(l & ~9u));
+-    float inv=den>0?1.f/den:0;
+-    for(int m=0;m<32;m++)for(int z=0;z<2;z++)
+-        weighted[r*256+8*m+c+z]=weight*bf(y[m].thread_elements()[z]*inv);
+-    simdgroup_barrier(mem_flags::mem_threadgroup);
+-    for(int m=0;m<32;m++)for(int z=0;z<2;z++)
+-        result[r*256+8*m+c+z]=weighted[r*256+8*m+c+z]/weight;
+-    simdgroup_barrier(mem_flags::mem_threadgroup);
+-    for(uint u=0;u<8&&tile+u<n;u++){
+-        float s[8];
+-        for(int j=0;j<8;j++)s[j]=result[u*256+j*32+l];
+-        had256(s,l);
+-        for(int j=0;j<8;j++){
+-            uint d=h*256+j*32+l;
+-            float gate=bf(p[(tile+u)*10240+6144+d]);
+-            out[(tile+u)*4096+d]=bf(bf(s[j]*sign256(j,l))/(1+exp(-gate)));
+-        }
+-    }
+-}
+--- experiments/trellis_server.mjs
++++ experiments/trellis_server.mjs
+@@ -5,41 +5,31 @@
+ import {resolve} from 'node:path'
+ import assert from 'node:assert/strict'
+ const base=resolve('.cache/uzu'),dir=resolve(process.argv[2]),trace=process.argv[3]==='trace'
+-const long=process.argv[3]==='long'
+ const address='http://127.0.0.1:18991/v1/'
+ const env={...process.env}
+ delete env.LAB_UZU_TRACE
+ if(trace)env.LAB_UZU_TRACE=dir
+-const log=dir+'/server.log',fd=openSync(log,long?'a':'wx')
++const log=dir+'/server.log',fd=openSync(log,'wx')
+ const bin=trace?'ref/target/debug/cli':'0.7.5/mirai-aarch64-apple-darwin'
+-const previous=long?readFileSync(log).length:0
+ const server=spawn(base+'/'+bin,['server','--model',base+'/split','--host','127.0.0.1','--port','18991','--no-prefix-cache','--seed','123'],{env,cwd:base,stdio:['ignore',fd,fd]})
+ const done=once(server,'exit')
+ try{
+   for(let i=0;i<300;i++){
+     assert(server.exitCode===null,readFileSync(log,'utf8').slice(-450))
+-    if(readFileSync(log).subarray(previous).toString().includes('Available at:'))break
++    if(readFileSync(log,'utf8').includes('Available at:'))break
+     await new Promise(r=>setTimeout(r,500))
+   }
+-  assert(readFileSync(log).subarray(previous).toString().includes('Available at:'))
++  assert(readFileSync(log,'utf8').includes('Available at:'))
+   if(trace){
+-    const index=process.argv[4]
+-    const extended=Boolean(env.LAB_UZU_PROMPT)
+-    let messages
+-    if(extended){
+-      const {sha256}=JSON.parse(readFileSync('research/uzu-long/final/sources.json'))
+-      const prompts=JSON.parse(readFileSync(base+'/long/'+sha256+'.json'))
+-      assert(prompts[index])
+-      messages=[{role:'user',content:prompts[index]}]
+-    }else messages=JSON.parse(readFileSync(base+'/chats.json'))[index||'guitar']
++    const messages=JSON.parse(readFileSync(base+'/chats.json'))[process.argv[4]||'guitar']
+     const req=await fetch(address+'chat/completions',{method:'POST',headers:{'content-type':'application/json'},
+-      body:JSON.stringify({model:'uzu',messages,temperature:0,enable_thinking:false,max_tokens:extended?512:16})})
++      body:JSON.stringify({model:'uzu',messages,temperature:0,enable_thinking:false,max_tokens:16})})
+     const out=await req.text()
+     writeFileSync(dir+'/response.json',out)
+     assert(req.ok,out.slice(0,250))
+   }else{
+-    const client=spawn(process.execPath,[long?'experiments/trellis_long.mjs':'experiments/trellis_compare.mjs',dir],{
+-      env:{...env,LAB_UZU_LOG:log},stdio:['ignore',openSync(dir+'/chats.jsonl',long?'a':'wx'),'inherit']})
++    const client=spawn(process.execPath,['experiments/trellis_compare.mjs',dir],{
++      env:{...env,LAB_UZU_LOG:log},stdio:['ignore',openSync(dir+'/chats.jsonl','wx'),'inherit']})
+     assert.equal((await once(client,'exit'))[0],0)
+   }
+ }finally{
+--- experiments/trellis_sme.cpp
++++ experiments/trellis_sme.cpp
+@@ -2,7 +2,9 @@
+ #include "trellis.h"
+ #include <chrono>
+ #include <iostream>
+-#include "trellis_pack.h"
++#include <sys/sysctl.h>
++extern "C" int sme_bytes();
++extern "C" void sme_prompt(const int8_t*,const int8_t*,int*,int,int);
+ extern "C" void trellis_dot4(const int8_t*,const int8_t*,size_t,int*);
+ using Bytes=std::vector<int8_t>;
+ using Clock=std::chrono::steady_clock;
+@@ -12,10 +14,12 @@
+ }
+ void pack(const Bytes &a,Bytes &b,int k){
+     for(size_t base=0;base<a.size();base+=16*k)
+-        pack16(a.data()+base,b.data()+base,k);
++        for(int j=0;j<k;j+=4)for(int i=0;i<16;i++)
++            memcpy(&b[base+16*j+i*4],&a[base+i*k+j],4);
+ }
+ int main(){
+-    if(!hasSME())return 2;
++    int support=0;size_t len=sizeof(support);
++    if(sysctlbyname("hw.optional.arm.FEAT_SME",&support,&len,nullptr,0)||!support||sme_bytes()!=64)return 2;
+     Tape t(".cache/uzu/split/model.safetensors");
+     for(const string op:{"in","up","down"}){
+         const int n=op=="in"?12352:op=="up"?18432:2560,k=op=="down"?9216:2560;
+--- experiments/build_trellis.sh
++++ experiments/build_trellis.sh
+@@ -7,7 +7,7 @@
+ for unit in trellis qtip; do
+     .cache/max/bin/mojo build --target-accelerator=apple-m4 --emit air -O3 "experiments/$unit.mojo" -o "$b/k.bc"
+     ops=(one two four aligned)
+-    if [[ $unit == qtip ]]; then ops=({q,h,d,f,b,l,u,p}{26,46,47,48}); fi
++    if [[ $unit == qtip ]]; then ops=({q,h,d,f}{26,46,47,48}); fi
+     for op in "${ops[@]}"; do
+         xcrun metallib "$b"/k_${unit}_${op}_*.air -o "$b/$op.metallib"
+     done
+@@ -15,7 +15,7 @@
+ xcrun -sdk macosx metal -fmodules-cache-path=.cache/uzu/modules -std=metal4.0 -o .cache/uzu/air/state.metallib experiments/trellis.metal
+ xcrun -sdk macosx metal -fmodules-cache-path=.cache/uzu/modules -std=metal4.0 -o "$b/kv8.metallib" experiments/trellis_attention.metal
+ lib="$PWD/.cache/stock-bin"
+-clang -c -mcpu=apple-m4 experiments/trellis_dot.S -o .cache/uzu/dot.o && clang++ -std=c++20 -O3 -mcpu=apple-m4 -fobjc-arc -I.cache/llama-src/{vendor/nlohmann,include,ggml/include} experiments/trellis.mm experiments/trellis_sme.S .cache/uzu/dot.o .cache/native/obj/graph.o -L"$lib" -lllama -lggml -lggml-base -Wl,-rpath,"$lib" -framework Metal -framework Foundation -o .cache/uzu/qwen-s
++clang -c -mcpu=apple-m4 experiments/trellis_dot.S -o .cache/uzu/dot.o && clang++ -std=c++20 -O3 -mcpu=apple-m4 -fobjc-arc -I.cache/llama-src/{vendor/nlohmann,include,ggml/include} experiments/trellis.mm .cache/uzu/dot.o .cache/native/obj/graph.o -L"$lib" -lllama -lggml -lggml-base -Wl,-rpath,"$lib" -framework Metal -framework Foundation -o .cache/uzu/qwen-s
+ .cache/mojo/bin/mojo build -O3 engine/cli.mojo -o .cache/uzu/qwen-cli
+ .cache/uzu/qwen-cli "$PWD" --help | grep 'qwen mirai'
+ mv .cache/uzu/qwen-cli .cache/native/qwen
+--- experiments/qtip.mojo
++++ experiments/qtip.mojo
+@@ -1,129 +1,55 @@
+ """Direct tape-2 GEMV. Decode a 16-column window with one aligned 8-byte load."""
+ from std.ffi import external_call
+-from std.memory import bitcast
+ from max.gpu import global_idx
+ from max.gpu.host import DeviceContext
+ 
+ comptime Codes = Pointer[UInt16, ImmUntrackedOrigin]
+ comptime Input = Pointer[Int8, ImmUntrackedOrigin]
+ comptime F = Pointer[Float32, ImmUntrackedOrigin]
+-comptime Signed = Pointer[Int8, MutUntrackedOrigin]
+ comptime Out = Pointer[Float32, MutUntrackedOrigin]
+ 
+ 
+ @always_inline
+-def folded(state: UInt32) -> UInt32:
++def levels(state: UInt32) -> UInt32:
+     var x = state * 0xcfccb83f + 0x584b4aa3
+     x = (x ^ (x >> 16)) * 0x85ebca6b
+-    return x ^ (x >> 16)
+-
+-
+-@always_inline
+-def biased(x: UInt32) -> UInt32:
++    x ^= x >> 16
+     var pairs = x - 3 * ((x >> 2) & 0x33333333)
+     var sums = (pairs + (pairs >> 4)) & 0x0f0f0f0f
+     return (sums << 3) + ((3 * (x & 0x0f0f0f0f)) & 0x0f0f0f0f)
+ 
+ 
+ @always_inline
+-def start[v: Int, bits: Int](k: Int, c: Int) -> Int:
+-    comptime if v == 2:
+-        return (k - c - 16) * 3
+-    else:
+-        return (c // 64) * (16 + 15 * bits) + (12 - (c % 64) // 4) * bits
+-
+-
+-@always_inline
+-def extract[v: Int, bits: Int, j: Int](p: SIMD[DType.uint16, 4], bit: Int) -> UInt32:
+-    comptime b = (16 // v - 1 - j) * bits
+-    var shift = UInt32(b % 16 + (bit % 16))
+-    var state = (UInt32(p[b // 16]) | (UInt32(p[b // 16 + 1]) << 16)) >> shift
+-    comptime if v == 4 and b % 16 != 0:
+-        state |= UInt32(p[b // 16 + 2]) << (32 - shift)
+-    return state & 65535
+-
+-
+-@always_inline
+-def quad[v: Int, bits: Int, j: Int](p: SIMD[DType.uint16, 4], bit: Int) -> UInt32:
+-    # A connected tape state contributes just two bytes. Share the SWAR
+-    # field sums and dither across two adjacent states.
+-    comptime a = j * 4 // v
+-    var x = folded(extract[v, bits, a](p, bit))
+-    comptime if v == 2:
+-        x = (x & 65535) | (folded(extract[v, bits, a + 1](p, bit)) << 16)
+-    return biased(x)
+-
+-
+-@always_inline
+-def unpack[v: Int, bits: Int](w: Codes, dst: Signed, k: Int32, stride: Int32):
+-    # One coalesced store per lane. No tape traffic during the subsequent GEMVs.
+-    var i = global_idx.x * 16
+-    var bit = start[v, bits](Int(k), i % Int(k))
+-    var p = w.unsafe_load[width=4](i // Int(k) * Int(stride) // 2 + bit // 16)
+-    var words = SIMD[DType.uint32, 4](0)
+-    comptime for j in range(4):
+-        words[j] = quad[v, bits, j](p, bit)
+-    dst.unsafe_store[width=16, alignment=16](i, bitcast[DType.int8, 16](words) - 54)
+-
+-
+-def u26(w: Codes, dst: Signed, k: Int32, stride: Int32):
+-    unpack[2, 6](w, dst, k, stride)
+-
+-
+-def u46(w: Codes, dst: Signed, k: Int32, stride: Int32):
+-    unpack[4, 6](w, dst, k, stride)
+-
+-
+-def u47(w: Codes, dst: Signed, k: Int32, stride: Int32):
+-    unpack[4, 7](w, dst, k, stride)
+-
+-
+-def u48(w: Codes, dst: Signed, k: Int32, stride: Int32):
+-    unpack[4, 8](w, dst, k, stride)
+-
+-
+-@always_inline
+-def tape[v: Int, bits: Int, hashed: Bool = False, rows: Int = 1, center_once: Bool = False, paired: Bool = False](w: Codes, x: Input, scales: F, meta: F, y: Out,
++def tape[v: Int, bits: Int, hashed: Bool = False, rows: Int = 1](w: Codes, x: Input, scales: F, meta: F, y: Out,
+                            k: Int32, level: Float32, stride: Int32, lut: Input):
+     var l = global_idx.x % 32
+     var r = global_idx.x // 32 * rows
+     var dots = SIMD[DType.float32, rows](0)
+-    var correction = Float32(0)
+     for c in range(l * 16, Int(k), 512):
+-        var bit = start[v, bits](Int(k), c)
++        var bit: Int
++        comptime if v == 2:
++            bit = (Int(k) - c - 16) * 3
++        else:
++            bit = (c // 64) * (16 + 15 * bits) + (12 - (c % 64) // 4) * bits
+         var a = x.unsafe_load[width=16, alignment=16](c).cast[DType.float32]()
+-        comptime if center_once:
+-            correction += a.reduce_add()
+         comptime for row in range(rows):
+             var p = w.unsafe_load[width=4]((r + row) * Int(stride) // 2 + bit // 16)
+-            comptime if paired:
+-                # Two bytes become two exact half values by setting the exponent.
+-                comptime for j in range(4):
+-                    var w4 = quad[v, bits, j](p, bit)
+-                    comptime for z in range(2):
+-                        var f = ((w4 >> UInt32(8 * z)) & 0x00ff00ff) | 0x64006400
+-                        var h = bitcast[DType.float16, 2](f) - 1078
+-                        dots[row] += a[4*j+z] * Float32(h[0])
+-                        dots[row] += a[4*j+z+2] * Float32(h[1])
+-            else:
+-                comptime for j in range(16 // v):
+-                    var state = extract[v, bits, j](p, bit)
+-                    comptime if hashed:
+-                        var word = biased(folded(state))
+-                        comptime for z in range(v):
+-                            var w8 = Float32((word >> UInt32(8 * z)) & 255)
+-                            comptime if center_once:
+-                                dots[row] += a[j * v + z] * w8
+-                            else:
+-                                dots[row] += a[j * v + z] * (w8 - 54)
+-                    else:
+-                        var weights = lut.unsafe_load[width=v, alignment=4](Int(state) * 4)
+-                        comptime for z in range(v):
+-                            dots[row] += a[j * v + z] * Float32(weights[z])
++            comptime for j in range(16 // v):
++                comptime b = (16 // v - 1 - j) * bits
++                var shift = UInt32(b % 16 + (bit % 16))
++                var state = (UInt32(p[b // 16]) | (UInt32(p[b // 16 + 1]) << 16)) >> shift
++                comptime if v == 4 and b % 16 != 0:
++                    state |= (UInt32(p[b // 16 + 2]) << (32 - shift))
++                state &= 65535
++                comptime if hashed:
++                    var word = levels(state)
++                    comptime for z in range(v):
++                        dots[row] += a[j * v + z] * (Float32((word >> UInt32(8 * z)) & 255) - 54)
++                else:
++                    var weights = lut.unsafe_load[width=v, alignment=4](Int(state) * 4)
++                    comptime for z in range(v):
++                        dots[row] += a[j * v + z] * Float32(weights[z])
+     comptime for row in range(rows):
+-        # Tape-2 has a constant bias. Remove it once per lane before reducing.
+-        comptime if center_once:
+-            dots[row] -= 54 * correction
+         var dot = external_call["air.simd_sum.f32", Float32](dots[row])
+         if l == 0:
+             y.unsafe_store(r + row, (dot * level + meta.unsafe_load(1)) * scales.unsafe_load(r + row) * meta.unsafe_load())
+@@ -193,60 +119,8 @@
+     tape[4, 8, True, 4](w, x, s, m, y, k, level, stride, lut)
+ 
+ 
+-def b26(w: Codes, x: Input, s: F, m: F, y: Out, k: Int32, level: Float32, stride: Int32, lut: Input):
+-    tape[2, 6, True, 4, True](w, x, s, m, y, k, level, stride, lut)
+-
+-
+-def b46(w: Codes, x: Input, s: F, m: F, y: Out, k: Int32, level: Float32, stride: Int32, lut: Input):
+-    tape[4, 6, True, 4, True](w, x, s, m, y, k, level, stride, lut)
+-
+-
+-def b47(w: Codes, x: Input, s: F, m: F, y: Out, k: Int32, level: Float32, stride: Int32, lut: Input):
+-    tape[4, 7, True, 4, True](w, x, s, m, y, k, level, stride, lut)
+-
+-
+-def b48(w: Codes, x: Input, s: F, m: F, y: Out, k: Int32, level: Float32, stride: Int32, lut: Input):
+-    tape[4, 8, True, 4, True](w, x, s, m, y, k, level, stride, lut)
+-
+-
+-def l26(w: Codes, x: Input, s: F, m: F, y: Out, k: Int32, level: Float32, stride: Int32, lut: Input):
+-    tape[2, 6, False, 4](w, x, s, m, y, k, level, stride, lut)
+-
+-
+-def l46(w: Codes, x: Input, s: F, m: F, y: Out, k: Int32, level: Float32, stride: Int32, lut: Input):
+-    tape[4, 6, False, 4](w, x, s, m, y, k, level, stride, lut)
+-
+-
+-def l47(w: Codes, x: Input, s: F, m: F, y: Out, k: Int32, level: Float32, stride: Int32, lut: Input):
+-    tape[4, 7, False, 4](w, x, s, m, y, k, level, stride, lut)
+-
+-
+-def l48(w: Codes, x: Input, s: F, m: F, y: Out, k: Int32, level: Float32, stride: Int32, lut: Input):
+-    tape[4, 8, False, 4](w, x, s, m, y, k, level, stride, lut)
+-
+-
+-def p26(w: Codes, x: Input, s: F, m: F, y: Out, k: Int32, level: Float32, stride: Int32, lut: Input):
+-    tape[2, 6, True, 4, False, True](w, x, s, m, y, k, level, stride, lut)
+-
+-
+-def p46(w: Codes, x: Input, s: F, m: F, y: Out, k: Int32, level: Float32, stride: Int32, lut: Input):
+-    tape[4, 6, True, 4, False, True](w, x, s, m, y, k, level, stride, lut)
+-
+-
+-def p47(w: Codes, x: Input, s: F, m: F, y: Out, k: Int32, level: Float32, stride: Int32, lut: Input):
+-    tape[4, 7, True, 4, False, True](w, x, s, m, y, k, level, stride, lut)
+-
+-
+-def p48(w: Codes, x: Input, s: F, m: F, y: Out, k: Int32, level: Float32, stride: Int32, lut: Input):
+-    tape[4, 8, True, 4, False, True](w, x, s, m, y, k, level, stride, lut)
+-
+-
+ def main() raises:
+     var ctx = DeviceContext()
+-    _ = ctx.compile_function[u26]()
+-    _ = ctx.compile_function[u46]()
+-    _ = ctx.compile_function[u47]()
+-    _ = ctx.compile_function[u48]()
+     _ = ctx.compile_function[q26]()
+     _ = ctx.compile_function[q46]()
+     _ = ctx.compile_function[q47]()
+@@ -263,15 +137,3 @@
+     _ = ctx.compile_function[f46]()
+     _ = ctx.compile_function[f47]()
+     _ = ctx.compile_function[f48]()
+-    _ = ctx.compile_function[b26]()
+-    _ = ctx.compile_function[b46]()
+-    _ = ctx.compile_function[b47]()
+-    _ = ctx.compile_function[b48]()
+-    _ = ctx.compile_function[l26]()
+-    _ = ctx.compile_function[l46]()
+-    _ = ctx.compile_function[l47]()
+-    _ = ctx.compile_function[l48]()
+-    _ = ctx.compile_function[p26]()
+-    _ = ctx.compile_function[p46]()
+-    _ = ctx.compile_function[p47]()
+-    _ = ctx.compile_function[p48]()
+--- engine/cli.mojo
++++ engine/cli.mojo
+@@ -8,7 +8,7 @@
+   ./qwen run "PROMPT" [options]     Print one answer
+   ./qwen chat [options]             Interactive chat
+   ./qwen serve [--port N] [options] Local OpenAI API on 127.0.0.1 (default 8080)
+-  ./qwen mirai "PROMPT" [N]        Experimental M4 Qwen3.5-4B-S, 1024 total tokens
++  ./qwen mirai "PROMPT" [N]        Experimental M4 Qwen3.5-4B-S, 512 total tokens
+ 
+ Options
+   --model FILE     Local GGUF (default Qwen3.5-4B Q4_K_M)
+@@ -53,8 +53,8 @@
+         if len(args) < 4 or len(args) > 5 or not args[3]:
+             raise Error('Usage: ./qwen mirai "PROMPT" [N]')
+         var cap = Int(args[4]) if len(args) == 5 else 32
+-        if cap < 1 or cap >= 1024:
+-            raise Error("Expected 1 to 1023 generated tokens")
++        if cap < 1 or cap >= 512:
++            raise Error("Expected 1 to 511 generated tokens")
+         launch([root + "/.cache/uzu/qwen-s", root, args[3], String(cap)], "bash experiments/build_trellis.sh")
+         return
+     var serve = mode == "serve"

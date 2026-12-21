@@ -1,0 +1,44 @@
+{
+  "machine": [
+    "26.6.2",
+    "25.6.0",
+    "Mac16,13",
+    "Apple M4",
+    "34359738368",
+    "10"
+  ],
+  "model": "00fe7986ff5f6b463e62455821146049db6f9313603938a70800d1fb69ef11a4",
+  "threads": 4,
+  "binaries": {
+    "libggml-base.1.2.0.dylib": "7364ee30a66735fd9c083490e49969054cb0a70d617d9dc4b0b2efc24de926bf",
+    "libggml-blas.1.2.0.dylib": "f94fc630a11fd36e88235d06939c39836842ed74695553f7e32f2a2b6b0c624b",
+    "libggml-cpu.1.2.0.dylib": "198745ba0cbbccea5dfe683ab529ec3c229173502b49053d4bd547dfa99cb999",
+    "libggml-metal.1.2.0.dylib": "ee9e0a581352fa05596f9db8f4114a0177c6812f246eaec5db13094f0f06ffc6",
+    "libggml.1.2.0.dylib": "398263eb04dd045aabf585bc646de3375ce6b1de23cadc276dd6cbaaff2df519",
+    "libllama-bench-impl.dylib": "45d606765e387ec7835477816cf6fbd234906a2ea4783bf106616a2e6cda54d4",
+    "libllama-common.1.1.1.dylib": "7916c70ae302475c46e7f0227a63057856638ce14791eb715a012b325dc47844",
+    "libllama-server-impl.dylib": "3375c6291a5c8a725e6da8385e46381a1b9d332c2256820b50bea8ae06d0c5cc",
+    "libllama.1.1.1.dylib": "e85c2d5f52a5f335dce3d2d560ba658a255c608cd4fe98c67705d1e7c9555744",
+    "libmtmd.1.1.1.dylib": "47824cf08b431dd6087d655873c27781d9ea46f17694f42afd3dbe383b7f9b26",
+    "llama-bench": "0551c47e48017434338ea04c4b6de58cd2e79c25bea46de2fc499ab7ca7c0463",
+    "llama-server": "550066354ce6446828e33a34f52998387438e7feb167025b1fa56f07ede9f9a7"
+  },
+  "metal_sha256": "9b4b496363385d41afc678deb3e58dca4fc2a0297fe3c131f6ed608bc5d440af",
+  "workloads": [
+    {
+      "shape": [
+        4096,
+        4064,
+        32
+      ],
+      "simd_groups": 8,
+      "observations": 6,
+      "complete_request_s": 39.61470375023782,
+      "first_token_s": 36.040279666893184,
+      "wins_over_release": 5,
+      "speedup_over_release": 1.0514661824441243,
+      "wins_over_pristine": 4,
+      "speedup_over_pristine": 1.0402660653762887
+    }
+  ]
+}

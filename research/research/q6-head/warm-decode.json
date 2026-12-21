@@ -1,0 +1,314 @@
+[
+  {
+    "prompt": "What is the difference between a rhombus and a rectangle? Give an example.",
+    "results": {
+      "llama.cpp": {
+        "decode_ms": 903.759,
+        "tg": 105.1165188949709,
+        "pp": 368.36403033586134,
+        "prompt_n": 17,
+        "ids_sha256": "1c697f3c95ee85a6219662bda6bd6d8d763b9f82251a3d2167dd12262d03a152"
+      },
+      "mapped-repack": {
+        "decode_ms": 891.16,
+        "tg": 106.60263027963553,
+        "pp": 317.45438927377637,
+        "prompt_n": 17,
+        "ids_sha256": "1c697f3c95ee85a6219662bda6bd6d8d763b9f82251a3d2167dd12262d03a152"
+      },
+      "q6-head": {
+        "decode_ms": 938.18,
+        "tg": 101.2598861625701,
+        "pp": 367.41662884436664,
+        "prompt_n": 17,
+        "ids_sha256": "1c697f3c95ee85a6219662bda6bd6d8d763b9f82251a3d2167dd12262d03a152"
+      }
+    }
+  },
+  {
+    "prompt": "Write a short Python function that returns the longest common prefix of two strings.",
+    "results": {
+      "llama.cpp": {
+        "decode_ms": 898.856,
+        "tg": 105.68989916071095,
+        "pp": 320.49227613614516,
+        "prompt_n": 15,
+        "ids_sha256": "ad7e2ae798ff9ee8c4f1ccecff7433e70dd596e12942df16de5c3650acdd48c7"
+      },
+      "q6-head": {
+        "decode_ms": 947.393,
+        "tg": 100.27517619403984,
+        "pp": 329.9676631690094,
+        "prompt_n": 15,
+        "ids_sha256": "ad7e2ae798ff9ee8c4f1ccecff7433e70dd596e12942df16de5c3650acdd48c7"
+      },
+      "mapped-repack": {
+        "decode_ms": 884.216,
+        "tg": 107.43981108688375,
+        "pp": 310.5204322444417,
+        "prompt_n": 15,
+        "ids_sha256": "ad7e2ae798ff9ee8c4f1ccecff7433e70dd596e12942df16de5c3650acdd48c7"
+      }
+    }
+  },
+  {
+    "prompt": "Alice asks Bob why tides change over the course of a day. Write their conversation.",
+    "results": {
+      "mapped-repack": {
+        "decode_ms": 890.779,
+        "tg": 106.64822587869719,
+        "pp": 371.4710252600297,
+        "prompt_n": 18,
+        "ids_sha256": "328f21ef9cdabc24e6acbaa793fe6320b11e02f8bf4da2dc651b56bd76c9afa2"
+      },
+      "llama.cpp": {
+        "decode_ms": 920.458,
+        "tg": 103.20948918907762,
+        "pp": 345.8346142022748,
+        "prompt_n": 18,
+        "ids_sha256": "328f21ef9cdabc24e6acbaa793fe6320b11e02f8bf4da2dc651b56bd76c9afa2"
+      },
+      "q6-head": {
+        "decode_ms": 938.289,
+        "tg": 101.24812291308967,
+        "pp": 358.1305584847098,
+        "prompt_n": 18,
+        "ids_sha256": "328f21ef9cdabc24e6acbaa793fe6320b11e02f8bf4da2dc651b56bd76c9afa2"
+      }
+    }
+  },
+  {
+    "prompt": "What is the difference between a rhombus and a rectangle? Give an example.",
+    "results": {
+      "mapped-repack": {
+        "decode_ms": 879.3,
+        "tg": 108.04048675082451,
+        "pp": 353.73187124159887,
+        "prompt_n": 17,
+        "ids_sha256": "1c697f3c95ee85a6219662bda6bd6d8d763b9f82251a3d2167dd12262d03a152"
+      },
+      "q6-head": {
+        "decode_ms": 966.396,
+        "tg": 98.30338701733038,
+        "pp": 348.36779442201686,
+        "prompt_n": 17,
+        "ids_sha256": "1c697f3c95ee85a6219662bda6bd6d8d763b9f82251a3d2167dd12262d03a152"
+      },
+      "llama.cpp": {
+        "decode_ms": 939.35,
+        "tg": 101.1337627082557,
+        "pp": 337.14104394732664,
+        "prompt_n": 17,
+        "ids_sha256": "1c697f3c95ee85a6219662bda6bd6d8d763b9f82251a3d2167dd12262d03a152"
+      }
+    }
+  },
+  {
+    "prompt": "Write a short Python function that returns the longest common prefix of two strings.",
+    "results": {
+      "q6-head": {
+        "decode_ms": 1040.405,
+        "tg": 91.31059539314018,
+        "pp": 265.5431242033706,
+        "prompt_n": 15,
+        "ids_sha256": "ad7e2ae798ff9ee8c4f1ccecff7433e70dd596e12942df16de5c3650acdd48c7"
+      },
+      "llama.cpp": {
+        "decode_ms": 1103.463,
+        "tg": 86.09260120185272,
+        "pp": 280.03360403248394,
+        "prompt_n": 15,
+        "ids_sha256": "ad7e2ae798ff9ee8c4f1ccecff7433e70dd596e12942df16de5c3650acdd48c7"
+      },
+      "mapped-repack": {
+        "decode_ms": 1137.761,
+        "tg": 83.49732500938246,
+        "pp": 208.7595507494468,
+        "prompt_n": 15,
+        "ids_sha256": "ad7e2ae798ff9ee8c4f1ccecff7433e70dd596e12942df16de5c3650acdd48c7"
+      }
+    }
+  },
+  {
+    "prompt": "Alice asks Bob why tides change over the course of a day. Write their conversation.",
+    "results": {
+      "q6-head": {
+        "decode_ms": 1091.451,
+        "tg": 87.04009616556309,
+        "pp": 182.59837487446362,
+        "prompt_n": 18,
+        "ids_sha256": "328f21ef9cdabc24e6acbaa793fe6320b11e02f8bf4da2dc651b56bd76c9afa2"
+      },
+      "mapped-repack": {
+        "decode_ms": 997.767,
+        "tg": 95.2126097575887,
+        "pp": 240.48738777255238,
+        "prompt_n": 18,
+        "ids_sha256": "328f21ef9cdabc24e6acbaa793fe6320b11e02f8bf4da2dc651b56bd76c9afa2"
+      },
+      "llama.cpp": {
+        "decode_ms": 939.357,
+        "tg": 101.13300906896951,
+        "pp": 301.18465966133454,
+        "prompt_n": 18,
+        "ids_sha256": "328f21ef9cdabc24e6acbaa793fe6320b11e02f8bf4da2dc651b56bd76c9afa2"
+      }
+    }
+  },
+  {
+    "prompt": "What is the difference between a rhombus and a rectangle? Give an example.",
+    "results": {
+      "q6-head": {
+        "decode_ms": 952.521,
+        "tg": 99.7353339191472,
+        "pp": 340.422123433057,
+        "prompt_n": 17,
+        "ids_sha256": "1c697f3c95ee85a6219662bda6bd6d8d763b9f82251a3d2167dd12262d03a152"
+      },
+      "mapped-repack": {
+        "decode_ms": 885.637,
+        "tg": 107.2674244639734,
+        "pp": 336.64032951147544,
+        "prompt_n": 17,
+        "ids_sha256": "1c697f3c95ee85a6219662bda6bd6d8d763b9f82251a3d2167dd12262d03a152"
+      },
+      "llama.cpp": {
+        "decode_ms": 986.437,
+        "tg": 96.30620100422024,
+        "pp": 329.1766710556889,
+        "prompt_n": 17,
+        "ids_sha256": "1c697f3c95ee85a6219662bda6bd6d8d763b9f82251a3d2167dd12262d03a152"
+      }
+    }
+  },
+  {
+    "prompt": "Write a short Python function that returns the longest common prefix of two strings.",
+    "results": {
+      "q6-head": {
+        "decode_ms": 1086.889,
+        "tg": 87.40542962528832,
+        "pp": 246.556428547947,
+        "prompt_n": 15,
+        "ids_sha256": "ad7e2ae798ff9ee8c4f1ccecff7433e70dd596e12942df16de5c3650acdd48c7"
+      },
+      "llama.cpp": {
+        "decode_ms": 930.694,
+        "tg": 102.07436601074038,
+        "pp": 251.37839151346552,
+        "prompt_n": 15,
+        "ids_sha256": "ad7e2ae798ff9ee8c4f1ccecff7433e70dd596e12942df16de5c3650acdd48c7"
+      },
+      "mapped-repack": {
+        "decode_ms": 884.542,
+        "tg": 107.40021389600493,
+        "pp": 291.90262128553917,
+        "prompt_n": 15,
+        "ids_sha256": "ad7e2ae798ff9ee8c4f1ccecff7433e70dd596e12942df16de5c3650acdd48c7"
+      }
+    }
+  },
+  {
+    "prompt": "Alice asks Bob why tides change over the course of a day. Write their conversation.",
+    "results": {
+      "mapped-repack": {
+        "decode_ms": 898.681,
+        "tg": 105.71048013700077,
+        "pp": 345.8811321842394,
+        "prompt_n": 18,
+        "ids_sha256": "328f21ef9cdabc24e6acbaa793fe6320b11e02f8bf4da2dc651b56bd76c9afa2"
+      },
+      "q6-head": {
+        "decode_ms": 1033.39,
+        "tg": 91.93044252411964,
+        "pp": 291.1066906021057,
+        "prompt_n": 18,
+        "ids_sha256": "328f21ef9cdabc24e6acbaa793fe6320b11e02f8bf4da2dc651b56bd76c9afa2"
+      },
+      "llama.cpp": {
+        "decode_ms": 944.366,
+        "tg": 100.59659072859463,
+        "pp": 269.2877339437188,
+        "prompt_n": 18,
+        "ids_sha256": "328f21ef9cdabc24e6acbaa793fe6320b11e02f8bf4da2dc651b56bd76c9afa2"
+      }
+    }
+  },
+  {
+    "prompt": "What is the difference between a rhombus and a rectangle? Give an example.",
+    "results": {
+      "mapped-repack": {
+        "decode_ms": 887.061,
+        "tg": 107.09522794937439,
+        "pp": 337.2614371305004,
+        "prompt_n": 17,
+        "ids_sha256": "1c697f3c95ee85a6219662bda6bd6d8d763b9f82251a3d2167dd12262d03a152"
+      },
+      "llama.cpp": {
+        "decode_ms": 965.153,
+        "tg": 98.42998985653053,
+        "pp": 325.0540163291841,
+        "prompt_n": 17,
+        "ids_sha256": "1c697f3c95ee85a6219662bda6bd6d8d763b9f82251a3d2167dd12262d03a152"
+      },
+      "q6-head": {
+        "decode_ms": 1000.875,
+        "tg": 94.91694767078806,
+        "pp": 332.13504220068774,
+        "prompt_n": 17,
+        "ids_sha256": "1c697f3c95ee85a6219662bda6bd6d8d763b9f82251a3d2167dd12262d03a152"
+      }
+    }
+  },
+  {
+    "prompt": "Write a short Python function that returns the longest common prefix of two strings.",
+    "results": {
+      "llama.cpp": {
+        "decode_ms": 1062.684,
+        "tg": 89.39628337304411,
+        "pp": 275.2192580088804,
+        "prompt_n": 15,
+        "ids_sha256": "ad7e2ae798ff9ee8c4f1ccecff7433e70dd596e12942df16de5c3650acdd48c7"
+      },
+      "q6-head": {
+        "decode_ms": 996.791,
+        "tg": 95.30583642910098,
+        "pp": 243.33663189656568,
+        "prompt_n": 15,
+        "ids_sha256": "ad7e2ae798ff9ee8c4f1ccecff7433e70dd596e12942df16de5c3650acdd48c7"
+      },
+      "mapped-repack": {
+        "decode_ms": 908.612,
+        "tg": 104.5550796159417,
+        "pp": 200.26702269692922,
+        "prompt_n": 15,
+        "ids_sha256": "ad7e2ae798ff9ee8c4f1ccecff7433e70dd596e12942df16de5c3650acdd48c7"
+      }
+    }
+  },
+  {
+    "prompt": "Alice asks Bob why tides change over the course of a day. Write their conversation.",
+    "results": {
+      "llama.cpp": {
+        "decode_ms": 939.23,
+        "tg": 101.14668398581816,
+        "pp": 292.4024106954304,
+        "prompt_n": 18,
+        "ids_sha256": "328f21ef9cdabc24e6acbaa793fe6320b11e02f8bf4da2dc651b56bd76c9afa2"
+      },
+      "mapped-repack": {
+        "decode_ms": 900.225,
+        "tg": 105.52917326224,
+        "pp": 330.02695220109644,
+        "prompt_n": 18,
+        "ids_sha256": "328f21ef9cdabc24e6acbaa793fe6320b11e02f8bf4da2dc651b56bd76c9afa2"
+      },
+      "q6-head": {
+        "decode_ms": 1017.817,
+        "tg": 93.3370144141825,
+        "pp": 304.5582213799872,
+        "prompt_n": 18,
+        "ids_sha256": "328f21ef9cdabc24e6acbaa793fe6320b11e02f8bf4da2dc651b56bd76c9afa2"
+      }
+    }
+  }
+]

@@ -1,0 +1,70 @@
+--- experiments/qtip.mojo
++++ experiments/qtip.mojo
+@@ -244,18 +244,12 @@
+ # Lane owns 16 columns, two or four rows share the activation vector.
+ # Keep tape arithmetic in 32 bits. The two-word window is shifted once per row.
+ @always_inline
+-def window[v: Int, bits: Int, wide: Bool = False](p: SIMD[DType.uint16, 4], shift: UInt32) -> SIMD[DType.uint32, 4]:
++def window[v: Int, bits: Int](p: SIMD[DType.uint16, 4], shift: UInt32) -> SIMD[DType.uint32, 4]:
+     var words = bitcast[DType.uint32, 2](p)
+     var lo = words[0]
+     var hi = words[1]
+     var result = SIMD[DType.uint32, 4](0)
+-    comptime if wide and v == 4:
+-        # A single aligned bit window covers four overlapping 16-bit states.
+-        var tape = bitcast[DType.uint64, 1](p) >> UInt64(shift)
+-        comptime for j in range(4):
+-            var state = UInt32(tape >> UInt64((3-j)*bits)) & 65535
+-            result[j] = biased(folded(state))
+-    elif v == 4:
++    comptime if v == 4:
+         lo = (lo >> shift) | ((hi << (31 - shift)) << 1)
+         hi >>= shift
+         comptime for j in range(4):
+@@ -279,12 +273,10 @@
+ 
+ 
+ @always_inline
+-def stream[v: Int, bits: Int, rows: Int, half: Bool, fuse: Bool = False, center: Bool = False, residual: Bool = False, fast: Bool = False](
++def stream[v: Int, bits: Int, rows: Int, half: Bool, fuse: Bool = False, center: Bool = False, residual: Bool = False](
+     w: Codes, x: Input, s: F, m: F, y: Out, k: Int32, level: Float32, stride: Int32, lut: Input,
+ ):
+     comptime pairs = rows // 2
+-    # Quantized inputs are exact in FP16. Keep products and correction in FP32.
+-    comptime act = DType.float16 if fast and v == 2 else DType.float32
+     var lane = UInt32(global_idx.x) & 31
+     var r = (UInt32(global_idx.x) >> 5) * UInt32(rows)
+     comptime if fuse:
+@@ -299,13 +291,13 @@
+         else:
+             bit = (c >> 6) * UInt32(16 + 15 * bits) + (12 - ((c & 63) >> 2)) * UInt32(bits)
+         var start_word = r * (UInt32(stride) >> 1) + (bit >> 4)
+-        var a = x.unsafe_load[width=16, alignment=16](Int(c)).cast[act]()
++        var a = x.unsafe_load[width=16, alignment=16](Int(c)).cast[DType.float32]()
+         comptime if center:
+-            correction += a.cast[DType.float32]().reduce_add()
++            correction += a.reduce_add()
+         comptime for j in range(rows):
+             comptime off = j % pairs + j // pairs * 9216 if fuse else j
+             var p = w.unsafe_load[width=4](Int(start_word + UInt32(off) * (UInt32(stride) >> 1)))
+-            var u = window[v, bits, fast](p, bit & 15)
++            var u = window[v, bits](p, bit & 15)
+             comptime if half:
+                 comptime for z in range(2):
+                     var raw = ((u >> UInt32(z * 8)) & 0x00ff00ff) | 0x64006400
+@@ -313,13 +305,10 @@
+                     comptime if not center:
+                         h -= 1078
+                     comptime for b in range(8):
+-                        comptime if fast and v == 2:
+-                            dots[j] += Float32(a[2*b+z]) * Float32(h[b])
+-                        else:
+-                            dots[j] += a.cast[DType.float32]()[2*b+z] * Float32(h[b])
++                        dots[j] += a[2*b+z] * Float32(h[b])
+             else:
+                 var signed = bitcast[DType.int8, 16](u) - 54
+-                dots[j] += (a.cast[DType.float32]() * signed.cast[DType.float32]()).reduce_add()
++                dots[j] += (a * signed.cast[DType.float32]()).reduce_add()
+         c += 512
+         comptime if residual and center:
+             # Keep at most six 16-wide windows in the biased partial sum.

@@ -1,0 +1,1211 @@
+sample / stock-q4
+0.02.294.429 I srv    load_model: device argmax attached and parked on 0 slot(s), scheduler reserve 5.5 ms
+sample / native-q4
+0.00.929.439 I srv    load_model: device argmax attached and parked on 0 slot(s), scheduler reserve 5.7 ms
+sample / gpu-q4
+0.01.179.253 I srv    load_model: device argmax attached and parked on 1 slot(s), scheduler reserve 14.1 ms
+LAB_GPU_GREEDY first=332
+LAB_GPU_GREEDY first=332
+LAB_GPU_GREEDY first=12189
+LAB_GPU_GREEDY first=4639
+LAB_GPU_GREEDY first=33
+LAB_GPU_GREEDY first=12189
+LAB_GPU_GREEDY first=4639
+LAB_GPU_GREEDY first=33
+LAB_GPU_GREEDY first=332
+LAB_GPU_GREEDY first=4639
+LAB_GPU_GREEDY first=33
+LAB_GPU_GREEDY first=332
+LAB_GPU_GREEDY first=12189
+pipe / stock-q4
+0.01.152.616 I srv    load_model: device argmax attached and parked on 0 slot(s), scheduler reserve 6.6 ms
+pipe / gpu-q4
+0.00.927.530 I srv    load_model: device argmax attached and parked on 1 slot(s), scheduler reserve 10.1 ms
+LAB_GPU_GREEDY first=332
+LAB_GPU_GREEDY first=332
+LAB_GPU_GREEDY first=12189
+LAB_GPU_GREEDY first=4639
+LAB_GPU_GREEDY first=33
+LAB_GPU_GREEDY first=12189
+LAB_GPU_GREEDY first=4639
+LAB_GPU_GREEDY first=33
+LAB_GPU_GREEDY first=332
+LAB_GPU_GREEDY first=4639
+LAB_GPU_GREEDY first=33
+LAB_GPU_GREEDY first=332
+LAB_GPU_GREEDY first=12189
+pipe / async-q4
+0.00.963.956 I srv    load_model: device argmax attached and parked on 1 slot(s), scheduler reserve 9.8 ms
+LAB_GPU_GREEDY first=332
+LAB_PIPE_PAIR pos=49 first=23554 early=1
+LAB_PIPE_PAIR pos=51 first=60031 early=1
+LAB_PIPE_PAIR pos=53 first=64 early=1
+LAB_GPU_GREEDY first=332
+LAB_PIPE_PAIR pos=49 first=23554 early=1
+LAB_PIPE_PAIR pos=51 first=60031 early=1
+LAB_PIPE_PAIR pos=53 first=64 early=1
+LAB_PIPE_PAIR pos=55 first=39851 early=1
+LAB_PIPE_PAIR pos=57 first=332 early=1
+LAB_PIPE_PAIR pos=59 first=16 early=1
+LAB_PIPE_PAIR pos=61 first=220 early=1
+LAB_PIPE_PAIR pos=63 first=50 early=1
+LAB_PIPE_PAIR pos=65 first=64700 early=1
+LAB_PIPE_PAIR pos=67 first=264 early=1
+LAB_PIPE_PAIR pos=69 first=5415 early=1
+LAB_GPU_GREEDY first=12189
+LAB_PIPE_PAIR pos=98 first=424 early=1
+LAB_PIPE_PAIR pos=100 first=2019 early=1
+LAB_PIPE_PAIR pos=102 first=10849 early=1
+LAB_PIPE_PAIR pos=104 first=488 early=1
+LAB_PIPE_PAIR pos=106 first=310 early=1
+LAB_PIPE_PAIR pos=108 first=685 early=1
+LAB_PIPE_PAIR pos=110 first=220 early=1
+LAB_PIPE_PAIR pos=112 first=11 early=1
+LAB_PIPE_PAIR pos=114 first=579 early=1
+LAB_PIPE_PAIR pos=116 first=29378 early=1
+LAB_PIPE_PAIR pos=118 first=28557 early=1
+LAB_GPU_GREEDY first=4639
+LAB_PIPE_PAIR pos=45 first=579 early=1
+LAB_PIPE_PAIR pos=47 first=2172 early=1
+LAB_PIPE_PAIR pos=49 first=0 early=1
+LAB_PIPE_PAIR pos=51 first=314 early=1
+LAB_PIPE_PAIR pos=53 first=4475 early=1
+LAB_PIPE_PAIR pos=55 first=1040 early=1
+LAB_PIPE_PAIR pos=57 first=2972 early=1
+LAB_PIPE_PAIR pos=59 first=2121 early=1
+LAB_PIPE_PAIR pos=61 first=318 early=1
+LAB_PIPE_PAIR pos=63 first=449 early=1
+LAB_PIPE_PAIR pos=65 first=303 early=1
+LAB_GPU_GREEDY first=33
+LAB_PIPE_PAIR pos=47 first=1820 early=1
+LAB_PIPE_PAIR pos=49 first=1467 early=1
+LAB_PIPE_PAIR pos=51 first=14714 early=1
+LAB_PIPE_PAIR pos=53 first=26 early=1
+LAB_PIPE_PAIR pos=55 first=37444 early=1
+LAB_PIPE_PAIR pos=57 first=348 early=1
+LAB_PIPE_PAIR pos=59 first=1284 early=1
+LAB_PIPE_PAIR pos=61 first=11961 early=1
+LAB_PIPE_PAIR pos=63 first=9495 early=1
+LAB_PIPE_PAIR pos=65 first=430 early=1
+LAB_PIPE_PAIR pos=67 first=2197 early=1
+LAB_GPU_GREEDY first=12189
+LAB_PIPE_PAIR pos=98 first=424 early=1
+LAB_PIPE_PAIR pos=100 first=2019 early=1
+LAB_PIPE_PAIR pos=102 first=10849 early=1
+LAB_PIPE_PAIR pos=104 first=488 early=1
+LAB_PIPE_PAIR pos=106 first=310 early=1
+LAB_PIPE_PAIR pos=108 first=685 early=1
+LAB_PIPE_PAIR pos=110 first=220 early=1
+LAB_PIPE_PAIR pos=112 first=11 early=1
+LAB_PIPE_PAIR pos=114 first=579 early=1
+LAB_PIPE_PAIR pos=116 first=29378 early=1
+LAB_PIPE_PAIR pos=118 first=28557 early=1
+LAB_GPU_GREEDY first=4639
+LAB_PIPE_PAIR pos=45 first=579 early=1
+LAB_PIPE_PAIR pos=47 first=2172 early=1
+LAB_PIPE_PAIR pos=49 first=0 early=1
+LAB_PIPE_PAIR pos=51 first=314 early=1
+LAB_PIPE_PAIR pos=53 first=4475 early=1
+LAB_PIPE_PAIR pos=55 first=1040 early=1
+LAB_PIPE_PAIR pos=57 first=2972 early=1
+LAB_PIPE_PAIR pos=59 first=2121 early=1
+LAB_PIPE_PAIR pos=61 first=318 early=1
+LAB_PIPE_PAIR pos=63 first=449 early=1
+LAB_PIPE_PAIR pos=65 first=303 early=1
+LAB_GPU_GREEDY first=33
+LAB_PIPE_PAIR pos=47 first=1820 early=1
+LAB_PIPE_PAIR pos=49 first=1467 early=1
+LAB_PIPE_PAIR pos=51 first=14714 early=1
+LAB_PIPE_PAIR pos=53 first=26 early=1
+LAB_PIPE_PAIR pos=55 first=37444 early=1
+LAB_PIPE_PAIR pos=57 first=348 early=1
+LAB_PIPE_PAIR pos=59 first=1284 early=1
+LAB_PIPE_PAIR pos=61 first=11961 early=1
+LAB_PIPE_PAIR pos=63 first=9495 early=1
+LAB_PIPE_PAIR pos=65 first=430 early=1
+LAB_PIPE_PAIR pos=67 first=2197 early=1
+LAB_GPU_GREEDY first=332
+LAB_PIPE_PAIR pos=49 first=23554 early=1
+LAB_PIPE_PAIR pos=51 first=60031 early=1
+LAB_PIPE_PAIR pos=53 first=64 early=1
+LAB_PIPE_PAIR pos=55 first=39851 early=1
+LAB_PIPE_PAIR pos=57 first=332 early=1
+LAB_PIPE_PAIR pos=59 first=16 early=1
+LAB_PIPE_PAIR pos=61 first=220 early=1
+LAB_PIPE_PAIR pos=63 first=50 early=1
+LAB_PIPE_PAIR pos=65 first=64700 early=1
+LAB_PIPE_PAIR pos=67 first=264 early=1
+LAB_PIPE_PAIR pos=69 first=5415 early=1
+LAB_GPU_GREEDY first=4639
+LAB_PIPE_PAIR pos=45 first=579 early=1
+LAB_PIPE_PAIR pos=47 first=2172 early=1
+LAB_PIPE_PAIR pos=49 first=0 early=1
+LAB_PIPE_PAIR pos=51 first=314 early=1
+LAB_PIPE_PAIR pos=53 first=4475 early=1
+LAB_PIPE_PAIR pos=55 first=1040 early=1
+LAB_PIPE_PAIR pos=57 first=2972 early=1
+LAB_PIPE_PAIR pos=59 first=2121 early=1
+LAB_PIPE_PAIR pos=61 first=318 early=1
+LAB_PIPE_PAIR pos=63 first=449 early=1
+LAB_PIPE_PAIR pos=65 first=303 early=1
+LAB_GPU_GREEDY first=33
+LAB_PIPE_PAIR pos=47 first=1820 early=1
+LAB_PIPE_PAIR pos=49 first=1467 early=1
+LAB_PIPE_PAIR pos=51 first=14714 early=1
+LAB_PIPE_PAIR pos=53 first=26 early=1
+LAB_PIPE_PAIR pos=55 first=37444 early=1
+LAB_PIPE_PAIR pos=57 first=348 early=1
+LAB_PIPE_PAIR pos=59 first=1284 early=1
+LAB_PIPE_PAIR pos=61 first=11961 early=1
+LAB_PIPE_PAIR pos=63 first=9495 early=1
+LAB_PIPE_PAIR pos=65 first=430 early=1
+LAB_PIPE_PAIR pos=67 first=2197 early=1
+LAB_GPU_GREEDY first=332
+LAB_PIPE_PAIR pos=49 first=23554 early=1
+LAB_PIPE_PAIR pos=51 first=60031 early=1
+LAB_PIPE_PAIR pos=53 first=64 early=1
+LAB_PIPE_PAIR pos=55 first=39851 early=1
+LAB_PIPE_PAIR pos=57 first=332 early=1
+LAB_PIPE_PAIR pos=59 first=16 early=1
+LAB_PIPE_PAIR pos=61 first=220 early=1
+LAB_PIPE_PAIR pos=63 first=50 early=1
+LAB_PIPE_PAIR pos=65 first=64700 early=1
+LAB_PIPE_PAIR pos=67 first=264 early=1
+LAB_PIPE_PAIR pos=69 first=5415 early=1
+LAB_GPU_GREEDY first=12189
+LAB_PIPE_PAIR pos=98 first=424 early=1
+LAB_PIPE_PAIR pos=100 first=2019 early=1
+LAB_PIPE_PAIR pos=102 first=10849 early=1
+LAB_PIPE_PAIR pos=104 first=488 early=1
+LAB_PIPE_PAIR pos=106 first=310 early=1
+LAB_PIPE_PAIR pos=108 first=685 early=1
+LAB_PIPE_PAIR pos=110 first=220 early=1
+LAB_PIPE_PAIR pos=112 first=11 early=1
+LAB_PIPE_PAIR pos=114 first=579 early=1
+LAB_PIPE_PAIR pos=116 first=29378 early=1
+LAB_PIPE_PAIR pos=118 first=28557 early=1
+validate / stock-q4
+0.00.904.016 I srv    load_model: device argmax attached and parked on 0 slot(s), scheduler reserve 5.4 ms
+validate / native-q4
+0.00.867.511 I srv    load_model: device argmax attached and parked on 0 slot(s), scheduler reserve 5.6 ms
+validate / async-q4
+0.00.886.543 I srv    load_model: device argmax attached and parked on 1 slot(s), scheduler reserve 14.0 ms
+LAB_GPU_GREEDY first=4639
+LAB_PIPE_PAIR pos=51 first=369 early=0
+LAB_PIPE_PAIR pos=53 first=14201 early=0
+LAB_PIPE_PAIR pos=55 first=0 early=0
+LAB_GPU_GREEDY first=4639
+LAB_PIPE_PAIR pos=51 first=369 early=0
+LAB_PIPE_PAIR pos=53 first=14201 early=0
+LAB_PIPE_PAIR pos=55 first=0 early=0
+LAB_PIPE_PAIR pos=57 first=38383 early=0
+LAB_PIPE_PAIR pos=59 first=473 early=0
+LAB_PIPE_PAIR pos=61 first=279 early=0
+LAB_PIPE_PAIR pos=63 first=7458 early=0
+LAB_PIPE_PAIR pos=65 first=39929 early=0
+LAB_PIPE_PAIR pos=67 first=321 early=0
+LAB_PIPE_PAIR pos=69 first=678 early=0
+LAB_PIPE_PAIR pos=71 first=3254 early=0
+LAB_PIPE_PAIR pos=73 first=3172 early=0
+LAB_PIPE_PAIR pos=75 first=599 early=0
+LAB_PIPE_PAIR pos=77 first=16666 early=0
+LAB_PIPE_PAIR pos=79 first=506 early=0
+LAB_GPU_GREEDY first=21365
+LAB_PIPE_PAIR pos=113 first=279 early=0
+LAB_PIPE_PAIR pos=115 first=18 early=0
+LAB_PIPE_PAIR pos=117 first=22764 early=0
+LAB_PIPE_PAIR pos=119 first=321 early=0
+LAB_PIPE_PAIR pos=121 first=8545 early=0
+LAB_PIPE_PAIR pos=123 first=11 early=0
+LAB_PIPE_PAIR pos=125 first=3808 early=0
+LAB_PIPE_PAIR pos=127 first=369 early=0
+LAB_PIPE_PAIR pos=129 first=4860 early=0
+LAB_PIPE_PAIR pos=131 first=29438 early=0
+LAB_PIPE_PAIR pos=133 first=13 early=0
+LAB_PIPE_PAIR pos=135 first=668 early=0
+LAB_PIPE_PAIR pos=137 first=16821 early=0
+LAB_PIPE_PAIR pos=139 first=279 early=0
+LAB_PIPE_PAIR pos=141 first=3602 early=0
+LAB_GPU_GREEDY first=4350
+LAB_PIPE_PAIR pos=45 first=264 early=0
+LAB_PIPE_PAIR pos=47 first=10263 early=0
+LAB_PIPE_PAIR pos=49 first=27044 early=0
+LAB_PIPE_PAIR pos=51 first=2614 early=0
+LAB_PIPE_PAIR pos=53 first=10793 early=0
+LAB_PIPE_PAIR pos=55 first=279 early=0
+LAB_PIPE_PAIR pos=57 first=5802 early=0
+LAB_PIPE_PAIR pos=59 first=303 early=0
+LAB_PIPE_PAIR pos=61 first=15752 early=0
+LAB_PIPE_PAIR pos=63 first=279 early=0
+LAB_PIPE_PAIR pos=65 first=466 early=0
+LAB_PIPE_PAIR pos=67 first=28079 early=0
+LAB_PIPE_PAIR pos=69 first=279 early=0
+LAB_PIPE_PAIR pos=71 first=13 early=0
+LAB_PIPE_PAIR pos=73 first=513 early=0
+LAB_GPU_GREEDY first=760
+LAB_PIPE_PAIR pos=47 first=1147 early=0
+LAB_PIPE_PAIR pos=49 first=433 early=0
+LAB_PIPE_PAIR pos=51 first=557 early=0
+LAB_PIPE_PAIR pos=53 first=13 early=0
+LAB_PIPE_PAIR pos=55 first=1132 early=0
+LAB_PIPE_PAIR pos=57 first=557 early=0
+LAB_PIPE_PAIR pos=59 first=27163 early=0
+LAB_PIPE_PAIR pos=61 first=348 early=0
+LAB_PIPE_PAIR pos=63 first=1456 early=0
+LAB_PIPE_PAIR pos=65 first=1003 early=0
+LAB_PIPE_PAIR pos=67 first=314 early=0
+LAB_PIPE_PAIR pos=69 first=26789 early=0
+LAB_PIPE_PAIR pos=71 first=321 early=0
+LAB_PIPE_PAIR pos=73 first=2696 early=0
+LAB_PIPE_PAIR pos=75 first=279 early=0
+LAB_GPU_GREEDY first=21365
+LAB_PIPE_PAIR pos=113 first=279 early=0
+LAB_PIPE_PAIR pos=115 first=18 early=0
+LAB_PIPE_PAIR pos=117 first=22764 early=0
+LAB_PIPE_PAIR pos=119 first=321 early=0
+LAB_PIPE_PAIR pos=121 first=8545 early=0
+LAB_PIPE_PAIR pos=123 first=11 early=0
+LAB_PIPE_PAIR pos=125 first=3808 early=0
+LAB_PIPE_PAIR pos=127 first=369 early=0
+LAB_PIPE_PAIR pos=129 first=4860 early=0
+LAB_PIPE_PAIR pos=131 first=29438 early=0
+LAB_PIPE_PAIR pos=133 first=13 early=0
+LAB_PIPE_PAIR pos=135 first=668 early=0
+LAB_PIPE_PAIR pos=137 first=16821 early=0
+LAB_PIPE_PAIR pos=139 first=279 early=0
+LAB_PIPE_PAIR pos=141 first=3602 early=0
+LAB_GPU_GREEDY first=4350
+LAB_PIPE_PAIR pos=45 first=264 early=0
+LAB_PIPE_PAIR pos=47 first=10263 early=0
+LAB_PIPE_PAIR pos=49 first=27044 early=0
+LAB_PIPE_PAIR pos=51 first=2614 early=0
+LAB_PIPE_PAIR pos=53 first=10793 early=0
+LAB_PIPE_PAIR pos=55 first=279 early=0
+LAB_PIPE_PAIR pos=57 first=5802 early=0
+LAB_PIPE_PAIR pos=59 first=303 early=0
+LAB_PIPE_PAIR pos=61 first=15752 early=0
+LAB_PIPE_PAIR pos=63 first=279 early=0
+LAB_PIPE_PAIR pos=65 first=466 early=0
+LAB_PIPE_PAIR pos=67 first=28079 early=0
+LAB_PIPE_PAIR pos=69 first=279 early=0
+LAB_PIPE_PAIR pos=71 first=13 early=0
+LAB_PIPE_PAIR pos=73 first=513 early=0
+LAB_GPU_GREEDY first=760
+LAB_PIPE_PAIR pos=47 first=1147 early=0
+LAB_PIPE_PAIR pos=49 first=433 early=0
+LAB_PIPE_PAIR pos=51 first=557 early=0
+LAB_PIPE_PAIR pos=53 first=13 early=0
+LAB_PIPE_PAIR pos=55 first=1132 early=0
+LAB_PIPE_PAIR pos=57 first=557 early=0
+LAB_PIPE_PAIR pos=59 first=27163 early=0
+LAB_PIPE_PAIR pos=61 first=348 early=0
+LAB_PIPE_PAIR pos=63 first=1456 early=0
+LAB_PIPE_PAIR pos=65 first=1003 early=0
+LAB_PIPE_PAIR pos=67 first=314 early=0
+LAB_PIPE_PAIR pos=69 first=26789 early=0
+LAB_PIPE_PAIR pos=71 first=321 early=0
+LAB_PIPE_PAIR pos=73 first=2696 early=0
+LAB_PIPE_PAIR pos=75 first=279 early=0
+LAB_GPU_GREEDY first=4639
+LAB_PIPE_PAIR pos=51 first=369 early=0
+LAB_PIPE_PAIR pos=53 first=14201 early=0
+LAB_PIPE_PAIR pos=55 first=0 early=0
+LAB_PIPE_PAIR pos=57 first=38383 early=0
+LAB_PIPE_PAIR pos=59 first=473 early=0
+LAB_PIPE_PAIR pos=61 first=279 early=0
+LAB_PIPE_PAIR pos=63 first=7458 early=0
+LAB_PIPE_PAIR pos=65 first=39929 early=0
+LAB_PIPE_PAIR pos=67 first=321 early=0
+LAB_PIPE_PAIR pos=69 first=678 early=0
+LAB_PIPE_PAIR pos=71 first=3254 early=0
+LAB_PIPE_PAIR pos=73 first=3172 early=0
+LAB_PIPE_PAIR pos=75 first=599 early=0
+LAB_PIPE_PAIR pos=77 first=16666 early=0
+LAB_PIPE_PAIR pos=79 first=506 early=0
+LAB_GPU_GREEDY first=4350
+LAB_PIPE_PAIR pos=45 first=264 early=0
+LAB_PIPE_PAIR pos=47 first=10263 early=0
+LAB_PIPE_PAIR pos=49 first=27044 early=0
+LAB_PIPE_PAIR pos=51 first=2614 early=0
+LAB_PIPE_PAIR pos=53 first=10793 early=0
+LAB_PIPE_PAIR pos=55 first=279 early=0
+LAB_PIPE_PAIR pos=57 first=5802 early=0
+LAB_PIPE_PAIR pos=59 first=303 early=0
+LAB_PIPE_PAIR pos=61 first=15752 early=0
+LAB_PIPE_PAIR pos=63 first=279 early=0
+LAB_PIPE_PAIR pos=65 first=466 early=0
+LAB_PIPE_PAIR pos=67 first=28079 early=0
+LAB_PIPE_PAIR pos=69 first=279 early=0
+LAB_PIPE_PAIR pos=71 first=13 early=0
+LAB_PIPE_PAIR pos=73 first=513 early=0
+LAB_GPU_GREEDY first=760
+LAB_PIPE_PAIR pos=47 first=1147 early=0
+LAB_PIPE_PAIR pos=49 first=433 early=0
+LAB_PIPE_PAIR pos=51 first=557 early=0
+LAB_PIPE_PAIR pos=53 first=13 early=0
+LAB_PIPE_PAIR pos=55 first=1132 early=0
+LAB_PIPE_PAIR pos=57 first=557 early=0
+LAB_PIPE_PAIR pos=59 first=27163 early=0
+LAB_PIPE_PAIR pos=61 first=348 early=0
+LAB_PIPE_PAIR pos=63 first=1456 early=0
+LAB_PIPE_PAIR pos=65 first=1003 early=0
+LAB_PIPE_PAIR pos=67 first=314 early=0
+LAB_PIPE_PAIR pos=69 first=26789 early=0
+LAB_PIPE_PAIR pos=71 first=321 early=0
+LAB_PIPE_PAIR pos=73 first=2696 early=0
+LAB_PIPE_PAIR pos=75 first=279 early=0
+LAB_GPU_GREEDY first=4639
+LAB_PIPE_PAIR pos=51 first=369 early=0
+LAB_PIPE_PAIR pos=53 first=14201 early=0
+LAB_PIPE_PAIR pos=55 first=0 early=0
+LAB_PIPE_PAIR pos=57 first=38383 early=0
+LAB_PIPE_PAIR pos=59 first=473 early=0
+LAB_PIPE_PAIR pos=61 first=279 early=0
+LAB_PIPE_PAIR pos=63 first=7458 early=0
+LAB_PIPE_PAIR pos=65 first=39929 early=0
+LAB_PIPE_PAIR pos=67 first=321 early=0
+LAB_PIPE_PAIR pos=69 first=678 early=0
+LAB_PIPE_PAIR pos=71 first=3254 early=0
+LAB_PIPE_PAIR pos=73 first=3172 early=0
+LAB_PIPE_PAIR pos=75 first=599 early=0
+LAB_PIPE_PAIR pos=77 first=16666 early=0
+LAB_PIPE_PAIR pos=79 first=506 early=0
+LAB_GPU_GREEDY first=21365
+LAB_PIPE_PAIR pos=113 first=279 early=0
+LAB_PIPE_PAIR pos=115 first=18 early=0
+LAB_PIPE_PAIR pos=117 first=22764 early=0
+LAB_PIPE_PAIR pos=119 first=321 early=0
+LAB_PIPE_PAIR pos=121 first=8545 early=0
+LAB_PIPE_PAIR pos=123 first=11 early=0
+LAB_PIPE_PAIR pos=125 first=3808 early=0
+LAB_PIPE_PAIR pos=127 first=369 early=0
+LAB_PIPE_PAIR pos=129 first=4860 early=0
+LAB_PIPE_PAIR pos=131 first=29438 early=0
+LAB_PIPE_PAIR pos=133 first=13 early=0
+LAB_PIPE_PAIR pos=135 first=668 early=0
+LAB_PIPE_PAIR pos=137 first=16821 early=0
+LAB_PIPE_PAIR pos=139 first=279 early=0
+LAB_PIPE_PAIR pos=141 first=3602 early=0
+speculate / stock-q4
+0.01.008.531 I srv    load_model: device argmax attached and parked on 0 slot(s), scheduler reserve 6.4 ms
+speculate / mtp1-small-q4
+0.01.791.111 I srv    load_model: device argmax attached and parked on 0 slot(s), scheduler reserve 13.3 ms
+speculate / mtp1-gpu-q4
+LAB_MV_EXT active n=2
+0.01.544.112 I srv    load_model: device argmax attached and parked on 1 slot(s), scheduler reserve 12.7 ms
+LAB_GPU_GREEDY first=332
+LAB_GPU_GREEDY first=332
+LAB_GPU_GREEDY first=12189
+LAB_GPU_GREEDY first=4639
+LAB_GPU_GREEDY first=33
+LAB_GPU_GREEDY first=12189
+LAB_GPU_GREEDY first=4639
+LAB_GPU_GREEDY first=33
+LAB_GPU_GREEDY first=332
+LAB_GPU_GREEDY first=4639
+LAB_GPU_GREEDY first=33
+LAB_GPU_GREEDY first=332
+LAB_GPU_GREEDY first=12189
+final / stock-q4
+0.00.975.504 I srv    load_model: device argmax attached and parked on 0 slot(s), scheduler reserve 5.4 ms
+final / native-q4
+0.00.902.350 I srv    load_model: device argmax attached and parked on 0 slot(s), scheduler reserve 6.9 ms
+final / async-q4
+LAB_SNAPSHOT inputs owned by Metal
+0.00.809.717 I srv    load_model: device argmax attached and parked on 1 slot(s), scheduler reserve 9.6 ms
+LAB_GPU_GREEDY first=2523
+LAB_PIPE_PAIR pos=46 first=628 early=0
+LAB_PIPE_PAIR pos=48 first=1236 early=0
+LAB_PIPE_PAIR pos=50 first=14543 early=0
+LAB_GPU_GREEDY first=2523
+LAB_PIPE_PAIR pos=46 first=628 early=0
+LAB_PIPE_PAIR pos=48 first=1236 early=0
+LAB_PIPE_PAIR pos=50 first=14543 early=0
+LAB_PIPE_PAIR pos=52 first=314 early=0
+LAB_PIPE_PAIR pos=54 first=1973 early=0
+LAB_PIPE_PAIR pos=56 first=3915 early=0
+LAB_PIPE_PAIR pos=58 first=279 early=0
+LAB_PIPE_PAIR pos=60 first=488 early=0
+LAB_PIPE_PAIR pos=62 first=13 early=0
+LAB_PIPE_PAIR pos=64 first=488 early=0
+LAB_PIPE_PAIR pos=66 first=264 early=0
+LAB_PIPE_PAIR pos=68 first=59965 early=0
+LAB_PIPE_PAIR pos=70 first=1682 early=0
+LAB_PIPE_PAIR pos=72 first=411 early=0
+LAB_PIPE_PAIR pos=74 first=3404 early=0
+LAB_GPU_GREEDY first=12189
+LAB_PIPE_PAIR pos=94 first=279 early=0
+LAB_PIPE_PAIR pos=96 first=4690 early=0
+LAB_PIPE_PAIR pos=98 first=279 early=0
+LAB_PIPE_PAIR pos=100 first=11 early=0
+LAB_PIPE_PAIR pos=102 first=1379 early=0
+LAB_PIPE_PAIR pos=104 first=6093 early=0
+LAB_PIPE_PAIR pos=106 first=310 early=0
+LAB_PIPE_PAIR pos=108 first=784 early=0
+LAB_PIPE_PAIR pos=110 first=6601 early=0
+LAB_PIPE_PAIR pos=112 first=30051 early=0
+LAB_PIPE_PAIR pos=114 first=332 early=0
+LAB_PIPE_PAIR pos=116 first=9444 early=0
+LAB_PIPE_PAIR pos=118 first=13 early=0
+LAB_PIPE_PAIR pos=120 first=8160 early=0
+LAB_PIPE_PAIR pos=122 first=3069 early=0
+LAB_GPU_GREEDY first=49338
+LAB_PIPE_PAIR pos=39 first=488 early=0
+LAB_PIPE_PAIR pos=41 first=9668 early=0
+LAB_PIPE_PAIR pos=43 first=45192 early=0
+LAB_PIPE_PAIR pos=45 first=440 early=0
+LAB_PIPE_PAIR pos=47 first=13 early=0
+LAB_PIPE_PAIR pos=49 first=488 early=0
+LAB_PIPE_PAIR pos=51 first=279 early=0
+LAB_PIPE_PAIR pos=53 first=680 early=0
+LAB_PIPE_PAIR pos=55 first=279 early=0
+LAB_PIPE_PAIR pos=57 first=8772 early=0
+LAB_PIPE_PAIR pos=59 first=321 early=0
+LAB_PIPE_PAIR pos=61 first=11 early=0
+LAB_PIPE_PAIR pos=63 first=30 early=0
+LAB_PIPE_PAIR pos=65 first=10751 early=0
+LAB_PIPE_PAIR pos=67 first=424 early=0
+LAB_GPU_GREEDY first=18103
+LAB_PIPE_PAIR pos=41 first=0 early=0
+LAB_PIPE_PAIR pos=43 first=14169 early=0
+LAB_PIPE_PAIR pos=45 first=13235 early=0
+LAB_PIPE_PAIR pos=47 first=17507 early=0
+LAB_PIPE_PAIR pos=49 first=1483 early=0
+LAB_PIPE_PAIR pos=51 first=2218 early=0
+LAB_PIPE_PAIR pos=53 first=10298 early=0
+LAB_PIPE_PAIR pos=55 first=2166 early=0
+LAB_PIPE_PAIR pos=57 first=321 early=0
+LAB_PIPE_PAIR pos=59 first=12116 early=0
+LAB_PIPE_PAIR pos=61 first=424 early=0
+LAB_PIPE_PAIR pos=63 first=10838 early=0
+LAB_PIPE_PAIR pos=65 first=230 early=0
+LAB_PIPE_PAIR pos=67 first=40 early=0
+LAB_PIPE_PAIR pos=69 first=2854 early=0
+LAB_GPU_GREEDY first=12189
+LAB_PIPE_PAIR pos=94 first=279 early=0
+LAB_PIPE_PAIR pos=96 first=4690 early=0
+LAB_PIPE_PAIR pos=98 first=279 early=0
+LAB_PIPE_PAIR pos=100 first=11 early=0
+LAB_PIPE_PAIR pos=102 first=1379 early=0
+LAB_PIPE_PAIR pos=104 first=6093 early=0
+LAB_PIPE_PAIR pos=106 first=310 early=0
+LAB_PIPE_PAIR pos=108 first=784 early=0
+LAB_PIPE_PAIR pos=110 first=6601 early=0
+LAB_PIPE_PAIR pos=112 first=30051 early=0
+LAB_PIPE_PAIR pos=114 first=332 early=0
+LAB_PIPE_PAIR pos=116 first=9444 early=0
+LAB_PIPE_PAIR pos=118 first=13 early=0
+LAB_PIPE_PAIR pos=120 first=8160 early=0
+LAB_PIPE_PAIR pos=122 first=3069 early=0
+LAB_GPU_GREEDY first=49338
+LAB_PIPE_PAIR pos=39 first=488 early=0
+LAB_PIPE_PAIR pos=41 first=9668 early=0
+LAB_PIPE_PAIR pos=43 first=45192 early=0
+LAB_PIPE_PAIR pos=45 first=440 early=0
+LAB_PIPE_PAIR pos=47 first=13 early=0
+LAB_PIPE_PAIR pos=49 first=488 early=0
+LAB_PIPE_PAIR pos=51 first=279 early=0
+LAB_PIPE_PAIR pos=53 first=680 early=0
+LAB_PIPE_PAIR pos=55 first=279 early=0
+LAB_PIPE_PAIR pos=57 first=8772 early=0
+LAB_PIPE_PAIR pos=59 first=321 early=0
+LAB_PIPE_PAIR pos=61 first=11 early=0
+LAB_PIPE_PAIR pos=63 first=30 early=0
+LAB_PIPE_PAIR pos=65 first=10751 early=0
+LAB_PIPE_PAIR pos=67 first=424 early=0
+LAB_GPU_GREEDY first=18103
+LAB_PIPE_PAIR pos=41 first=0 early=0
+LAB_PIPE_PAIR pos=43 first=14169 early=0
+LAB_PIPE_PAIR pos=45 first=13235 early=0
+LAB_PIPE_PAIR pos=47 first=17507 early=0
+LAB_PIPE_PAIR pos=49 first=1483 early=0
+LAB_PIPE_PAIR pos=51 first=2218 early=0
+LAB_PIPE_PAIR pos=53 first=10298 early=0
+LAB_PIPE_PAIR pos=55 first=2166 early=0
+LAB_PIPE_PAIR pos=57 first=321 early=0
+LAB_PIPE_PAIR pos=59 first=12116 early=0
+LAB_PIPE_PAIR pos=61 first=424 early=0
+LAB_PIPE_PAIR pos=63 first=10838 early=0
+LAB_PIPE_PAIR pos=65 first=230 early=0
+LAB_PIPE_PAIR pos=67 first=40 early=0
+LAB_PIPE_PAIR pos=69 first=2854 early=0
+LAB_GPU_GREEDY first=2523
+LAB_PIPE_PAIR pos=46 first=628 early=0
+LAB_PIPE_PAIR pos=48 first=1236 early=0
+LAB_PIPE_PAIR pos=50 first=14543 early=0
+LAB_PIPE_PAIR pos=52 first=314 early=0
+LAB_PIPE_PAIR pos=54 first=1973 early=0
+LAB_PIPE_PAIR pos=56 first=3915 early=0
+LAB_PIPE_PAIR pos=58 first=279 early=0
+LAB_PIPE_PAIR pos=60 first=488 early=0
+LAB_PIPE_PAIR pos=62 first=13 early=0
+LAB_PIPE_PAIR pos=64 first=488 early=0
+LAB_PIPE_PAIR pos=66 first=264 early=0
+LAB_PIPE_PAIR pos=68 first=59965 early=0
+LAB_PIPE_PAIR pos=70 first=1682 early=0
+LAB_PIPE_PAIR pos=72 first=411 early=0
+LAB_PIPE_PAIR pos=74 first=3404 early=0
+LAB_GPU_GREEDY first=49338
+LAB_PIPE_PAIR pos=39 first=488 early=0
+LAB_PIPE_PAIR pos=41 first=9668 early=0
+LAB_PIPE_PAIR pos=43 first=45192 early=0
+LAB_PIPE_PAIR pos=45 first=440 early=0
+LAB_PIPE_PAIR pos=47 first=13 early=0
+LAB_PIPE_PAIR pos=49 first=488 early=0
+LAB_PIPE_PAIR pos=51 first=279 early=0
+LAB_PIPE_PAIR pos=53 first=680 early=0
+LAB_PIPE_PAIR pos=55 first=279 early=0
+LAB_PIPE_PAIR pos=57 first=8772 early=0
+LAB_PIPE_PAIR pos=59 first=321 early=0
+LAB_PIPE_PAIR pos=61 first=11 early=0
+LAB_PIPE_PAIR pos=63 first=30 early=0
+LAB_PIPE_PAIR pos=65 first=10751 early=0
+LAB_PIPE_PAIR pos=67 first=424 early=0
+LAB_GPU_GREEDY first=18103
+LAB_PIPE_PAIR pos=41 first=0 early=0
+LAB_PIPE_PAIR pos=43 first=14169 early=0
+LAB_PIPE_PAIR pos=45 first=13235 early=0
+LAB_PIPE_PAIR pos=47 first=17507 early=0
+LAB_PIPE_PAIR pos=49 first=1483 early=0
+LAB_PIPE_PAIR pos=51 first=2218 early=0
+LAB_PIPE_PAIR pos=53 first=10298 early=0
+LAB_PIPE_PAIR pos=55 first=2166 early=0
+LAB_PIPE_PAIR pos=57 first=321 early=0
+LAB_PIPE_PAIR pos=59 first=12116 early=0
+LAB_PIPE_PAIR pos=61 first=424 early=0
+LAB_PIPE_PAIR pos=63 first=10838 early=0
+LAB_PIPE_PAIR pos=65 first=230 early=0
+LAB_PIPE_PAIR pos=67 first=40 early=0
+LAB_PIPE_PAIR pos=69 first=2854 early=0
+LAB_GPU_GREEDY first=2523
+LAB_PIPE_PAIR pos=46 first=628 early=0
+LAB_PIPE_PAIR pos=48 first=1236 early=0
+LAB_PIPE_PAIR pos=50 first=14543 early=0
+LAB_PIPE_PAIR pos=52 first=314 early=0
+LAB_PIPE_PAIR pos=54 first=1973 early=0
+LAB_PIPE_PAIR pos=56 first=3915 early=0
+LAB_PIPE_PAIR pos=58 first=279 early=0
+LAB_PIPE_PAIR pos=60 first=488 early=0
+LAB_PIPE_PAIR pos=62 first=13 early=0
+LAB_PIPE_PAIR pos=64 first=488 early=0
+LAB_PIPE_PAIR pos=66 first=264 early=0
+LAB_PIPE_PAIR pos=68 first=59965 early=0
+LAB_PIPE_PAIR pos=70 first=1682 early=0
+LAB_PIPE_PAIR pos=72 first=411 early=0
+LAB_PIPE_PAIR pos=74 first=3404 early=0
+LAB_GPU_GREEDY first=12189
+LAB_PIPE_PAIR pos=94 first=279 early=0
+LAB_PIPE_PAIR pos=96 first=4690 early=0
+LAB_PIPE_PAIR pos=98 first=279 early=0
+LAB_PIPE_PAIR pos=100 first=11 early=0
+LAB_PIPE_PAIR pos=102 first=1379 early=0
+LAB_PIPE_PAIR pos=104 first=6093 early=0
+LAB_PIPE_PAIR pos=106 first=310 early=0
+LAB_PIPE_PAIR pos=108 first=784 early=0
+LAB_PIPE_PAIR pos=110 first=6601 early=0
+LAB_PIPE_PAIR pos=112 first=30051 early=0
+LAB_PIPE_PAIR pos=114 first=332 early=0
+LAB_PIPE_PAIR pos=116 first=9444 early=0
+LAB_PIPE_PAIR pos=118 first=13 early=0
+LAB_PIPE_PAIR pos=120 first=8160 early=0
+LAB_PIPE_PAIR pos=122 first=3069 early=0
+overlap / stock-q4
+0.00.864.146 I srv    load_model: device argmax attached and parked on 0 slot(s), scheduler reserve 5.5 ms
+overlap / native-q4
+0.00.826.829 I srv    load_model: device argmax attached and parked on 0 slot(s), scheduler reserve 5.7 ms
+overlap / async-q4
+LAB_SNAPSHOT inputs owned by Metal
+0.00.903.706 I srv    load_model: device argmax attached and parked on 1 slot(s), scheduler reserve 14.0 ms
+LAB_EMPTY_VIEW zero-byte recurrent input skipped
+LAB_GPU_GREEDY first=2523
+LAB_PIPE_PAIR pos=46 first=628 early=1
+LAB_PIPE_PAIR pos=48 first=1236 early=1
+LAB_PIPE_PAIR pos=50 first=14543 early=1
+LAB_GPU_GREEDY first=2523
+LAB_PIPE_PAIR pos=46 first=628 early=1
+LAB_PIPE_PAIR pos=48 first=1236 early=1
+LAB_PIPE_PAIR pos=50 first=14543 early=1
+LAB_PIPE_PAIR pos=52 first=314 early=1
+LAB_PIPE_PAIR pos=54 first=1973 early=1
+LAB_PIPE_PAIR pos=56 first=3915 early=1
+LAB_PIPE_PAIR pos=58 first=279 early=1
+LAB_PIPE_PAIR pos=60 first=488 early=1
+LAB_PIPE_PAIR pos=62 first=13 early=1
+LAB_PIPE_PAIR pos=64 first=488 early=1
+LAB_PIPE_PAIR pos=66 first=264 early=1
+LAB_PIPE_PAIR pos=68 first=59965 early=1
+LAB_PIPE_PAIR pos=70 first=1682 early=1
+LAB_PIPE_PAIR pos=72 first=411 early=1
+LAB_PIPE_PAIR pos=74 first=3404 early=1
+LAB_GPU_GREEDY first=12189
+LAB_PIPE_PAIR pos=94 first=279 early=1
+LAB_PIPE_PAIR pos=96 first=4690 early=1
+LAB_PIPE_PAIR pos=98 first=279 early=1
+LAB_PIPE_PAIR pos=100 first=11 early=1
+LAB_PIPE_PAIR pos=102 first=1379 early=1
+LAB_PIPE_PAIR pos=104 first=6093 early=1
+LAB_PIPE_PAIR pos=106 first=310 early=1
+LAB_PIPE_PAIR pos=108 first=784 early=1
+LAB_PIPE_PAIR pos=110 first=6601 early=1
+LAB_PIPE_PAIR pos=112 first=30051 early=1
+LAB_PIPE_PAIR pos=114 first=332 early=1
+LAB_PIPE_PAIR pos=116 first=9444 early=1
+LAB_PIPE_PAIR pos=118 first=13 early=1
+LAB_PIPE_PAIR pos=120 first=8160 early=1
+LAB_PIPE_PAIR pos=122 first=3069 early=1
+LAB_GPU_GREEDY first=49338
+LAB_PIPE_PAIR pos=39 first=488 early=1
+LAB_PIPE_PAIR pos=41 first=9668 early=1
+LAB_PIPE_PAIR pos=43 first=45192 early=1
+LAB_PIPE_PAIR pos=45 first=440 early=1
+LAB_PIPE_PAIR pos=47 first=13 early=1
+LAB_PIPE_PAIR pos=49 first=488 early=1
+LAB_PIPE_PAIR pos=51 first=279 early=1
+LAB_PIPE_PAIR pos=53 first=680 early=1
+LAB_PIPE_PAIR pos=55 first=279 early=1
+LAB_PIPE_PAIR pos=57 first=8772 early=1
+LAB_PIPE_PAIR pos=59 first=321 early=1
+LAB_PIPE_PAIR pos=61 first=11 early=1
+LAB_PIPE_PAIR pos=63 first=30 early=1
+LAB_PIPE_PAIR pos=65 first=10751 early=1
+LAB_PIPE_PAIR pos=67 first=424 early=1
+LAB_GPU_GREEDY first=18103
+LAB_PIPE_PAIR pos=41 first=0 early=1
+LAB_PIPE_PAIR pos=43 first=14169 early=1
+LAB_PIPE_PAIR pos=45 first=13235 early=1
+LAB_PIPE_PAIR pos=47 first=17507 early=1
+LAB_PIPE_PAIR pos=49 first=1483 early=1
+LAB_PIPE_PAIR pos=51 first=2218 early=1
+LAB_PIPE_PAIR pos=53 first=10298 early=1
+LAB_PIPE_PAIR pos=55 first=2166 early=1
+LAB_PIPE_PAIR pos=57 first=321 early=1
+LAB_PIPE_PAIR pos=59 first=12116 early=1
+LAB_PIPE_PAIR pos=61 first=424 early=1
+LAB_PIPE_PAIR pos=63 first=10838 early=1
+LAB_PIPE_PAIR pos=65 first=230 early=1
+LAB_PIPE_PAIR pos=67 first=40 early=1
+LAB_PIPE_PAIR pos=69 first=2854 early=1
+LAB_GPU_GREEDY first=12189
+LAB_PIPE_PAIR pos=94 first=279 early=1
+LAB_PIPE_PAIR pos=96 first=4690 early=1
+LAB_PIPE_PAIR pos=98 first=279 early=1
+LAB_PIPE_PAIR pos=100 first=11 early=1
+LAB_PIPE_PAIR pos=102 first=1379 early=1
+LAB_PIPE_PAIR pos=104 first=6093 early=1
+LAB_PIPE_PAIR pos=106 first=310 early=1
+LAB_PIPE_PAIR pos=108 first=784 early=1
+LAB_PIPE_PAIR pos=110 first=6601 early=1
+LAB_PIPE_PAIR pos=112 first=30051 early=1
+LAB_PIPE_PAIR pos=114 first=332 early=1
+LAB_PIPE_PAIR pos=116 first=9444 early=1
+LAB_PIPE_PAIR pos=118 first=13 early=1
+LAB_PIPE_PAIR pos=120 first=8160 early=1
+LAB_PIPE_PAIR pos=122 first=3069 early=1
+LAB_GPU_GREEDY first=49338
+LAB_PIPE_PAIR pos=39 first=488 early=1
+LAB_PIPE_PAIR pos=41 first=9668 early=1
+LAB_PIPE_PAIR pos=43 first=45192 early=1
+LAB_PIPE_PAIR pos=45 first=440 early=1
+LAB_PIPE_PAIR pos=47 first=13 early=1
+LAB_PIPE_PAIR pos=49 first=488 early=1
+LAB_PIPE_PAIR pos=51 first=279 early=1
+LAB_PIPE_PAIR pos=53 first=680 early=1
+LAB_PIPE_PAIR pos=55 first=279 early=1
+LAB_PIPE_PAIR pos=57 first=8772 early=1
+LAB_PIPE_PAIR pos=59 first=321 early=1
+LAB_PIPE_PAIR pos=61 first=11 early=1
+LAB_PIPE_PAIR pos=63 first=30 early=1
+LAB_PIPE_PAIR pos=65 first=10751 early=1
+LAB_PIPE_PAIR pos=67 first=424 early=1
+LAB_GPU_GREEDY first=18103
+LAB_PIPE_PAIR pos=41 first=0 early=1
+LAB_PIPE_PAIR pos=43 first=14169 early=1
+LAB_PIPE_PAIR pos=45 first=13235 early=1
+LAB_PIPE_PAIR pos=47 first=17507 early=1
+LAB_PIPE_PAIR pos=49 first=1483 early=1
+LAB_PIPE_PAIR pos=51 first=2218 early=1
+LAB_PIPE_PAIR pos=53 first=10298 early=1
+LAB_PIPE_PAIR pos=55 first=2166 early=1
+LAB_PIPE_PAIR pos=57 first=321 early=1
+LAB_PIPE_PAIR pos=59 first=12116 early=1
+LAB_PIPE_PAIR pos=61 first=424 early=1
+LAB_PIPE_PAIR pos=63 first=10838 early=1
+LAB_PIPE_PAIR pos=65 first=230 early=1
+LAB_PIPE_PAIR pos=67 first=40 early=1
+LAB_PIPE_PAIR pos=69 first=2854 early=1
+LAB_GPU_GREEDY first=2523
+LAB_PIPE_PAIR pos=46 first=628 early=1
+LAB_PIPE_PAIR pos=48 first=1236 early=1
+LAB_PIPE_PAIR pos=50 first=14543 early=1
+LAB_PIPE_PAIR pos=52 first=314 early=1
+LAB_PIPE_PAIR pos=54 first=1973 early=1
+LAB_PIPE_PAIR pos=56 first=3915 early=1
+LAB_PIPE_PAIR pos=58 first=279 early=1
+LAB_PIPE_PAIR pos=60 first=488 early=1
+LAB_PIPE_PAIR pos=62 first=13 early=1
+LAB_PIPE_PAIR pos=64 first=488 early=1
+LAB_PIPE_PAIR pos=66 first=264 early=1
+LAB_PIPE_PAIR pos=68 first=59965 early=1
+LAB_PIPE_PAIR pos=70 first=1682 early=1
+LAB_PIPE_PAIR pos=72 first=411 early=1
+LAB_PIPE_PAIR pos=74 first=3404 early=1
+LAB_GPU_GREEDY first=49338
+LAB_PIPE_PAIR pos=39 first=488 early=1
+LAB_PIPE_PAIR pos=41 first=9668 early=1
+LAB_PIPE_PAIR pos=43 first=45192 early=1
+LAB_PIPE_PAIR pos=45 first=440 early=1
+LAB_PIPE_PAIR pos=47 first=13 early=1
+LAB_PIPE_PAIR pos=49 first=488 early=1
+LAB_PIPE_PAIR pos=51 first=279 early=1
+LAB_PIPE_PAIR pos=53 first=680 early=1
+LAB_PIPE_PAIR pos=55 first=279 early=1
+LAB_PIPE_PAIR pos=57 first=8772 early=1
+LAB_PIPE_PAIR pos=59 first=321 early=1
+LAB_PIPE_PAIR pos=61 first=11 early=1
+LAB_PIPE_PAIR pos=63 first=30 early=1
+LAB_PIPE_PAIR pos=65 first=10751 early=1
+LAB_PIPE_PAIR pos=67 first=424 early=1
+LAB_GPU_GREEDY first=18103
+LAB_PIPE_PAIR pos=41 first=0 early=1
+LAB_PIPE_PAIR pos=43 first=14169 early=1
+LAB_PIPE_PAIR pos=45 first=13235 early=1
+LAB_PIPE_PAIR pos=47 first=17507 early=1
+LAB_PIPE_PAIR pos=49 first=1483 early=1
+LAB_PIPE_PAIR pos=51 first=2218 early=1
+LAB_PIPE_PAIR pos=53 first=10298 early=1
+LAB_PIPE_PAIR pos=55 first=2166 early=1
+LAB_PIPE_PAIR pos=57 first=321 early=1
+LAB_PIPE_PAIR pos=59 first=12116 early=1
+LAB_PIPE_PAIR pos=61 first=424 early=1
+LAB_PIPE_PAIR pos=63 first=10838 early=1
+LAB_PIPE_PAIR pos=65 first=230 early=1
+LAB_PIPE_PAIR pos=67 first=40 early=1
+LAB_PIPE_PAIR pos=69 first=2854 early=1
+LAB_GPU_GREEDY first=2523
+LAB_PIPE_PAIR pos=46 first=628 early=1
+LAB_PIPE_PAIR pos=48 first=1236 early=1
+LAB_PIPE_PAIR pos=50 first=14543 early=1
+LAB_PIPE_PAIR pos=52 first=314 early=1
+LAB_PIPE_PAIR pos=54 first=1973 early=1
+LAB_PIPE_PAIR pos=56 first=3915 early=1
+LAB_PIPE_PAIR pos=58 first=279 early=1
+LAB_PIPE_PAIR pos=60 first=488 early=1
+LAB_PIPE_PAIR pos=62 first=13 early=1
+LAB_PIPE_PAIR pos=64 first=488 early=1
+LAB_PIPE_PAIR pos=66 first=264 early=1
+LAB_PIPE_PAIR pos=68 first=59965 early=1
+LAB_PIPE_PAIR pos=70 first=1682 early=1
+LAB_PIPE_PAIR pos=72 first=411 early=1
+LAB_PIPE_PAIR pos=74 first=3404 early=1
+LAB_GPU_GREEDY first=12189
+LAB_PIPE_PAIR pos=94 first=279 early=1
+LAB_PIPE_PAIR pos=96 first=4690 early=1
+LAB_PIPE_PAIR pos=98 first=279 early=1
+LAB_PIPE_PAIR pos=100 first=11 early=1
+LAB_PIPE_PAIR pos=102 first=1379 early=1
+LAB_PIPE_PAIR pos=104 first=6093 early=1
+LAB_PIPE_PAIR pos=106 first=310 early=1
+LAB_PIPE_PAIR pos=108 first=784 early=1
+LAB_PIPE_PAIR pos=110 first=6601 early=1
+LAB_PIPE_PAIR pos=112 first=30051 early=1
+LAB_PIPE_PAIR pos=114 first=332 early=1
+LAB_PIPE_PAIR pos=116 first=9444 early=1
+LAB_PIPE_PAIR pos=118 first=13 early=1
+LAB_PIPE_PAIR pos=120 first=8160 early=1
+LAB_PIPE_PAIR pos=122 first=3069 early=1
+longer / stock-q4
+0.00.901.155 I srv    load_model: device argmax attached and parked on 0 slot(s), scheduler reserve 5.6 ms
+longer / native-q4
+0.00.844.227 I srv    load_model: device argmax attached and parked on 0 slot(s), scheduler reserve 5.5 ms
+longer / async-q4
+LAB_SNAPSHOT inputs owned by Metal
+0.00.896.886 I srv    load_model: device argmax attached and parked on 1 slot(s), scheduler reserve 13.1 ms
+LAB_EMPTY_VIEW zero-byte recurrent input skipped
+LAB_GPU_GREEDY first=332
+LAB_PIPE_PAIR pos=49 first=23554 early=1
+LAB_PIPE_PAIR pos=51 first=60031 early=1
+LAB_PIPE_PAIR pos=53 first=64 early=1
+LAB_GPU_GREEDY first=332
+LAB_PIPE_PAIR pos=49 first=23554 early=1
+LAB_PIPE_PAIR pos=51 first=60031 early=1
+LAB_PIPE_PAIR pos=53 first=64 early=1
+LAB_PIPE_PAIR pos=55 first=39851 early=1
+LAB_PIPE_PAIR pos=57 first=332 early=1
+LAB_PIPE_PAIR pos=59 first=16 early=1
+LAB_PIPE_PAIR pos=61 first=220 early=1
+LAB_PIPE_PAIR pos=63 first=50 early=1
+LAB_PIPE_PAIR pos=65 first=64700 early=1
+LAB_PIPE_PAIR pos=67 first=264 early=1
+LAB_PIPE_PAIR pos=69 first=5415 early=1
+LAB_PIPE_PAIR pos=71 first=264 early=1
+LAB_PIPE_PAIR pos=73 first=888 early=1
+LAB_PIPE_PAIR pos=75 first=8364 early=1
+LAB_PIPE_PAIR pos=77 first=2604 early=1
+LAB_PIPE_PAIR pos=79 first=92719 early=1
+LAB_PIPE_PAIR pos=81 first=29758 early=1
+LAB_PIPE_PAIR pos=83 first=299 early=1
+LAB_PIPE_PAIR pos=85 first=4155 early=1
+LAB_PIPE_PAIR pos=87 first=220 early=1
+LAB_PIPE_PAIR pos=89 first=4006 early=1
+LAB_PIPE_PAIR pos=91 first=4276 early=1
+LAB_PIPE_PAIR pos=93 first=781 early=1
+LAB_PIPE_PAIR pos=95 first=310 early=1
+LAB_PIPE_PAIR pos=97 first=9781 early=1
+LAB_PIPE_PAIR pos=99 first=198 early=1
+LAB_PIPE_PAIR pos=101 first=13 early=1
+LAB_PIPE_PAIR pos=103 first=2972 early=1
+LAB_PIPE_PAIR pos=105 first=28554 early=1
+LAB_PIPE_PAIR pos=107 first=2604 early=1
+LAB_PIPE_PAIR pos=109 first=19052 early=1
+LAB_GPU_GREEDY first=12189
+LAB_PIPE_PAIR pos=98 first=424 early=1
+LAB_PIPE_PAIR pos=100 first=2019 early=1
+LAB_PIPE_PAIR pos=102 first=10849 early=1
+LAB_PIPE_PAIR pos=104 first=488 early=1
+LAB_PIPE_PAIR pos=106 first=310 early=1
+LAB_PIPE_PAIR pos=108 first=685 early=1
+LAB_PIPE_PAIR pos=110 first=220 early=1
+LAB_PIPE_PAIR pos=112 first=11 early=1
+LAB_PIPE_PAIR pos=114 first=579 early=1
+LAB_PIPE_PAIR pos=116 first=29378 early=1
+LAB_PIPE_PAIR pos=118 first=28557 early=1
+LAB_PIPE_PAIR pos=120 first=3019 early=1
+LAB_PIPE_PAIR pos=122 first=13205 early=1
+LAB_PIPE_PAIR pos=124 first=328 early=1
+LAB_PIPE_PAIR pos=126 first=4173 early=1
+LAB_PIPE_PAIR pos=128 first=11012 early=1
+LAB_PIPE_PAIR pos=130 first=45149 early=1
+LAB_PIPE_PAIR pos=132 first=271 early=1
+LAB_PIPE_PAIR pos=134 first=256 early=1
+LAB_PIPE_PAIR pos=136 first=16 early=1
+LAB_PIPE_PAIR pos=138 first=15 early=1
+LAB_PIPE_PAIR pos=140 first=5670 early=1
+LAB_PIPE_PAIR pos=142 first=25003 early=1
+LAB_PIPE_PAIR pos=144 first=264 early=1
+LAB_PIPE_PAIR pos=146 first=50203 early=1
+LAB_PIPE_PAIR pos=148 first=264 early=1
+LAB_PIPE_PAIR pos=150 first=3136 early=1
+LAB_PIPE_PAIR pos=152 first=6991 early=1
+LAB_PIPE_PAIR pos=154 first=3882 early=1
+LAB_PIPE_PAIR pos=156 first=321 early=1
+LAB_PIPE_PAIR pos=158 first=264 early=1
+LAB_GPU_GREEDY first=4639
+LAB_PIPE_PAIR pos=45 first=579 early=1
+LAB_PIPE_PAIR pos=47 first=2172 early=1
+LAB_PIPE_PAIR pos=49 first=0 early=1
+LAB_PIPE_PAIR pos=51 first=314 early=1
+LAB_PIPE_PAIR pos=53 first=4475 early=1
+LAB_PIPE_PAIR pos=55 first=1040 early=1
+LAB_PIPE_PAIR pos=57 first=2972 early=1
+LAB_PIPE_PAIR pos=59 first=2121 early=1
+LAB_PIPE_PAIR pos=61 first=318 early=1
+LAB_PIPE_PAIR pos=63 first=449 early=1
+LAB_PIPE_PAIR pos=65 first=303 early=1
+LAB_PIPE_PAIR pos=67 first=2236 early=1
+LAB_PIPE_PAIR pos=69 first=1345 early=1
+LAB_PIPE_PAIR pos=71 first=1822 early=1
+LAB_PIPE_PAIR pos=73 first=1898 early=1
+LAB_PIPE_PAIR pos=75 first=279 early=1
+LAB_PIPE_PAIR pos=77 first=305 early=1
+LAB_PIPE_PAIR pos=79 first=1103 early=1
+LAB_PIPE_PAIR pos=81 first=4874 early=1
+LAB_PIPE_PAIR pos=83 first=4947 early=1
+LAB_PIPE_PAIR pos=85 first=271 early=1
+LAB_PIPE_PAIR pos=87 first=725 early=1
+LAB_PIPE_PAIR pos=89 first=424 early=1
+LAB_PIPE_PAIR pos=91 first=440 early=1
+LAB_PIPE_PAIR pos=93 first=328 early=1
+LAB_PIPE_PAIR pos=95 first=264 early=1
+LAB_PIPE_PAIR pos=97 first=579 early=1
+LAB_PIPE_PAIR pos=99 first=1324 early=1
+LAB_PIPE_PAIR pos=101 first=3010 early=1
+LAB_PIPE_PAIR pos=103 first=271 early=1
+LAB_PIPE_PAIR pos=105 first=10838 early=1
+LAB_GPU_GREEDY first=33
+LAB_PIPE_PAIR pos=47 first=1820 early=1
+LAB_PIPE_PAIR pos=49 first=1467 early=1
+LAB_PIPE_PAIR pos=51 first=14714 early=1
+LAB_PIPE_PAIR pos=53 first=26 early=1
+LAB_PIPE_PAIR pos=55 first=37444 early=1
+LAB_PIPE_PAIR pos=57 first=348 early=1
+LAB_PIPE_PAIR pos=59 first=1284 early=1
+LAB_PIPE_PAIR pos=61 first=11961 early=1
+LAB_PIPE_PAIR pos=63 first=9495 early=1
+LAB_PIPE_PAIR pos=65 first=430 early=1
+LAB_PIPE_PAIR pos=67 first=2197 early=1
+LAB_PIPE_PAIR pos=69 first=617 early=1
+LAB_PIPE_PAIR pos=71 first=264 early=1
+LAB_PIPE_PAIR pos=73 first=7637 early=1
+LAB_PIPE_PAIR pos=75 first=314 early=1
+LAB_PIPE_PAIR pos=77 first=29347 early=1
+LAB_PIPE_PAIR pos=79 first=1606 early=1
+LAB_PIPE_PAIR pos=81 first=264 early=1
+LAB_PIPE_PAIR pos=83 first=32874 early=1
+LAB_PIPE_PAIR pos=85 first=836 early=1
+LAB_PIPE_PAIR pos=87 first=354 early=1
+LAB_PIPE_PAIR pos=89 first=470 early=1
+LAB_PIPE_PAIR pos=91 first=4690 early=1
+LAB_PIPE_PAIR pos=93 first=271 early=1
+LAB_PIPE_PAIR pos=95 first=5791 early=1
+LAB_PIPE_PAIR pos=97 first=1288 early=1
+LAB_PIPE_PAIR pos=99 first=5923 early=1
+LAB_PIPE_PAIR pos=101 first=40671 early=1
+LAB_PIPE_PAIR pos=103 first=780 early=1
+LAB_PIPE_PAIR pos=105 first=264 early=1
+LAB_PIPE_PAIR pos=107 first=391 early=1
+LAB_GPU_GREEDY first=12189
+LAB_PIPE_PAIR pos=98 first=424 early=1
+LAB_PIPE_PAIR pos=100 first=2019 early=1
+LAB_PIPE_PAIR pos=102 first=10849 early=1
+LAB_PIPE_PAIR pos=104 first=488 early=1
+LAB_PIPE_PAIR pos=106 first=310 early=1
+LAB_PIPE_PAIR pos=108 first=685 early=1
+LAB_PIPE_PAIR pos=110 first=220 early=1
+LAB_PIPE_PAIR pos=112 first=11 early=1
+LAB_PIPE_PAIR pos=114 first=579 early=1
+LAB_PIPE_PAIR pos=116 first=29378 early=1
+LAB_PIPE_PAIR pos=118 first=28557 early=1
+LAB_PIPE_PAIR pos=120 first=3019 early=1
+LAB_PIPE_PAIR pos=122 first=13205 early=1
+LAB_PIPE_PAIR pos=124 first=328 early=1
+LAB_PIPE_PAIR pos=126 first=4173 early=1
+LAB_PIPE_PAIR pos=128 first=11012 early=1
+LAB_PIPE_PAIR pos=130 first=45149 early=1
+LAB_PIPE_PAIR pos=132 first=271 early=1
+LAB_PIPE_PAIR pos=134 first=256 early=1
+LAB_PIPE_PAIR pos=136 first=16 early=1
+LAB_PIPE_PAIR pos=138 first=15 early=1
+LAB_PIPE_PAIR pos=140 first=5670 early=1
+LAB_PIPE_PAIR pos=142 first=25003 early=1
+LAB_PIPE_PAIR pos=144 first=264 early=1
+LAB_PIPE_PAIR pos=146 first=50203 early=1
+LAB_PIPE_PAIR pos=148 first=264 early=1
+LAB_PIPE_PAIR pos=150 first=3136 early=1
+LAB_PIPE_PAIR pos=152 first=6991 early=1
+LAB_PIPE_PAIR pos=154 first=3882 early=1
+LAB_PIPE_PAIR pos=156 first=321 early=1
+LAB_PIPE_PAIR pos=158 first=264 early=1
+LAB_GPU_GREEDY first=4639
+LAB_PIPE_PAIR pos=45 first=579 early=1
+LAB_PIPE_PAIR pos=47 first=2172 early=1
+LAB_PIPE_PAIR pos=49 first=0 early=1
+LAB_PIPE_PAIR pos=51 first=314 early=1
+LAB_PIPE_PAIR pos=53 first=4475 early=1
+LAB_PIPE_PAIR pos=55 first=1040 early=1
+LAB_PIPE_PAIR pos=57 first=2972 early=1
+LAB_PIPE_PAIR pos=59 first=2121 early=1
+LAB_PIPE_PAIR pos=61 first=318 early=1
+LAB_PIPE_PAIR pos=63 first=449 early=1
+LAB_PIPE_PAIR pos=65 first=303 early=1
+LAB_PIPE_PAIR pos=67 first=2236 early=1
+LAB_PIPE_PAIR pos=69 first=1345 early=1
+LAB_PIPE_PAIR pos=71 first=1822 early=1
+LAB_PIPE_PAIR pos=73 first=1898 early=1
+LAB_PIPE_PAIR pos=75 first=279 early=1
+LAB_PIPE_PAIR pos=77 first=305 early=1
+LAB_PIPE_PAIR pos=79 first=1103 early=1
+LAB_PIPE_PAIR pos=81 first=4874 early=1
+LAB_PIPE_PAIR pos=83 first=4947 early=1
+LAB_PIPE_PAIR pos=85 first=271 early=1
+LAB_PIPE_PAIR pos=87 first=725 early=1
+LAB_PIPE_PAIR pos=89 first=424 early=1
+LAB_PIPE_PAIR pos=91 first=440 early=1
+LAB_PIPE_PAIR pos=93 first=328 early=1
+LAB_PIPE_PAIR pos=95 first=264 early=1
+LAB_PIPE_PAIR pos=97 first=579 early=1
+LAB_PIPE_PAIR pos=99 first=1324 early=1
+LAB_PIPE_PAIR pos=101 first=3010 early=1
+LAB_PIPE_PAIR pos=103 first=271 early=1
+LAB_PIPE_PAIR pos=105 first=10838 early=1
+LAB_GPU_GREEDY first=33
+LAB_PIPE_PAIR pos=47 first=1820 early=1
+LAB_PIPE_PAIR pos=49 first=1467 early=1
+LAB_PIPE_PAIR pos=51 first=14714 early=1
+LAB_PIPE_PAIR pos=53 first=26 early=1
+LAB_PIPE_PAIR pos=55 first=37444 early=1
+LAB_PIPE_PAIR pos=57 first=348 early=1
+LAB_PIPE_PAIR pos=59 first=1284 early=1
+LAB_PIPE_PAIR pos=61 first=11961 early=1
+LAB_PIPE_PAIR pos=63 first=9495 early=1
+LAB_PIPE_PAIR pos=65 first=430 early=1
+LAB_PIPE_PAIR pos=67 first=2197 early=1
+LAB_PIPE_PAIR pos=69 first=617 early=1
+LAB_PIPE_PAIR pos=71 first=264 early=1
+LAB_PIPE_PAIR pos=73 first=7637 early=1
+LAB_PIPE_PAIR pos=75 first=314 early=1
+LAB_PIPE_PAIR pos=77 first=29347 early=1
+LAB_PIPE_PAIR pos=79 first=1606 early=1
+LAB_PIPE_PAIR pos=81 first=264 early=1
+LAB_PIPE_PAIR pos=83 first=32874 early=1
+LAB_PIPE_PAIR pos=85 first=836 early=1
+LAB_PIPE_PAIR pos=87 first=354 early=1
+LAB_PIPE_PAIR pos=89 first=470 early=1
+LAB_PIPE_PAIR pos=91 first=4690 early=1
+LAB_PIPE_PAIR pos=93 first=271 early=1
+LAB_PIPE_PAIR pos=95 first=5791 early=1
+LAB_PIPE_PAIR pos=97 first=1288 early=1
+LAB_PIPE_PAIR pos=99 first=5923 early=1
+LAB_PIPE_PAIR pos=101 first=40671 early=1
+LAB_PIPE_PAIR pos=103 first=780 early=1
+LAB_PIPE_PAIR pos=105 first=264 early=1
+LAB_PIPE_PAIR pos=107 first=391 early=1
+LAB_GPU_GREEDY first=332
+LAB_PIPE_PAIR pos=49 first=23554 early=1
+LAB_PIPE_PAIR pos=51 first=60031 early=1
+LAB_PIPE_PAIR pos=53 first=64 early=1
+LAB_PIPE_PAIR pos=55 first=39851 early=1
+LAB_PIPE_PAIR pos=57 first=332 early=1
+LAB_PIPE_PAIR pos=59 first=16 early=1
+LAB_PIPE_PAIR pos=61 first=220 early=1
+LAB_PIPE_PAIR pos=63 first=50 early=1
+LAB_PIPE_PAIR pos=65 first=64700 early=1
+LAB_PIPE_PAIR pos=67 first=264 early=1
+LAB_PIPE_PAIR pos=69 first=5415 early=1
+LAB_PIPE_PAIR pos=71 first=264 early=1
+LAB_PIPE_PAIR pos=73 first=888 early=1
+LAB_PIPE_PAIR pos=75 first=8364 early=1
+LAB_PIPE_PAIR pos=77 first=2604 early=1
+LAB_PIPE_PAIR pos=79 first=92719 early=1
+LAB_PIPE_PAIR pos=81 first=29758 early=1
+LAB_PIPE_PAIR pos=83 first=299 early=1
+LAB_PIPE_PAIR pos=85 first=4155 early=1
+LAB_PIPE_PAIR pos=87 first=220 early=1
+LAB_PIPE_PAIR pos=89 first=4006 early=1
+LAB_PIPE_PAIR pos=91 first=4276 early=1
+LAB_PIPE_PAIR pos=93 first=781 early=1
+LAB_PIPE_PAIR pos=95 first=310 early=1
+LAB_PIPE_PAIR pos=97 first=9781 early=1
+LAB_PIPE_PAIR pos=99 first=198 early=1
+LAB_PIPE_PAIR pos=101 first=13 early=1
+LAB_PIPE_PAIR pos=103 first=2972 early=1
+LAB_PIPE_PAIR pos=105 first=28554 early=1
+LAB_PIPE_PAIR pos=107 first=2604 early=1
+LAB_PIPE_PAIR pos=109 first=19052 early=1
+LAB_GPU_GREEDY first=4639
+LAB_PIPE_PAIR pos=45 first=579 early=1
+LAB_PIPE_PAIR pos=47 first=2172 early=1
+LAB_PIPE_PAIR pos=49 first=0 early=1
+LAB_PIPE_PAIR pos=51 first=314 early=1
+LAB_PIPE_PAIR pos=53 first=4475 early=1
+LAB_PIPE_PAIR pos=55 first=1040 early=1
+LAB_PIPE_PAIR pos=57 first=2972 early=1
+LAB_PIPE_PAIR pos=59 first=2121 early=1
+LAB_PIPE_PAIR pos=61 first=318 early=1
+LAB_PIPE_PAIR pos=63 first=449 early=1
+LAB_PIPE_PAIR pos=65 first=303 early=1
+LAB_PIPE_PAIR pos=67 first=2236 early=1
+LAB_PIPE_PAIR pos=69 first=1345 early=1
+LAB_PIPE_PAIR pos=71 first=1822 early=1
+LAB_PIPE_PAIR pos=73 first=1898 early=1
+LAB_PIPE_PAIR pos=75 first=279 early=1
+LAB_PIPE_PAIR pos=77 first=305 early=1
+LAB_PIPE_PAIR pos=79 first=1103 early=1
+LAB_PIPE_PAIR pos=81 first=4874 early=1
+LAB_PIPE_PAIR pos=83 first=4947 early=1
+LAB_PIPE_PAIR pos=85 first=271 early=1
+LAB_PIPE_PAIR pos=87 first=725 early=1
+LAB_PIPE_PAIR pos=89 first=424 early=1
+LAB_PIPE_PAIR pos=91 first=440 early=1
+LAB_PIPE_PAIR pos=93 first=328 early=1
+LAB_PIPE_PAIR pos=95 first=264 early=1
+LAB_PIPE_PAIR pos=97 first=579 early=1
+LAB_PIPE_PAIR pos=99 first=1324 early=1
+LAB_PIPE_PAIR pos=101 first=3010 early=1
+LAB_PIPE_PAIR pos=103 first=271 early=1
+LAB_PIPE_PAIR pos=105 first=10838 early=1
+LAB_GPU_GREEDY first=33
+LAB_PIPE_PAIR pos=47 first=1820 early=1
+LAB_PIPE_PAIR pos=49 first=1467 early=1
+LAB_PIPE_PAIR pos=51 first=14714 early=1
+LAB_PIPE_PAIR pos=53 first=26 early=1
+LAB_PIPE_PAIR pos=55 first=37444 early=1
+LAB_PIPE_PAIR pos=57 first=348 early=1
+LAB_PIPE_PAIR pos=59 first=1284 early=1
+LAB_PIPE_PAIR pos=61 first=11961 early=1
+LAB_PIPE_PAIR pos=63 first=9495 early=1
+LAB_PIPE_PAIR pos=65 first=430 early=1
+LAB_PIPE_PAIR pos=67 first=2197 early=1
+LAB_PIPE_PAIR pos=69 first=617 early=1
+LAB_PIPE_PAIR pos=71 first=264 early=1
+LAB_PIPE_PAIR pos=73 first=7637 early=1
+LAB_PIPE_PAIR pos=75 first=314 early=1
+LAB_PIPE_PAIR pos=77 first=29347 early=1
+LAB_PIPE_PAIR pos=79 first=1606 early=1
+LAB_PIPE_PAIR pos=81 first=264 early=1
+LAB_PIPE_PAIR pos=83 first=32874 early=1
+LAB_PIPE_PAIR pos=85 first=836 early=1
+LAB_PIPE_PAIR pos=87 first=354 early=1
+LAB_PIPE_PAIR pos=89 first=470 early=1
+LAB_PIPE_PAIR pos=91 first=4690 early=1
+LAB_PIPE_PAIR pos=93 first=271 early=1
+LAB_PIPE_PAIR pos=95 first=5791 early=1
+LAB_PIPE_PAIR pos=97 first=1288 early=1
+LAB_PIPE_PAIR pos=99 first=5923 early=1
+LAB_PIPE_PAIR pos=101 first=40671 early=1
+LAB_PIPE_PAIR pos=103 first=780 early=1
+LAB_PIPE_PAIR pos=105 first=264 early=1
+LAB_PIPE_PAIR pos=107 first=391 early=1
+LAB_GPU_GREEDY first=332
+LAB_PIPE_PAIR pos=49 first=23554 early=1
+LAB_PIPE_PAIR pos=51 first=60031 early=1
+LAB_PIPE_PAIR pos=53 first=64 early=1
+LAB_PIPE_PAIR pos=55 first=39851 early=1
+LAB_PIPE_PAIR pos=57 first=332 early=1
+LAB_PIPE_PAIR pos=59 first=16 early=1
+LAB_PIPE_PAIR pos=61 first=220 early=1
+LAB_PIPE_PAIR pos=63 first=50 early=1
+LAB_PIPE_PAIR pos=65 first=64700 early=1
+LAB_PIPE_PAIR pos=67 first=264 early=1
+LAB_PIPE_PAIR pos=69 first=5415 early=1
+LAB_PIPE_PAIR pos=71 first=264 early=1
+LAB_PIPE_PAIR pos=73 first=888 early=1
+LAB_PIPE_PAIR pos=75 first=8364 early=1
+LAB_PIPE_PAIR pos=77 first=2604 early=1
+LAB_PIPE_PAIR pos=79 first=92719 early=1
+LAB_PIPE_PAIR pos=81 first=29758 early=1
+LAB_PIPE_PAIR pos=83 first=299 early=1
+LAB_PIPE_PAIR pos=85 first=4155 early=1
+LAB_PIPE_PAIR pos=87 first=220 early=1
+LAB_PIPE_PAIR pos=89 first=4006 early=1
+LAB_PIPE_PAIR pos=91 first=4276 early=1
+LAB_PIPE_PAIR pos=93 first=781 early=1
+LAB_PIPE_PAIR pos=95 first=310 early=1
+LAB_PIPE_PAIR pos=97 first=9781 early=1
+LAB_PIPE_PAIR pos=99 first=198 early=1
+LAB_PIPE_PAIR pos=101 first=13 early=1
+LAB_PIPE_PAIR pos=103 first=2972 early=1
+LAB_PIPE_PAIR pos=105 first=28554 early=1
+LAB_PIPE_PAIR pos=107 first=2604 early=1
+LAB_PIPE_PAIR pos=109 first=19052 early=1
+LAB_GPU_GREEDY first=12189
+LAB_PIPE_PAIR pos=98 first=424 early=1
+LAB_PIPE_PAIR pos=100 first=2019 early=1
+LAB_PIPE_PAIR pos=102 first=10849 early=1
+LAB_PIPE_PAIR pos=104 first=488 early=1
+LAB_PIPE_PAIR pos=106 first=310 early=1
+LAB_PIPE_PAIR pos=108 first=685 early=1
+LAB_PIPE_PAIR pos=110 first=220 early=1
+LAB_PIPE_PAIR pos=112 first=11 early=1
+LAB_PIPE_PAIR pos=114 first=579 early=1
+LAB_PIPE_PAIR pos=116 first=29378 early=1
+LAB_PIPE_PAIR pos=118 first=28557 early=1
+LAB_PIPE_PAIR pos=120 first=3019 early=1
+LAB_PIPE_PAIR pos=122 first=13205 early=1
+LAB_PIPE_PAIR pos=124 first=328 early=1
+LAB_PIPE_PAIR pos=126 first=4173 early=1
+LAB_PIPE_PAIR pos=128 first=11012 early=1
+LAB_PIPE_PAIR pos=130 first=45149 early=1
+LAB_PIPE_PAIR pos=132 first=271 early=1
+LAB_PIPE_PAIR pos=134 first=256 early=1
+LAB_PIPE_PAIR pos=136 first=16 early=1
+LAB_PIPE_PAIR pos=138 first=15 early=1
+LAB_PIPE_PAIR pos=140 first=5670 early=1
+LAB_PIPE_PAIR pos=142 first=25003 early=1
+LAB_PIPE_PAIR pos=144 first=264 early=1
+LAB_PIPE_PAIR pos=146 first=50203 early=1
+LAB_PIPE_PAIR pos=148 first=264 early=1
+LAB_PIPE_PAIR pos=150 first=3136 early=1
+LAB_PIPE_PAIR pos=152 first=6991 early=1
+LAB_PIPE_PAIR pos=154 first=3882 early=1
+LAB_PIPE_PAIR pos=156 first=321 early=1
+LAB_PIPE_PAIR pos=158 first=264 early=1

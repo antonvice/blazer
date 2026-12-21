@@ -1,0 +1,46 @@
+--- experiments/trellis_scan.mojo
++++ experiments/trellis_scan.mojo
+@@ -1,4 +1,4 @@
+-"""Each SIMD group owns four independent Gated DeltaNet state rows through the prompt."""
++"""Each SIMD group owns several independent Gated DeltaNet state rows through the prompt."""
+ from max.gpu import global_idx
+ from max.gpu.host import DeviceContext
+ from std.ffi import external_call
+@@ -13,8 +13,8 @@
+     return external_call["air.simd_sum.f32", Float32](value)
+ 
+ 
+-def scan(p: F, state: Out, dst: Out, count: Int32):
+-    comptime rows = 4
++@always_inline
++def kernel[rows: Int](p: F, state: Out, dst: Out, count: Int32):
+     var i = global_idx.x
+     var row = (i >> 5) * rows
+     var head = row >> 7
+@@ -53,6 +53,25 @@
+         state.unsafe_store[alignment=4](off + j * 128, r)
+ 
+ 
++def scan1(p: F, state: Out, dst: Out, count: Int32):
++    kernel[1](p, state, dst, count)
++
++
++def scan2(p: F, state: Out, dst: Out, count: Int32):
++    kernel[2](p, state, dst, count)
++
++
++def scan4(p: F, state: Out, dst: Out, count: Int32):
++    kernel[4](p, state, dst, count)
++
++
++def scan8(p: F, state: Out, dst: Out, count: Int32):
++    kernel[8](p, state, dst, count)
++
++
+ def main() raises:
+     var ctx = DeviceContext()
+-    _ = ctx.compile_function[scan]()
++    _ = ctx.compile_function[scan1]()
++    _ = ctx.compile_function[scan2]()
++    _ = ctx.compile_function[scan4]()
++    _ = ctx.compile_function[scan8]()

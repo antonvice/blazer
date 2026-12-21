@@ -1,0 +1,162 @@
+[
+  {
+    "name": "p26",
+    "sha256": "4776e8b046a6496ec55fa315939798cd5338a3efdf9c586850be64f282730b7a",
+    "definitions": 1408,
+    "div64": 6,
+    "inner_definitions": 1237,
+    "local_live_peak": 33,
+    "activation_loads": 1,
+    "tape_loads": 4
+  },
+  {
+    "name": "p46",
+    "sha256": "50f2de6e4ce74685f6249f6d1a0a1fb211a81c1424e6e4f327db93080bef3d53",
+    "definitions": 1248,
+    "div64": 8,
+    "inner_definitions": 1077,
+    "local_live_peak": 32,
+    "activation_loads": 1,
+    "tape_loads": 4
+  },
+  {
+    "name": "p47",
+    "sha256": "391da18c7d5bc7299187ab726cbf90569130b9b465480f20c1b6021af21a1610",
+    "definitions": 1248,
+    "div64": 8,
+    "inner_definitions": 1077,
+    "local_live_peak": 32,
+    "activation_loads": 1,
+    "tape_loads": 4
+  },
+  {
+    "name": "p48",
+    "sha256": "421ba9d23c56b786e1220978c0863d5e5835a17e6396b1bdd75b9481df926fb8",
+    "definitions": 1234,
+    "div64": 8,
+    "inner_definitions": 1063,
+    "local_live_peak": 29,
+    "activation_loads": 1,
+    "tape_loads": 4
+  },
+  {
+    "name": "s26",
+    "sha256": "fd7a9ed627e18294da41cd509a7c4585f1d75e1aadd879eaf415766cae65a8c1",
+    "definitions": 543,
+    "div64": 0,
+    "inner_definitions": 464,
+    "local_live_peak": 9,
+    "activation_loads": 1,
+    "tape_loads": 2
+  },
+  {
+    "name": "s46",
+    "sha256": "a4c99af2f3ae696be02cf719dd8f94d592757bcf55e15feee6b699f599037d9a",
+    "definitions": 445,
+    "div64": 0,
+    "inner_definitions": 366,
+    "local_live_peak": 9,
+    "activation_loads": 1,
+    "tape_loads": 2
+  },
+  {
+    "name": "s47",
+    "sha256": "4a1ac20eb19b55517a1c99b15cfe8a5f4b0e8aa90fb04191da16809d8f0c13f4",
+    "definitions": 445,
+    "div64": 0,
+    "inner_definitions": 366,
+    "local_live_peak": 9,
+    "activation_loads": 1,
+    "tape_loads": 2
+  },
+  {
+    "name": "s48",
+    "sha256": "295432e0ead349b090e4cd62513e57dd4b0d2079cd1d7d8261b5077c7555c451",
+    "definitions": 445,
+    "div64": 0,
+    "inner_definitions": 366,
+    "local_live_peak": 9,
+    "activation_loads": 1,
+    "tape_loads": 2
+  },
+  {
+    "name": "t26",
+    "sha256": "6be869c8df491602a99be878b51351704edef1445c0fa80750ec0873283fe702",
+    "definitions": 1037,
+    "div64": 0,
+    "inner_definitions": 916,
+    "local_live_peak": 10,
+    "activation_loads": 1,
+    "tape_loads": 4
+  },
+  {
+    "name": "t46",
+    "sha256": "82c56b91cd2722e62504c76a47490cb57b9d7411468bed16683c16b43239d2de",
+    "definitions": 835,
+    "div64": 0,
+    "inner_definitions": 714,
+    "local_live_peak": 10,
+    "activation_loads": 1,
+    "tape_loads": 4
+  },
+  {
+    "name": "t47",
+    "sha256": "c31fb92f1b8eed9db5cc42144a0e0dc262bd9a8956f624f5c911e4b7adafdc81",
+    "definitions": 835,
+    "div64": 0,
+    "inner_definitions": 714,
+    "local_live_peak": 10,
+    "activation_loads": 1,
+    "tape_loads": 4
+  },
+  {
+    "name": "t48",
+    "sha256": "062b9bb82af1ee5d5a218eade118435be415d61d361fabeddf29305a672607ba",
+    "definitions": 835,
+    "div64": 0,
+    "inner_definitions": 714,
+    "local_live_peak": 10,
+    "activation_loads": 1,
+    "tape_loads": 4
+  },
+  {
+    "name": "v26",
+    "sha256": "727c2fe948eff859fbf8ed35e0ab7e9a84011c9ed9e58aee18853d09850e3e64",
+    "definitions": 1201,
+    "div64": 0,
+    "inner_definitions": 1080,
+    "local_live_peak": 25,
+    "activation_loads": 1,
+    "tape_loads": 4
+  },
+  {
+    "name": "v46",
+    "sha256": "a032f75d6d9d11b7d7f24d71307168d527feb264040395e9cc97d573df2d9092",
+    "definitions": 999,
+    "div64": 0,
+    "inner_definitions": 878,
+    "local_live_peak": 25,
+    "activation_loads": 1,
+    "tape_loads": 4
+  },
+  {
+    "name": "v47",
+    "sha256": "2bbcf06219859a604d6aeace1ed336a798f0521a7646462c89e5c7ee3fd19ff6",
+    "definitions": 999,
+    "div64": 0,
+    "inner_definitions": 878,
+    "local_live_peak": 25,
+    "activation_loads": 1,
+    "tape_loads": 4
+  },
+  {
+    "name": "v48",
+    "sha256": "b574de397a9e371ef7fd043ca517d3df1823562ad8cde563924b9a1668f01a29",
+    "definitions": 999,
+    "div64": 0,
+    "inner_definitions": 878,
+    "local_live_peak": 25,
+    "activation_loads": 1,
+    "tape_loads": 4
+  }
+]

@@ -1,0 +1,40 @@
+--- trellis.metal
++++ trellis.metal
+@@ -80,11 +80,6 @@
+     if(i==0)meta[t]=float2(scale,dot(float4(sum),offset));
+ }
+ 
+-// Keep row scaling ahead of activation scaling at BF16 rounding boundaries.
+-inline float scaled(float v,float level,float2 meta,float scale){
+-    #pragma clang fp reassociate(off)
+-    return fma(v,level,meta.y)*scale*meta.x;
+-}
+ // Split long rows across SIMD groups. Each 8x8 weight tile serves up to 32 tokens.
+ template<int tiles, bool partial>
+ inline void mm(device const char *w,device const char *x,device const float *scales,
+@@ -108,14 +103,13 @@
+         if(tok>=count)continue;
+         float v=acc[p].thread_elements()[z];
+         if(partial)y[(i/32%parts*count+tok)*n+row]=v;
+-        else y[tok*n+row]=scaled(v,level,meta[tok],scales[row]);
++        else y[tok*n+row]=(v*level+meta[tok].y)*scales[row]*meta[tok].x;
+     }
+ }
+ kernel void prefill(device const char *w,device const char *x,device const float *scales,
+     device const float2 *meta,device float *y,constant uint &k,constant float &level,
+     constant uint &n,constant uint &count,ID){
+-    if(count>16)mm<4,false>(w,x,scales,meta,y,k,level,n,count,1,i);
+-    else mm<2,false>(w,x,scales,meta,y,k,level,n,count,1,i);
++    mm<2,false>(w,x,scales,meta,y,k,level,n,count,1,i);
+ }
+ kernel void splitK(device const char *w,device const char *x,device const float *scales,
+     device const float2 *meta,device float *y,constant uint &k,constant float &level,
+@@ -128,7 +122,7 @@
+     device float *y,constant uint &n,constant uint &count,constant float &level,constant uint &parts,ID){
+     float dot=0;
+     for(uint j=0;j<parts;j++)dot+=v[j*n*count+i];
+-    y[i]=scaled(dot,level,meta[i/n],scales[i%n]);
++    y[i]=(dot*level+meta[i/n].y)*scales[i%n]*meta[i/n].x;
+ }
+ kernel void conv(device float *p,device const float4 *w,device float3 *state,constant uint &count,ID){
+     float3 h=state[i];

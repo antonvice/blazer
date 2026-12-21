@@ -1,0 +1,139 @@
+--- worker.mm
++++ worker.mm
+@@ -147,9 +147,11 @@
+ #include "trellis_profile.h"
+ #include "affine.h"
+ #include "affine_mtp.h"
++#include "affine_smart.h"
+ struct Run {
+     std::unique_ptr<Affine> affine;
+     std::unique_ptr<Draft> mtp;
++    Shortlist shortlist;
+     bool verifying=false;
+     int accepted=0,attempts=0;
+     double draftMs=0,verifyMs=0;
+@@ -316,8 +318,12 @@
+                 throw std::runtime_error("expected Qwen3.5 affine 2 or 4-bit group 64");
+             if(bits!=4||kv8||plan||trace||stages.buffer)throw std::runtime_error("MTP requires plain 4-bit affine GPU mode");
+             mtp.reset(new Draft(getenv("LAB_MTP_HEAD")?:".cache/models/Qwen3.5-4B-MTP-BF16.gguf"));
+-            for(auto op:{"draft","verify2","join","forkstate"})
++            for(auto op:{"draft","verify2","join"})
+                 pipes[op]=pipeline([NSString stringWithFormat:@".cache/affine-mtp/%s.metallib",op]);
++            for(auto op:{"delta2","shortlist"})
++                pipes[op]=pipeline([NSString stringWithFormat:@".cache/affine-smart/%s.metallib",op]);
++            for(NSString *op in @[@"conv2",@"coefficients",@"gate2",@"compactBest"])
++                pipes[op.UTF8String]=pipeline(@".cache/affine-smart/state.metallib",op);
+             affine.reset(new Affine{t,bits});
+             for(auto op:{"a","short","shared"})
+                 pipes[op]=pipeline([NSString stringWithFormat:@".cache/affine-tile/%s%d.metallib",op,bits]);
+@@ -356,7 +362,7 @@
+                 auto address=b.gpuAddress;
+                 MTLResourceUsage usage=i==dst?MTLResourceUsageWrite:MTLResourceUsageRead;
+                 if(i==dst&&b==x)usage|=MTLResourceUsageRead;
+-                if(i==update)usage|=MTLResourceUsageWrite;
++                if(i==update||(i==3&&!strcmp(name,"delta2")))usage|=MTLResourceUsageWrite;
+                 [enc useResource:b usage:usage];
+                 [enc setBytes:&address length:8 atIndex:i++];
+             }else [enc setBuffer:b offset:0 atIndex:i++];
+@@ -693,29 +699,25 @@
+                     bind("rms",{x,weight,norm});[enc setBufferOffset:(n-1)*K*4 atIndex:0];launch(1024,1024);
+                     if(weight==layer->post)node(6);
+                 }
+-                linear(head,norm,logits,true);
+-                bind("best",{logits,winner});launch(512,512);
++                draftVocab();
+             }
+             finishGPU();
+             draftMs+=Ms(Clock::now()-start).count();
+             return predict?*(int*)winner.contents:-1;
+         }
+     }
++    void draftVocab(){
++        bind("shortlist",{head.tape,head.scales,head.biases,norm,logits,shortlist.ids},true);
++        launch(shortlist.padded()*8,64);
++        bind("compactBest",{logits,winner,shortlist.ids});arg(3,shortlist.size);launch(512,512);
++    }
+     void pairState(Layer &l){
+         int i=&l-layers.data();
+         auto h=mtp->alternateH[i],s=mtp->alternateS[i];
+-        // Keep row one committed. Fork only the mutable recurrent buffers.
+-        for(int j=0;j<2;j++){
+-            if(j){
+-                bind("forkstate",{l.history,l.ssm,h,s},true,2,3);launch(32*128*128/4);
+-            }
+-            bind("conv",{temp,l.a,j?h:l.history});
+-            [enc setBufferOffset:j*12352*4 atIndex:0];arg(3,1);launch(8192);
+-            bind("delta",{temp,l.b,l.c,l.d,j?s:l.ssm,mix});
+-            [enc setBufferOffset:j*12352*4 atIndex:0];
+-            [enc setBufferOffset:j*4096*4 atIndex:5];
+-            arg(6,1);arg(7,0);launch(32*512,512);
+-        }
++        bind("conv2",{temp,l.a,l.history,h});launch(8192);
++        bind("coefficients",{temp,l.b,l.c});launch(1024);
++        bind("delta2",{temp,l.ssm,s,mix},true,2,1);launch(4096*32);
++        bind("gate2",{temp,l.d,mix});launch(8192);
+     }
+     bool matched=false;
+     int verify(int token,int draft){
+@@ -842,6 +844,7 @@
+             lean=true;kv8=false;direct=true;
+         }
+         Run run(t,packed);
++        run.shortlist.prepare(vocab);
+         if(getenv("LAB_QTIP_CHECK")&&direct){run.check();llama_model_free(model);return 0;}
+         fprintf(stderr,"Ready in %.2f s, %.2f GB allocated on %s\n",Ms(Clock::now()-loaded).count()/1000,gpu.currentAllocatedSize/1e9,gpu.name.UTF8String);
+         Sessions sessions;
+@@ -900,6 +903,8 @@
+                 if(!reused)for(auto &l:run.layers)if(l.recurrent){
+                     memset(l.history.contents,0,l.history.length);memset(l.ssm.contents,0,l.ssm.length);
+                 }
++                Budget budget;
++                run.shortlist.reset(ids,n);
+                 run.attempts=run.accepted=0;
+                 run.draftMs=run.verifyMs=0;
+                 for(int i=0;i<n;i+=batch){
+@@ -936,6 +941,7 @@
+                         printed=end;
+                     }
+                     tokens.push_back(next);
++                    run.shortlist.add(next);
+                 };
+                 std::vector<int> shifted(ids+(n-1)/batch*batch+1,ids+n);
+                 shifted.push_back(next);
+@@ -943,7 +949,17 @@
+                     emit(next);
+                     int left=cap-int(tokens.size());
+                     if(!left)break;
+-                    if(left==1){next=run.step(&next,1,true);continue;}
++                    if(left==1||budget.stopped){next=run.step(&next,1,true);continue;}
++                    if(budget.probes<3){
++                        // Prime the draft keys for the committed prefix while measuring real target steps.
++                        run.propose(shifted.data(),shifted.size(),false);
++                        auto begin=Clock::now();
++                        next=run.step(&next,1,true);
++                        budget.single[budget.probes++]=llround(Ms(Clock::now()-begin).count()*1000);
++                        shifted={next};
++                        continue;
++                    }
++                    auto begin=Clock::now();
+                     int draft=run.propose(shifted.data(),shifted.size(),true);
+                     next=run.verify(next,draft);
+                     if(run.matched){
+@@ -951,13 +967,16 @@
+                         emit(draft);
+                         shifted={draft,next};
+                     }else shifted={next};
++                    if(!stopped(next)&&int(tokens.size())+2<cap)
++                        budget.observe(run.matched,Ms(Clock::now()-begin).count(),tokens.size()+1);
+                 }
+                 if((int)tokens.size()==cap)text.resize(completeBytes(text));
+                 double ms=Ms(Clock::now()-start).count();
+                 Json result={{"text",text},{"tokens",tokens},{"prompt_tokens",n},{"ms",ms},
+                     {"ttft_ms",Ms(first-start).count()},{"gpu_ms",run.gpuMs},{"ids",std::vector<int>(ids,ids+n)}};
+                 result["mtp"]={{"accepted",run.accepted},{"attempts",run.attempts},
+-                    {"draft_ms",run.draftMs},{"verify_ms",run.verifyMs}};
++                    {"draft_ms",run.draftMs},{"verify_ms",run.verifyMs},{"rows",run.shortlist.size},
++                    {"stop_after",budget.stopped},{"single_us",budget.single}};
+                 if(dir&&getenv("LAB_FIRST_LOGITS")){
+                     std::ofstream f(getenv("LAB_FIRST_LOGITS"),std::ios::app|std::ios::binary);
+                     f.write((char*)run.logits.contents,N*4);

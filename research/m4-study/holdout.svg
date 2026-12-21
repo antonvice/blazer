@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="735"><rect width="100%" height="100%" fill="white"/><g font-family="Helvetica Neue,Arial,sans-serif">
+<text x="40" y="39" font-size="14" fill="#00796f" font-weight="700" text-anchor="start">APPLE M4    /    QWEN3.5-4B</text>
+<text x="40" y="79" font-size="30" fill="#152e44" font-weight="700" text-anchor="start">Does combining the projections help chat?</text>
+<text x="40" y="109" font-size="17" fill="#496276" font-weight="400" text-anchor="start">Four held-out conversations, three rounds each. Seconds for a 48-token reply. Lower is faster.</text>
+<circle cx="240" cy="150" r="6" fill="#152e44" stroke="white" stroke-width="1.4"/>
+<text x="253" y="155" font-size="16" fill="#152e44" font-weight="600" text-anchor="start">Stock llama.cpp</text>
+<circle cx="482" cy="150" r="6" fill="#00796f" stroke="white" stroke-width="1.4"/>
+<text x="495" y="155" font-size="16" fill="#00796f" font-weight="600" text-anchor="start">Our native build</text>
+<circle cx="724" cy="150" r="6" fill="#6651ac" stroke="white" stroke-width="1.4"/>
+<text x="737" y="155" font-size="16" fill="#6651ac" font-weight="600" text-anchor="start">Our combined projection</text>
+<path d="M244 180 L244 620" stroke="#d8e3e9" stroke-linecap="round" stroke-width="1"/>
+<text x="244" y="645" font-size="14" fill="#496276" font-weight="400" text-anchor="middle">0 s</text>
+<path d="M358 180 L358 620" stroke="#d8e3e9" stroke-linecap="round" stroke-width="1"/>
+<text x="358" y="645" font-size="14" fill="#496276" font-weight="400" text-anchor="middle">3.4 s</text>
+<path d="M472 180 L472 620" stroke="#d8e3e9" stroke-linecap="round" stroke-width="1"/>
+<text x="472" y="645" font-size="14" fill="#496276" font-weight="400" text-anchor="middle">6.8 s</text>
+<path d="M586 180 L586 620" stroke="#d8e3e9" stroke-linecap="round" stroke-width="1"/>
+<text x="586" y="645" font-size="14" fill="#496276" font-weight="400" text-anchor="middle">10.2 s</text>
+<path d="M700 180 L700 620" stroke="#d8e3e9" stroke-linecap="round" stroke-width="1"/>
+<text x="700" y="645" font-size="14" fill="#496276" font-weight="400" text-anchor="middle">13.6 s</text>
+<path d="M814 180 L814 620" stroke="#d8e3e9" stroke-linecap="round" stroke-width="1"/>
+<text x="814" y="645" font-size="14" fill="#496276" font-weight="400" text-anchor="middle">17 s</text>
+<text x="1028" y="155" font-size="15" fill="#496276" font-weight="600" text-anchor="end">Median</text>
+<text x="40" y="233" font-size="18" fill="#152e44" font-weight="600" text-anchor="start">Kitchen herbs</text>
+<path d="M430.78226897058744 200 L790.2595572682353 200" stroke="#152e44" stroke-linecap="round" stroke-width="2"/>
+<circle cx="430.78226897058744" cy="200" r="4" fill="#152e44" stroke="white" stroke-width="1.4"/>
+<circle cx="436.84250477941146" cy="200" r="7" fill="#152e44" stroke="white" stroke-width="1.4"/>
+<circle cx="790.2595572682353" cy="200" r="4" fill="#152e44" stroke="white" stroke-width="1.4"/>
+<text x="1028" y="206" font-size="17" fill="#152e44" font-weight="600" text-anchor="end">5.75 s</text>
+<path d="M446.45350807705853 227 L638.5580221547059 227" stroke="#00796f" stroke-linecap="round" stroke-width="2"/>
+<circle cx="446.45350807705853" cy="227" r="4" fill="#00796f" stroke="white" stroke-width="1.4"/>
+<circle cx="458.5794631617652" cy="227" r="7" fill="#00796f" stroke="white" stroke-width="1.4"/>
+<circle cx="638.5580221547059" cy="227" r="4" fill="#00796f" stroke="white" stroke-width="1.4"/>
+<text x="1028" y="233" font-size="17" fill="#00796f" font-weight="600" text-anchor="end">6.40 s</text>
+<path d="M454.398478257647 254 L501.637623602941 254" stroke="#6651ac" stroke-linecap="round" stroke-width="2"/>
+<circle cx="454.398478257647" cy="254" r="4" fill="#6651ac" stroke="white" stroke-width="1.4"/>
+<circle cx="487.07951764705854" cy="254" r="7" fill="#6651ac" stroke="white" stroke-width="1.4"/>
+<circle cx="501.637623602941" cy="254" r="4" fill="#6651ac" stroke="white" stroke-width="1.4"/>
+<text x="1028" y="260" font-size="17" fill="#6651ac" font-weight="600" text-anchor="end">7.25 s</text>
+<text x="40" y="345" font-size="18" fill="#152e44" font-weight="600" text-anchor="start">Delayed train</text>
+<path d="M486.92331387470574 312 L514.8410980370583 312" stroke="#152e44" stroke-linecap="round" stroke-width="2"/>
+<circle cx="486.92331387470574" cy="312" r="4" fill="#152e44" stroke="white" stroke-width="1.4"/>
+<circle cx="505.98015462117587" cy="312" r="7" fill="#152e44" stroke="white" stroke-width="1.4"/>
+<circle cx="514.8410980370583" cy="312" r="4" fill="#152e44" stroke="white" stroke-width="1.4"/>
+<text x="1028" y="318" font-size="17" fill="#152e44" font-weight="600" text-anchor="end">7.81 s</text>
+<path d="M483.8465838011765 339 L664.5658787500003 339" stroke="#00796f" stroke-linecap="round" stroke-width="2"/>
+<circle cx="483.8465838011765" cy="339" r="4" fill="#00796f" stroke="white" stroke-width="1.4"/>
+<circle cx="504.3391581505883" cy="339" r="7" fill="#00796f" stroke="white" stroke-width="1.4"/>
+<circle cx="664.5658787500003" cy="339" r="4" fill="#00796f" stroke="white" stroke-width="1.4"/>
+<text x="1028" y="345" font-size="17" fill="#00796f" font-weight="600" text-anchor="end">7.76 s</text>
+<path d="M458.3876888747062 366 L523.1930174376467 366" stroke="#6651ac" stroke-linecap="round" stroke-width="2"/>
+<circle cx="458.3876888747062" cy="366" r="4" fill="#6651ac" stroke="white" stroke-width="1.4"/>
+<circle cx="512.6465127717647" cy="366" r="7" fill="#6651ac" stroke="white" stroke-width="1.4"/>
+<circle cx="523.1930174376467" cy="366" r="4" fill="#6651ac" stroke="white" stroke-width="1.4"/>
+<text x="1028" y="372" font-size="17" fill="#6651ac" font-weight="600" text-anchor="end">8.01 s</text>
+<text x="40" y="457" font-size="18" fill="#152e44" font-weight="600" text-anchor="start">Dense bread</text>
+<path d="M422.09876605176464 424 L504.2662945476471 424" stroke="#152e44" stroke-linecap="round" stroke-width="2"/>
+<circle cx="422.09876605176464" cy="424" r="4" fill="#152e44" stroke="white" stroke-width="1.4"/>
+<circle cx="488.42906530529416" cy="424" r="7" fill="#152e44" stroke="white" stroke-width="1.4"/>
+<circle cx="504.2662945476471" cy="424" r="4" fill="#152e44" stroke="white" stroke-width="1.4"/>
+<text x="1028" y="430" font-size="17" fill="#152e44" font-weight="600" text-anchor="end">7.29 s</text>
+<path d="M425.05313332 451 L542.0921022682353 451" stroke="#00796f" stroke-linecap="round" stroke-width="2"/>
+<circle cx="425.05313332" cy="451" r="4" fill="#00796f" stroke="white" stroke-width="1.4"/>
+<circle cx="454.1896319005881" cy="451" r="7" fill="#00796f" stroke="white" stroke-width="1.4"/>
+<circle cx="542.0921022682353" cy="451" r="4" fill="#00796f" stroke="white" stroke-width="1.4"/>
+<text x="1028" y="457" font-size="17" fill="#00796f" font-weight="600" text-anchor="end">6.27 s</text>
+<path d="M473.3599040217647 478 L542.6343371323528 478" stroke="#6651ac" stroke-linecap="round" stroke-width="2"/>
+<circle cx="473.3599040217647" cy="478" r="4" fill="#6651ac" stroke="white" stroke-width="1.4"/>
+<circle cx="514.9776395588235" cy="478" r="7" fill="#6651ac" stroke="white" stroke-width="1.4"/>
+<circle cx="542.6343371323528" cy="478" r="4" fill="#6651ac" stroke="white" stroke-width="1.4"/>
+<text x="1028" y="484" font-size="17" fill="#6651ac" font-weight="600" text-anchor="end">8.08 s</text>
+<text x="40" y="569" font-size="18" fill="#152e44" font-weight="600" text-anchor="start">Mystery opening</text>
+<path d="M451.20461455882355 536 L790.4083398417647 536" stroke="#152e44" stroke-linecap="round" stroke-width="2"/>
+<circle cx="451.20461455882355" cy="536" r="4" fill="#152e44" stroke="white" stroke-width="1.4"/>
+<circle cx="458.72295925352853" cy="536" r="7" fill="#152e44" stroke="white" stroke-width="1.4"/>
+<circle cx="790.4083398417647" cy="536" r="4" fill="#152e44" stroke="white" stroke-width="1.4"/>
+<text x="1028" y="542" font-size="17" fill="#152e44" font-weight="600" text-anchor="end">6.40 s</text>
+<path d="M428.43848905529387 563 L650.935435220588 563" stroke="#00796f" stroke-linecap="round" stroke-width="2"/>
+<circle cx="428.43848905529387" cy="563" r="4" fill="#00796f" stroke="white" stroke-width="1.4"/>
+<circle cx="445.96931822411705" cy="563" r="7" fill="#00796f" stroke="white" stroke-width="1.4"/>
+<circle cx="650.935435220588" cy="563" r="4" fill="#00796f" stroke="white" stroke-width="1.4"/>
+<text x="1028" y="569" font-size="17" fill="#00796f" font-weight="600" text-anchor="end">6.02 s</text>
+<path d="M478.3636895588237 590 L522.5247972170588 590" stroke="#6651ac" stroke-linecap="round" stroke-width="2"/>
+<circle cx="478.3636895588237" cy="590" r="4" fill="#6651ac" stroke="white" stroke-width="1.4"/>
+<circle cx="484.23813889705866" cy="590" r="7" fill="#6651ac" stroke="white" stroke-width="1.4"/>
+<circle cx="522.5247972170588" cy="590" r="4" fill="#6651ac" stroke="white" stroke-width="1.4"/>
+<text x="1028" y="596" font-size="17" fill="#6651ac" font-weight="600" text-anchor="end">7.16 s</text>
+<path d="M40 666 L1040 666" stroke="#d8e3e9" stroke-linecap="round" stroke-width="1"/>
+<text x="40" y="700" font-size="17" fill="#152e44" font-weight="600" text-anchor="start">Combined projection won 4/12 pairs against stock and 5/12 against our native build. Large dots mark medians.</text>
+</g></svg>

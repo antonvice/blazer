@@ -1,0 +1,148 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="760" viewBox="0 0 1100 760">
+<rect width="1100" height="760" fill="#fff"/><g font-family="Helvetica Neue, Arial, sans-serif">
+<text x="40" y="48" fill="#172e46" font-size="30" font-weight="700" text-anchor="start">Qwen3.5-4B  /  Everyday conversation on Apple M4</text>
+<text x="40" y="80" fill="#486279" font-size="18" font-weight="400" text-anchor="start">Four prompts · 64-token cap · One request at a time · Warm servers · Prompt reuse off</text>
+<text x="40" y="123" fill="#172e46" font-size="18" font-weight="700" text-anchor="start">Q4_K_M  /  Local GGUF</text>
+<text x="722" y="123" fill="#486279" font-size="15" font-weight="600" text-anchor="end">tok/s ↑</text>
+<text x="841" y="123" fill="#486279" font-size="15" font-weight="600" text-anchor="end">First text ↓</text>
+<text x="960" y="123" fill="#486279" font-size="15" font-weight="600" text-anchor="end">Total ↓</text>
+<text x="1048" y="123" fill="#486279" font-size="15" font-weight="600" text-anchor="end">Runs</text>
+<path d="M40 138 L1055 138" stroke="#dce4eb" stroke-width="1" stroke-linecap="round"/>
+<path d="M275 145 L275 391" stroke="#dce4eb" stroke-width="1" stroke-linecap="round"/>
+<text x="275" y="410" fill="#486279" font-size="14" font-weight="400" text-anchor="middle">0</text>
+<path d="M353.6 145 L353.6 391" stroke="#dce4eb" stroke-width="1" stroke-linecap="round"/>
+<text x="353.6" y="410" fill="#486279" font-size="14" font-weight="400" text-anchor="middle">2</text>
+<path d="M432.2 145 L432.2 391" stroke="#dce4eb" stroke-width="1" stroke-linecap="round"/>
+<text x="432.2" y="410" fill="#486279" font-size="14" font-weight="400" text-anchor="middle">4</text>
+<path d="M510.8 145 L510.8 391" stroke="#dce4eb" stroke-width="1" stroke-linecap="round"/>
+<text x="510.8" y="410" fill="#486279" font-size="14" font-weight="400" text-anchor="middle">6</text>
+<path d="M589.4 145 L589.4 391" stroke="#dce4eb" stroke-width="1" stroke-linecap="round"/>
+<text x="589.4" y="410" fill="#486279" font-size="14" font-weight="400" text-anchor="middle">8</text>
+<path d="M668 145 L668 391" stroke="#dce4eb" stroke-width="1" stroke-linecap="round"/>
+<text x="668" y="410" fill="#486279" font-size="14" font-weight="400" text-anchor="middle">10</text>
+<text x="40" y="176" fill="#172e46" font-size="18" font-weight="600" text-anchor="start">Stock llama.cpp</text>
+<path d="M275 170 L575.2149559971967 170" stroke="#172e46" stroke-width="5" stroke-linecap="round"/>
+<circle cx="560.821041414395" cy="161" r="4" fill="#fff" stroke="#172e46" stroke-width="1.7"/>
+<circle cx="615.1254008929889" cy="167" r="4" fill="#fff" stroke="#172e46" stroke-width="1.7"/>
+<circle cx="622.4673072120495" cy="173" r="4" fill="#fff" stroke="#172e46" stroke-width="1.7"/>
+<circle cx="604.4390385260656" cy="179" r="4" fill="#fff" stroke="#172e46" stroke-width="1.7"/>
+<circle cx="594.0130434119224" cy="161" r="4" fill="#fff" stroke="#172e46" stroke-width="1.7"/>
+<circle cx="593.7462057040465" cy="167" r="4" fill="#fff" stroke="#172e46" stroke-width="1.7"/>
+<circle cx="523.904250734116" cy="173" r="4" fill="#fff" stroke="#172e46" stroke-width="1.7"/>
+<circle cx="565.0930086013018" cy="179" r="4" fill="#fff" stroke="#172e46" stroke-width="1.7"/>
+<circle cx="535.4052007048842" cy="161" r="4" fill="#fff" stroke="#172e46" stroke-width="1.7"/>
+<circle cx="526.9813910011574" cy="167" r="4" fill="#fff" stroke="#172e46" stroke-width="1.7"/>
+<circle cx="493.1281945765674" cy="173" r="4" fill="#fff" stroke="#172e46" stroke-width="1.7"/>
+<circle cx="585.3369033930917" cy="179" r="4" fill="#fff" stroke="#172e46" stroke-width="1.7"/>
+<path d="M575.2149559971967 157 L575.2149559971967 183" stroke="#172e46" stroke-width="3" stroke-linecap="round"/>
+<text x="722" y="176" fill="#172e46" font-size="18" font-weight="700" text-anchor="end">7.64</text>
+<text x="841" y="176" fill="#172e46" font-size="17" font-weight="400" text-anchor="end">1.13 s</text>
+<text x="960" y="176" fill="#172e46" font-size="17" font-weight="400" text-anchor="end">9.67 s</text>
+<text x="1048" y="176" fill="#486279" font-size="17" font-weight="400" text-anchor="end">12</text>
+<text x="40" y="225" fill="#007a70" font-size="18" font-weight="600" text-anchor="start">Our native server</text>
+<path d="M275 219 L545.9709772011935 219" stroke="#007a70" stroke-width="5" stroke-linecap="round"/>
+<circle cx="569.4649678318037" cy="210" r="4" fill="#fff" stroke="#007a70" stroke-width="1.7"/>
+<circle cx="482.27507987445114" cy="216" r="4" fill="#fff" stroke="#007a70" stroke-width="1.7"/>
+<circle cx="560.8546238360935" cy="222" r="4" fill="#fff" stroke="#007a70" stroke-width="1.7"/>
+<circle cx="579.3986022179456" cy="228" r="4" fill="#fff" stroke="#007a70" stroke-width="1.7"/>
+<circle cx="546.51433520006" cy="210" r="4" fill="#fff" stroke="#007a70" stroke-width="1.7"/>
+<circle cx="431.9215833304326" cy="216" r="4" fill="#fff" stroke="#007a70" stroke-width="1.7"/>
+<circle cx="479.2737075501023" cy="222" r="4" fill="#fff" stroke="#007a70" stroke-width="1.7"/>
+<circle cx="516.0114166488966" cy="228" r="4" fill="#fff" stroke="#007a70" stroke-width="1.7"/>
+<circle cx="539.888061216969" cy="210" r="4" fill="#fff" stroke="#007a70" stroke-width="1.7"/>
+<circle cx="552.2317866686615" cy="216" r="4" fill="#fff" stroke="#007a70" stroke-width="1.7"/>
+<circle cx="545.4276192023269" cy="222" r="4" fill="#fff" stroke="#007a70" stroke-width="1.7"/>
+<circle cx="624.8905582002055" cy="228" r="4" fill="#fff" stroke="#007a70" stroke-width="1.7"/>
+<path d="M545.9709772011935 206 L545.9709772011935 232" stroke="#007a70" stroke-width="3" stroke-linecap="round"/>
+<text x="722" y="225" fill="#007a70" font-size="18" font-weight="700" text-anchor="end">6.89</text>
+<text x="841" y="225" fill="#172e46" font-size="17" font-weight="400" text-anchor="end">1.00 s</text>
+<text x="960" y="225" fill="#172e46" font-size="17" font-weight="400" text-anchor="end">10.26 s</text>
+<text x="1048" y="225" fill="#486279" font-size="17" font-weight="400" text-anchor="end">12</text>
+<text x="40" y="274" fill="#ac5220" font-size="18" font-weight="600" text-anchor="start">Ours + Q4 head ×1</text>
+<path d="M275 268 L437.5810430757135 268" stroke="#ac5220" stroke-width="5" stroke-linecap="round"/>
+<circle cx="446.9937786934709" cy="259" r="4" fill="#fff" stroke="#ac5220" stroke-width="1.7"/>
+<circle cx="456.9672644471956" cy="265" r="4" fill="#fff" stroke="#ac5220" stroke-width="1.7"/>
+<circle cx="426.80356634456257" cy="271" r="4" fill="#fff" stroke="#ac5220" stroke-width="1.7"/>
+<circle cx="428.16830745795613" cy="277" r="4" fill="#fff" stroke="#ac5220" stroke-width="1.7"/>
+<path d="M437.5810430757135 255 L437.5810430757135 281" stroke="#ac5220" stroke-width="3" stroke-linecap="round"/>
+<text x="722" y="274" fill="#ac5220" font-size="18" font-weight="700" text-anchor="end">4.14</text>
+<text x="841" y="274" fill="#172e46" font-size="17" font-weight="400" text-anchor="end">1.03 s</text>
+<text x="960" y="274" fill="#172e46" font-size="17" font-weight="400" text-anchor="end">16.35 s</text>
+<text x="1048" y="274" fill="#486279" font-size="17" font-weight="400" text-anchor="end">4</text>
+<text x="40" y="323" fill="#ac5220" font-size="18" font-weight="600" text-anchor="start">Ours + Q4 head ×2</text>
+<path d="M275 317 L414.92103985284166 317" stroke="#ac5220" stroke-width="5" stroke-linecap="round"/>
+<circle cx="415.99402816470877" cy="308" r="4" fill="#fff" stroke="#ac5220" stroke-width="1.7"/>
+<circle cx="413.8480515409746" cy="314" r="4" fill="#fff" stroke="#ac5220" stroke-width="1.7"/>
+<circle cx="421.5455745792634" cy="320" r="4" fill="#fff" stroke="#ac5220" stroke-width="1.7"/>
+<circle cx="407.4730051941842" cy="326" r="4" fill="#fff" stroke="#ac5220" stroke-width="1.7"/>
+<path d="M414.92103985284166 304 L414.92103985284166 330" stroke="#ac5220" stroke-width="3" stroke-linecap="round"/>
+<text x="722" y="323" fill="#ac5220" font-size="18" font-weight="700" text-anchor="end">3.56</text>
+<text x="841" y="323" fill="#172e46" font-size="17" font-weight="400" text-anchor="end">1.59 s</text>
+<text x="960" y="323" fill="#172e46" font-size="17" font-weight="400" text-anchor="end">19.51 s</text>
+<text x="1048" y="323" fill="#486279" font-size="17" font-weight="400" text-anchor="end">4</text>
+<text x="40" y="372" fill="#ac5220" font-size="18" font-weight="600" text-anchor="start">Ours + BF16 head ×1</text>
+<path d="M275 366 L428.8963022810604 366" stroke="#ac5220" stroke-width="5" stroke-linecap="round"/>
+<circle cx="423.1703525047947" cy="357" r="4" fill="#fff" stroke="#ac5220" stroke-width="1.7"/>
+<circle cx="434.6222520573261" cy="363" r="4" fill="#fff" stroke="#ac5220" stroke-width="1.7"/>
+<circle cx="438.44572286988483" cy="369" r="4" fill="#fff" stroke="#ac5220" stroke-width="1.7"/>
+<circle cx="420.10163701334375" cy="375" r="4" fill="#fff" stroke="#ac5220" stroke-width="1.7"/>
+<path d="M428.8963022810604 353 L428.8963022810604 379" stroke="#ac5220" stroke-width="3" stroke-linecap="round"/>
+<text x="722" y="372" fill="#ac5220" font-size="18" font-weight="700" text-anchor="end">3.92</text>
+<text x="841" y="372" fill="#172e46" font-size="17" font-weight="400" text-anchor="end">2.02 s</text>
+<text x="960" y="372" fill="#172e46" font-size="17" font-weight="400" text-anchor="end">18.01 s</text>
+<text x="1048" y="372" fill="#486279" font-size="17" font-weight="400" text-anchor="end">4</text>
+<text x="40" y="455" fill="#172e46" font-size="18" font-weight="700" text-anchor="start">BF16  /  Same source weights</text>
+<text x="722" y="455" fill="#486279" font-size="15" font-weight="600" text-anchor="end">tok/s ↑</text>
+<text x="841" y="455" fill="#486279" font-size="15" font-weight="600" text-anchor="end">First text ↓</text>
+<text x="960" y="455" fill="#486279" font-size="15" font-weight="600" text-anchor="end">Total ↓</text>
+<text x="1048" y="455" fill="#486279" font-size="15" font-weight="600" text-anchor="end">Runs</text>
+<path d="M40 470 L1055 470" stroke="#dce4eb" stroke-width="1" stroke-linecap="round"/>
+<path d="M275 477 L275 625" stroke="#dce4eb" stroke-width="1" stroke-linecap="round"/>
+<text x="275" y="644" fill="#486279" font-size="14" font-weight="400" text-anchor="middle">0</text>
+<path d="M353.6 477 L353.6 625" stroke="#dce4eb" stroke-width="1" stroke-linecap="round"/>
+<text x="353.6" y="644" fill="#486279" font-size="14" font-weight="400" text-anchor="middle">2</text>
+<path d="M432.2 477 L432.2 625" stroke="#dce4eb" stroke-width="1" stroke-linecap="round"/>
+<text x="432.2" y="644" fill="#486279" font-size="14" font-weight="400" text-anchor="middle">4</text>
+<path d="M510.8 477 L510.8 625" stroke="#dce4eb" stroke-width="1" stroke-linecap="round"/>
+<text x="510.8" y="644" fill="#486279" font-size="14" font-weight="400" text-anchor="middle">6</text>
+<path d="M589.4 477 L589.4 625" stroke="#dce4eb" stroke-width="1" stroke-linecap="round"/>
+<text x="589.4" y="644" fill="#486279" font-size="14" font-weight="400" text-anchor="middle">8</text>
+<path d="M668 477 L668 625" stroke="#dce4eb" stroke-width="1" stroke-linecap="round"/>
+<text x="668" y="644" fill="#486279" font-size="14" font-weight="400" text-anchor="middle">10</text>
+<text x="40" y="508" fill="#172e46" font-size="18" font-weight="600" text-anchor="start">Stock llama.cpp</text>
+<path d="M275 502 L344.69955005780207 502" stroke="#172e46" stroke-width="5" stroke-linecap="round"/>
+<circle cx="342.46668602461074" cy="493" r="4" fill="#fff" stroke="#172e46" stroke-width="1.7"/>
+<circle cx="347.1924575003349" cy="499" r="4" fill="#fff" stroke="#172e46" stroke-width="1.7"/>
+<circle cx="343.24799334054654" cy="505" r="4" fill="#fff" stroke="#172e46" stroke-width="1.7"/>
+<circle cx="346.15110677505766" cy="511" r="4" fill="#fff" stroke="#172e46" stroke-width="1.7"/>
+<path d="M344.69955005780207 489 L344.69955005780207 515" stroke="#172e46" stroke-width="3" stroke-linecap="round"/>
+<text x="722" y="508" fill="#172e46" font-size="18" font-weight="700" text-anchor="end">1.77</text>
+<text x="841" y="508" fill="#172e46" font-size="17" font-weight="400" text-anchor="end">1.30 s</text>
+<text x="960" y="508" fill="#172e46" font-size="17" font-weight="400" text-anchor="end">37.66 s</text>
+<text x="1048" y="508" fill="#486279" font-size="17" font-weight="400" text-anchor="end">4</text>
+<text x="40" y="557" fill="#007a70" font-size="18" font-weight="600" text-anchor="start">Our native server</text>
+<path d="M275 551 L354.782443692299 551" stroke="#007a70" stroke-width="5" stroke-linecap="round"/>
+<circle cx="341.4891037648291" cy="542" r="4" fill="#fff" stroke="#007a70" stroke-width="1.7"/>
+<circle cx="348.8820918144251" cy="548" r="4" fill="#fff" stroke="#007a70" stroke-width="1.7"/>
+<circle cx="360.68279557017286" cy="554" r="4" fill="#fff" stroke="#007a70" stroke-width="1.7"/>
+<circle cx="361.4766389841079" cy="560" r="4" fill="#fff" stroke="#007a70" stroke-width="1.7"/>
+<path d="M354.782443692299 538 L354.782443692299 564" stroke="#007a70" stroke-width="3" stroke-linecap="round"/>
+<text x="722" y="557" fill="#007a70" font-size="18" font-weight="700" text-anchor="end">2.03</text>
+<text x="841" y="557" fill="#172e46" font-size="17" font-weight="400" text-anchor="end">1.98 s</text>
+<text x="960" y="557" fill="#172e46" font-size="17" font-weight="400" text-anchor="end">33.05 s</text>
+<text x="1048" y="557" fill="#486279" font-size="17" font-weight="400" text-anchor="end">4</text>
+<text x="40" y="606" fill="#6252ae" font-size="18" font-weight="600" text-anchor="start">Modular MAX</text>
+<path d="M275 600 L375.7332645103004 600" stroke="#6252ae" stroke-width="5" stroke-linecap="round"/>
+<circle cx="366.1222673866665" cy="591" r="4" fill="#fff" stroke="#6252ae" stroke-width="1.7"/>
+<circle cx="361.0741570971903" cy="597" r="4" fill="#fff" stroke="#6252ae" stroke-width="1.7"/>
+<circle cx="385.34426163393437" cy="603" r="4" fill="#fff" stroke="#6252ae" stroke-width="1.7"/>
+<circle cx="413.2894410011043" cy="609" r="4" fill="#fff" stroke="#6252ae" stroke-width="1.7"/>
+<path d="M375.7332645103004 587 L375.7332645103004 613" stroke="#6252ae" stroke-width="3" stroke-linecap="round"/>
+<text x="722" y="606" fill="#6252ae" font-size="18" font-weight="700" text-anchor="end">2.56</text>
+<text x="841" y="606" fill="#172e46" font-size="17" font-weight="400" text-anchor="end">1.31 s</text>
+<text x="960" y="606" fill="#172e46" font-size="17" font-weight="400" text-anchor="end">26.03 s</text>
+<text x="1048" y="606" fill="#486279" font-size="17" font-weight="400" text-anchor="end">4</text>
+<path d="M40 677 L1055 677" stroke="#dce4eb" stroke-width="1" stroke-linecap="round"/>
+<text x="40" y="705" fill="#486279" font-size="16" font-weight="400" text-anchor="start">Lines show median streamed tokens/s. Circles show individual requests. Times are client medians.</text>
+<text x="40" y="732" fill="#486279" font-size="16" font-weight="400" text-anchor="start">Sequential runs on a busy Mac. MAX rejected Q4_K. The experimental Mojo GPU kernel ran separately.</text>
+</g></svg>

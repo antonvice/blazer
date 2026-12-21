@@ -1,0 +1,78 @@
+{
+  "llama_source": {
+    "repo": "https://github.com/unslothai/llama.cpp",
+    "revision": "963971fd8d6e3a8f3c9fb980c1f4a4aea3cf499a",
+    "tag": "b13146-mix-b2e591c",
+    "archive": "https://github.com/unslothai/llama.cpp/releases/download/b13146-mix-b2e591c/llama.cpp-source-commit-963971fd8d6e3a8f3c9fb980c1f4a4aea3cf499a.tar.gz",
+    "archive_sha256": "5d52bd803181897725f57827593b4f49d93a8c6a01d458604cb0faeab4a83eed"
+  },
+  "repositories": [
+    {
+      "repo": "unsloth/Qwen3.5-0.8B-MTP-GGUF",
+      "revision": "cf8a611f6ed2c2060046219a19f12cd3d5ecd67c",
+      "files": {
+        "Qwen3.5-0.8B-Q4_K_M.gguf": "ac7c9d7a1b3e3695bb3bd50f8ceaa97f9c93e99ccc3d3d1a620301b6dd6d3d86",
+        "Qwen3.5-0.8B-Q4_0.gguf": "380a01e92fb3eae00c2da19e41f2fa28eb407a5e458cdfcd43391e57e46f7d20",
+        "mmproj-F16.gguf": "ea8519d0c6240e465a0265d6912f73d750a17ca7d42150281b778b8b59f05798",
+        "Qwen3.5-0.8B-Q8_0.gguf": "c54f8b67069c70085b98440de696b44da8250250ac69a961b41133def876e262",
+        "Qwen3.5-0.8B-BF16.gguf": "dc7e9018bbb5eac8b188b2f8e39391d901654d0caea1c24069daf24d8e47b3b1",
+        "Qwen3.5-0.8B-IQ4_NL.gguf": "8bf3dbb72ae9b88050b28df1860a114b397a110ac6309f4deeeeb0027f1ec326",
+        "Qwen3.5-0.8B-IQ4_XS.gguf": "20cde20970f06ffad35ba47b48b37facb3cf2c4b401cfa7d682728af18fc3926",
+        "Qwen3.5-0.8B-Q3_K_M.gguf": "781c9c6dbee439feec93574099240fd957adb495530e5da1385abf5a2b1a5455",
+        "Qwen3.5-0.8B-Q3_K_S.gguf": "b65e5d8e4409db79c3e1017cfd1155e95fc57f11d63b0d64e46cd37d937b26c3",
+        "Qwen3.5-0.8B-Q4_1.gguf": "d54e1221930648a0cd76a40818f784c3d66d1e3087d422f6d2505fb0484a26a0",
+        "Qwen3.5-0.8B-Q4_K_S.gguf": "71bb3dc386f2fee0c9c5253e850f11648bd6b774d45c58dca94e14c9f885c2ca",
+        "Qwen3.5-0.8B-Q5_K_M.gguf": "3dcbb207d7a9034431419bfa64b53ff8adb631f0e75d5cabc087a819aea7b695",
+        "Qwen3.5-0.8B-Q5_K_S.gguf": "6eb4fbfad3aabc6e61a6425644a657cd54b39e43c614b878780705b759ec3a08",
+        "Qwen3.5-0.8B-Q6_K.gguf": "5762c720b988090493eccc65498954fb893b6bfd7dc4c7b1d4936485ef39e8b5",
+        "Qwen3.5-0.8B-UD-IQ2_M.gguf": "d5171fb931c4864eceebc6978011f56d7ae9b6b035a519de243620f15476c03c",
+        "Qwen3.5-0.8B-UD-IQ3_XXS.gguf": "5c0d172ef233f3d215a3fbe2989e1b8cbbb8d613c4e52b544438d7e8bb2e4dbc",
+        "Qwen3.5-0.8B-UD-Q2_K_XL.gguf": "3f88e4c9490b7b3ff721f2017db15b0a500419ec2e024203cbdaaeb440f4438e",
+        "Qwen3.5-0.8B-UD-Q3_K_XL.gguf": "63b2a507a828d651abd251699697b99364df45b46fc0f36626f3daad259d930c",
+        "Qwen3.5-0.8B-UD-Q4_K_XL.gguf": "2da9c6ba82ffe7d2a01bdfebd4357662582e48a7f36e8708661207a9edd022f4",
+        "Qwen3.5-0.8B-UD-Q5_K_XL.gguf": "f4b7dab26f7ddf6aadd3d01b1e3ee3e512f31f47f0851ae2f6ef591d2eaef27e",
+        "Qwen3.5-0.8B-UD-Q6_K_XL.gguf": "97e5390ba91cec538a570dde30a8b659bbfaf394284427a3de093495c7982fe1",
+        "Qwen3.5-0.8B-UD-Q8_K_XL.gguf": "3ac9bb094ee87e34b70ae2a0efa690d4f6e5dd0f4611da974544bf8df085f536"
+      },
+      "base": "Qwen/Qwen3.5-0.8B",
+      "default_files": [
+        "Qwen3.5-0.8B-Q4_K_M.gguf",
+        "Qwen3.5-0.8B-Q4_0.gguf",
+        "mmproj-F16.gguf",
+        "Qwen3.5-0.8B-Q8_0.gguf"
+      ]
+    },
+    {
+      "repo": "unsloth/Qwen3.5-4B-GGUF",
+      "revision": "e87f176479d0855a907a41277aca2f8ee7a09523",
+      "files": {
+        "Qwen3.5-4B-Q4_K_M.gguf": "00fe7986ff5f6b463e62455821146049db6f9313603938a70800d1fb69ef11a4",
+        "mmproj-F16.gguf": "cd88edcf8d031894960bb0c9c5b9b7e1fea6ebee02b9f7ce925a00d12891f864"
+      },
+      "base": "Qwen/Qwen3.5-4B",
+      "local_names": {
+        "mmproj-F16.gguf": "Qwen3.5-4B-mmproj-F16.gguf"
+      },
+      "default_files": [
+        "Qwen3.5-4B-Q4_K_M.gguf"
+      ]
+    },
+    {
+      "repo": "bartowski/SmolLM2-135M-Instruct-GGUF",
+      "revision": "09816acd5d99df7be770d85ea30822623dab342c",
+      "files": {
+        "SmolLM2-135M-Instruct-Q4_K_M.gguf": "2e8040ceae7815abe0dcb3540b9995eaa1fa0d2ca9e797d0a635ae4433c68c2d"
+      },
+      "base": "HuggingFaceTB/SmolLM2-135M-Instruct"
+    },
+    {
+      "repo": "unsloth/Qwen3.5-35B-A3B-GGUF",
+      "revision": "bc014a17be43adabd7066b7a86075ff935c6a4e2",
+      "files": {
+        "Qwen3.5-35B-A3B-Q3_K_M.gguf": "5607c8fcc8b04ada7d1a1152b9a5b6c1e67e6768232c16f6b03d9719d5ab1b2d"
+      },
+      "base": "Qwen/Qwen3.5-35B-A3B",
+      "opt_in": true
+    }
+  ]
+}

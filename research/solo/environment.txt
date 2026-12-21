@@ -1,0 +1,40 @@
+Thu Dec 17 06:05:25 UTC 2026
+ProductName:		macOS
+ProductVersion:		26.6.2
+BuildVersion:		25G83
+hw.model: Mac16,13
+hw.memsize: 34359738368
+machdep.cpu.brand_string: Apple M4
+v26.3.0
+Mojo 1.2.0 (2016d0cd)
+Version: 26.7.0
+{"repo":"https://github.com/unslothai/llama.cpp","revision":"963971fd8d6e3a8f3c9fb980c1f4a4aea3cf499a","tag":"b13146-mix-b2e591c","archive":"https://github.com/unslothai/llama.cpp/releases/download/b13146-mix-b2e591c/llama.cpp-source-commit-963971fd8d6e3a8f3c9fb980c1f4a4aea3cf499a.tar.gz","archive_sha256":"5d52bd803181897725f57827593b4f49d93a8c6a01d458604cb0faeab4a83eed"}
+.cache/solo/bf/0/max-bf16.log
+00:35:14.813 INFO: devices: gpu[0]
+00:35:15.273 INFO:     pipeline             : OverlapTextGenerationPipeline
+00:35:15.273 INFO:     quantization_encoding : bfloat16
+00:35:15.273 INFO:     prefix_caching     : False
+.cache/solo/bf/1/max-bf16.log
+00:42:23.814 INFO: devices: gpu[0]
+00:42:24.253 INFO:     pipeline             : OverlapTextGenerationPipeline
+00:42:24.253 INFO:     quantization_encoding : bfloat16
+00:42:24.253 INFO:     prefix_caching     : False
+ggml_metal_device_init: GPU name:   MTL0 (Apple M4)
+Thu Dec 17 05:49:04 UTC 2026
+vm.swapusage: total = 11264.00M  used = 10136.62M  free = 1127.38M  (encrypted)
+Thu Dec 17 06:04:19 UTC 2026
+vm.swapusage: total = 11264.00M  used = 10088.62M  free = 1175.38M  (encrypted)
+f9d3d3a23f1a1381abb77b4ff24046f1f30b6c41eb564eaaa5192aab31be1557  .cache/stock-bin/llama-server
+c017ea9feb1ae0a7a4cea5c3ce29324d1203cfae5919098d67a891867e71cdc9  .cache/stock-bin/libllama-server-impl.dylib
+7c07e41e206f6336f0952c7250a36a3fa179e4dfd098de07649119066706a538  .cache/stock-bin/libggml-metal.dylib
+243cffcb7d969b56a4aea498413edce1e2c0134e2ee849c2da46683268b75488  .cache/native/build/bin/llama-server
+47ebba345b2d7b7e7e96e6e7f52415996b89261b2c150a94c0b97cc64f60c485  .cache/native/build/bin/libllama-server-impl.dylib
+fd1bf2cd4d9653036105891ac3a17933b1de7a1a3e8ab0e6075357b12b9471ac  .cache/native/build/bin/libggml-metal.dylib
+e59e411c1a7967bc15bb05512d3215e8d43b614d492501f564902987e15a2179  .cache/solo/groups/libggml-metal.dylib
+e96c055248152da509bd1623278da3cfdb86b4627104e10289e1259b95c84276  .cache/solo/groups/splitg64.metallib
+9f97091f2381838f5565fb132808563701450267c2bc71e811e5d7a3523862a8  .cache/solo/probe/libllama-server-impl.dylib
+2c91965be58f4904e62ff7d8e89ee395f9906c1f0d50f171cbcbb99e5d2779a3  .cache/solo/replay-probe/libllama-server-impl.dylib
+8a4cc4c4fd3aca4ace1906475f58095445e65c51771b7a0e85c4d8db7a1cd4a5  .cache/verify30/config-ffn/input.f32
+13be791c6b04274ecdc0e2ca2e4883d5b4fef9c22ef9b126266d6461f909c847  .cache/verify30/edit-ffn/input.f32
+fffbe3b72a80791f532f2fa9ae5ea8b424c8cd2de6fd9a1bd974f18eebb89e54  .cache/verify30/extract-ffn/input.f32
+414cc95abe3e2a8cd302c6056c3a1d115a6b8391846365714842754622f0fdda  .cache/verify30/explain-ffn/input.f32

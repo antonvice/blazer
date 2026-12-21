@@ -1,0 +1,91 @@
+16:41:31.670 INFO:     pipeline             : OverlapTextGenerationPipeline
+16:41:31.670 INFO:     quantization_encoding : bfloat16
+16:41:31.670 INFO:     devices               : gpu[0]
+16:42:25.828 INFO: Model worker startup total: 53.3s — spawn: 3.1s, driver: 0.1s, compile: 7.5s [unaccounted: 3.1s], init: 35.6s [unaccounted: 0.0s], other: 7.0s, warmup: 0.0s
+16:43:19.154 INFO:     pipeline             : TextGenerationPipeline
+16:43:19.154 INFO:     quantization_encoding : bfloat16
+16:43:19.154 INFO:     devices               : gpu[0]
+16:44:10.929 INFO: Model worker startup total: 51.0s — spawn: 4.4s, driver: 0.1s, compile: 7.6s [unaccounted: 3.0s], init: 30.8s [unaccounted: 0.0s], other: 8.1s, warmup: 0.0s
+17:06:12.662 INFO:     pipeline             : TextGenerationPipeline
+17:06:12.663 INFO:     quantization_encoding : bfloat16
+17:06:12.663 INFO:     devices               : gpu[0]
+17:06:53.547 INFO: Model worker startup total: 40.1s — spawn: 3.3s, driver: 0.1s, compile: 4.6s [unaccounted: 2.5s], init: 25.7s [unaccounted: 0.0s], other: 6.4s, warmup: 0.0s
+17:07:40.541 INFO:     pipeline             : OverlapTextGenerationPipeline
+17:07:40.541 INFO:     quantization_encoding : bfloat16
+17:07:40.541 INFO:     devices               : gpu[0]
+17:08:22.159 INFO: Model worker startup total: 40.6s — spawn: 3.1s, driver: 0.0s, compile: 6.3s [unaccounted: 2.6s], init: 24.7s [unaccounted: 0.0s], other: 6.5s, warmup: 0.0s
+profile/mtp1-ext-q4
+LAB_MV_EXT active n=2
+LAB_Q4_GROUPS active n=2
+groups/groups4-q4
+LAB_MV_EXT active n=2
+LAB_Q4_GROUPS active n=4
+groups/groups8-q4
+LAB_MV_EXT active n=2
+LAB_Q4_GROUPS active n=8
+joined/joined-q4
+LAB_JOIN layer=0 buffer=MTL0_Mapped
+LAB_JOIN layer=1 buffer=MTL0_Mapped
+LAB_JOIN layer=2 buffer=MTL0_Mapped
+LAB_JOIN layer=3 buffer=MTL0_Mapped
+LAB_JOIN layer=4 buffer=MTL0_Mapped
+LAB_JOIN layer=5 buffer=MTL0_Mapped
+LAB_JOIN layer=6 buffer=MTL0_Mapped
+LAB_JOIN layer=7 buffer=MTL0_Mapped
+LAB_JOIN layer=8 buffer=MTL0_Mapped
+LAB_JOIN layer=9 buffer=MTL0_Mapped
+LAB_JOIN layer=10 buffer=MTL0_Mapped
+LAB_JOIN layer=11 buffer=MTL0_Mapped
+LAB_JOIN layer=12 buffer=MTL0_Mapped
+LAB_JOIN layer=13 buffer=MTL0_Mapped
+LAB_JOIN layer=14 buffer=MTL0_Mapped
+LAB_JOIN layer=15 buffer=MTL0_Mapped
+LAB_JOIN layer=16 buffer=MTL0_Mapped
+LAB_JOIN layer=17 buffer=MTL0_Mapped
+LAB_JOIN layer=18 buffer=MTL0_Mapped
+LAB_JOIN layer=19 buffer=MTL0_Mapped
+LAB_JOIN layer=20 buffer=MTL0_Mapped
+LAB_JOIN layer=21 buffer=MTL0_Mapped
+LAB_JOIN layer=22 buffer=MTL0_Mapped
+LAB_JOIN layer=23 buffer=MTL0_Mapped
+LAB_JOIN layer=24 buffer=MTL0_Mapped
+LAB_JOIN layer=25 buffer=MTL0_Mapped
+LAB_JOIN layer=26 buffer=MTL0_Mapped
+LAB_JOIN layer=27 buffer=MTL0_Mapped
+LAB_JOIN layer=28 buffer=MTL0_Mapped
+LAB_JOIN layer=29 buffer=MTL0_Mapped
+LAB_JOIN layer=30 buffer=MTL0_Mapped
+LAB_JOIN layer=31 buffer=MTL0_Mapped
+holdout/joined-q4
+LAB_JOIN layer=0 buffer=MTL0_Mapped
+LAB_JOIN layer=1 buffer=MTL0_Mapped
+LAB_JOIN layer=2 buffer=MTL0_Mapped
+LAB_JOIN layer=3 buffer=MTL0_Mapped
+LAB_JOIN layer=4 buffer=MTL0_Mapped
+LAB_JOIN layer=5 buffer=MTL0_Mapped
+LAB_JOIN layer=6 buffer=MTL0_Mapped
+LAB_JOIN layer=7 buffer=MTL0_Mapped
+LAB_JOIN layer=8 buffer=MTL0_Mapped
+LAB_JOIN layer=9 buffer=MTL0_Mapped
+LAB_JOIN layer=10 buffer=MTL0_Mapped
+LAB_JOIN layer=11 buffer=MTL0_Mapped
+LAB_JOIN layer=12 buffer=MTL0_Mapped
+LAB_JOIN layer=13 buffer=MTL0_Mapped
+LAB_JOIN layer=14 buffer=MTL0_Mapped
+LAB_JOIN layer=15 buffer=MTL0_Mapped
+LAB_JOIN layer=16 buffer=MTL0_Mapped
+LAB_JOIN layer=17 buffer=MTL0_Mapped
+LAB_JOIN layer=18 buffer=MTL0_Mapped
+LAB_JOIN layer=19 buffer=MTL0_Mapped
+LAB_JOIN layer=20 buffer=MTL0_Mapped
+LAB_JOIN layer=21 buffer=MTL0_Mapped
+LAB_JOIN layer=22 buffer=MTL0_Mapped
+LAB_JOIN layer=23 buffer=MTL0_Mapped
+LAB_JOIN layer=24 buffer=MTL0_Mapped
+LAB_JOIN layer=25 buffer=MTL0_Mapped
+LAB_JOIN layer=26 buffer=MTL0_Mapped
+LAB_JOIN layer=27 buffer=MTL0_Mapped
+LAB_JOIN layer=28 buffer=MTL0_Mapped
+LAB_JOIN layer=29 buffer=MTL0_Mapped
+LAB_JOIN layer=30 buffer=MTL0_Mapped
+LAB_JOIN layer=31 buffer=MTL0_Mapped

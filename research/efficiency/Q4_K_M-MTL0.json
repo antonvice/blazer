@@ -1,0 +1,226 @@
+[
+  {
+    "pair": 0,
+    "engine": "stock",
+    "device": "MTL0",
+    "quant": "Q4_K_M",
+    "ready_s": 0.9455780005082488,
+    "idle_physical": 202130848,
+    "peak_physical": 273008128,
+    "physical": 273008128,
+    "rss": 728662016,
+    "input_hash": "02f9124e7b5a58555af1861a7b908b485888ad95f444b8b68288b4cf72c29507",
+    "runs": [
+      {
+        "prompt": 128,
+        "output": 64,
+        "pp": 505.6071037798081,
+        "tg": 37.65922229521602,
+        "token_hash": "a6ff88579925fb1434282d25357cef129d64646a369c61a6e15e0d0ffc58742d"
+      },
+      {
+        "prompt": 1024,
+        "output": 64,
+        "pp": 593.3535135335592,
+        "tg": 21.127575342442782,
+        "token_hash": "1d020695ff53bfc226e0c661cc1e8097abf269b70a7368eb49fce62cbcc99ea6"
+      }
+    ]
+  },
+  {
+    "pair": 0,
+    "engine": "mojo",
+    "device": "MTL0",
+    "quant": "Q4_K_M",
+    "ready_s": 1.1582102505490184,
+    "idle_physical": 219776392,
+    "peak_physical": 269387216,
+    "physical": 269223376,
+    "rss": 733609984,
+    "input_hash": "02f9124e7b5a58555af1861a7b908b485888ad95f444b8b68288b4cf72c29507",
+    "runs": [
+      {
+        "prompt": 128,
+        "output": 64,
+        "pp": 380.87076578828345,
+        "tg": 38.505897820016095,
+        "token_hash": "a6ff88579925fb1434282d25357cef129d64646a369c61a6e15e0d0ffc58742d"
+      },
+      {
+        "prompt": 1024,
+        "output": 64,
+        "pp": 404.9777459982741,
+        "tg": 39.45074543122795,
+        "token_hash": "1d020695ff53bfc226e0c661cc1e8097abf269b70a7368eb49fce62cbcc99ea6"
+      }
+    ]
+  },
+  {
+    "pair": 1,
+    "engine": "mojo",
+    "device": "MTL0",
+    "quant": "Q4_K_M",
+    "ready_s": 0.9832151252776384,
+    "idle_physical": 180897112,
+    "peak_physical": 346195432,
+    "physical": 346080744,
+    "rss": 815579136,
+    "input_hash": "02f9124e7b5a58555af1861a7b908b485888ad95f444b8b68288b4cf72c29507",
+    "runs": [
+      {
+        "prompt": 1024,
+        "output": 64,
+        "pp": 520.4397105664,
+        "tg": 52.7141512394101,
+        "token_hash": "1d020695ff53bfc226e0c661cc1e8097abf269b70a7368eb49fce62cbcc99ea6"
+      },
+      {
+        "prompt": 128,
+        "output": 64,
+        "pp": 316.85913383585216,
+        "tg": 45.52108637879036,
+        "token_hash": "a6ff88579925fb1434282d25357cef129d64646a369c61a6e15e0d0ffc58742d"
+      }
+    ]
+  },
+  {
+    "pair": 1,
+    "engine": "stock",
+    "device": "MTL0",
+    "quant": "Q4_K_M",
+    "ready_s": 0.8438263339921832,
+    "idle_physical": 202425688,
+    "peak_physical": 346867200,
+    "physical": 346719744,
+    "rss": 917618688,
+    "input_hash": "02f9124e7b5a58555af1861a7b908b485888ad95f444b8b68288b4cf72c29507",
+    "runs": [
+      {
+        "prompt": 1024,
+        "output": 64,
+        "pp": 638.7779379574451,
+        "tg": 33.295827081557334,
+        "token_hash": "1d020695ff53bfc226e0c661cc1e8097abf269b70a7368eb49fce62cbcc99ea6"
+      },
+      {
+        "prompt": 128,
+        "output": 64,
+        "pp": 433.1743899178661,
+        "tg": 34.77272162780493,
+        "token_hash": "a6ff88579925fb1434282d25357cef129d64646a369c61a6e15e0d0ffc58742d"
+      }
+    ]
+  },
+  {
+    "pair": 2,
+    "engine": "stock",
+    "device": "MTL0",
+    "quant": "Q4_K_M",
+    "ready_s": 0.8415360003709793,
+    "idle_physical": 202376656,
+    "peak_physical": 252872216,
+    "physical": 252610072,
+    "rss": 823885824,
+    "input_hash": "02f9124e7b5a58555af1861a7b908b485888ad95f444b8b68288b4cf72c29507",
+    "runs": [
+      {
+        "prompt": 128,
+        "output": 64,
+        "pp": 918.1814269113237,
+        "tg": 46.586089985099846,
+        "token_hash": "a6ff88579925fb1434282d25357cef129d64646a369c61a6e15e0d0ffc58742d"
+      },
+      {
+        "prompt": 1024,
+        "output": 64,
+        "pp": 459.7494724554393,
+        "tg": 35.590264537351985,
+        "token_hash": "1d020695ff53bfc226e0c661cc1e8097abf269b70a7368eb49fce62cbcc99ea6"
+      }
+    ]
+  },
+  {
+    "pair": 2,
+    "engine": "mojo",
+    "device": "MTL0",
+    "quant": "Q4_K_M",
+    "ready_s": 0.9418437080457807,
+    "idle_physical": 221087088,
+    "peak_physical": 270616016,
+    "physical": 270484944,
+    "rss": 812744704,
+    "input_hash": "02f9124e7b5a58555af1861a7b908b485888ad95f444b8b68288b4cf72c29507",
+    "runs": [
+      {
+        "prompt": 128,
+        "output": 64,
+        "pp": 407.80825365673377,
+        "tg": 34.15980172132868,
+        "token_hash": "a6ff88579925fb1434282d25357cef129d64646a369c61a6e15e0d0ffc58742d"
+      },
+      {
+        "prompt": 1024,
+        "output": 64,
+        "pp": 507.702300030244,
+        "tg": 32.692406488041584,
+        "token_hash": "1d020695ff53bfc226e0c661cc1e8097abf269b70a7368eb49fce62cbcc99ea6"
+      }
+    ]
+  },
+  {
+    "pair": 3,
+    "engine": "mojo",
+    "device": "MTL0",
+    "quant": "Q4_K_M",
+    "ready_s": 1.7698212498798966,
+    "idle_physical": 217613752,
+    "peak_physical": 365250096,
+    "physical": 365233712,
+    "rss": 771932160,
+    "input_hash": "02f9124e7b5a58555af1861a7b908b485888ad95f444b8b68288b4cf72c29507",
+    "runs": [
+      {
+        "prompt": 1024,
+        "output": 64,
+        "pp": 366.3529173534293,
+        "tg": 31.49167045316514,
+        "token_hash": "1d020695ff53bfc226e0c661cc1e8097abf269b70a7368eb49fce62cbcc99ea6"
+      },
+      {
+        "prompt": 128,
+        "output": 64,
+        "pp": 255.79843083650084,
+        "tg": 31.905212146871342,
+        "token_hash": "a6ff88579925fb1434282d25357cef129d64646a369c61a6e15e0d0ffc58742d"
+      }
+    ]
+  },
+  {
+    "pair": 3,
+    "engine": "stock",
+    "device": "MTL0",
+    "quant": "Q4_K_M",
+    "ready_s": 1.571626459248364,
+    "idle_physical": 220792224,
+    "peak_physical": 364709448,
+    "physical": 364693064,
+    "rss": 803504128,
+    "input_hash": "02f9124e7b5a58555af1861a7b908b485888ad95f444b8b68288b4cf72c29507",
+    "runs": [
+      {
+        "prompt": 1024,
+        "output": 64,
+        "pp": 374.3515109506956,
+        "tg": 31.789266429878683,
+        "token_hash": "1d020695ff53bfc226e0c661cc1e8097abf269b70a7368eb49fce62cbcc99ea6"
+      },
+      {
+        "prompt": 128,
+        "output": 64,
+        "pp": 227.3752722285974,
+        "tg": 35.202944977796996,
+        "token_hash": "a6ff88579925fb1434282d25357cef129d64646a369c61a6e15e0d0ffc58742d"
+      }
+    ]
+  }
+]

@@ -1,0 +1,240 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="779"><g font-family="Helvetica Neue,Arial,sans-serif">
+<rect x="0" y="0" width="1120" height="779" fill="white"/>
+<text x="42" y="38" text-anchor="start" font-size="14" fill="#00756e" font-weight="700">QWEN3.5-4B    /    APPLE M4    /    Q4_K_M</text>
+<text x="42" y="80" text-anchor="start" font-size="30" fill="#152f45" font-weight="700">Can Mojo shorten the wait for first text?</text>
+<text x="42" y="113" text-anchor="start" font-size="17" fill="#546b7d" font-weight="400">First two rows compare depth three with stock. The other rows change only the prompt kernels at depth three.</text>
+<text x="42" y="155" text-anchor="start" font-size="15" fill="#546b7d" font-weight="700">Paired metric</text>
+<text x="953" y="155" text-anchor="end" font-size="15" fill="#546b7d" font-weight="700">Median</text>
+<text x="1078" y="155" text-anchor="end" font-size="15" fill="#546b7d" font-weight="700">Wins</text>
+<rect x="343" y="172" width="1" height="474" fill="#d7e3eb"/>
+<text x="343" y="669" text-anchor="middle" font-size="14" fill="#546b7d" font-weight="400">-40%</text>
+<rect x="399" y="172" width="1" height="474" fill="#d7e3eb"/>
+<text x="399" y="669" text-anchor="middle" font-size="14" fill="#546b7d" font-weight="400">-20%</text>
+<rect x="455" y="172" width="2" height="474" fill="#152f45"/>
+<text x="455" y="669" text-anchor="middle" font-size="14" fill="#152f45" font-weight="400">0%</text>
+<rect x="511" y="172" width="1" height="474" fill="#d7e3eb"/>
+<text x="511" y="669" text-anchor="middle" font-size="14" fill="#546b7d" font-weight="400">20%</text>
+<rect x="567" y="172" width="1" height="474" fill="#d7e3eb"/>
+<text x="567" y="669" text-anchor="middle" font-size="14" fill="#546b7d" font-weight="400">40%</text>
+<rect x="623" y="172" width="1" height="474" fill="#d7e3eb"/>
+<text x="623" y="669" text-anchor="middle" font-size="14" fill="#546b7d" font-weight="400">60%</text>
+<rect x="679" y="172" width="1" height="474" fill="#d7e3eb"/>
+<text x="679" y="669" text-anchor="middle" font-size="14" fill="#546b7d" font-weight="400">80%</text>
+<rect x="735" y="172" width="1" height="474" fill="#d7e3eb"/>
+<text x="735" y="669" text-anchor="middle" font-size="14" fill="#546b7d" font-weight="400">100%</text>
+<rect x="791" y="172" width="1" height="474" fill="#d7e3eb"/>
+<text x="791" y="669" text-anchor="middle" font-size="14" fill="#546b7d" font-weight="400">120%</text>
+<rect x="847" y="172" width="1" height="474" fill="#d7e3eb"/>
+<text x="847" y="669" text-anchor="middle" font-size="14" fill="#546b7d" font-weight="400">140%</text>
+<text x="42" y="201" text-anchor="start" font-size="17" fill="#152f45" font-weight="700">Depth 3 vs stock</text>
+<text x="42" y="220" text-anchor="start" font-size="14" fill="#546b7d" font-weight="400">Original chats · first text</text>
+<rect x="374.1717565150989" y="202" width="281.4297961461881" height="1.2" fill="#152f45"/>
+<circle cx="489.23596381372863" cy="192" r="4.2" fill="#152f45" stroke="white" stroke-width="1"/>
+<circle cx="487.08319583813494" cy="197" r="4.2" fill="#152f45" stroke="white" stroke-width="1"/>
+<circle cx="453.2026627106759" cy="202" r="4.2" fill="#152f45" stroke="white" stroke-width="1"/>
+<circle cx="449.37858464080944" cy="207" r="4.2" fill="#152f45" stroke="white" stroke-width="1"/>
+<circle cx="398.5417293312525" cy="212" r="4.2" fill="#152f45" stroke="white" stroke-width="1"/>
+<circle cx="436.1987715275728" cy="192" r="4.2" fill="#152f45" stroke="white" stroke-width="1"/>
+<circle cx="444.5346845522947" cy="197" r="4.2" fill="#152f45" stroke="white" stroke-width="1"/>
+<circle cx="635.4709083815064" cy="202" r="4.2" fill="#152f45" stroke="white" stroke-width="1"/>
+<circle cx="450.8041765507512" cy="207" r="4.2" fill="#152f45" stroke="white" stroke-width="1"/>
+<circle cx="601.3566915790448" cy="212" r="4.2" fill="#152f45" stroke="white" stroke-width="1"/>
+<circle cx="525.0674073938452" cy="192" r="4.2" fill="#152f45" stroke="white" stroke-width="1"/>
+<circle cx="655.601552661287" cy="197" r="4.2" fill="#152f45" stroke="white" stroke-width="1"/>
+<circle cx="374.1717565150989" cy="202" r="4.2" fill="#152f45" stroke="white" stroke-width="1"/>
+<circle cx="453.7138719476564" cy="207" r="4.2" fill="#152f45" stroke="white" stroke-width="1"/>
+<circle cx="512.9612777490946" cy="212" r="4.2" fill="#152f45" stroke="white" stroke-width="1"/>
+<circle cx="547.874537018574" cy="192" r="4.2" fill="#152f45" stroke="white" stroke-width="1"/>
+<rect x="468.6985338928957" y="187" width="3.4" height="30" fill="#152f45"/>
+<text x="953" y="208" text-anchor="end" font-size="18" fill="#152f45" font-weight="700">+5.5%</text>
+<text x="1078" y="208" text-anchor="end" font-size="17" fill="#152f45" font-weight="400">8 / 16</text>
+<text x="42" y="259" text-anchor="start" font-size="17" fill="#152f45" font-weight="700">Depth 3 vs stock</text>
+<text x="42" y="278" text-anchor="start" font-size="14" fill="#546b7d" font-weight="400">Second set · first text</text>
+<rect x="360.63246886584557" y="260" width="221.07852309760506" height="1.2" fill="#152f45"/>
+<circle cx="456.39685751648017" cy="250" r="4.2" fill="#152f45" stroke="white" stroke-width="1"/>
+<circle cx="482.285537323144" cy="255" r="4.2" fill="#152f45" stroke="white" stroke-width="1"/>
+<circle cx="553.6813165770652" cy="260" r="4.2" fill="#152f45" stroke="white" stroke-width="1"/>
+<circle cx="463.9780729161174" cy="265" r="4.2" fill="#152f45" stroke="white" stroke-width="1"/>
+<circle cx="440.1064958683554" cy="270" r="4.2" fill="#152f45" stroke="white" stroke-width="1"/>
+<circle cx="412.20120632543103" cy="250" r="4.2" fill="#152f45" stroke="white" stroke-width="1"/>
+<circle cx="459.3320729179374" cy="255" r="4.2" fill="#152f45" stroke="white" stroke-width="1"/>
+<circle cx="469.3182713618715" cy="260" r="4.2" fill="#152f45" stroke="white" stroke-width="1"/>
+<circle cx="423.91534714472715" cy="265" r="4.2" fill="#152f45" stroke="white" stroke-width="1"/>
+<circle cx="581.7109919634506" cy="270" r="4.2" fill="#152f45" stroke="white" stroke-width="1"/>
+<circle cx="580.7787264149794" cy="250" r="4.2" fill="#152f45" stroke="white" stroke-width="1"/>
+<circle cx="450.143482880468" cy="255" r="4.2" fill="#152f45" stroke="white" stroke-width="1"/>
+<circle cx="360.63246886584557" cy="260" r="4.2" fill="#152f45" stroke="white" stroke-width="1"/>
+<circle cx="434.7813729183894" cy="265" r="4.2" fill="#152f45" stroke="white" stroke-width="1"/>
+<circle cx="463.6014918423919" cy="270" r="4.2" fill="#152f45" stroke="white" stroke-width="1"/>
+<circle cx="459.34625575969835" cy="250" r="4.2" fill="#152f45" stroke="white" stroke-width="1"/>
+<rect x="457.63916433881786" y="245" width="3.4" height="30" fill="#152f45"/>
+<text x="953" y="266" text-anchor="end" font-size="18" fill="#152f45" font-weight="700">+1.5%</text>
+<text x="1078" y="266" text-anchor="end" font-size="17" fill="#152f45" font-weight="400">6 / 16</text>
+<text x="42" y="317" text-anchor="start" font-size="17" fill="#00756e" font-weight="700">Recurrent + activation</text>
+<text x="42" y="336" text-anchor="start" font-size="14" fill="#546b7d" font-weight="400">Original chats · first text</text>
+<rect x="372.15405221424675" y="318" width="308.2930053596661" height="1.2" fill="#00756e"/>
+<circle cx="404.65419451141867" cy="308" r="4.2" fill="#00756e" stroke="white" stroke-width="1"/>
+<circle cx="423.1811259978015" cy="313" r="4.2" fill="#00756e" stroke="white" stroke-width="1"/>
+<circle cx="632.534284499519" cy="318" r="4.2" fill="#00756e" stroke="white" stroke-width="1"/>
+<circle cx="474.4449467003587" cy="323" r="4.2" fill="#00756e" stroke="white" stroke-width="1"/>
+<circle cx="626.836033630703" cy="328" r="4.2" fill="#00756e" stroke="white" stroke-width="1"/>
+<circle cx="588.4439074062925" cy="308" r="4.2" fill="#00756e" stroke="white" stroke-width="1"/>
+<circle cx="580.5270385740555" cy="313" r="4.2" fill="#00756e" stroke="white" stroke-width="1"/>
+<circle cx="372.15405221424675" cy="318" r="4.2" fill="#00756e" stroke="white" stroke-width="1"/>
+<circle cx="462.7651972456545" cy="323" r="4.2" fill="#00756e" stroke="white" stroke-width="1"/>
+<circle cx="436.2031690536967" cy="328" r="4.2" fill="#00756e" stroke="white" stroke-width="1"/>
+<circle cx="400.7750201275317" cy="308" r="4.2" fill="#00756e" stroke="white" stroke-width="1"/>
+<circle cx="378.0941507939024" cy="313" r="4.2" fill="#00756e" stroke="white" stroke-width="1"/>
+<circle cx="680.4470575739128" cy="318" r="4.2" fill="#00756e" stroke="white" stroke-width="1"/>
+<circle cx="435.0395959127182" cy="323" r="4.2" fill="#00756e" stroke="white" stroke-width="1"/>
+<circle cx="440.87852490413076" cy="328" r="4.2" fill="#00756e" stroke="white" stroke-width="1"/>
+<circle cx="436.42522973507704" cy="308" r="4.2" fill="#00756e" stroke="white" stroke-width="1"/>
+<rect x="436.9518773196039" y="303" width="3.4" height="30" fill="#00756e"/>
+<text x="953" y="324" text-anchor="end" font-size="18" fill="#00756e" font-weight="700">-5.8%</text>
+<text x="1078" y="324" text-anchor="end" font-size="17" fill="#152f45" font-weight="400">9 / 16</text>
+<text x="42" y="375" text-anchor="start" font-size="17" fill="#00756e" font-weight="700">Recurrent + activation</text>
+<text x="42" y="394" text-anchor="start" font-size="14" fill="#546b7d" font-weight="400">Second set · first text</text>
+<rect x="390.5207237467973" y="376" width="184.5753351528311" height="1.2" fill="#00756e"/>
+<circle cx="514.7111197442015" cy="366" r="4.2" fill="#00756e" stroke="white" stroke-width="1"/>
+<circle cx="442.2422062350112" cy="371" r="4.2" fill="#00756e" stroke="white" stroke-width="1"/>
+<circle cx="396.6701487869738" cy="376" r="4.2" fill="#00756e" stroke="white" stroke-width="1"/>
+<circle cx="484.5064407685356" cy="381" r="4.2" fill="#00756e" stroke="white" stroke-width="1"/>
+<circle cx="447.68252923131956" cy="386" r="4.2" fill="#00756e" stroke="white" stroke-width="1"/>
+<circle cx="457.67751357438715" cy="366" r="4.2" fill="#00756e" stroke="white" stroke-width="1"/>
+<circle cx="495.71326018954215" cy="371" r="4.2" fill="#00756e" stroke="white" stroke-width="1"/>
+<circle cx="457.1092248846018" cy="376" r="4.2" fill="#00756e" stroke="white" stroke-width="1"/>
+<circle cx="390.5207237467973" cy="381" r="4.2" fill="#00756e" stroke="white" stroke-width="1"/>
+<circle cx="393.32957861487574" cy="386" r="4.2" fill="#00756e" stroke="white" stroke-width="1"/>
+<circle cx="392.04018686251015" cy="366" r="4.2" fill="#00756e" stroke="white" stroke-width="1"/>
+<circle cx="575.0960588996284" cy="371" r="4.2" fill="#00756e" stroke="white" stroke-width="1"/>
+<circle cx="415.2362313550156" cy="376" r="4.2" fill="#00756e" stroke="white" stroke-width="1"/>
+<circle cx="430.91299139246297" cy="381" r="4.2" fill="#00756e" stroke="white" stroke-width="1"/>
+<circle cx="446.4901970160379" cy="386" r="4.2" fill="#00756e" stroke="white" stroke-width="1"/>
+<circle cx="458.3209180320266" cy="366" r="4.2" fill="#00756e" stroke="white" stroke-width="1"/>
+<rect x="445.38636312367873" y="361" width="3.4" height="30" fill="#00756e"/>
+<text x="953" y="382" text-anchor="end" font-size="18" fill="#00756e" font-weight="700">-2.8%</text>
+<text x="1078" y="382" text-anchor="end" font-size="17" fill="#152f45" font-weight="400">9 / 16</text>
+<text x="42" y="433" text-anchor="start" font-size="17" fill="#00756e" font-weight="700">Recurrent + activation</text>
+<text x="42" y="452" text-anchor="start" font-size="14" fill="#546b7d" font-weight="400">Both sets · total time</text>
+<rect x="390.44819255883596" y="434" width="244.2978006640431" height="1.2" fill="#00756e"/>
+<circle cx="441.7682964243869" cy="424" r="4.2" fill="#00756e" stroke="white" stroke-width="1"/>
+<circle cx="399.47141984739153" cy="429" r="4.2" fill="#00756e" stroke="white" stroke-width="1"/>
+<circle cx="634.7459932228791" cy="434" r="4.2" fill="#00756e" stroke="white" stroke-width="1"/>
+<circle cx="495.4288781444005" cy="439" r="4.2" fill="#00756e" stroke="white" stroke-width="1"/>
+<circle cx="462.7865682065632" cy="444" r="4.2" fill="#00756e" stroke="white" stroke-width="1"/>
+<circle cx="484.2289515906089" cy="424" r="4.2" fill="#00756e" stroke="white" stroke-width="1"/>
+<circle cx="509.70523319995914" cy="429" r="4.2" fill="#00756e" stroke="white" stroke-width="1"/>
+<circle cx="390.44819255883596" cy="434" r="4.2" fill="#00756e" stroke="white" stroke-width="1"/>
+<circle cx="490.35135263371495" cy="439" r="4.2" fill="#00756e" stroke="white" stroke-width="1"/>
+<circle cx="453.870151738404" cy="444" r="4.2" fill="#00756e" stroke="white" stroke-width="1"/>
+<circle cx="476.5727704326722" cy="424" r="4.2" fill="#00756e" stroke="white" stroke-width="1"/>
+<circle cx="424.5828297324678" cy="429" r="4.2" fill="#00756e" stroke="white" stroke-width="1"/>
+<circle cx="487.6357623440465" cy="434" r="4.2" fill="#00756e" stroke="white" stroke-width="1"/>
+<circle cx="448.1414057354509" cy="439" r="4.2" fill="#00756e" stroke="white" stroke-width="1"/>
+<circle cx="436.6146515285968" cy="444" r="4.2" fill="#00756e" stroke="white" stroke-width="1"/>
+<circle cx="400.86744255004146" cy="424" r="4.2" fill="#00756e" stroke="white" stroke-width="1"/>
+<circle cx="436.61945382669956" cy="429" r="4.2" fill="#00756e" stroke="white" stroke-width="1"/>
+<circle cx="407.3657567624098" cy="434" r="4.2" fill="#00756e" stroke="white" stroke-width="1"/>
+<circle cx="507.13285752436894" cy="439" r="4.2" fill="#00756e" stroke="white" stroke-width="1"/>
+<circle cx="488.81059668241846" cy="444" r="4.2" fill="#00756e" stroke="white" stroke-width="1"/>
+<circle cx="470.71183582639026" cy="424" r="4.2" fill="#00756e" stroke="white" stroke-width="1"/>
+<circle cx="524.5197153239915" cy="429" r="4.2" fill="#00756e" stroke="white" stroke-width="1"/>
+<circle cx="399.7706308156395" cy="434" r="4.2" fill="#00756e" stroke="white" stroke-width="1"/>
+<circle cx="432.1880653678851" cy="439" r="4.2" fill="#00756e" stroke="white" stroke-width="1"/>
+<circle cx="444.08674134133" cy="444" r="4.2" fill="#00756e" stroke="white" stroke-width="1"/>
+<circle cx="415.94187505371497" cy="424" r="4.2" fill="#00756e" stroke="white" stroke-width="1"/>
+<circle cx="397.44878986693584" cy="429" r="4.2" fill="#00756e" stroke="white" stroke-width="1"/>
+<circle cx="456.2853864155562" cy="434" r="4.2" fill="#00756e" stroke="white" stroke-width="1"/>
+<circle cx="418.54806288668135" cy="439" r="4.2" fill="#00756e" stroke="white" stroke-width="1"/>
+<circle cx="501.0977264900898" cy="444" r="4.2" fill="#00756e" stroke="white" stroke-width="1"/>
+<circle cx="458.68923727216054" cy="424" r="4.2" fill="#00756e" stroke="white" stroke-width="1"/>
+<circle cx="434.87828199214067" cy="429" r="4.2" fill="#00756e" stroke="white" stroke-width="1"/>
+<rect x="449.3057787369275" y="419" width="3.4" height="30" fill="#00756e"/>
+<text x="953" y="440" text-anchor="end" font-size="18" fill="#00756e" font-weight="700">-1.4%</text>
+<text x="1078" y="440" text-anchor="end" font-size="17" fill="#152f45" font-weight="400">17 / 32</text>
+<text x="42" y="491" text-anchor="start" font-size="17" fill="#6551aa" font-weight="700">Cached gate and up</text>
+<text x="42" y="510" text-anchor="start" font-size="14" fill="#546b7d" font-weight="400">Original chats · first text</text>
+<rect x="385.7617601136567" y="492" width="434.8593428984698" height="1.2" fill="#6551aa"/>
+<circle cx="431.19509097659903" cy="482" r="4.2" fill="#6551aa" stroke="white" stroke-width="1"/>
+<circle cx="409.71357949041936" cy="487" r="4.2" fill="#6551aa" stroke="white" stroke-width="1"/>
+<circle cx="506.9597132015594" cy="492" r="4.2" fill="#6551aa" stroke="white" stroke-width="1"/>
+<circle cx="484.6310749579378" cy="497" r="4.2" fill="#6551aa" stroke="white" stroke-width="1"/>
+<circle cx="614.0491691708391" cy="502" r="4.2" fill="#6551aa" stroke="white" stroke-width="1"/>
+<circle cx="505.46330754347684" cy="482" r="4.2" fill="#6551aa" stroke="white" stroke-width="1"/>
+<circle cx="446.0840884124052" cy="487" r="4.2" fill="#6551aa" stroke="white" stroke-width="1"/>
+<circle cx="466.8684863182278" cy="492" r="4.2" fill="#6551aa" stroke="white" stroke-width="1"/>
+<circle cx="547.6331981461201" cy="497" r="4.2" fill="#6551aa" stroke="white" stroke-width="1"/>
+<circle cx="385.7617601136567" cy="502" r="4.2" fill="#6551aa" stroke="white" stroke-width="1"/>
+<circle cx="820.6211030121265" cy="482" r="4.2" fill="#6551aa" stroke="white" stroke-width="1"/>
+<circle cx="418.3226751439084" cy="487" r="4.2" fill="#6551aa" stroke="white" stroke-width="1"/>
+<circle cx="566.2123286511945" cy="492" r="4.2" fill="#6551aa" stroke="white" stroke-width="1"/>
+<circle cx="702.9913276303186" cy="497" r="4.2" fill="#6551aa" stroke="white" stroke-width="1"/>
+<circle cx="416.86239605335896" cy="502" r="4.2" fill="#6551aa" stroke="white" stroke-width="1"/>
+<circle cx="392.799943922279" cy="482" r="4.2" fill="#6551aa" stroke="white" stroke-width="1"/>
+<rect x="474.04978063808284" y="477" width="3.4" height="30" fill="#6551aa"/>
+<text x="953" y="498" text-anchor="end" font-size="18" fill="#6551aa" font-weight="700">+7.4%</text>
+<text x="1078" y="498" text-anchor="end" font-size="17" fill="#152f45" font-weight="400">7 / 16</text>
+<text x="42" y="549" text-anchor="start" font-size="17" fill="#6551aa" font-weight="700">Cached gate and up</text>
+<text x="42" y="568" text-anchor="start" font-size="14" fill="#546b7d" font-weight="400">Second set · first text</text>
+<rect x="358.488549263087" y="550" width="297.62564373763706" height="1.2" fill="#6551aa"/>
+<circle cx="460.85282056224236" cy="540" r="4.2" fill="#6551aa" stroke="white" stroke-width="1"/>
+<circle cx="542.2962806470209" cy="545" r="4.2" fill="#6551aa" stroke="white" stroke-width="1"/>
+<circle cx="498.97267626844786" cy="550" r="4.2" fill="#6551aa" stroke="white" stroke-width="1"/>
+<circle cx="466.12842661856035" cy="555" r="4.2" fill="#6551aa" stroke="white" stroke-width="1"/>
+<circle cx="656.1141930007241" cy="560" r="4.2" fill="#6551aa" stroke="white" stroke-width="1"/>
+<circle cx="617.3915030376048" cy="540" r="4.2" fill="#6551aa" stroke="white" stroke-width="1"/>
+<circle cx="404.5962427818271" cy="545" r="4.2" fill="#6551aa" stroke="white" stroke-width="1"/>
+<circle cx="544.9065916204834" cy="550" r="4.2" fill="#6551aa" stroke="white" stroke-width="1"/>
+<circle cx="414.65475179941234" cy="555" r="4.2" fill="#6551aa" stroke="white" stroke-width="1"/>
+<circle cx="444.7668029225285" cy="560" r="4.2" fill="#6551aa" stroke="white" stroke-width="1"/>
+<circle cx="358.488549263087" cy="540" r="4.2" fill="#6551aa" stroke="white" stroke-width="1"/>
+<circle cx="588.0511601354618" cy="545" r="4.2" fill="#6551aa" stroke="white" stroke-width="1"/>
+<circle cx="580.7561619713061" cy="550" r="4.2" fill="#6551aa" stroke="white" stroke-width="1"/>
+<circle cx="431.9858407730277" cy="555" r="4.2" fill="#6551aa" stroke="white" stroke-width="1"/>
+<circle cx="402.68866514107117" cy="560" r="4.2" fill="#6551aa" stroke="white" stroke-width="1"/>
+<circle cx="412.0292941653795" cy="540" r="4.2" fill="#6551aa" stroke="white" stroke-width="1"/>
+<rect x="461.79062359040137" y="535" width="3.4" height="30" fill="#6551aa"/>
+<text x="953" y="556" text-anchor="end" font-size="18" fill="#6551aa" font-weight="700">+3.0%</text>
+<text x="1078" y="556" text-anchor="end" font-size="17" fill="#152f45" font-weight="400">7 / 16</text>
+<text x="42" y="607" text-anchor="start" font-size="17" fill="#6551aa" font-weight="700">Cached gate and up</text>
+<text x="42" y="626" text-anchor="start" font-size="14" fill="#546b7d" font-weight="400">Both sets · total time</text>
+<rect x="379.3331852144122" y="608" width="218.62895323640987" height="1.2" fill="#6551aa"/>
+<circle cx="457.19939822532234" cy="598" r="4.2" fill="#6551aa" stroke="white" stroke-width="1"/>
+<circle cx="412.9776960659493" cy="603" r="4.2" fill="#6551aa" stroke="white" stroke-width="1"/>
+<circle cx="487.0584163538578" cy="608" r="4.2" fill="#6551aa" stroke="white" stroke-width="1"/>
+<circle cx="466.8057616291638" cy="613" r="4.2" fill="#6551aa" stroke="white" stroke-width="1"/>
+<circle cx="532.9470310905547" cy="618" r="4.2" fill="#6551aa" stroke="white" stroke-width="1"/>
+<circle cx="462.5243374613757" cy="598" r="4.2" fill="#6551aa" stroke="white" stroke-width="1"/>
+<circle cx="455.1640909878951" cy="603" r="4.2" fill="#6551aa" stroke="white" stroke-width="1"/>
+<circle cx="421.27445842148177" cy="608" r="4.2" fill="#6551aa" stroke="white" stroke-width="1"/>
+<circle cx="481.5704653236209" cy="613" r="4.2" fill="#6551aa" stroke="white" stroke-width="1"/>
+<circle cx="462.91083337164275" cy="618" r="4.2" fill="#6551aa" stroke="white" stroke-width="1"/>
+<circle cx="592.7589607897623" cy="598" r="4.2" fill="#6551aa" stroke="white" stroke-width="1"/>
+<circle cx="481.988474794062" cy="603" r="4.2" fill="#6551aa" stroke="white" stroke-width="1"/>
+<circle cx="459.24260044987597" cy="608" r="4.2" fill="#6551aa" stroke="white" stroke-width="1"/>
+<circle cx="597.9621384508221" cy="613" r="4.2" fill="#6551aa" stroke="white" stroke-width="1"/>
+<circle cx="427.9057046775554" cy="618" r="4.2" fill="#6551aa" stroke="white" stroke-width="1"/>
+<circle cx="382.52028300470334" cy="598" r="4.2" fill="#6551aa" stroke="white" stroke-width="1"/>
+<circle cx="457.516259542343" cy="603" r="4.2" fill="#6551aa" stroke="white" stroke-width="1"/>
+<circle cx="499.7653052618166" cy="608" r="4.2" fill="#6551aa" stroke="white" stroke-width="1"/>
+<circle cx="502.6692246453757" cy="613" r="4.2" fill="#6551aa" stroke="white" stroke-width="1"/>
+<circle cx="462.83155274140677" cy="618" r="4.2" fill="#6551aa" stroke="white" stroke-width="1"/>
+<circle cx="534.1920682926865" cy="598" r="4.2" fill="#6551aa" stroke="white" stroke-width="1"/>
+<circle cx="514.6056046118316" cy="603" r="4.2" fill="#6551aa" stroke="white" stroke-width="1"/>
+<circle cx="434.15779279483945" cy="608" r="4.2" fill="#6551aa" stroke="white" stroke-width="1"/>
+<circle cx="445.23006360931527" cy="613" r="4.2" fill="#6551aa" stroke="white" stroke-width="1"/>
+<circle cx="445.1340954048283" cy="618" r="4.2" fill="#6551aa" stroke="white" stroke-width="1"/>
+<circle cx="469.3602047876115" cy="598" r="4.2" fill="#6551aa" stroke="white" stroke-width="1"/>
+<circle cx="379.3331852144122" cy="603" r="4.2" fill="#6551aa" stroke="white" stroke-width="1"/>
+<circle cx="521.1513002894712" cy="608" r="4.2" fill="#6551aa" stroke="white" stroke-width="1"/>
+<circle cx="435.41968034935974" cy="613" r="4.2" fill="#6551aa" stroke="white" stroke-width="1"/>
+<circle cx="509.2733348276474" cy="618" r="4.2" fill="#6551aa" stroke="white" stroke-width="1"/>
+<circle cx="435.6561826854748" cy="598" r="4.2" fill="#6551aa" stroke="white" stroke-width="1"/>
+<circle cx="458.3343701338073" cy="603" r="4.2" fill="#6551aa" stroke="white" stroke-width="1"/>
+<rect x="460.97794510139124" y="593" width="3.4" height="30" fill="#6551aa"/>
+<text x="953" y="614" text-anchor="end" font-size="18" fill="#6551aa" font-weight="700">+2.7%</text>
+<text x="1078" y="614" text-anchor="end" font-size="17" fill="#152f45" font-weight="400">10 / 32</text>
+<rect x="42" y="689" width="1036" height="1" fill="#d7e3eb"/>
+<text x="42" y="723" text-anchor="start" font-size="16" fill="#152f45" font-weight="700">Lower times are better. Preparing 64 half-precision matrices uses 2.81 GiB more memory. Warm-up is excluded.</text>
+<text x="42" y="753" text-anchor="start" font-size="15" fill="#546b7d" font-weight="400">Each dot is one paired request. The short vertical marks show medians. Pairing uses the same prompt and round.</text>
+</g></svg>

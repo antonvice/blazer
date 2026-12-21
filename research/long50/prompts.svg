@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="805"><g font-family="Helvetica Neue,Arial,sans-serif">
+<rect x="0" y="0" width="1200" height="805" fill="#fff"/>
+<text x="40" y="42" font-size="16" font-weight="700" text-anchor="start" fill="#047664">QWEN3.5-4B   /   APPLE M4   /   Q4_K_M   /   10 LANGUAGES</text>
+<text x="40" y="90" font-size="34" font-weight="700" text-anchor="start" fill="#142e44">Where did the revised policy gain or lose time?</text>
+<text x="40" y="129" font-size="18" font-weight="400" text-anchor="start" fill="#52697a">Whole-request time saved against plain llama.cpp. Each cell represents a single prompt. Green means faster, orange slower.</text>
+<text x="278" y="192" font-size="19" font-weight="700" text-anchor="middle" fill="#142e44">Advice</text>
+<text x="278" y="221" font-size="16" font-weight="400" text-anchor="middle" fill="#52697a">128 tokens</text>
+<text x="40" y="268" font-size="18" font-weight="700" text-anchor="start" fill="#142e44">English</text>
+<g opacity="0.10911716323879553"><rect x="194" y="242" width="168" height="39" fill="#ba492b"/>
+</g><text x="278" y="268" font-size="18" font-weight="700" text-anchor="middle" fill="#142e44">-2.9%</text>
+<text x="40" y="311" font-size="18" font-weight="700" text-anchor="start" fill="#142e44">Korean</text>
+<g opacity="0.20209628123903464"><rect x="194" y="285" width="168" height="39" fill="#047664"/>
+</g><text x="278" y="311" font-size="18" font-weight="700" text-anchor="middle" fill="#142e44">+6.8%</text>
+<text x="40" y="354" font-size="18" font-weight="700" text-anchor="start" fill="#142e44">French</text>
+<g opacity="0.18307892787405555"><rect x="194" y="328" width="168" height="39" fill="#ba492b"/>
+</g><text x="278" y="354" font-size="18" font-weight="700" text-anchor="middle" fill="#142e44">-6.0%</text>
+<text x="40" y="397" font-size="18" font-weight="700" text-anchor="start" fill="#142e44">Spanish</text>
+<g opacity="0.2274918976851468"><rect x="194" y="371" width="168" height="39" fill="#ba492b"/>
+</g><text x="278" y="397" font-size="18" font-weight="700" text-anchor="middle" fill="#142e44">-7.9%</text>
+<text x="40" y="440" font-size="18" font-weight="700" text-anchor="start" fill="#142e44">Arabic</text>
+<g opacity="0.25608719551143533"><rect x="194" y="414" width="168" height="39" fill="#ba492b"/>
+</g><text x="278" y="440" font-size="18" font-weight="700" text-anchor="middle" fill="#142e44">-9.1%</text>
+<text x="40" y="483" font-size="18" font-weight="700" text-anchor="start" fill="#142e44">German</text>
+<g opacity="0.2926884274219257"><rect x="194" y="457" width="168" height="39" fill="#047664"/>
+</g><text x="278" y="483" font-size="18" font-weight="700" text-anchor="middle" fill="#142e44">+10.6%</text>
+<text x="40" y="526" font-size="18" font-weight="700" text-anchor="start" fill="#142e44">Hindi</text>
+<g opacity="0.10521967833739257"><rect x="194" y="500" width="168" height="39" fill="#ba492b"/>
+</g><text x="278" y="526" font-size="18" font-weight="700" text-anchor="middle" fill="#142e44">-2.7%</text>
+<text x="40" y="569" font-size="18" font-weight="700" text-anchor="start" fill="#142e44">Russian</text>
+<g opacity="0.3895704059022307"><rect x="194" y="543" width="168" height="39" fill="#047664"/>
+</g><text x="278" y="569" font-size="18" font-weight="700" text-anchor="middle" fill="#142e44">+14.7%</text>
+<text x="40" y="612" font-size="18" font-weight="700" text-anchor="start" fill="#142e44">Chinese</text>
+<g opacity="0.29636685976387483"><rect x="194" y="586" width="168" height="39" fill="#ba492b"/>
+</g><text x="278" y="612" font-size="18" font-weight="700" text-anchor="middle" fill="#142e44">-10.8%</text>
+<text x="40" y="655" font-size="18" font-weight="700" text-anchor="start" fill="#142e44">Japanese</text>
+<g opacity="0.09672164511108022"><rect x="194" y="629" width="168" height="39" fill="#ba492b"/>
+</g><text x="278" y="655" font-size="18" font-weight="700" text-anchor="middle" fill="#142e44">-2.4%</text>
+<text x="473" y="192" font-size="19" font-weight="700" text-anchor="middle" fill="#142e44">How-to</text>
+<text x="473" y="221" font-size="16" font-weight="400" text-anchor="middle" fill="#52697a">128 tokens</text>
+<g opacity="0.2269785898457184"><rect x="389" y="242" width="168" height="39" fill="#047664"/>
+</g><text x="473" y="268" font-size="18" font-weight="700" text-anchor="middle" fill="#142e44">+7.9%</text>
+<g opacity="0.0467598366780481"><rect x="389" y="285" width="168" height="39" fill="#ba492b"/>
+</g><text x="473" y="311" font-size="18" font-weight="700" text-anchor="middle" fill="#142e44">-0.3%</text>
+<g opacity="0.05902472843464887"><rect x="389" y="328" width="168" height="39" fill="#047664"/>
+</g><text x="473" y="354" font-size="18" font-weight="700" text-anchor="middle" fill="#142e44">+0.8%</text>
+<g opacity="0.16621627346049303"><rect x="389" y="371" width="168" height="39" fill="#047664"/>
+</g><text x="473" y="397" font-size="18" font-weight="700" text-anchor="middle" fill="#142e44">+5.3%</text>
+<g opacity="0.20820275867599675"><rect x="389" y="414" width="168" height="39" fill="#047664"/>
+</g><text x="473" y="440" font-size="18" font-weight="700" text-anchor="middle" fill="#142e44">+7.1%</text>
+<g opacity="0.10389212842630535"><rect x="389" y="457" width="168" height="39" fill="#ba492b"/>
+</g><text x="473" y="483" font-size="18" font-weight="700" text-anchor="middle" fill="#142e44">-2.7%</text>
+<g opacity="0.49937372800876617"><rect x="389" y="500" width="168" height="39" fill="#047664"/>
+</g><text x="473" y="526" font-size="18" font-weight="700" text-anchor="middle" fill="#142e44">+19.3%</text>
+<g opacity="0.2636126178758412"><rect x="389" y="543" width="168" height="39" fill="#047664"/>
+</g><text x="473" y="569" font-size="18" font-weight="700" text-anchor="middle" fill="#142e44">+9.4%</text>
+<g opacity="0.19681111499733134"><rect x="389" y="586" width="168" height="39" fill="#047664"/>
+</g><text x="473" y="612" font-size="18" font-weight="700" text-anchor="middle" fill="#142e44">+6.6%</text>
+<g opacity="0.07948665536408067"><rect x="389" y="629" width="168" height="39" fill="#ba492b"/>
+</g><text x="473" y="655" font-size="18" font-weight="700" text-anchor="middle" fill="#142e44">-1.7%</text>
+<text x="668" y="192" font-size="19" font-weight="700" text-anchor="middle" fill="#142e44">Explanation</text>
+<text x="668" y="221" font-size="16" font-weight="400" text-anchor="middle" fill="#52697a">128 tokens</text>
+<g opacity="0.14504185088583946"><rect x="584" y="242" width="168" height="39" fill="#ba492b"/>
+</g><text x="668" y="268" font-size="18" font-weight="700" text-anchor="middle" fill="#142e44">-4.4%</text>
+<g opacity="0.16070926551880357"><rect x="584" y="285" width="168" height="39" fill="#ba492b"/>
+</g><text x="668" y="311" font-size="18" font-weight="700" text-anchor="middle" fill="#142e44">-5.1%</text>
+<g opacity="0.11423319822238745"><rect x="584" y="328" width="168" height="39" fill="#ba492b"/>
+</g><text x="668" y="354" font-size="18" font-weight="700" text-anchor="middle" fill="#142e44">-3.1%</text>
+<g opacity="0.2232208853920045"><rect x="584" y="371" width="168" height="39" fill="#ba492b"/>
+</g><text x="668" y="397" font-size="18" font-weight="700" text-anchor="middle" fill="#142e44">-7.7%</text>
+<g opacity="0.22184108097467253"><rect x="584" y="414" width="168" height="39" fill="#ba492b"/>
+</g><text x="668" y="440" font-size="18" font-weight="700" text-anchor="middle" fill="#142e44">-7.6%</text>
+<g opacity="0.19892993125873124"><rect x="584" y="457" width="168" height="39" fill="#ba492b"/>
+</g><text x="668" y="483" font-size="18" font-weight="700" text-anchor="middle" fill="#142e44">-6.7%</text>
+<g opacity="0.23986963914569842"><rect x="584" y="500" width="168" height="39" fill="#047664"/>
+</g><text x="668" y="526" font-size="18" font-weight="700" text-anchor="middle" fill="#142e44">+8.4%</text>
+<g opacity="0.3040502044321427"><rect x="584" y="543" width="168" height="39" fill="#047664"/>
+</g><text x="668" y="569" font-size="18" font-weight="700" text-anchor="middle" fill="#142e44">+11.1%</text>
+<g opacity="0.17953444218075962"><rect x="584" y="586" width="168" height="39" fill="#047664"/>
+</g><text x="668" y="612" font-size="18" font-weight="700" text-anchor="middle" fill="#142e44">+5.9%</text>
+<g opacity="0.24732811209051386"><rect x="584" y="629" width="168" height="39" fill="#ba492b"/>
+</g><text x="668" y="655" font-size="18" font-weight="700" text-anchor="middle" fill="#142e44">-8.7%</text>
+<text x="863" y="192" font-size="19" font-weight="700" text-anchor="middle" fill="#142e44">Plan</text>
+<text x="863" y="221" font-size="16" font-weight="400" text-anchor="middle" fill="#52697a">256 tokens</text>
+<g opacity="0.06606316877292656"><rect x="779" y="242" width="168" height="39" fill="#047664"/>
+</g><text x="863" y="268" font-size="18" font-weight="700" text-anchor="middle" fill="#142e44">+1.1%</text>
+<g opacity="0.2049844900536038"><rect x="779" y="285" width="168" height="39" fill="#047664"/>
+</g><text x="863" y="311" font-size="18" font-weight="700" text-anchor="middle" fill="#142e44">+6.9%</text>
+<g opacity="0.09992890816166555"><rect x="779" y="328" width="168" height="39" fill="#ba492b"/>
+</g><text x="863" y="354" font-size="18" font-weight="700" text-anchor="middle" fill="#142e44">-2.5%</text>
+<g opacity="0.09422793149155248"><rect x="779" y="371" width="168" height="39" fill="#047664"/>
+</g><text x="863" y="397" font-size="18" font-weight="700" text-anchor="middle" fill="#142e44">+2.3%</text>
+<g opacity="0.2944503905715621"><rect x="779" y="414" width="168" height="39" fill="#047664"/>
+</g><text x="863" y="440" font-size="18" font-weight="700" text-anchor="middle" fill="#142e44">+10.7%</text>
+<g opacity="0.11596242857600278"><rect x="779" y="457" width="168" height="39" fill="#047664"/>
+</g><text x="863" y="483" font-size="18" font-weight="700" text-anchor="middle" fill="#142e44">+3.2%</text>
+<g opacity="0.8046180844573936"><rect x="779" y="500" width="168" height="39" fill="#047664"/>
+</g><text x="863" y="526" font-size="18" font-weight="700" text-anchor="middle" fill="#fff">+32.1%</text>
+<g opacity="0.12232884206344943"><rect x="779" y="543" width="168" height="39" fill="#ba492b"/>
+</g><text x="863" y="569" font-size="18" font-weight="700" text-anchor="middle" fill="#142e44">-3.5%</text>
+<g opacity="0.11105009017400505"><rect x="779" y="586" width="168" height="39" fill="#047664"/>
+</g><text x="863" y="612" font-size="18" font-weight="700" text-anchor="middle" fill="#142e44">+3.0%</text>
+<g opacity="0.05930199094131195"><rect x="779" y="629" width="168" height="39" fill="#047664"/>
+</g><text x="863" y="655" font-size="18" font-weight="700" text-anchor="middle" fill="#142e44">+0.8%</text>
+<text x="1058" y="192" font-size="19" font-weight="700" text-anchor="middle" fill="#142e44">Story</text>
+<text x="1058" y="221" font-size="16" font-weight="400" text-anchor="middle" fill="#52697a">256 or 512</text>
+<g opacity="0.22081051227940993"><rect x="974" y="242" width="168" height="39" fill="#047664"/>
+</g><text x="1058" y="268" font-size="18" font-weight="700" text-anchor="middle" fill="#142e44">+7.6%</text>
+<g opacity="0.11755821601080532"><rect x="974" y="285" width="168" height="39" fill="#ba492b"/>
+</g><text x="1058" y="311" font-size="18" font-weight="700" text-anchor="middle" fill="#142e44">-3.3%</text>
+<g opacity="0.05284856170926504"><rect x="974" y="328" width="168" height="39" fill="#ba492b"/>
+</g><text x="1058" y="354" font-size="18" font-weight="700" text-anchor="middle" fill="#142e44">-0.5%</text>
+<g opacity="0.10213037769344575"><rect x="974" y="371" width="168" height="39" fill="#ba492b"/>
+</g><text x="1058" y="397" font-size="18" font-weight="700" text-anchor="middle" fill="#142e44">-2.6%</text>
+<g opacity="0.34767965845807575"><rect x="974" y="414" width="168" height="39" fill="#ba492b"/>
+</g><text x="1058" y="440" font-size="18" font-weight="700" text-anchor="middle" fill="#142e44">-12.9%</text>
+<g opacity="0.09519858999165126"><rect x="974" y="457" width="168" height="39" fill="#047664"/>
+</g><text x="1058" y="483" font-size="18" font-weight="700" text-anchor="middle" fill="#142e44">+2.3% *</text>
+<g opacity="0.163728326930992"><rect x="974" y="500" width="168" height="39" fill="#ba492b"/>
+</g><text x="1058" y="526" font-size="18" font-weight="700" text-anchor="middle" fill="#142e44">-5.2% *</text>
+<g opacity="0.12204525239356415"><rect x="974" y="543" width="168" height="39" fill="#ba492b"/>
+</g><text x="1058" y="569" font-size="18" font-weight="700" text-anchor="middle" fill="#142e44">-3.4%</text>
+<g opacity="0.18184237746844642"><rect x="974" y="586" width="168" height="39" fill="#047664"/>
+</g><text x="1058" y="612" font-size="18" font-weight="700" text-anchor="middle" fill="#142e44">+6.0%</text>
+<g opacity="0.1649690346594969"><rect x="974" y="629" width="168" height="39" fill="#047664"/>
+</g><text x="1058" y="655" font-size="18" font-weight="700" text-anchor="middle" fill="#142e44">+5.2%</text>
+<rect x="40" y="691" width="1120" height="1" fill="#d5dfe5"/>
+<text x="40" y="727" font-size="17" font-weight="400" text-anchor="start" fill="#52697a">* German and Hindi stories used 256 tokens. The other eight stories used 512. All inputs were synthetic.</text>
+<text x="40" y="763" font-size="17" font-weight="400" text-anchor="start" fill="#52697a">Use these as individual examples. One request per task in each language gives no reliable language ranking.</text>
+</g></svg>

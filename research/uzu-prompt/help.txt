@@ -1,0 +1,3 @@
+  ./qwen mirai [--packed|--fused|--reuse|--prefill] "PROMPT" [N]  Experimental M4 Qwen3.5-4B-S, 1024 total tokens
+  ./qwen mirai --chat [N]          Keep the M4 model loaded. /reset clears history, /exit quits
+  --packed         Use low-memory Mojo GPU prefill with mirai

@@ -1,0 +1,10 @@
+{"n":1,"limit":1,"matched":true,"output":1,"attempts":0}
+{"n":18,"limit":2,"matched":true,"output":2,"attempts":0}
+{"n":63,"limit":3,"matched":true,"output":3,"attempts":1}
+{"n":64,"limit":5,"matched":true,"output":5,"attempts":2}
+{"n":65,"limit":10,"matched":true,"output":10,"attempts":4}
+{"n":129,"limit":7,"matched":true,"output":7,"attempts":3}
+{"n":1021,"limit":3,"matched":true,"output":3,"attempts":1}
+{"n":1022,"limit":3,"matched":true,"error":"empty or over 1024 tokens including output"}
+{"n":0,"limit":1,"matched":true,"error":"empty or over 1024 tokens including output"}
+{"n":1,"limit":0,"matched":true,"error":"invalid rows, batch or limit"}

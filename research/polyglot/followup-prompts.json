@@ -1,0 +1,74 @@
+{
+  "zh_letter": [
+    {
+      "role": "user",
+      "content": "我搬进新公寓后认识了几位邻居，大家想办一个每个月轮换地点的小型读书会。但是有人只能周末参加，有人只读电子书，还有人不喜欢当众发言。请用中文写一封五百字以上的邀请信，具体介绍第一次聚会的安排和两种参与方式。"
+    }
+  ],
+  "fr_programme": [
+    {
+      "role": "user",
+      "content": "Je viens de reprendre une émission de radio associative consacrée aux métiers peu connus. Comment préparer quatre entretiens qui ne se ressemblent pas sans acheter de matériel ? Réponds en français en 350 mots avec des exemples de questions et une manière de relancer un invité timide."
+    }
+  ],
+  "ar_class": [
+    {
+      "role": "user",
+      "content": "أريد أن أتعلم كتابة القصص القصيرة مع صديق يعيش في مدينة أخرى. لدينا ساعة واحدة فقط كل أسبوع ولا نعرف كيف نراجع نصوص بعضنا بلطف. اكتب لنا بالعربية رسالة مفصلة من ثلاثمائة كلمة فيها برنامج عملي لشهر كامل وأمثلة لتمارين مشتركة."
+    }
+  ],
+  "ja_guide": [
+    {
+      "role": "user",
+      "content": "古い商店街を散歩しながら店の看板をスケッチする会を開きます。絵が苦手で不安だという友人もいます。初めて参加する人が安心できるよう、当日の流れ、店主にお願いする言葉、雨の日の工夫を盛り込んだ案内文を日本語で六百字以上書いてください。"
+    }
+  ],
+  "en_advice": [
+    {
+      "role": "user",
+      "content": "My flatmate and I want to swap skills on Sunday mornings. They can mend clothes and I can edit audio. We both get impatient when a task seems obvious to us. Write a friendly 350-word plan for the first month with a realistic conversation and a tiny joint project at the end."
+    }
+  ],
+  "ru_note": [
+    {
+      "role": "user",
+      "content": "Мы с друзьями хотим собирать истории о старых вывесках нашего города. У каждого есть только два часа в неделю, а районов много. Напиши нам дружеское письмо на русском языке объёмом около 350 слов с планом первой прогулки, примерами вопросов и форматом карточки для архива."
+    }
+  ],
+  "th_plan": [
+    {
+      "role": "user",
+      "content": "ฉันอยากเปิดชมรมแลกเปลี่ยนหนังสือการ์ตูนในมหาวิทยาลัย แต่มีคนสนใจมากกว่าที่คาดและห้องประชุมเล็กมาก ช่วยเขียนจดหมายภาษาไทยสามร้อยคำแนะนำวิธีจัดกลุ่ม กติกาการยืมคืน และวิธีทำให้สมาชิกใหม่รู้สึกสบายใจ พร้อมตัวอย่างบทสนทนา"
+    }
+  ],
+  "de_kit": [
+    {
+      "role": "user",
+      "content": "Meine Nichte möchte mit mir einen kleinen Wetterkalender für die Ferien gestalten. Wir haben nur Papier, Stifte und einen Balkon. Schreib mir auf Deutsch einen freundlichen Brief mit etwa 350 Wörtern. Beschreibe drei verschiedene Beobachtungen, einen Eintrag für einen Regentag und eine Idee für den letzten Ferientag."
+    }
+  ],
+  "ko_party": [
+    {
+      "role": "user",
+      "content": "친구들과 오래된 편지를 낭독하는 작은 모임을 열고 싶어요. 사적인 내용이 공개될까 걱정하는 친구도 있어요. 참여 여부를 스스로 정하고 편안하게 이야기를 나눌 수 있도록 한국어로 600자 이상의 초대장을 써 주세요. 진행 순서와 동의를 구하는 문장도 예로 들어 주세요."
+    }
+  ],
+  "hi_hobby": [
+    {
+      "role": "user",
+      "content": "मैं और मेरी बहन अलग-अलग शहरों में रहते हैं और हर रविवार साथ मिलकर एक नया गीत सीखना चाहते हैं। हमें सुरों की थोड़ी समझ है पर ऑनलाइन अभ्यास का अनुभव नहीं है। हिंदी में तीन सौ शब्दों का दोस्ताना पत्र लिखकर पहले महीने की योजना और रियाज़ के उदाहरण बताइए।"
+    }
+  ],
+  "es_history": [
+    {
+      "role": "user",
+      "content": "Quiero hacer un mapa de los sonidos de mi barrio con mi hijo de once años. Solo tenemos una grabadora sencilla y dos tardes libres. Escríbeme en español una carta de 350 palabras con un recorrido posible, una forma de clasificar los sonidos y un juego para adivinar su origen."
+    }
+  ],
+  "vi_story": [
+    {
+      "role": "user",
+      "content": "Tôi đang lên kế hoạch cho một buổi gặp mặt giữa những người thích viết truyện và những người thích vẽ tranh. Mỗi người chỉ có một tiếng vào tối thứ tư. Hãy viết thư bằng tiếng Việt khoảng 350 từ đề xuất hoạt động chung, cách ghép đôi và ví dụ về một sản phẩm nhỏ có thể hoàn thành trong buổi đầu."
+    }
+  ]
+}

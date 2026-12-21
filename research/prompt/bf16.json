@@ -1,0 +1,3012 @@
+{
+  "rows": [
+    {
+      "arm": "stock-bf16",
+      "round": 1,
+      "task": "garden",
+      "ms": 8897.433,
+      "ttft_ms": 1019.5603339999998,
+      "output_tokens": 24,
+      "decode_tps": 2.9195699112103415,
+      "prompt_tokens": 50,
+      "prompt_length_match": true,
+      "prompt_ids_match": null,
+      "finish": "length",
+      "sha256": "359b57396343b9566d6cda00bde0946d235d696f70c2e488e863d36c852292cc",
+      "text": "That is a fantastic idea! A sunny windowsill is the perfect spot for herbs, and growing your own means you'll",
+      "ids": [],
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 50,
+        "prompt_ms": 1014.307,
+        "prompt_per_token_ms": 20.28614,
+        "prompt_per_second": 49.29474015263624,
+        "predicted_n": 24,
+        "predicted_ms": 7862.159,
+        "predicted_per_token_ms": 341.83299999999997,
+        "predicted_per_second": 2.9254050954705955
+      },
+      "block": "forward"
+    },
+    {
+      "arm": "stock-bf16",
+      "round": 1,
+      "task": "train",
+      "ms": 9283.811958000002,
+      "ttft_ms": 2338.382291,
+      "output_tokens": 24,
+      "decode_tps": 3.3115301864304363,
+      "prompt_tokens": 112,
+      "prompt_length_match": true,
+      "prompt_ids_match": null,
+      "finish": "length",
+      "sha256": "e6ed01d6dd7c68827c70006849a72343fb87bf681f787225d3653f0a5518d9de",
+      "text": "Given the 35-minute delay and the heavy suitcase, your original plan of walking and eating breakfast is **no longer",
+      "ids": [],
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 112,
+        "prompt_ms": 2303.241,
+        "prompt_per_token_ms": 20.564651785714286,
+        "prompt_per_second": 48.627130204785345,
+        "predicted_n": 24,
+        "predicted_ms": 6942.124,
+        "predicted_per_token_ms": 301.8314782608696,
+        "predicted_per_second": 3.3131070548437336
+      },
+      "block": "forward"
+    },
+    {
+      "arm": "stock-bf16",
+      "round": 1,
+      "task": "baking",
+      "ms": 8295.629249999998,
+      "ttft_ms": 1098.4390829999975,
+      "output_tokens": 24,
+      "decode_tps": 3.1956915777295727,
+      "prompt_tokens": 44,
+      "prompt_length_match": true,
+      "prompt_ids_match": null,
+      "finish": "length",
+      "sha256": "e7ee184e640edc84d7bf2e245513d58a6bbc61e62310f9e98ce1063deaa5f0cf",
+      "text": "When a loaf turns out dense despite following the recipe, the issue usually lies in the interaction between the ingredients or the mechanics",
+      "ids": [],
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 44,
+        "prompt_ms": 1078.229,
+        "prompt_per_token_ms": 24.505204545454546,
+        "prompt_per_second": 40.80765774246472,
+        "predicted_n": 24,
+        "predicted_ms": 7194.11,
+        "predicted_per_token_ms": 312.7873913043478,
+        "predicted_per_second": 3.197059816989176
+      },
+      "block": "forward"
+    },
+    {
+      "arm": "stock-bf16",
+      "round": 1,
+      "task": "scene",
+      "ms": 8369.108583999998,
+      "ttft_ms": 935.8160000000025,
+      "output_tokens": 24,
+      "decode_tps": 3.0941873658393337,
+      "prompt_tokens": 46,
+      "prompt_length_match": true,
+      "prompt_ids_match": null,
+      "finish": "length",
+      "sha256": "61b192cc04f2034c8d703511fb4ae06e11f8103bfee7e7d10600502ed6253934",
+      "text": "The laundromat was silent. The only sound was the rhythmic *thump-thump* of the washing",
+      "ids": [],
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 46,
+        "prompt_ms": 917.75,
+        "prompt_per_token_ms": 19.95108695652174,
+        "prompt_per_second": 50.122582402615095,
+        "predicted_n": 24,
+        "predicted_ms": 7431.665,
+        "predicted_per_token_ms": 323.1158695652174,
+        "predicted_per_second": 3.0948650134256592
+      },
+      "block": "forward"
+    },
+    {
+      "arm": "max-bf16",
+      "round": 1,
+      "task": "garden",
+      "ms": 6254.797166999999,
+      "ttft_ms": 1160.263875,
+      "output_tokens": 24,
+      "decode_tps": 4.514643183531091,
+      "prompt_tokens": 50,
+      "prompt_length_match": true,
+      "prompt_ids_match": true,
+      "finish": "length",
+      "sha256": "4d1262203e6ab84f33564aebc1a173dbfaa80d531fe5e40f281b9a9df14ffc0a",
+      "text": "That is a wonderful idea! A sunny windowsill is the perfect spot for herbs, and growing your own means you'll",
+      "ids": [
+        4639,
+        369,
+        264,
+        10794,
+        4374,
+        0,
+        357,
+        38383,
+        10708,
+        473,
+        369,
+        279,
+        4574,
+        7458,
+        364,
+        39929,
+        11,
+        321,
+        7578,
+        678,
+        1765,
+        3254,
+        488,
+        3172
+      ],
+      "block": "forward"
+    },
+    {
+      "arm": "max-bf16",
+      "round": 1,
+      "task": "train",
+      "ms": 7693.451375000001,
+      "ttft_ms": 1750.3324169999996,
+      "output_tokens": 24,
+      "decode_tps": 3.8700218122068417,
+      "prompt_tokens": 112,
+      "prompt_length_match": true,
+      "prompt_ids_match": true,
+      "finish": "length",
+      "sha256": "4c9a7fbc342982ff49a122fa85750436be381d1f0a953f713cfd611a02b46306",
+      "text": "Given the 35-minute delay and the heavy suitcase, your original plan of walking and eating breakfast is now **high",
+      "ids": [
+        21365,
+        279,
+        220,
+        18,
+        20,
+        22764,
+        7383,
+        321,
+        279,
+        8545,
+        84821,
+        11,
+        678,
+        3889,
+        3019,
+        314,
+        11107,
+        321,
+        11834,
+        16976,
+        369,
+        1381,
+        2972,
+        11553
+      ],
+      "block": "forward"
+    },
+    {
+      "arm": "max-bf16",
+      "round": 1,
+      "task": "baking",
+      "ms": 6492.087208000001,
+      "ttft_ms": 1009.8802499999983,
+      "output_tokens": 24,
+      "decode_tps": 4.195390684117983,
+      "prompt_tokens": 44,
+      "prompt_length_match": true,
+      "prompt_ids_match": true,
+      "finish": "length",
+      "sha256": "e7ee184e640edc84d7bf2e245513d58a6bbc61e62310f9e98ce1063deaa5f0cf",
+      "text": "When a loaf turns out dense despite following the recipe, the issue usually lies in the interaction between the ingredients or the mechanics",
+      "ids": [
+        4350,
+        264,
+        73541,
+        10263,
+        680,
+        27044,
+        8552,
+        2614,
+        279,
+        10793,
+        11,
+        279,
+        4125,
+        5802,
+        14995,
+        303,
+        279,
+        15752,
+        1881,
+        279,
+        13565,
+        466,
+        279,
+        28079
+      ],
+      "block": "forward"
+    },
+    {
+      "arm": "max-bf16",
+      "round": 1,
+      "task": "scene",
+      "ms": 7289.8296249999985,
+      "ttft_ms": 1362.9362079999992,
+      "output_tokens": 24,
+      "decode_tps": 3.880616434577602,
+      "prompt_tokens": 46,
+      "prompt_length_match": true,
+      "prompt_ids_match": true,
+      "finish": "length",
+      "sha256": "61b192cc04f2034c8d703511fb4ae06e11f8103bfee7e7d10600502ed6253934",
+      "text": "The laundromat was silent. The only sound was the rhythmic *thump-thump* of the washing",
+      "ids": [
+        760,
+        1147,
+        1199,
+        433,
+        266,
+        557,
+        20413,
+        13,
+        561,
+        1132,
+        4950,
+        557,
+        279,
+        27163,
+        20569,
+        348,
+        337,
+        1456,
+        7324,
+        1456,
+        9,
+        314,
+        279,
+        26789
+      ],
+      "block": "forward"
+    },
+    {
+      "arm": "native-bf16",
+      "round": 1,
+      "task": "garden",
+      "ms": 6332.960041,
+      "ttft_ms": 694.6883750000002,
+      "output_tokens": 24,
+      "decode_tps": 4.079264243100414,
+      "prompt_tokens": 50,
+      "prompt_length_match": true,
+      "prompt_ids_match": null,
+      "finish": "length",
+      "sha256": "359b57396343b9566d6cda00bde0946d235d696f70c2e488e863d36c852292cc",
+      "text": "That is a fantastic idea! A sunny windowsill is the perfect spot for herbs, and growing your own means you'll",
+      "ids": [],
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 50,
+        "prompt_ms": 687.123,
+        "prompt_per_token_ms": 13.742460000000001,
+        "prompt_per_second": 72.76717560029282,
+        "predicted_n": 24,
+        "predicted_ms": 5637.468,
+        "predicted_per_token_ms": 245.10730434782607,
+        "predicted_per_second": 4.0798457747343315
+      },
+      "block": "forward"
+    },
+    {
+      "arm": "native-bf16",
+      "round": 1,
+      "task": "train",
+      "ms": 6711.479083,
+      "ttft_ms": 1093.212707999999,
+      "output_tokens": 24,
+      "decode_tps": 4.093789518835336,
+      "prompt_tokens": 112,
+      "prompt_length_match": true,
+      "prompt_ids_match": null,
+      "finish": "length",
+      "sha256": "e6ed01d6dd7c68827c70006849a72343fb87bf681f787225d3653f0a5518d9de",
+      "text": "Given the 35-minute delay and the heavy suitcase, your original plan of walking and eating breakfast is **no longer",
+      "ids": [],
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 112,
+        "prompt_ms": 1072.714,
+        "prompt_per_token_ms": 9.577803571428571,
+        "prompt_per_second": 104.4080714896981,
+        "predicted_n": 24,
+        "predicted_ms": 5617.444,
+        "predicted_per_token_ms": 244.23669565217392,
+        "predicted_per_second": 4.094388835918969
+      },
+      "block": "forward"
+    },
+    {
+      "arm": "native-bf16",
+      "round": 1,
+      "task": "baking",
+      "ms": 6423.325792,
+      "ttft_ms": 633.7176249999993,
+      "output_tokens": 24,
+      "decode_tps": 3.9726349930029725,
+      "prompt_tokens": 44,
+      "prompt_length_match": true,
+      "prompt_ids_match": null,
+      "finish": "length",
+      "sha256": "e7ee184e640edc84d7bf2e245513d58a6bbc61e62310f9e98ce1063deaa5f0cf",
+      "text": "When a loaf turns out dense despite following the recipe, the issue usually lies in the interaction between the ingredients or the mechanics",
+      "ids": [],
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 44,
+        "prompt_ms": 615.006,
+        "prompt_per_token_ms": 13.97740909090909,
+        "prompt_per_second": 71.54401745674026,
+        "predicted_n": 24,
+        "predicted_ms": 5788.505,
+        "predicted_per_token_ms": 251.67413043478263,
+        "predicted_per_second": 3.9733920934680027
+      },
+      "block": "forward"
+    },
+    {
+      "arm": "native-bf16",
+      "round": 1,
+      "task": "scene",
+      "ms": 6308.160707999999,
+      "ttft_ms": 604.078290999998,
+      "output_tokens": 24,
+      "decode_tps": 4.032199803329033,
+      "prompt_tokens": 46,
+      "prompt_length_match": true,
+      "prompt_ids_match": null,
+      "finish": "length",
+      "sha256": "61b192cc04f2034c8d703511fb4ae06e11f8103bfee7e7d10600502ed6253934",
+      "text": "The laundromat was silent. The only sound was the rhythmic *thump-thump* of the washing",
+      "ids": [],
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 46,
+        "prompt_ms": 585.987,
+        "prompt_per_token_ms": 12.738847826086955,
+        "prompt_per_second": 78.50003498371125,
+        "predicted_n": 24,
+        "predicted_ms": 5702.86,
+        "predicted_per_token_ms": 247.95043478260868,
+        "predicted_per_second": 4.033064111691327
+      },
+      "block": "forward"
+    },
+    {
+      "arm": "mtp3-compact-bf16",
+      "round": 1,
+      "task": "garden",
+      "ms": 4443.2875,
+      "ttft_ms": 1209.930166,
+      "output_tokens": 24,
+      "decode_tps": 7.113349260270779,
+      "prompt_tokens": 50,
+      "prompt_length_match": true,
+      "prompt_ids_match": null,
+      "finish": "length",
+      "sha256": "359b57396343b9566d6cda00bde0946d235d696f70c2e488e863d36c852292cc",
+      "text": "That is a fantastic idea! A sunny windowsill is the perfect spot for herbs, and growing your own means you'll",
+      "ids": [],
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 50,
+        "prompt_ms": 1204.943,
+        "prompt_per_token_ms": 24.09886,
+        "prompt_per_second": 41.495738802582366,
+        "predicted_n": 24,
+        "predicted_ms": 3232.394,
+        "predicted_per_token_ms": 140.53886956521737,
+        "predicted_per_second": 7.115469215695859,
+        "draft_n": 28,
+        "draft_n_accepted": 13
+      },
+      "block": "forward"
+    },
+    {
+      "arm": "mtp3-compact-bf16",
+      "round": 1,
+      "task": "train",
+      "ms": 5198.188292,
+      "ttft_ms": 1646.1408340000007,
+      "output_tokens": 24,
+      "decode_tps": 6.475138711392748,
+      "prompt_tokens": 112,
+      "prompt_length_match": true,
+      "prompt_ids_match": null,
+      "finish": "length",
+      "sha256": "e6ed01d6dd7c68827c70006849a72343fb87bf681f787225d3653f0a5518d9de",
+      "text": "Given the 35-minute delay and the heavy suitcase, your original plan of walking and eating breakfast is **no longer",
+      "ids": [],
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 112,
+        "prompt_ms": 1625.62,
+        "prompt_per_token_ms": 14.514464285714284,
+        "prompt_per_second": 68.89679014775902,
+        "predicted_n": 24,
+        "predicted_ms": 3551.136,
+        "predicted_per_token_ms": 154.39721739130434,
+        "predicted_per_second": 6.476800663224388,
+        "draft_n": 24,
+        "draft_n_accepted": 14
+      },
+      "block": "forward"
+    },
+    {
+      "arm": "mtp3-compact-bf16",
+      "round": 1,
+      "task": "baking",
+      "ms": 5579.488709000001,
+      "ttft_ms": 648.9482500000013,
+      "output_tokens": 24,
+      "decode_tps": 4.6648030152590625,
+      "prompt_tokens": 44,
+      "prompt_length_match": true,
+      "prompt_ids_match": null,
+      "finish": "length",
+      "sha256": "e7ee184e640edc84d7bf2e245513d58a6bbc61e62310f9e98ce1063deaa5f0cf",
+      "text": "When a loaf turns out dense despite following the recipe, the issue usually lies in the interaction between the ingredients or the mechanics",
+      "ids": [],
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 44,
+        "prompt_ms": 631.675,
+        "prompt_per_token_ms": 14.35625,
+        "prompt_per_second": 69.6560731388768,
+        "predicted_n": 24,
+        "predicted_ms": 4929.28,
+        "predicted_per_token_ms": 214.31652173913042,
+        "predicted_per_second": 4.665995845235004,
+        "draft_n": 30,
+        "draft_n_accepted": 12
+      },
+      "block": "forward"
+    },
+    {
+      "arm": "mtp3-compact-bf16",
+      "round": 1,
+      "task": "scene",
+      "ms": 3752.8597499999996,
+      "ttft_ms": 678.512999999999,
+      "output_tokens": 24,
+      "decode_tps": 7.4812641091965295,
+      "prompt_tokens": 46,
+      "prompt_length_match": true,
+      "prompt_ids_match": null,
+      "finish": "length",
+      "sha256": "61b192cc04f2034c8d703511fb4ae06e11f8103bfee7e7d10600502ed6253934",
+      "text": "The laundromat was silent. The only sound was the rhythmic *thump-thump* of the washing",
+      "ids": [],
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 46,
+        "prompt_ms": 659.05,
+        "prompt_per_token_ms": 14.327173913043477,
+        "prompt_per_second": 69.7974357029057,
+        "predicted_n": 24,
+        "predicted_ms": 3072.868,
+        "predicted_per_token_ms": 133.60295652173912,
+        "predicted_per_second": 7.484864302664482,
+        "draft_n": 24,
+        "draft_n_accepted": 14
+      },
+      "block": "forward"
+    },
+    {
+      "arm": "mtp3-compact-bf16",
+      "round": 1,
+      "task": "garden",
+      "ms": 3928.6029590000003,
+      "ttft_ms": 586.7263750000002,
+      "output_tokens": 24,
+      "decode_tps": 6.8823606802590405,
+      "prompt_tokens": 50,
+      "prompt_length_match": true,
+      "prompt_ids_match": null,
+      "finish": "length",
+      "sha256": "359b57396343b9566d6cda00bde0946d235d696f70c2e488e863d36c852292cc",
+      "text": "That is a fantastic idea! A sunny windowsill is the perfect spot for herbs, and growing your own means you'll",
+      "ids": [],
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 50,
+        "prompt_ms": 578.734,
+        "prompt_per_token_ms": 11.57468,
+        "prompt_per_second": 86.39547702398683,
+        "predicted_n": 24,
+        "predicted_ms": 3341.716,
+        "predicted_per_token_ms": 145.292,
+        "predicted_per_second": 6.882691407648046,
+        "draft_n": 28,
+        "draft_n_accepted": 13
+      },
+      "block": "reverse"
+    },
+    {
+      "arm": "mtp3-compact-bf16",
+      "round": 1,
+      "task": "train",
+      "ms": 5869.73875,
+      "ttft_ms": 2067.444375,
+      "output_tokens": 24,
+      "decode_tps": 6.048979308710152,
+      "prompt_tokens": 112,
+      "prompt_length_match": true,
+      "prompt_ids_match": null,
+      "finish": "length",
+      "sha256": "e6ed01d6dd7c68827c70006849a72343fb87bf681f787225d3653f0a5518d9de",
+      "text": "Given the 35-minute delay and the heavy suitcase, your original plan of walking and eating breakfast is **no longer",
+      "ids": [],
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 112,
+        "prompt_ms": 2049.092,
+        "prompt_per_token_ms": 18.295464285714285,
+        "prompt_per_second": 54.65835599377675,
+        "predicted_n": 24,
+        "predicted_ms": 3801.101,
+        "predicted_per_token_ms": 165.26526086956522,
+        "predicted_per_second": 6.0508784165429965,
+        "draft_n": 24,
+        "draft_n_accepted": 14
+      },
+      "block": "reverse"
+    },
+    {
+      "arm": "mtp3-compact-bf16",
+      "round": 1,
+      "task": "baking",
+      "ms": 5268.9347499999985,
+      "ttft_ms": 711.6042909999996,
+      "output_tokens": 24,
+      "decode_tps": 5.0468141836365366,
+      "prompt_tokens": 44,
+      "prompt_length_match": true,
+      "prompt_ids_match": null,
+      "finish": "length",
+      "sha256": "e7ee184e640edc84d7bf2e245513d58a6bbc61e62310f9e98ce1063deaa5f0cf",
+      "text": "When a loaf turns out dense despite following the recipe, the issue usually lies in the interaction between the ingredients or the mechanics",
+      "ids": [],
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 44,
+        "prompt_ms": 692.924,
+        "prompt_per_token_ms": 15.748272727272727,
+        "prompt_per_second": 63.49902731035438,
+        "predicted_n": 24,
+        "predicted_ms": 4553.891,
+        "predicted_per_token_ms": 197.99526086956521,
+        "predicted_per_second": 5.05062593724795,
+        "draft_n": 30,
+        "draft_n_accepted": 12
+      },
+      "block": "reverse"
+    },
+    {
+      "arm": "mtp3-compact-bf16",
+      "round": 1,
+      "task": "scene",
+      "ms": 5559.0035000000025,
+      "ttft_ms": 1765.046250000003,
+      "output_tokens": 24,
+      "decode_tps": 6.062271787590649,
+      "prompt_tokens": 46,
+      "prompt_length_match": true,
+      "prompt_ids_match": null,
+      "finish": "length",
+      "sha256": "61b192cc04f2034c8d703511fb4ae06e11f8103bfee7e7d10600502ed6253934",
+      "text": "The laundromat was silent. The only sound was the rhythmic *thump-thump* of the washing",
+      "ids": [],
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 46,
+        "prompt_ms": 1743.783,
+        "prompt_per_token_ms": 37.90832608695652,
+        "prompt_per_second": 26.379429091807868,
+        "predicted_n": 24,
+        "predicted_ms": 3792.997,
+        "predicted_per_token_ms": 164.91291304347826,
+        "predicted_per_second": 6.063806536097972,
+        "draft_n": 24,
+        "draft_n_accepted": 14
+      },
+      "block": "reverse"
+    },
+    {
+      "arm": "native-bf16",
+      "round": 1,
+      "task": "garden",
+      "ms": 6403.071207999999,
+      "ttft_ms": 871.5372079999997,
+      "output_tokens": 24,
+      "decode_tps": 4.1579786005111785,
+      "prompt_tokens": 50,
+      "prompt_length_match": true,
+      "prompt_ids_match": null,
+      "finish": "length",
+      "sha256": "359b57396343b9566d6cda00bde0946d235d696f70c2e488e863d36c852292cc",
+      "text": "That is a fantastic idea! A sunny windowsill is the perfect spot for herbs, and growing your own means you'll",
+      "ids": [],
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 50,
+        "prompt_ms": 865.351,
+        "prompt_per_token_ms": 17.30702,
+        "prompt_per_second": 57.78002221064054,
+        "predicted_n": 24,
+        "predicted_ms": 5530.941,
+        "predicted_per_token_ms": 240.4756956521739,
+        "predicted_per_second": 4.15842439830763
+      },
+      "block": "reverse"
+    },
+    {
+      "arm": "native-bf16",
+      "round": 1,
+      "task": "train",
+      "ms": 6649.857167,
+      "ttft_ms": 1379.660167,
+      "output_tokens": 24,
+      "decode_tps": 4.364163237161723,
+      "prompt_tokens": 112,
+      "prompt_length_match": true,
+      "prompt_ids_match": null,
+      "finish": "length",
+      "sha256": "e6ed01d6dd7c68827c70006849a72343fb87bf681f787225d3653f0a5518d9de",
+      "text": "Given the 35-minute delay and the heavy suitcase, your original plan of walking and eating breakfast is **no longer",
+      "ids": [],
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 112,
+        "prompt_ms": 1360.784,
+        "prompt_per_token_ms": 12.149857142857144,
+        "prompt_per_second": 82.3054944796529,
+        "predicted_n": 24,
+        "predicted_ms": 5269.692,
+        "predicted_per_token_ms": 229.11704347826088,
+        "predicted_per_second": 4.364581459409772
+      },
+      "block": "reverse"
+    },
+    {
+      "arm": "native-bf16",
+      "round": 1,
+      "task": "baking",
+      "ms": 5688.681084,
+      "ttft_ms": 564.4970839999987,
+      "output_tokens": 24,
+      "decode_tps": 4.488519537940088,
+      "prompt_tokens": 44,
+      "prompt_length_match": true,
+      "prompt_ids_match": null,
+      "finish": "length",
+      "sha256": "e7ee184e640edc84d7bf2e245513d58a6bbc61e62310f9e98ce1063deaa5f0cf",
+      "text": "When a loaf turns out dense despite following the recipe, the issue usually lies in the interaction between the ingredients or the mechanics",
+      "ids": [],
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 44,
+        "prompt_ms": 547.133,
+        "prompt_per_token_ms": 12.43484090909091,
+        "prompt_per_second": 80.4192033746822,
+        "predicted_n": 24,
+        "predicted_ms": 5123.361,
+        "predicted_per_token_ms": 222.7548260869565,
+        "predicted_per_second": 4.489240559078309
+      },
+      "block": "reverse"
+    },
+    {
+      "arm": "native-bf16",
+      "round": 1,
+      "task": "scene",
+      "ms": 5573.712542000001,
+      "ttft_ms": 597.237000000001,
+      "output_tokens": 24,
+      "decode_tps": 4.621744808326037,
+      "prompt_tokens": 46,
+      "prompt_length_match": true,
+      "prompt_ids_match": null,
+      "finish": "length",
+      "sha256": "61b192cc04f2034c8d703511fb4ae06e11f8103bfee7e7d10600502ed6253934",
+      "text": "The laundromat was silent. The only sound was the rhythmic *thump-thump* of the washing",
+      "ids": [],
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 46,
+        "prompt_ms": 579.53,
+        "prompt_per_token_ms": 12.598478260869564,
+        "prompt_per_second": 79.37466567735925,
+        "predicted_n": 24,
+        "predicted_ms": 4975.43,
+        "predicted_per_token_ms": 216.32304347826087,
+        "predicted_per_second": 4.622716026554489
+      },
+      "block": "reverse"
+    },
+    {
+      "arm": "max-bf16",
+      "round": 1,
+      "task": "garden",
+      "ms": 8585.998375000001,
+      "ttft_ms": 1502.549000000001,
+      "output_tokens": 24,
+      "decode_tps": 3.24700562993718,
+      "prompt_tokens": 50,
+      "prompt_length_match": true,
+      "prompt_ids_match": true,
+      "finish": "length",
+      "sha256": "4d1262203e6ab84f33564aebc1a173dbfaa80d531fe5e40f281b9a9df14ffc0a",
+      "text": "That is a wonderful idea! A sunny windowsill is the perfect spot for herbs, and growing your own means you'll",
+      "ids": [
+        4639,
+        369,
+        264,
+        10794,
+        4374,
+        0,
+        357,
+        38383,
+        10708,
+        473,
+        369,
+        279,
+        4574,
+        7458,
+        364,
+        39929,
+        11,
+        321,
+        7578,
+        678,
+        1765,
+        3254,
+        488,
+        3172
+      ],
+      "block": "reverse"
+    },
+    {
+      "arm": "max-bf16",
+      "round": 1,
+      "task": "train",
+      "ms": 7519.0375,
+      "ttft_ms": 1792.0067500000005,
+      "output_tokens": 24,
+      "decode_tps": 4.016042693676824,
+      "prompt_tokens": 112,
+      "prompt_length_match": true,
+      "prompt_ids_match": true,
+      "finish": "length",
+      "sha256": "4c9a7fbc342982ff49a122fa85750436be381d1f0a953f713cfd611a02b46306",
+      "text": "Given the 35-minute delay and the heavy suitcase, your original plan of walking and eating breakfast is now **high",
+      "ids": [
+        21365,
+        279,
+        220,
+        18,
+        20,
+        22764,
+        7383,
+        321,
+        279,
+        8545,
+        84821,
+        11,
+        678,
+        3889,
+        3019,
+        314,
+        11107,
+        321,
+        11834,
+        16976,
+        369,
+        1381,
+        2972,
+        11553
+      ],
+      "block": "reverse"
+    },
+    {
+      "arm": "max-bf16",
+      "round": 1,
+      "task": "baking",
+      "ms": 7080.3835,
+      "ttft_ms": 1217.7523340000007,
+      "output_tokens": 24,
+      "decode_tps": 3.9231531625914333,
+      "prompt_tokens": 44,
+      "prompt_length_match": true,
+      "prompt_ids_match": true,
+      "finish": "length",
+      "sha256": "e7ee184e640edc84d7bf2e245513d58a6bbc61e62310f9e98ce1063deaa5f0cf",
+      "text": "When a loaf turns out dense despite following the recipe, the issue usually lies in the interaction between the ingredients or the mechanics",
+      "ids": [
+        4350,
+        264,
+        73541,
+        10263,
+        680,
+        27044,
+        8552,
+        2614,
+        279,
+        10793,
+        11,
+        279,
+        4125,
+        5802,
+        14995,
+        303,
+        279,
+        15752,
+        1881,
+        279,
+        13565,
+        466,
+        279,
+        28079
+      ],
+      "block": "reverse"
+    },
+    {
+      "arm": "max-bf16",
+      "round": 1,
+      "task": "scene",
+      "ms": 6307.6626670000005,
+      "ttft_ms": 1062.0663749999985,
+      "output_tokens": 24,
+      "decode_tps": 4.384630215458447,
+      "prompt_tokens": 46,
+      "prompt_length_match": true,
+      "prompt_ids_match": true,
+      "finish": "length",
+      "sha256": "61b192cc04f2034c8d703511fb4ae06e11f8103bfee7e7d10600502ed6253934",
+      "text": "The laundromat was silent. The only sound was the rhythmic *thump-thump* of the washing",
+      "ids": [
+        760,
+        1147,
+        1199,
+        433,
+        266,
+        557,
+        20413,
+        13,
+        561,
+        1132,
+        4950,
+        557,
+        279,
+        27163,
+        20569,
+        348,
+        337,
+        1456,
+        7324,
+        1456,
+        9,
+        314,
+        279,
+        26789
+      ],
+      "block": "reverse"
+    },
+    {
+      "arm": "stock-bf16",
+      "round": 1,
+      "task": "garden",
+      "ms": 5412.358125000001,
+      "ttft_ms": 588.465666,
+      "output_tokens": 24,
+      "decode_tps": 4.767933820143232,
+      "prompt_tokens": 50,
+      "prompt_length_match": true,
+      "prompt_ids_match": null,
+      "finish": "length",
+      "sha256": "359b57396343b9566d6cda00bde0946d235d696f70c2e488e863d36c852292cc",
+      "text": "That is a fantastic idea! A sunny windowsill is the perfect spot for herbs, and growing your own means you'll",
+      "ids": [],
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 50,
+        "prompt_ms": 583.3,
+        "prompt_per_token_ms": 11.665999999999999,
+        "prompt_per_second": 85.71918395336877,
+        "predicted_n": 24,
+        "predicted_ms": 4822.888,
+        "predicted_per_token_ms": 209.69078260869566,
+        "predicted_per_second": 4.768926833880447
+      },
+      "block": "reverse"
+    },
+    {
+      "arm": "stock-bf16",
+      "round": 1,
+      "task": "train",
+      "ms": 6102.087957999999,
+      "ttft_ms": 941.552291,
+      "output_tokens": 24,
+      "decode_tps": 4.4569016637318795,
+      "prompt_tokens": 112,
+      "prompt_length_match": true,
+      "prompt_ids_match": null,
+      "finish": "length",
+      "sha256": "e6ed01d6dd7c68827c70006849a72343fb87bf681f787225d3653f0a5518d9de",
+      "text": "Given the 35-minute delay and the heavy suitcase, your original plan of walking and eating breakfast is **no longer",
+      "ids": [],
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 112,
+        "prompt_ms": 925.928,
+        "prompt_per_token_ms": 8.267214285714285,
+        "prompt_per_second": 120.95972905020693,
+        "predicted_n": 24,
+        "predicted_ms": 5159.981,
+        "predicted_per_token_ms": 224.34699999999998,
+        "predicted_per_second": 4.457380753921381
+      },
+      "block": "reverse"
+    },
+    {
+      "arm": "stock-bf16",
+      "round": 1,
+      "task": "baking",
+      "ms": 6073.554291999999,
+      "ttft_ms": 815.7741249999999,
+      "output_tokens": 24,
+      "decode_tps": 4.374469694331745,
+      "prompt_tokens": 44,
+      "prompt_length_match": true,
+      "prompt_ids_match": null,
+      "finish": "length",
+      "sha256": "e7ee184e640edc84d7bf2e245513d58a6bbc61e62310f9e98ce1063deaa5f0cf",
+      "text": "When a loaf turns out dense despite following the recipe, the issue usually lies in the interaction between the ingredients or the mechanics",
+      "ids": [],
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 44,
+        "prompt_ms": 801.021,
+        "prompt_per_token_ms": 18.205022727272727,
+        "prompt_per_second": 54.9298957205866,
+        "predicted_n": 24,
+        "predicted_ms": 5256.61,
+        "predicted_per_token_ms": 228.5482608695652,
+        "predicted_per_second": 4.37544348924497
+      },
+      "block": "reverse"
+    },
+    {
+      "arm": "stock-bf16",
+      "round": 1,
+      "task": "scene",
+      "ms": 5255.309500000003,
+      "ttft_ms": 537.7831670000014,
+      "output_tokens": 24,
+      "decode_tps": 4.875436484394499,
+      "prompt_tokens": 46,
+      "prompt_length_match": true,
+      "prompt_ids_match": null,
+      "finish": "length",
+      "sha256": "61b192cc04f2034c8d703511fb4ae06e11f8103bfee7e7d10600502ed6253934",
+      "text": "The laundromat was silent. The only sound was the rhythmic *thump-thump* of the washing",
+      "ids": [],
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 46,
+        "prompt_ms": 522.129,
+        "prompt_per_token_ms": 11.350630434782609,
+        "prompt_per_second": 88.10083331896907,
+        "predicted_n": 24,
+        "predicted_ms": 4716.289,
+        "predicted_per_token_ms": 205.05604347826085,
+        "predicted_per_second": 4.8767155702290506
+      },
+      "block": "reverse"
+    }
+  ],
+  "logs": {
+    "forward": [
+      "08:52:41.756 INFO:     pipeline             : OverlapTextGenerationPipeline",
+      "08:52:41.757 INFO:     devices               : gpu[0]",
+      "08:52:41.757 INFO:     cache_dtype        : DType.bfloat16"
+    ],
+    "reverse": [
+      "08:55:56.644 INFO:     pipeline             : OverlapTextGenerationPipeline",
+      "08:55:56.645 INFO:     devices               : gpu[0]",
+      "08:55:56.645 INFO:     cache_dtype        : DType.bfloat16"
+    ]
+  },
+  "arms": {
+    "stock-bf16": {
+      "ttft_ms": 938.6841455000013,
+      "ms": 7198.858603999999,
+      "decode_tps": 3.842999940381091
+    },
+    "max-bf16": {
+      "ttft_ms": 1290.344271,
+      "ms": 7185.106562499999,
+      "decode_tps": 3.969597928134129
+    },
+    "native-bf16": {
+      "ttft_ms": 664.2029999999997,
+      "ms": 6368.0156245,
+      "decode_tps": 4.1258840596732576
+    },
+    "mtp3-compact-bf16": {
+      "ttft_ms": 960.7672284999999,
+      "ms": 5233.561521,
+      "decode_tps": 6.268705249491698,
+      "proposed": 212,
+      "accepted": 106
+    }
+  },
+  "pairs": {
+    "stock-bf16_vs_max-bf16": {
+      "matches": 4,
+      "n": 8,
+      "ttft_ms": {
+        "pct": -32.1740441596748,
+        "wins": 6,
+        "byTask": {
+          "garden": -36.4811830648308,
+          "train": -6.930874589703354,
+          "baking": -12.120304093324513,
+          "scene": -40.35134377905476
+        },
+        "omit": [
+          -39.39822825644627,
+          -22.56835309901421
+        ],
+        "changes": [
+          -12.12685700483438,
+          33.59646820733027,
+          8.769241006545014,
+          -31.338239126155553,
+          -60.835509124827226,
+          -47.458217386736976,
+          -33.00984919319404,
+          -49.36444843195397
+        ]
+      },
+      "decode_tps": {
+        "pct": -1.7268897632986224,
+        "wins": 4,
+        "byTask": {
+          "garden": 5.754921628951092,
+          "train": -1.7268897632986224,
+          "baking": -6.16229354834163,
+          "scene": -4.535890708741246
+        },
+        "omit": [
+          -4.535890708741246,
+          -1.7268897632986224
+        ],
+        "changes": [
+          -35.331103865293215,
+          -14.431226821895638,
+          -23.82851042151709,
+          -20.265570741053406,
+          46.8409471231954,
+          10.977447295298393,
+          11.503923324833831,
+          11.193789323570913
+        ]
+      },
+      "ms": {
+        "pct": 0.29264436506479896,
+        "wins": 4,
+        "byTask": {
+          "garden": 2.6433859023515964,
+          "train": 0.9133940197614994,
+          "baking": 6.780319089733755,
+          "scene": -0.939228081005977
+        },
+        "omit": [
+          -0.939228081005977,
+          3.2258164364049495
+        ],
+        "changes": [
+          42.24974467505387,
+          20.67161414924783,
+          27.78061945590544,
+          14.805270006567529,
+          -36.962972870350676,
+          -18.84482610972483,
+          -14.219981276437931,
+          -16.683726168579483
+        ]
+      },
+      "both": 4,
+      "pass": false
+    },
+    "stock-bf16_vs_native-bf16": {
+      "matches": 8,
+      "n": 8,
+      "ttft_ms": {
+        "pct": 45.63928504881163,
+        "wins": 3,
+        "byTask": {
+          "garden": 7.1427824318866335,
+          "train": 41.072630447926855,
+          "baking": 58.92300528433266,
+          "scene": 22.480764682860123
+        },
+        "omit": [
+          18.40516064450891,
+          49.714889087162845
+        ],
+        "changes": [
+          46.76513537454827,
+          113.90002822762666,
+          73.33257584559033,
+          54.9163434512507,
+          -32.479570510775005,
+          -31.75476733177295,
+          44.51343472307499,
+          -9.954814085530451
+        ]
+      },
+      "decode_tps": {
+        "pct": -10.824681929566887,
+        "wins": 3,
+        "byTask": {
+          "garden": -6.879747080096582,
+          "train": -8.491720709316596,
+          "baking": -11.049152883008961,
+          "scene": -8.886977892279596
+        },
+        "omit": [
+          -11.049152883008961,
+          -8.491720709316596
+        ],
+        "changes": [
+          -28.42900735963737,
+          -19.10844045121911,
+          -19.557382358103258,
+          -23.26304457222742,
+          14.669513199444207,
+          2.124999032585917,
+          -2.5409234079146636,
+          5.489088787668228
+        ]
+      },
+      "ms": {
+        "pct": 17.957050890087935,
+        "wins": 3,
+        "byTask": {
+          "garden": 12.510799002009172,
+          "train": 15.045026990902178,
+          "baking": 17.957050890087935,
+          "scene": 13.479276608500658
+        },
+        "omit": [
+          13.479276608500658,
+          17.957050890087935
+        ],
+        "changes": [
+          40.49406505642597,
+          38.327361870435595,
+          29.148505285717864,
+          32.671137775331374,
+          -15.472467052407623,
+          -8.23730788863124,
+          6.765596494458004,
+          -5.712584558330058
+        ]
+      },
+      "both": 3,
+      "pass": false
+    },
+    "max-bf16_vs_stock-bf16": {
+      "matches": 4,
+      "n": 8,
+      "ttft_ms": {
+        "pct": 47.458574204042925,
+        "wins": 2,
+        "byTask": {
+          "garden": 84.56687332471928,
+          "train": 32.58849847140506,
+          "baking": 20.60671592496837,
+          "scene": 71.56558765597572
+        },
+        "omit": [
+          31.538044351229143,
+          67.98309594439073
+        ],
+        "changes": [
+          13.800413404470513,
+          -25.14772183587326,
+          -8.062243448051031,
+          45.641473110098076,
+          155.33333324496806,
+          90.32471877868338,
+          49.275675297987775,
+          97.48970220185336
+        ]
+      },
+      "decode_tps": {
+        "pct": 3.4867301464184974,
+        "wins": 4,
+        "byTask": {
+          "garden": 11.367369793189823,
+          "train": 3.4867301464184974,
+          "baking": 10.48282928007374,
+          "scene": 7.674708405188889
+        },
+        "omit": [
+          3.4867301464184974,
+          7.674708405188889
+        ],
+        "changes": [
+          54.63384405340352,
+          16.865062201906554,
+          31.282715558510255,
+          25.416336367366064,
+          -31.899104467023875,
+          -9.891601909069559,
+          -10.317056998362773,
+          -10.066919556988285
+        ]
+      },
+      "ms": {
+        "pct": 1.8406403199999968,
+        "wins": 4,
+        "byTask": {
+          "garden": 14.467909325581147,
+          "train": 3.0451316285877326,
+          "baking": -2.5818027794152982,
+          "scene": 3.5642930273858564
+        },
+        "omit": [
+          -0.2766021392488227,
+          3.5642930273858564
+        ],
+        "changes": [
+          -29.70110404877454,
+          -17.130469576449826,
+          -21.740870856782777,
+          -12.895984657952187,
+          58.63692269993683,
+          23.22073283362529,
+          16.57726529795218,
+          20.0245707127239
+        ]
+      },
+      "both": 2,
+      "pass": false
+    },
+    "max-bf16_vs_native-bf16": {
+      "matches": 4,
+      "n": 8,
+      "ttft_ms": {
+        "pct": 69.71074701301164,
+        "wins": 0,
+        "byTask": {
+          "garden": 69.71074701301164,
+          "train": 44.99829563887502,
+          "baking": 87.54074359266403,
+          "scene": 101.72620710014581
+        },
+        "omit": [
+          63.56418745597773,
+          75.11606637287385
+        ],
+        "changes": [
+          67.01933078986673,
+          60.109044122088726,
+          59.358081606141134,
+          125.62244469070048,
+          72.40216323615655,
+          29.88754715566131,
+          115.72340557918692,
+          77.82996950959114
+        ]
+      },
+      "decode_tps": {
+        "pct": -5.29822076960561,
+        "wins": 2,
+        "byTask": {
+          "garden": -5.618028730451485,
+          "train": -6.721413969291772,
+          "baking": -3.4942894916834275,
+          "scene": -4.444867392307633
+        },
+        "omit": [
+          -6.721413969291772,
+          -4.444867392307633
+        ],
+        "changes": [
+          10.672977146971263,
+          -5.466028617224927,
+          5.607252906631288,
+          -3.7593218626289726,
+          -21.909034607874233,
+          -7.976799321358619,
+          -12.595831889998143,
+          -5.130412921986293
+        ]
+      },
+      "ms": {
+        "pct": 13.899650424650922,
+        "wins": 1,
+        "byTask": {
+          "garden": 16.42882685694983,
+          "train": 13.8509484584034,
+          "baking": 12.76745410518505,
+          "scene": 14.36497691114046
+        },
+        "omit": [
+          13.8509484584034,
+          14.36497691114046
+        ],
+        "changes": [
+          -1.2342233883360976,
+          14.631235229314953,
+          1.0704955380846704,
+          15.561888202294028,
+          34.091877102235756,
+          13.070661687491846,
+          24.46441267228543,
+          13.16806561998689
+        ]
+      },
+      "both": 0,
+      "pass": false
+    },
+    "native-bf16_vs_stock-bf16": {
+      "matches": 8,
+      "n": 8,
+      "ttft_ms": {
+        "pct": -31.333104089157388,
+        "wins": 5,
+        "byTask": {
+          "garden": 8.119698240680648,
+          "train": -3.359403107089463,
+          "baking": -36.55486075710493,
+          "scene": -12.196838757574168
+        },
+        "omit": [
+          -33.12565643520386,
+          -10.404286411527698
+        ],
+        "changes": [
+          -31.863926848295733,
+          -53.249188030221916,
+          -42.307440184190824,
+          -35.449031540388674,
+          48.10332332965703,
+          46.53038181604299,
+          -30.802281330019042,
+          11.055354025240337
+        ]
+      },
+      "decode_tps": {
+        "pct": 13.114730826839137,
+        "wins": 5,
+        "byTask": {
+          "garden": 13.46427368217649,
+          "train": 10.770754818599675,
+          "baking": 13.45969242281415,
+          "scene": 12.555921158643613
+        },
+        "omit": [
+          10.770754818599675,
+          13.45969242281415
+        ],
+        "changes": [
+          39.7214099048345,
+          23.62229206335915,
+          24.312215255309177,
+          30.31530824039974,
+          -12.79286254048152,
+          -2.0807824261597996,
+          2.607169590319125,
+          -5.203465923112516
+        ]
+      },
+      "ms": {
+        "pct": -14.453313808192569,
+        "wins": 5,
+        "byTask": {
+          "garden": -5.258984252276688,
+          "train": -9.365486127774469,
+          "baking": -14.453313808192569,
+          "scene": -9.283481670415611
+        },
+        "omit": [
+          -14.453313808192569,
+          -9.283481670415611
+        ],
+        "changes": [
+          -28.822616129843293,
+          -27.707722718181337,
+          -22.56975814101141,
+          -24.625655830778726,
+          18.304647625289917,
+          8.976750462632399,
+          -6.33686947537373,
+          6.058692489947504
+        ]
+      },
+      "both": 5,
+      "pass": false
+    },
+    "native-bf16_vs_max-bf16": {
+      "matches": 4,
+      "n": 8,
+      "ttft_ms": {
+        "pct": -41.06138922842055,
+        "wins": 8,
+        "byTask": {
+          "garden": -41.06138922842055,
+          "train": -30.27644583697854,
+          "baking": -45.446292239603906,
+          "scene": -49.72233866899214
+        },
+        "omit": [
+          -42.8812981961011,
+          -38.83462867911946
+        ],
+        "changes": [
+          -40.12669100811226,
+          -37.54256635012666,
+          -37.24824057109738,
+          -55.67816839451092,
+          -41.996087448728844,
+          -23.010325323830415,
+          -53.644343908110436,
+          -43.76650894347335
+        ]
+      },
+      "decode_tps": {
+        "pct": 5.594968540385448,
+        "wins": 6,
+        "byTask": {
+          "garden": 9.206040026944601,
+          "train": 7.22516338412329,
+          "baking": 4.550742896875354,
+          "scene": 4.657012825010565
+        },
+        "omit": [
+          4.657012825010565,
+          7.22516338412329
+        ],
+        "changes": [
+          -9.643706550694652,
+          5.782078693269499,
+          -5.309533912020925,
+          3.906167262519733,
+          28.055786604583854,
+          8.66824807497708,
+          14.411019705771633,
+          5.407858387501396
+        ]
+      },
+      "ms": {
+        "pct": -12.199795720915274,
+        "wins": 7,
+        "byTask": {
+          "garden": -12.08731017956453,
+          "train": -12.161735380429434,
+          "baking": -10.357453202639894,
+          "scene": -12.551065001948563
+        },
+        "omit": [
+          -12.551065001948563,
+          -12.161735380429434
+        ],
+        "changes": [
+          1.2496468216808942,
+          -12.76374209877944,
+          -1.0591573063785775,
+          -13.466280660846019,
+          -25.424267180809956,
+          -11.559728662079428,
+          -19.65574909890121,
+          -11.635849343051108
+        ]
+      },
+      "both": 6,
+      "pass": false
+    },
+    "mtp3-compact-bf16_vs_stock-bf16": {
+      "matches": 8,
+      "n": 8,
+      "ttft_ms": {
+        "pct": -6.532504713368881,
+        "wins": 5,
+        "byTask": {
+          "garden": 9.188096835685634,
+          "train": 44.98742563385761,
+          "baking": -26.845158028221505,
+          "scene": 100.35637436130791
+        },
+        "omit": [
+          -20.132243734676575,
+          9.188096835685634
+        ],
+        "changes": [
+          18.67175738910223,
+          -29.603433949372103,
+          -40.920870347436214,
+          -27.49504176034635,
+          -0.29556371773096224,
+          119.57828521708733,
+          -12.7694457090068,
+          228.20779048296217
+        ]
+      },
+      "decode_tps": {
+        "pct": 45.15922212616126,
+        "wins": 8,
+        "byTask": {
+          "garden": 93.99527714525695,
+          "train": 65.62737820780671,
+          "baking": 30.67068242102816,
+          "scene": 83.06380829912558
+        },
+        "omit": [
+          40.846625791213526,
+          69.93997454275446
+        ],
+        "changes": [
+          143.6437378312978,
+          95.53313262629284,
+          45.97162779310644,
+          141.7844566166778,
+          44.34681645921608,
+          35.7216237893206,
+          15.369737048949883,
+          24.343159981573372
+        ]
+      },
+      "ms": {
+        "pct": -30.078017758952114,
+        "wins": 7,
+        "byTask": {
+          "garden": -38.73761327908901,
+          "train": -23.907869964113445,
+          "baking": -22.994872688659754,
+          "scene": -24.689693457764296
+        },
+        "omit": [
+          -35.71112440412079,
+          -22.994872688659754
+        ],
+        "changes": [
+          -50.061017599121,
+          -44.008039849184556,
+          -32.74182655884721,
+          -55.15819023814925,
+          -27.414208959057017,
+          -3.807700079042331,
+          -13.247918818472304,
+          5.7788033226206625
+        ]
+      },
+      "both": 5,
+      "pass": false
+    },
+    "mtp3-compact-bf16_vs_max-bf16": {
+      "matches": 4,
+      "n": 8,
+      "ttft_ms": {
+        "pct": -20.84637655037717,
+        "wins": 5,
+        "byTask": {
+          "garden": -28.33533104234323,
+          "train": 4.708835633786013,
+          "baking": -38.65209960724229,
+          "scene": 7.98650302426827
+        },
+        "omit": [
+          -38.65209960724229,
+          -0.8360354758594091
+        ],
+        "changes": [
+          4.280603065401833,
+          -5.952674017120652,
+          -35.74007908363369,
+          -50.21681895180824,
+          -60.9512651500883,
+          15.370345284692677,
+          -41.5641201308509,
+          66.18982500034478
+        ]
+      },
+      "decode_tps": {
+        "pct": 54.091054632977865,
+        "wins": 8,
+        "byTask": {
+          "garden": 84.76097409386635,
+          "train": 58.96784812707546,
+          "baking": 19.915273195545716,
+          "scene": 65.52366393416742
+        },
+        "omit": [
+          44.441132428648935,
+          62.4385092509369
+        ],
+        "changes": [
+          57.561715756839305,
+          67.3153027450345,
+          11.188763251967938,
+          92.78545652015337,
+          111.9602324308934,
+          50.620393509116425,
+          28.64178313912349,
+          38.261871348181444
+        ]
+      },
+      "ms": {
+        "pct": -27.272986780417668,
+        "wins": 8,
+        "byTask": {
+          "garden": -41.60300012533988,
+          "train": -27.18428481114958,
+          "baking": -19.820568930786738,
+          "scene": -30.194140897600757
+        },
+        "omit": [
+          -30.69776146681847,
+          -23.759510124748786
+        ],
+        "changes": [
+          -28.96192504142955,
+          -32.43359789220739,
+          -14.057089342167684,
+          -48.51923922707589,
+          -54.24407520925021,
+          -21.934971730091778,
+          -25.58404851940579,
+          -11.869042568125622
+        ]
+      },
+      "both": 5,
+      "pass": false
+    },
+    "mtp3-compact-bf16_vs_native-bf16": {
+      "matches": 8,
+      "n": 8,
+      "ttft_ms": {
+        "pct": 37.955790884597704,
+        "wins": 1,
+        "byTask": {
+          "garden": 20.744814490535052,
+          "train": 50.214993144438694,
+          "baking": 14.23162367391786,
+          "scene": 103.92867262594186
+        },
+        "omit": [
+          19.190950129809348,
+          50.214993144438694
+        ],
+        "changes": [
+          74.16876538347137,
+          50.57827465357292,
+          2.4033772139447684,
+          12.322030125727746,
+          -32.67913640240126,
+          49.85171163530446,
+          26.05987013389095,
+          195.53531512615598
+        ]
+      },
+      "decode_tps": {
+        "pct": 48.38775369892397,
+        "wins": 8,
+        "byTask": {
+          "garden": 69.95001671231043,
+          "train": 48.38775369892397,
+          "baking": 14.930839402942397,
+          "scene": 58.35324856978823
+        },
+        "omit": [
+          34.88708670810391,
+          61.84579608433635
+        ],
+        "changes": [
+          74.37824167194258,
+          58.1698004159944,
+          17.42339841126128,
+          85.53803070522218,
+          65.5217917526783,
+          38.60570698185355,
+          12.438280394623513,
+          31.16846643435427
+        ]
+      },
+      "ms": {
+        "pct": -17.842436491053462,
+        "wins": 8,
+        "byTask": {
+          "garden": -34.24185756989416,
+          "train": -17.139577326259314,
+          "baking": -10.257848686730508,
+          "scene": -20.38588052593835
+        },
+        "omit": [
+          -26.19324612051169,
+          -12.434215153481349
+        ],
+        "changes": [
+          -29.838693577191954,
+          -22.54779866383143,
+          -13.137074318275499,
+          -40.507860789903006,
+          -38.64502156259636,
+          -11.731355988687199,
+          -7.378623055185518,
+          -0.263900261973693
+        ]
+      },
+      "both": 1,
+      "pass": false
+    }
+  },
+  "forward": {
+    "arms": {
+      "stock-bf16": {
+        "ttft_ms": 1058.9997084999986,
+        "ms": 8633.270792,
+        "decode_tps": 3.144939471784453
+      },
+      "max-bf16": {
+        "ttft_ms": 1261.6000414999996,
+        "ms": 6890.9584165,
+        "decode_tps": 4.038003559347793
+      },
+      "native-bf16": {
+        "ttft_ms": 664.2029999999997,
+        "ms": 6378.1429165,
+        "decode_tps": 4.055732023214723
+      },
+      "mtp3-compact-bf16": {
+        "ttft_ms": 944.2215829999996,
+        "ms": 4820.737896000001,
+        "decode_tps": 6.794243985831763,
+        "proposed": 106,
+        "accepted": 53
+      }
+    },
+    "pairs": {
+      "stock-bf16_vs_max-bf16": {
+        "matches": 2,
+        "n": 4,
+        "ttft_ms": {
+          "pct": -1.6788079991446825,
+          "wins": 2,
+          "byTask": {
+            "garden": -12.12685700483438,
+            "train": 33.59646820733027,
+            "baking": 8.769241006545014,
+            "scene": -31.338239126155553
+          },
+          "omit": [
+            -12.12685700483438,
+            8.769241006545014
+          ],
+          "changes": [
+            -12.12685700483438,
+            33.59646820733027,
+            8.769241006545014,
+            -31.338239126155553
+          ]
+        },
+        "decode_tps": {
+          "pct": -22.04704058128525,
+          "wins": 0,
+          "byTask": {
+            "garden": -35.331103865293215,
+            "train": -14.431226821895638,
+            "baking": -23.82851042151709,
+            "scene": -20.265570741053406
+          },
+          "omit": [
+            -23.82851042151709,
+            -20.265570741053406
+          ],
+          "changes": [
+            -35.331103865293215,
+            -14.431226821895638,
+            -23.82851042151709,
+            -20.265570741053406
+          ]
+        },
+        "ms": {
+          "pct": 24.226116802576634,
+          "wins": 0,
+          "byTask": {
+            "garden": 42.24974467505387,
+            "train": 20.67161414924783,
+            "baking": 27.78061945590544,
+            "scene": 14.805270006567529
+          },
+          "omit": [
+            20.67161414924783,
+            27.78061945590544
+          ],
+          "changes": [
+            42.24974467505387,
+            20.67161414924783,
+            27.78061945590544,
+            14.805270006567529
+          ]
+        },
+        "both": 0,
+        "pass": false
+      },
+      "stock-bf16_vs_native-bf16": {
+        "matches": 4,
+        "n": 4,
+        "ttft_ms": {
+          "pct": 64.12445964842051,
+          "wins": 0,
+          "byTask": {
+            "garden": 46.76513537454827,
+            "train": 113.90002822762666,
+            "baking": 73.33257584559033,
+            "scene": 54.9163434512507
+          },
+          "omit": [
+            54.9163434512507,
+            73.33257584559033
+          ],
+          "changes": [
+            46.76513537454827,
+            113.90002822762666,
+            73.33257584559033,
+            54.9163434512507
+          ]
+        },
+        "decode_tps": {
+          "pct": -21.41021346516534,
+          "wins": 0,
+          "byTask": {
+            "garden": -28.42900735963737,
+            "train": -19.10844045121911,
+            "baking": -19.557382358103258,
+            "scene": -23.26304457222742
+          },
+          "omit": [
+            -23.26304457222742,
+            -19.557382358103258
+          ],
+          "changes": [
+            -28.42900735963737,
+            -19.10844045121911,
+            -19.557382358103258,
+            -23.26304457222742
+          ]
+        },
+        "ms": {
+          "pct": 35.499249822883485,
+          "wins": 0,
+          "byTask": {
+            "garden": 40.49406505642597,
+            "train": 38.327361870435595,
+            "baking": 29.148505285717864,
+            "scene": 32.671137775331374
+          },
+          "omit": [
+            32.671137775331374,
+            38.327361870435595
+          ],
+          "changes": [
+            40.49406505642597,
+            38.327361870435595,
+            29.148505285717864,
+            32.671137775331374
+          ]
+        },
+        "both": 0,
+        "pass": false
+      },
+      "max-bf16_vs_stock-bf16": {
+        "matches": 2,
+        "n": 4,
+        "ttft_ms": {
+          "pct": 2.8690849782097407,
+          "wins": 2,
+          "byTask": {
+            "garden": 13.800413404470513,
+            "train": -25.14772183587326,
+            "baking": -8.062243448051031,
+            "scene": 45.641473110098076
+          },
+          "omit": [
+            -8.062243448051031,
+            13.800413404470513
+          ],
+          "changes": [
+            13.800413404470513,
+            -25.14772183587326,
+            -8.062243448051031,
+            45.641473110098076
+          ]
+        },
+        "decode_tps": {
+          "pct": 28.34952596293816,
+          "wins": 4,
+          "byTask": {
+            "garden": 54.63384405340352,
+            "train": 16.865062201906554,
+            "baking": 31.282715558510255,
+            "scene": 25.416336367366064
+          },
+          "omit": [
+            25.416336367366064,
+            31.282715558510255
+          ],
+          "changes": [
+            54.63384405340352,
+            16.865062201906554,
+            31.282715558510255,
+            25.416336367366064
+          ]
+        },
+        "ms": {
+          "pct": -19.435670216616302,
+          "wins": 4,
+          "byTask": {
+            "garden": -29.70110404877454,
+            "train": -17.130469576449826,
+            "baking": -21.740870856782777,
+            "scene": -12.895984657952187
+          },
+          "omit": [
+            -21.740870856782777,
+            -17.130469576449826
+          ],
+          "changes": [
+            -29.70110404877454,
+            -17.130469576449826,
+            -21.740870856782777,
+            -12.895984657952187
+          ]
+        },
+        "both": 2,
+        "pass": false
+      },
+      "max-bf16_vs_native-bf16": {
+        "matches": 2,
+        "n": 4,
+        "ttft_ms": {
+          "pct": 63.56418745597773,
+          "wins": 0,
+          "byTask": {
+            "garden": 67.01933078986673,
+            "train": 60.109044122088726,
+            "baking": 59.358081606141134,
+            "scene": 125.62244469070048
+          },
+          "omit": [
+            60.109044122088726,
+            67.01933078986673
+          ],
+          "changes": [
+            67.01933078986673,
+            60.109044122088726,
+            59.358081606141134,
+            125.62244469070048
+          ]
+        },
+        "decode_tps": {
+          "pct": 0.9239655220011578,
+          "wins": 2,
+          "byTask": {
+            "garden": 10.672977146971263,
+            "train": -5.466028617224927,
+            "baking": 5.607252906631288,
+            "scene": -3.7593218626289726
+          },
+          "omit": [
+            -3.7593218626289726,
+            5.607252906631288
+          ],
+          "changes": [
+            10.672977146971263,
+            -5.466028617224927,
+            5.607252906631288,
+            -3.7593218626289726
+          ]
+        },
+        "ms": {
+          "pct": 7.850865383699812,
+          "wins": 1,
+          "byTask": {
+            "garden": -1.2342233883360976,
+            "train": 14.631235229314953,
+            "baking": 1.0704955380846704,
+            "scene": 15.561888202294028
+          },
+          "omit": [
+            1.0704955380846704,
+            14.631235229314953
+          ],
+          "changes": [
+            -1.2342233883360976,
+            14.631235229314953,
+            1.0704955380846704,
+            15.561888202294028
+          ]
+        },
+        "both": 0,
+        "pass": false
+      },
+      "native-bf16_vs_stock-bf16": {
+        "matches": 4,
+        "n": 4,
+        "ttft_ms": {
+          "pct": -38.87823586228975,
+          "wins": 4,
+          "byTask": {
+            "garden": -31.863926848295733,
+            "train": -53.249188030221916,
+            "baking": -42.307440184190824,
+            "scene": -35.449031540388674
+          },
+          "omit": [
+            -42.307440184190824,
+            -35.449031540388674
+          ],
+          "changes": [
+            -31.863926848295733,
+            -53.249188030221916,
+            -42.307440184190824,
+            -35.449031540388674
+          ]
+        },
+        "decode_tps": {
+          "pct": 27.313761747854457,
+          "wins": 4,
+          "byTask": {
+            "garden": 39.7214099048345,
+            "train": 23.62229206335915,
+            "baking": 24.312215255309177,
+            "scene": 30.31530824039974
+          },
+          "omit": [
+            24.312215255309177,
+            30.31530824039974
+          ],
+          "changes": [
+            39.7214099048345,
+            23.62229206335915,
+            24.312215255309177,
+            30.31530824039974
+          ]
+        },
+        "ms": {
+          "pct": -26.16668927448003,
+          "wins": 4,
+          "byTask": {
+            "garden": -28.822616129843293,
+            "train": -27.707722718181337,
+            "baking": -22.56975814101141,
+            "scene": -24.625655830778726
+          },
+          "omit": [
+            -27.707722718181337,
+            -24.625655830778726
+          ],
+          "changes": [
+            -28.822616129843293,
+            -27.707722718181337,
+            -22.56975814101141,
+            -24.625655830778726
+          ]
+        },
+        "both": 4,
+        "pass": true
+      },
+      "native-bf16_vs_max-bf16": {
+        "matches": 2,
+        "n": 4,
+        "ttft_ms": {
+          "pct": -38.83462867911946,
+          "wins": 4,
+          "byTask": {
+            "garden": -40.12669100811226,
+            "train": -37.54256635012666,
+            "baking": -37.24824057109738,
+            "scene": -55.67816839451092
+          },
+          "omit": [
+            -40.12669100811226,
+            -37.54256635012666
+          ],
+          "changes": [
+            -40.12669100811226,
+            -37.54256635012666,
+            -37.24824057109738,
+            -55.67816839451092
+          ]
+        },
+        "decode_tps": {
+          "pct": -0.7016833247505958,
+          "wins": 2,
+          "byTask": {
+            "garden": -9.643706550694652,
+            "train": 5.782078693269499,
+            "baking": -5.309533912020925,
+            "scene": 3.906167262519733
+          },
+          "omit": [
+            -5.309533912020925,
+            3.906167262519733
+          ],
+          "changes": [
+            -9.643706550694652,
+            5.782078693269499,
+            -5.309533912020925,
+            3.906167262519733
+          ]
+        },
+        "ms": {
+          "pct": -6.911449702579009,
+          "wins": 3,
+          "byTask": {
+            "garden": 1.2496468216808942,
+            "train": -12.76374209877944,
+            "baking": -1.0591573063785775,
+            "scene": -13.466280660846019
+          },
+          "omit": [
+            -12.76374209877944,
+            -1.0591573063785775
+          ],
+          "changes": [
+            1.2496468216808942,
+            -12.76374209877944,
+            -1.0591573063785775,
+            -13.466280660846019
+          ]
+        },
+        "both": 2,
+        "pass": false
+      },
+      "mtp3-compact-bf16_vs_stock-bf16": {
+        "matches": 4,
+        "n": 4,
+        "ttft_ms": {
+          "pct": -28.54923785485923,
+          "wins": 3,
+          "byTask": {
+            "garden": 18.67175738910223,
+            "train": -29.603433949372103,
+            "baking": -40.920870347436214,
+            "scene": -27.49504176034635
+          },
+          "omit": [
+            -29.603433949372103,
+            -27.49504176034635
+          ],
+          "changes": [
+            18.67175738910223,
+            -29.603433949372103,
+            -40.920870347436214,
+            -27.49504176034635
+          ]
+        },
+        "decode_tps": {
+          "pct": 118.65879462148533,
+          "wins": 4,
+          "byTask": {
+            "garden": 143.6437378312978,
+            "train": 95.53313262629284,
+            "baking": 45.97162779310644,
+            "scene": 141.7844566166778
+          },
+          "omit": [
+            95.53313262629284,
+            141.7844566166778
+          ],
+          "changes": [
+            143.6437378312978,
+            95.53313262629284,
+            45.97162779310644,
+            141.7844566166778
+          ]
+        },
+        "ms": {
+          "pct": -47.03452872415278,
+          "wins": 4,
+          "byTask": {
+            "garden": -50.061017599121,
+            "train": -44.008039849184556,
+            "baking": -32.74182655884721,
+            "scene": -55.15819023814925
+          },
+          "omit": [
+            -50.061017599121,
+            -44.008039849184556
+          ],
+          "changes": [
+            -50.061017599121,
+            -44.008039849184556,
+            -32.74182655884721,
+            -55.15819023814925
+          ]
+        },
+        "both": 3,
+        "pass": false
+      },
+      "mtp3-compact-bf16_vs_max-bf16": {
+        "matches": 2,
+        "n": 4,
+        "ttft_ms": {
+          "pct": -20.84637655037717,
+          "wins": 3,
+          "byTask": {
+            "garden": 4.280603065401833,
+            "train": -5.952674017120652,
+            "baking": -35.74007908363369,
+            "scene": -50.21681895180824
+          },
+          "omit": [
+            -35.74007908363369,
+            -5.952674017120652
+          ],
+          "changes": [
+            4.280603065401833,
+            -5.952674017120652,
+            -35.74007908363369,
+            -50.21681895180824
+          ]
+        },
+        "decode_tps": {
+          "pct": 62.4385092509369,
+          "wins": 4,
+          "byTask": {
+            "garden": 57.561715756839305,
+            "train": 67.3153027450345,
+            "baking": 11.188763251967938,
+            "scene": 92.78545652015337
+          },
+          "omit": [
+            57.561715756839305,
+            67.3153027450345
+          ],
+          "changes": [
+            57.561715756839305,
+            67.3153027450345,
+            11.188763251967938,
+            92.78545652015337
+          ]
+        },
+        "ms": {
+          "pct": -30.69776146681847,
+          "wins": 4,
+          "byTask": {
+            "garden": -28.96192504142955,
+            "train": -32.43359789220739,
+            "baking": -14.057089342167684,
+            "scene": -48.51923922707589
+          },
+          "omit": [
+            -32.43359789220739,
+            -28.96192504142955
+          ],
+          "changes": [
+            -28.96192504142955,
+            -32.43359789220739,
+            -14.057089342167684,
+            -48.51923922707589
+          ]
+        },
+        "both": 3,
+        "pass": false
+      },
+      "mtp3-compact-bf16_vs_native-bf16": {
+        "matches": 4,
+        "n": 4,
+        "ttft_ms": {
+          "pct": 31.450152389650334,
+          "wins": 0,
+          "byTask": {
+            "garden": 74.16876538347137,
+            "train": 50.57827465357292,
+            "baking": 2.4033772139447684,
+            "scene": 12.322030125727746
+          },
+          "omit": [
+            12.322030125727746,
+            50.57827465357292
+          ],
+          "changes": [
+            74.16876538347137,
+            50.57827465357292,
+            2.4033772139447684,
+            12.322030125727746
+          ]
+        },
+        "decode_tps": {
+          "pct": 66.27402104396849,
+          "wins": 4,
+          "byTask": {
+            "garden": 74.37824167194258,
+            "train": 58.1698004159944,
+            "baking": 17.42339841126128,
+            "scene": 85.53803070522218
+          },
+          "omit": [
+            58.1698004159944,
+            74.37824167194258
+          ],
+          "changes": [
+            74.37824167194258,
+            58.1698004159944,
+            17.42339841126128,
+            85.53803070522218
+          ]
+        },
+        "ms": {
+          "pct": -26.19324612051169,
+          "wins": 4,
+          "byTask": {
+            "garden": -29.838693577191954,
+            "train": -22.54779866383143,
+            "baking": -13.137074318275499,
+            "scene": -40.507860789903006
+          },
+          "omit": [
+            -29.838693577191954,
+            -22.54779866383143
+          ],
+          "changes": [
+            -29.838693577191954,
+            -22.54779866383143,
+            -13.137074318275499,
+            -40.507860789903006
+          ]
+        },
+        "both": 0,
+        "pass": false
+      }
+    }
+  },
+  "reverse": {
+    "arms": {
+      "mtp3-compact-bf16": {
+        "ttft_ms": 1238.3252705000014,
+        "ms": 5413.9691250000005,
+        "decode_tps": 6.055625548150401,
+        "proposed": 106,
+        "accepted": 53
+      },
+      "native-bf16": {
+        "ttft_ms": 734.3871040000004,
+        "ms": 6045.876146,
+        "decode_tps": 4.426341387550906
+      },
+      "max-bf16": {
+        "ttft_ms": 1360.1506670000008,
+        "ms": 7299.7105,
+        "decode_tps": 3.969597928134129
+      },
+      "stock-bf16": {
+        "ttft_ms": 702.1198955,
+        "ms": 5742.9562085,
+        "decode_tps": 4.612417741937556
+      }
+    },
+    "pairs": {
+      "mtp3-compact-bf16_vs_stock-bf16": {
+        "matches": 4,
+        "n": 4,
+        "ttft_ms": {
+          "pct": 59.641360749678185,
+          "wins": 2,
+          "byTask": {
+            "garden": -0.29556371773096224,
+            "train": 119.57828521708733,
+            "baking": -12.7694457090068,
+            "scene": 228.20779048296217
+          },
+          "omit": [
+            -0.29556371773096224,
+            119.57828521708733
+          ],
+          "changes": [
+            -0.29556371773096224,
+            119.57828521708733,
+            -12.7694457090068,
+            228.20779048296217
+          ]
+        },
+        "decode_tps": {
+          "pct": 30.032391885446987,
+          "wins": 4,
+          "byTask": {
+            "garden": 44.34681645921608,
+            "train": 35.7216237893206,
+            "baking": 15.369737048949883,
+            "scene": 24.343159981573372
+          },
+          "omit": [
+            24.343159981573372,
+            35.7216237893206
+          ],
+          "changes": [
+            44.34681645921608,
+            35.7216237893206,
+            15.369737048949883,
+            24.343159981573372
+          ]
+        },
+        "ms": {
+          "pct": -8.527809448757317,
+          "wins": 3,
+          "byTask": {
+            "garden": -27.414208959057017,
+            "train": -3.807700079042331,
+            "baking": -13.247918818472304,
+            "scene": 5.7788033226206625
+          },
+          "omit": [
+            -13.247918818472304,
+            -3.807700079042331
+          ],
+          "changes": [
+            -27.414208959057017,
+            -3.807700079042331,
+            -13.247918818472304,
+            5.7788033226206625
+          ]
+        },
+        "both": 2,
+        "pass": false
+      },
+      "mtp3-compact-bf16_vs_max-bf16": {
+        "matches": 2,
+        "n": 4,
+        "ttft_ms": {
+          "pct": -13.096887423079114,
+          "wins": 2,
+          "byTask": {
+            "garden": -60.9512651500883,
+            "train": 15.370345284692677,
+            "baking": -41.5641201308509,
+            "scene": 66.18982500034478
+          },
+          "omit": [
+            -41.5641201308509,
+            15.370345284692677
+          ],
+          "changes": [
+            -60.9512651500883,
+            15.370345284692677,
+            -41.5641201308509,
+            66.18982500034478
+          ]
+        },
+        "decode_tps": {
+          "pct": 44.441132428648935,
+          "wins": 4,
+          "byTask": {
+            "garden": 111.9602324308934,
+            "train": 50.620393509116425,
+            "baking": 28.64178313912349,
+            "scene": 38.261871348181444
+          },
+          "omit": [
+            38.261871348181444,
+            50.620393509116425
+          ],
+          "changes": [
+            111.9602324308934,
+            50.620393509116425,
+            28.64178313912349,
+            38.261871348181444
+          ]
+        },
+        "ms": {
+          "pct": -23.759510124748786,
+          "wins": 4,
+          "byTask": {
+            "garden": -54.24407520925021,
+            "train": -21.934971730091778,
+            "baking": -25.58404851940579,
+            "scene": -11.869042568125622
+          },
+          "omit": [
+            -25.58404851940579,
+            -21.934971730091778
+          ],
+          "changes": [
+            -54.24407520925021,
+            -21.934971730091778,
+            -25.58404851940579,
+            -11.869042568125622
+          ]
+        },
+        "both": 2,
+        "pass": false
+      },
+      "mtp3-compact-bf16_vs_native-bf16": {
+        "matches": 4,
+        "n": 4,
+        "ttft_ms": {
+          "pct": 37.955790884597704,
+          "wins": 1,
+          "byTask": {
+            "garden": -32.67913640240126,
+            "train": 49.85171163530446,
+            "baking": 26.05987013389095,
+            "scene": 195.53531512615598
+          },
+          "omit": [
+            26.05987013389095,
+            49.85171163530446
+          ],
+          "changes": [
+            -32.67913640240126,
+            49.85171163530446,
+            26.05987013389095,
+            195.53531512615598
+          ]
+        },
+        "decode_tps": {
+          "pct": 34.88708670810391,
+          "wins": 4,
+          "byTask": {
+            "garden": 65.5217917526783,
+            "train": 38.60570698185355,
+            "baking": 12.438280394623513,
+            "scene": 31.16846643435427
+          },
+          "omit": [
+            31.16846643435427,
+            38.60570698185355
+          ],
+          "changes": [
+            65.5217917526783,
+            38.60570698185355,
+            12.438280394623513,
+            31.16846643435427
+          ]
+        },
+        "ms": {
+          "pct": -9.554989521936358,
+          "wins": 4,
+          "byTask": {
+            "garden": -38.64502156259636,
+            "train": -11.731355988687199,
+            "baking": -7.378623055185518,
+            "scene": -0.263900261973693
+          },
+          "omit": [
+            -11.731355988687199,
+            -7.378623055185518
+          ],
+          "changes": [
+            -38.64502156259636,
+            -11.731355988687199,
+            -7.378623055185518,
+            -0.263900261973693
+          ]
+        },
+        "both": 1,
+        "pass": false
+      },
+      "native-bf16_vs_stock-bf16": {
+        "matches": 4,
+        "n": 4,
+        "ttft_ms": {
+          "pct": 28.792867920641662,
+          "wins": 1,
+          "byTask": {
+            "garden": 48.10332332965703,
+            "train": 46.53038181604299,
+            "baking": -30.802281330019042,
+            "scene": 11.055354025240337
+          },
+          "omit": [
+            11.055354025240337,
+            46.53038181604299
+          ],
+          "changes": [
+            48.10332332965703,
+            46.53038181604299,
+            -30.802281330019042,
+            11.055354025240337
+          ]
+        },
+        "decode_tps": {
+          "pct": -3.642124174636158,
+          "wins": 1,
+          "byTask": {
+            "garden": -12.79286254048152,
+            "train": -2.0807824261597996,
+            "baking": 2.607169590319125,
+            "scene": -5.203465923112516
+          },
+          "omit": [
+            -5.203465923112516,
+            -2.0807824261597996
+          ],
+          "changes": [
+            -12.79286254048152,
+            -2.0807824261597996,
+            2.607169590319125,
+            -5.203465923112516
+          ]
+        },
+        "ms": {
+          "pct": 7.517721476289951,
+          "wins": 1,
+          "byTask": {
+            "garden": 18.304647625289917,
+            "train": 8.976750462632399,
+            "baking": -6.33686947537373,
+            "scene": 6.058692489947504
+          },
+          "omit": [
+            6.058692489947504,
+            8.976750462632399
+          ],
+          "changes": [
+            18.304647625289917,
+            8.976750462632399,
+            -6.33686947537373,
+            6.058692489947504
+          ]
+        },
+        "both": 1,
+        "pass": false
+      },
+      "native-bf16_vs_max-bf16": {
+        "matches": 2,
+        "n": 4,
+        "ttft_ms": {
+          "pct": -42.8812981961011,
+          "wins": 4,
+          "byTask": {
+            "garden": -41.996087448728844,
+            "train": -23.010325323830415,
+            "baking": -53.644343908110436,
+            "scene": -43.76650894347335
+          },
+          "omit": [
+            -43.76650894347335,
+            -41.996087448728844
+          ],
+          "changes": [
+            -41.996087448728844,
+            -23.010325323830415,
+            -53.644343908110436,
+            -43.76650894347335
+          ]
+        },
+        "decode_tps": {
+          "pct": 11.539633890374358,
+          "wins": 4,
+          "byTask": {
+            "garden": 28.055786604583854,
+            "train": 8.66824807497708,
+            "baking": 14.411019705771633,
+            "scene": 5.407858387501396
+          },
+          "omit": [
+            8.66824807497708,
+            14.411019705771633
+          ],
+          "changes": [
+            28.055786604583854,
+            8.66824807497708,
+            14.411019705771633,
+            5.407858387501396
+          ]
+        },
+        "ms": {
+          "pct": -15.645799220976158,
+          "wins": 4,
+          "byTask": {
+            "garden": -25.424267180809956,
+            "train": -11.559728662079428,
+            "baking": -19.65574909890121,
+            "scene": -11.635849343051108
+          },
+          "omit": [
+            -19.65574909890121,
+            -11.635849343051108
+          ],
+          "changes": [
+            -25.424267180809956,
+            -11.559728662079428,
+            -19.65574909890121,
+            -11.635849343051108
+          ]
+        },
+        "both": 4,
+        "pass": false
+      },
+      "max-bf16_vs_stock-bf16": {
+        "matches": 2,
+        "n": 4,
+        "ttft_ms": {
+          "pct": 93.90721049026837,
+          "wins": 0,
+          "byTask": {
+            "garden": 155.33333324496806,
+            "train": 90.32471877868338,
+            "baking": 49.275675297987775,
+            "scene": 97.48970220185336
+          },
+          "omit": [
+            90.32471877868338,
+            97.48970220185336
+          ],
+          "changes": [
+            155.33333324496806,
+            90.32471877868338,
+            49.275675297987775,
+            97.48970220185336
+          ]
+        },
+        "decode_tps": {
+          "pct": -10.191988277675529,
+          "wins": 0,
+          "byTask": {
+            "garden": -31.899104467023875,
+            "train": -9.891601909069559,
+            "baking": -10.317056998362773,
+            "scene": -10.066919556988285
+          },
+          "omit": [
+            -10.317056998362773,
+            -10.066919556988285
+          ],
+          "changes": [
+            -31.899104467023875,
+            -9.891601909069559,
+            -10.317056998362773,
+            -10.066919556988285
+          ]
+        },
+        "ms": {
+          "pct": 21.622651773174596,
+          "wins": 0,
+          "byTask": {
+            "garden": 58.63692269993683,
+            "train": 23.22073283362529,
+            "baking": 16.57726529795218,
+            "scene": 20.0245707127239
+          },
+          "omit": [
+            20.0245707127239,
+            23.22073283362529
+          ],
+          "changes": [
+            58.63692269993683,
+            23.22073283362529,
+            16.57726529795218,
+            20.0245707127239
+          ]
+        },
+        "both": 0,
+        "pass": false
+      },
+      "max-bf16_vs_native-bf16": {
+        "matches": 2,
+        "n": 4,
+        "ttft_ms": {
+          "pct": 75.11606637287385,
+          "wins": 0,
+          "byTask": {
+            "garden": 72.40216323615655,
+            "train": 29.88754715566131,
+            "baking": 115.72340557918692,
+            "scene": 77.82996950959114
+          },
+          "omit": [
+            72.40216323615655,
+            77.82996950959114
+          ],
+          "changes": [
+            72.40216323615655,
+            29.88754715566131,
+            115.72340557918692,
+            77.82996950959114
+          ]
+        },
+        "decode_tps": {
+          "pct": -10.28631560567838,
+          "wins": 0,
+          "byTask": {
+            "garden": -21.909034607874233,
+            "train": -7.976799321358619,
+            "baking": -12.595831889998143,
+            "scene": -5.130412921986293
+          },
+          "omit": [
+            -12.595831889998143,
+            -7.976799321358619
+          ],
+          "changes": [
+            -21.909034607874233,
+            -7.976799321358619,
+            -12.595831889998143,
+            -5.130412921986293
+          ]
+        },
+        "ms": {
+          "pct": 18.816239146136162,
+          "wins": 0,
+          "byTask": {
+            "garden": 34.091877102235756,
+            "train": 13.070661687491846,
+            "baking": 24.46441267228543,
+            "scene": 13.16806561998689
+          },
+          "omit": [
+            13.16806561998689,
+            24.46441267228543
+          ],
+          "changes": [
+            34.091877102235756,
+            13.070661687491846,
+            24.46441267228543,
+            13.16806561998689
+          ]
+        },
+        "both": 0,
+        "pass": false
+      },
+      "stock-bf16_vs_max-bf16": {
+        "matches": 2,
+        "n": 4,
+        "ttft_ms": {
+          "pct": -48.411332909345475,
+          "wins": 4,
+          "byTask": {
+            "garden": -60.835509124827226,
+            "train": -47.458217386736976,
+            "baking": -33.00984919319404,
+            "scene": -49.36444843195397
+          },
+          "omit": [
+            -49.36444843195397,
+            -47.458217386736976
+          ],
+          "changes": [
+            -60.835509124827226,
+            -47.458217386736976,
+            -33.00984919319404,
+            -49.36444843195397
+          ]
+        },
+        "decode_tps": {
+          "pct": 11.348856324202373,
+          "wins": 4,
+          "byTask": {
+            "garden": 46.8409471231954,
+            "train": 10.977447295298393,
+            "baking": 11.503923324833831,
+            "scene": 11.193789323570913
+          },
+          "omit": [
+            11.193789323570913,
+            11.503923324833831
+          ],
+          "changes": [
+            46.8409471231954,
+            10.977447295298393,
+            11.503923324833831,
+            11.193789323570913
+          ]
+        },
+        "ms": {
+          "pct": -17.76427613915216,
+          "wins": 4,
+          "byTask": {
+            "garden": -36.962972870350676,
+            "train": -18.84482610972483,
+            "baking": -14.219981276437931,
+            "scene": -16.683726168579483
+          },
+          "omit": [
+            -18.84482610972483,
+            -16.683726168579483
+          ],
+          "changes": [
+            -36.962972870350676,
+            -18.84482610972483,
+            -14.219981276437931,
+            -16.683726168579483
+          ]
+        },
+        "both": 4,
+        "pass": false
+      },
+      "stock-bf16_vs_native-bf16": {
+        "matches": 4,
+        "n": 4,
+        "ttft_ms": {
+          "pct": -20.8547907086517,
+          "wins": 3,
+          "byTask": {
+            "garden": -32.479570510775005,
+            "train": -31.75476733177295,
+            "baking": 44.51343472307499,
+            "scene": -9.954814085530451
+          },
+          "omit": [
+            -31.75476733177295,
+            -9.954814085530451
+          ],
+          "changes": [
+            -32.479570510775005,
+            -31.75476733177295,
+            44.51343472307499,
+            -9.954814085530451
+          ]
+        },
+        "decode_tps": {
+          "pct": 3.8070439101270726,
+          "wins": 3,
+          "byTask": {
+            "garden": 14.669513199444207,
+            "train": 2.124999032585917,
+            "baking": -2.5409234079146636,
+            "scene": 5.489088787668228
+          },
+          "omit": [
+            2.124999032585917,
+            5.489088787668228
+          ],
+          "changes": [
+            14.669513199444207,
+            2.124999032585917,
+            -2.5409234079146636,
+            5.489088787668228
+          ]
+        },
+        "ms": {
+          "pct": -6.974946223480648,
+          "wins": 3,
+          "byTask": {
+            "garden": -15.472467052407623,
+            "train": -8.23730788863124,
+            "baking": 6.765596494458004,
+            "scene": -5.712584558330058
+          },
+          "omit": [
+            -8.23730788863124,
+            -5.712584558330058
+          ],
+          "changes": [
+            -15.472467052407623,
+            -8.23730788863124,
+            6.765596494458004,
+            -5.712584558330058
+          ]
+        },
+        "both": 3,
+        "pass": false
+      }
+    }
+  }
+}

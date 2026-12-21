@@ -1,0 +1,13 @@
+c7bc45f7cdb495b16256c93d422c8f7b83864338bf78d3505ca136cc380003aa  .cache/uzu/qwen-s
+4d29676f64a8a4c5e8945efac0b2de93453ef9836b58c81c28b1639042bd9c31  .cache/uzu/0.7.5/mirai-aarch64-apple-darwin
+f9d3d3a23f1a1381abb77b4ff24046f1f30b6c41eb564eaaa5192aab31be1557  .cache/stock-bin/llama-server
+caab41219995fa745cbd33ddf986b6a35988e5f0e89d0a1deeb84abbe2b154df  .cache/stock-build/bin/llama-quantize
+7c1148a40b287e43b89a25d34584c40076653da08b77ec19b0080ec35108b09a  .cache/bench001/mlx2/config.json
+e220213e5b31d57394ea9000c75dc91a21883a2eaa845691cab6fe57a2bc1763  .cache/bench001/mlx2/model.safetensors
+a5cd9732badce41de57e6efce8302930ded1c1188c5f81feb2bd6c24c4a1941f  .cache/bench001/mlx2/tokenizer.json
+8591d683d8d132234766399897415b9427967c05e77c1c169a40de3e81177e62  .cache/bench001/mlx4/config.json
+d58b87def677c7b3235e21cdca85289a162a5ba8949687b9573592e3c74cd477  .cache/bench001/mlx4/model.safetensors
+a5cd9732badce41de57e6efce8302930ded1c1188c5f81feb2bd6c24c4a1941f  .cache/bench001/mlx4/tokenizer.json
+a1a11a4d19e76e81eaa0e2314780a88e3d8a71ac8ab63df8d4f5faf872b980df  .cache/bench001/q2.gguf
+00fe7986ff5f6b463e62455821146049db6f9313603938a70800d1fb69ef11a4  .cache/models/Qwen3.5-4B-Q4_K_M.gguf
+d9160566f868a8cb0373c0b584dfc2a5967d5b746eee04943a12ed80b6ef767b  .cache/uzu/split/model.safetensors

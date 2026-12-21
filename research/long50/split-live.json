@@ -1,0 +1,104 @@
+[
+  {
+    "variant": "baseline",
+    "request": {
+      "arm": "mtp3-smart-q4",
+      "round": 1,
+      "task": "zh_report",
+      "ms": 6999.454000000001,
+      "ttft_ms": 5090.700208,
+      "output_tokens": 24,
+      "input": "ids",
+      "decode_tps": 12.049746853888632,
+      "prompt_tokens": 616,
+      "prompt_length_match": true,
+      "prompt_ids_match": null,
+      "finish": "length",
+      "sha256": "bfca59419d8b4c958118d08ed146969f181d8c8bcf622da7dc83109acbf9f815",
+      "text": "**关于社区流动图书车下周工作的交接说明**\n\n各位负责人，大家好。以下是基于 2026",
+      "ids": [],
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 616,
+        "prompt_ms": 5078.598,
+        "prompt_per_token_ms": 8.244477272727273,
+        "prompt_per_second": 121.29331756520206,
+        "predicted_n": 24,
+        "predicted_ms": 1908.694,
+        "predicted_per_token_ms": 82.9866956521739,
+        "predicted_per_second": 12.050124325847936,
+        "draft_n": 30,
+        "draft_n_accepted": 10
+      }
+    },
+    "price": [
+      84031,
+      1252612,
+      8,
+      7,
+      0
+    ],
+    "hitCounts": [
+      1,
+      2,
+      0,
+      3,
+      0,
+      0,
+      1,
+      0,
+      0,
+      3
+    ]
+  },
+  {
+    "variant": "both",
+    "request": {
+      "arm": "mtp3-smart-q4",
+      "round": 1,
+      "task": "zh_report",
+      "ms": 7222.002875,
+      "ttft_ms": 4960.387624999999,
+      "output_tokens": 24,
+      "input": "ids",
+      "decode_tps": 10.169722723615342,
+      "prompt_tokens": 616,
+      "prompt_length_match": true,
+      "prompt_ids_match": null,
+      "finish": "length",
+      "sha256": "bfca59419d8b4c958118d08ed146969f181d8c8bcf622da7dc83109acbf9f815",
+      "text": "**关于社区流动图书车下周工作的交接说明**\n\n各位负责人，大家好。以下是基于 2026",
+      "ids": [],
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 616,
+        "prompt_ms": 4948.911,
+        "prompt_per_token_ms": 8.03394642857143,
+        "prompt_per_second": 124.4718282466587,
+        "predicted_n": 24,
+        "predicted_ms": 2261.308,
+        "predicted_per_token_ms": 98.31773913043479,
+        "predicted_per_second": 10.171104511194406,
+        "draft_n": 24,
+        "draft_n_accepted": 7
+      }
+    },
+    "price": [
+      80393,
+      1379548,
+      8,
+      7,
+      1
+    ],
+    "hitCounts": [
+      1,
+      2,
+      0,
+      3,
+      0,
+      0,
+      1,
+      0
+    ]
+  }
+]

@@ -1,0 +1,51 @@
+--- a/common/CMakeLists.txt
++++ b/common/CMakeLists.txt
+@@ -57,4 +57,5 @@
+ 
+ add_library(${TARGET}
++    "${LAB_OBJECT_DIR}/draft.o"
+     ${LLAMA_CHAT_PARSERS_SOURCES}
+     arg.cpp
+--- a/common/ngram-map.cpp
++++ b/common/ngram-map.cpp
+@@ -3,3 +3,6 @@
+ #include "ngram-map.h"
+ 
++#include <cstdlib>
++extern "C" size_t lab_draft(const llama_token *, size_t, llama_token, size_t, size_t, llama_token *);
++
+ #include <cinttypes>
+@@ -51,4 +54,13 @@
+         const llama_tokens & tokens, llama_token sampled) {
+ 
++    static const bool mojo = std::getenv("LAB_MOJO_DRAFT") != nullptr;
++    if (mojo) {
++        llama_tokens result(config.size_mgram);
++        const size_t n = lab_draft(tokens.data(), tokens.size(), sampled,
++                                   config.size_ngram, config.size_mgram, result.data());
++        result.resize(n);
++        return result;
++    }
++
+     // Simple implementation of self-speculative decoding without a draft model.
+     //
+--- a/tools/cli/cli-context.cpp
++++ b/tools/cli/cli-context.cpp
+@@ -117,5 +117,5 @@
+         }
+ 
+-        spinner.emplace("\n\nLoading model...");
++        if (!params.single_turn) spinner.emplace("\n\nLoading model...");
+ 
+         server.emplace();
+@@ -415,4 +415,10 @@
+ int cli_context::run() {
+     add_system_prompt();
++    if (params.single_turn && !params.prompt.empty() && params.image.empty()) {
++        push_user_message(params.prompt);
++        cli_timings timings;
++        generated_content content;
++        return generate_completion(content, timings) ? 0 : 1;
++    }
+ 
+     std::string modalities = "text";

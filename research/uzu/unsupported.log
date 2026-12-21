@@ -1,0 +1,4 @@
+Error: Failed to create chat session
+
+Caused by:
+    Backend error: Decoder error: Embedding error: Embedding table error: Unsupported embedding table configuration: HybridSpec(HybridSpec { ty: MustBe!("HybridSpec"), quantization_spec: QtipGaussianSpec(QtipGaussianSpec { ty: MustBe!("QtipGaussianSpec"), vector_width: 2, transition_bits: 6, restart_columns: 0, codebook: TrellisCodebook { scale: 0.052127663, offsets: [-0.082201876, -0.077723, -0.082201876, -0.077723] }, layout: InputOutput, tape: MustBe!(2u64) }), adapter_spec: None, incoherence_spec: Some(KroneckerSpec(KroneckerSpec { ty: MustBe!("KroneckerSpec"), processing_mode: Output })) }) at "" with embedding dim 2560

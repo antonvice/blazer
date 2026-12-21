@@ -1,0 +1,90 @@
+{
+  "hypothesis": "Pay the six-bit unpack cost once so Apple ARM SDOT can score the vocabulary directly from interleaved signed weights.",
+  "incumbent": {
+    "name": "mapped-repack",
+    "binary": "/Users/antonvice/Documents/programming/qwen-asm-lab/.cache/research/mapped-repack/bin",
+    "variant": "mojo",
+    "cache": true,
+    "binaries": {
+      "libggml-base.1.2.0.dylib": "7364ee30a66735fd9c083490e49969054cb0a70d617d9dc4b0b2efc24de926bf",
+      "libggml-blas.1.2.0.dylib": "f94fc630a11fd36e88235d06939c39836842ed74695553f7e32f2a2b6b0c624b",
+      "libggml-cpu.1.2.0.dylib": "198745ba0cbbccea5dfe683ab529ec3c229173502b49053d4bd547dfa99cb999",
+      "libggml-metal.1.2.0.dylib": "ee9e0a581352fa05596f9db8f4114a0177c6812f246eaec5db13094f0f06ffc6",
+      "libggml.1.2.0.dylib": "398263eb04dd045aabf585bc646de3375ce6b1de23cadc276dd6cbaaff2df519",
+      "libllama-bench-impl.dylib": "45d606765e387ec7835477816cf6fbd234906a2ea4783bf106616a2e6cda54d4",
+      "libllama-common.1.1.1.dylib": "7916c70ae302475c46e7f0227a63057856638ce14791eb715a012b325dc47844",
+      "libllama-server-impl.dylib": "3375c6291a5c8a725e6da8385e46381a1b9d332c2256820b50bea8ae06d0c5cc",
+      "libllama.1.1.1.dylib": "e85c2d5f52a5f335dce3d2d560ba658a255c608cd4fe98c67705d1e7c9555744",
+      "libmtmd.1.1.1.dylib": "47824cf08b431dd6087d655873c27781d9ea46f17694f42afd3dbe383b7f9b26",
+      "llama-bench": "0551c47e48017434338ea04c4b6de58cd2e79c25bea46de2fc499ab7ca7c0463",
+      "llama-server": "550066354ce6446828e33a34f52998387438e7feb167025b1fa56f07ede9f9a7"
+    },
+    "signature": {
+      "research.py": "4d383819b11059278d274dfad641078c3f01c660b26bfc7029c61a9830a74865",
+      "efficiency.py": "9f135cafbad19e8d0b324655e7e8d1b9410d32cd650664ab57ca36ac3d98cdd0",
+      "context.py": "0c900305482657d8e96d6a4b1544e228a12850a98f125db9979bf27d51efd69b",
+      "probe.cpp": "98a60d8ac7c9818816eb61959bfa598dd7fe9d891cfcedb9416878e57796c4a0",
+      "footprint.cpp": "af731c02978745e9ec4c28877846d3c8e53b99dab503d89b49bb9352a0391411",
+      "launch.py": "401de9afd5bde0e72adb1f9e3703bfb2b5a84ec514ed5a043782481db821dfc3"
+    }
+  },
+  "candidate": {
+    "name": "q6-head",
+    "binary": "/Users/antonvice/Documents/programming/qwen-asm-lab/.cache/research/q6-head/bin",
+    "variant": "mojo",
+    "cache": true,
+    "binaries": {
+      "libggml-base.1.2.0.dylib": "7364ee30a66735fd9c083490e49969054cb0a70d617d9dc4b0b2efc24de926bf",
+      "libggml-blas.1.2.0.dylib": "f94fc630a11fd36e88235d06939c39836842ed74695553f7e32f2a2b6b0c624b",
+      "libggml-cpu.1.2.0.dylib": "83c2ec0b1fbeeece7a552e92cf99e3c92eac389316f0e11db3c9b1ad180f25d2",
+      "libggml-metal.1.2.0.dylib": "ee9e0a581352fa05596f9db8f4114a0177c6812f246eaec5db13094f0f06ffc6",
+      "libggml.1.2.0.dylib": "398263eb04dd045aabf585bc646de3375ce6b1de23cadc276dd6cbaaff2df519",
+      "libllama-bench-impl.dylib": "45d606765e387ec7835477816cf6fbd234906a2ea4783bf106616a2e6cda54d4",
+      "libllama-common.1.1.1.dylib": "7916c70ae302475c46e7f0227a63057856638ce14791eb715a012b325dc47844",
+      "libllama-server-impl.dylib": "3375c6291a5c8a725e6da8385e46381a1b9d332c2256820b50bea8ae06d0c5cc",
+      "libllama.1.1.1.dylib": "e85c2d5f52a5f335dce3d2d560ba658a255c608cd4fe98c67705d1e7c9555744",
+      "libmtmd.1.1.1.dylib": "47824cf08b431dd6087d655873c27781d9ea46f17694f42afd3dbe383b7f9b26",
+      "llama-bench": "0551c47e48017434338ea04c4b6de58cd2e79c25bea46de2fc499ab7ca7c0463",
+      "llama-server": "550066354ce6446828e33a34f52998387438e7feb167025b1fa56f07ede9f9a7"
+    },
+    "signature": {
+      "research.py": "4d383819b11059278d274dfad641078c3f01c660b26bfc7029c61a9830a74865",
+      "efficiency.py": "9f135cafbad19e8d0b324655e7e8d1b9410d32cd650664ab57ca36ac3d98cdd0",
+      "context.py": "0c900305482657d8e96d6a4b1544e228a12850a98f125db9979bf27d51efd69b",
+      "probe.cpp": "98a60d8ac7c9818816eb61959bfa598dd7fe9d891cfcedb9416878e57796c4a0",
+      "footprint.cpp": "af731c02978745e9ec4c28877846d3c8e53b99dab503d89b49bb9352a0391411",
+      "launch.py": "401de9afd5bde0e72adb1f9e3703bfb2b5a84ec514ed5a043782481db821dfc3"
+    }
+  },
+  "source_hashes": {
+    "fetch.py": "158622fd7b9bda412d7e34c0fe6f961e7dbebd62bc6f95661535d3dc51afdfc1",
+    "bpe_ranks.h": "c31a5d1e29ab0e835ee3d558823e4911479fe8293ac6f5f3d913a5870e289872",
+    "models.json": "36d43dca971cfc8c310a7038dd893ea9da907f9e101de47c618b291060343ac5",
+    "ffn_bridge.inc": "f50b703fb2819b3a0cfe4c2bf2d568a4cff4bb4e593167e7c15ed4d4b4277af0",
+    "graph_bridge.inc": "a8cdf1d6ddc1ae6a58ce3231b639de2f6d07041df50834f00f6b9d3499a37d68",
+    "repack_cache.inc": "42dfc5a8a1e036c9879b27419381b3e676483eb9a77559f2f5b97a16b3e0d9b2",
+    "mtp_bridge.inc": "6f86a2892fbe907cd3be566699c4d8276f502bb6cffd4f45fa21f6cbc1065612",
+    "q6_head.inc": "ba9cbf2f61e7311734ca5546c3823cf844cfa4b2c6dee42616910b5c8ef5817a",
+    "build.sh": "1d89e475b3ccce16aca802eaa6cb057f9baf8753bb04dee9b8aab07a7581e811",
+    "launch.py": "401de9afd5bde0e72adb1f9e3703bfb2b5a84ec514ed5a043782481db821dfc3",
+    "packed_arm.mojo": "a9da427fba8764e717f68fd304dcc3a214878b743923481388166877e8c7e010",
+    "inspect.cpp": "ed35c6e04448b2a822bf0f190c326813184177bda88569310588d7e625ee4640",
+    "dispatch.h": "7d45bf166cd9f6a878d7502e691ce606c76692af7ad5110f0634ed6b63d24829",
+    "graph_bridge.cpp": "f732daacaff5c70fc52348b22ddd1c1995588c1efdab7b447d9a0995f86e2902",
+    "dispatch.cpp": "b988b95e329db42d04591132aa9b9cad44f0ff5596ac435796aa54f557553c70",
+    "llama.patch": "641a6a1908e1d3de50a9104258e19e5c6395374d1687bcb9cf59e78739b945a0",
+    "graph.mojo": "88f122ce0cff2afa16ebb7f580e03088abdf030d7288d168f65f5c6baa04acb5",
+    "graph_bridge.h": "957a6fd06c6c8a7f9f6758ce289f4658f1cbcc821fa9ca9ee9df635311ab9ad3",
+    "source.py": "b089984d62ac9291a2f03c016da0c005802552b186483e89763c4bce8f8dc4b5",
+    "cpu.mojo": "7db0fcb1c024f4411c60af98fe85f30c19b6598b4cf2b419cc2401d227883cfe"
+  },
+  "model_sha256": "ac7c9d7a1b3e3695bb3bd50f8ceaa97f9c93e99ccc3d3d1a620301b6dd6d3d86",
+  "source_commit": "963971fd8d6e3a8f3c9fb980c1f4a4aea3cf499a",
+  "device": "cpu",
+  "input_lengths": [
+    128,
+    1024
+  ],
+  "output_length": 64,
+  "pairs": 6
+}

@@ -1,0 +1,50 @@
+--- a/crates/uzu-engine/build/metal/bindgen/arguments.rs
++++ b/crates/uzu-engine/build/metal/bindgen/arguments.rs
+@@ -243,7 +243,7 @@
+     pub fn sample(&self, kernel: &str) -> Option<TokenStream> {
+         let Self::Buffer(b) = self else { return None };
+         let name = &b.name;
+-        if !matches!(b.access, KernelBufferAccess::ReadWrite) && name != "token_ids" { return None; }
++        if !matches!(b.access, KernelBufferAccess::ReadWrite) && name != "token_ids" && !(kernel == "AttentionPrepare" && name == "qkvg") { return None; }
+         let sample = quote! { command_buffer.sample(concat!(#kernel, "-", stringify!(#name)), #name); };
+         Some(if b.condition.is_some() { quote! { if let Some(#name) = #name { #sample } } } else { sample })
+     }
+--- a/crates/uzu-engine/src/backends/metal/command_buffer.rs
++++ b/crates/uzu-engine/src/backends/metal/command_buffer.rs
+@@ -119,8 +119,34 @@
+     pub(super) fn sample<B: GpuBuffer<Backend=Metal> + ?Sized>(&mut self, name: &str, (buffer,r): (&B,Range<usize>)) {
+         let Ok(dir) = std::env::var("LAB_UZU_TRACE") else {return};
+         static INDEX: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
+-        let index = INDEX.fetch_add(1,std::sync::atomic::Ordering::Relaxed);
+-        if index >= 135 || r.end == r.start || r.end-r.start > 4_194_304 { return; }
++        let attention = std::env::var_os("LAB_UZU_ATTENTION").is_some();
++        if attention && !(name.starts_with("AttentionPrepare-") ||
++            matches!(name, "AttentionVector-output" | "AttentionMatrixCombine-o" | "AttentionVector-partial_maxs" | "AttentionVector-partial_sums" | "AttentionMatrix-partial_values" | "AttentionMatrix-partial_maxima" | "AttentionMatrix-partial_denominators")) { return; }
++        if !attention && name == "AttentionPrepare-qkvg" { return; }
++        let mut index = INDEX.fetch_add(1,std::sync::atomic::Ordering::Relaxed);
++        let mut r = r;
++        if attention {
++            let mut tokens = 128;
++            if let Ok(prefix) = std::env::var("LAB_UZU_PROMPT") {
++                // Capture both sides of each 32-key boundary, plus the start and end.
++                use std::sync::atomic::{AtomicUsize,Ordering::Relaxed};
++                static FRAME: AtomicUsize = AtomicUsize::new(0);
++                if name == "AttentionPrepare-qkvg" { FRAME.fetch_add(1,Relaxed); }
++                let step = (FRAME.load(Relaxed) - 1) / 8;
++                let pos = prefix.parse::<usize>().unwrap() + step - 1;
++                if step != 0 && step < 511 && !matches!(pos % 32, 0 | 31) { return; }
++                if step > 512 { return; }
++                index += step * 100_000;
++                tokens = 1024;
++            } else if index >= 1800 { return; }
++            let limit = match name {
++                "AttentionPrepare-k_codes" | "AttentionPrepare-v_codes" => tokens * 4 * 256,
++                "AttentionPrepare-k_scales" | "AttentionPrepare-v_scales" => tokens * 4 * 2,
++                _ => 4_194_304,
++            };
++            r.end = r.end.min(r.start + limit);
++        } else if index >= 135 { return; }
++        if r.end == r.start || r.end-r.start > 4_194_304 { return; }
+         let mut dst = self.context.create_buffer_gpu(r.end-r.start).unwrap();
+         self.encode_copy(buffer.subrange(r.start..r.end), &mut dst);
+         self.samples.push((format!("{dir}/{index:03}-{name}"),dst));

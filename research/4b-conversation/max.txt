@@ -1,0 +1,7 @@
+ValueError: quantization_encoding of 'q4_k' not supported by MAX engine.
+.cache/conversation/main/max-bf16.log:15:51:58.697 INFO:     quantization_encoding : bfloat16
+.cache/conversation/main/max-bf16.log:15:51:58.697 INFO:     devices               : gpu[0]
+.cache/conversation/main/max-bf16.log:15:57:31.942 INFO: Model worker startup total: 332.0s — spawn: 4.2s, driver: 0.1s, compile: 282.8s [unaccounted: 19.8s], init: 34.4s [unaccounted: 0.0s], other: 10.6s, warmup: 0.0s
+.cache/conversation/max-retry.log:16:06:48.472 INFO:     quantization_encoding : bfloat16
+.cache/conversation/max-retry.log:16:06:48.472 INFO:     devices               : gpu[0]
+.cache/conversation/max-retry.log:16:07:49.153 INFO: Model worker startup total: 57.4s — spawn: 3.2s, driver: 0.1s, compile: 7.8s [unaccounted: 2.7s], init: 39.5s [unaccounted: 0.0s], other: 6.8s, warmup: 0.0s

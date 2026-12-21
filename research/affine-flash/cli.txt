@@ -1,0 +1,3 @@
+Based on the introduction provided, the two libraries used are **httplib** and **nlohmann::json**.
+
+**httplib** serves as the core

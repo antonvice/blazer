@@ -1,0 +1,5 @@
+rows_x_columns,variant,median_us,min_us,max_us,max_abs_error_vs_scalar
+3x32,portable_scalar_only,0.08,0.07,0.11,0
+3584x1024,portable_scalar_only,2986.04,2665.68,3647.62,0
+1024x3584,portable_scalar_only,2696.26,2604.64,2847.72,0
+248320x1024,portable_scalar_only,182874.56,175584.18,204882.95,0

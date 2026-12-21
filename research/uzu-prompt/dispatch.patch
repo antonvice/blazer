@@ -1,0 +1,27 @@
+--- experiments/trellis.mm
++++ experiments/trellis.mm
+@@ -149,6 +149,7 @@
+ #include "trellis_profile.h"
+ struct Run {
+     Metal4 m4;
++    bool use4=true;
+     StageTimer stages;
+     const char *projection=nullptr;
+     id<MTLCommandQueue> queue=[gpu newCommandQueue];
+@@ -593,7 +594,7 @@
+             reserve(n);
+             count=n;
+             if(!rows&&count==1)return cpuStep(*ids,output);
+-            if(m4.queue)m4.begin();
++            if(m4.queue&&use4)m4.begin();
+             else{cmd=[queue commandBuffer];enc=[cmd computeCommandEncoder];}
+             if(lean){
+                 // Only touch the selected 5 KiB rows of the mapped BF16 embedding table.
+@@ -712,6 +713,7 @@
+                 if(lean&&(run.rows!=14||run.parts>8))throw std::runtime_error("packed prefill needs rows=14 and at most 8 splits");
+                 if(!lean&&batch>32)throw std::runtime_error("expanded prefill tile limit is 32");
+                 if(run.parts<0||run.parts>16||(run.parts&(run.parts-1)))throw std::runtime_error("invalid split");
++                run.use4=req.value("use4",true);
+                 run.width=req.value("width",0);
+                 if(run.width&&(!layered||!(run.width==16||run.width==24||run.width==32||run.width==48||run.width==64)))
+                     throw std::runtime_error("invalid tile width");

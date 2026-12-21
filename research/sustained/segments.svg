@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="576"><g font-family="Helvetica Neue,Arial,sans-serif">
+<rect x="0" y="0" width="1120" height="576" fill="white"/>
+<text x="40" y="38" text-anchor="start" font-size="14" fill="#007267" font-weight="700">QWEN3.5-4B    /    Q4_K_M    /    APPLE M4</text>
+<text x="40" y="81" text-anchor="start" font-size="31" fill="#102f43" font-weight="700">Inside a 512-token response</text>
+<text x="40" y="115" text-anchor="start" font-size="17" fill="#596f80" font-weight="400">Each point shows client-side tokens per second in one 128-token segment of the same reply. Higher is better.</text>
+<rect x="40" y="145" width="23" height="12" fill="#596f80"/>
+<text x="74" y="157" text-anchor="start" font-size="16" fill="#102f43" font-weight="700">llama.cpp</text>
+<rect x="255" y="145" width="23" height="12" fill="#4265ac"/>
+<text x="289" y="157" text-anchor="start" font-size="16" fill="#102f43" font-weight="700">Fixed depth 3</text>
+<rect x="470" y="145" width="23" height="12" fill="#007267"/>
+<text x="504" y="157" text-anchor="start" font-size="16" fill="#102f43" font-weight="700">Cost-aware</text>
+<text x="84" y="195" text-anchor="start" font-size="18" fill="#102f43" font-weight="700">Advice</text>
+<rect x="84" y="437" width="253" height="1" fill="#dae5ec"/>
+<text x="70" y="442" text-anchor="end" font-size="14" fill="#596f80" font-weight="400">0</text>
+<rect x="84" y="382.75" width="253" height="1" fill="#dae5ec"/>
+<text x="70" y="387.75" text-anchor="end" font-size="14" fill="#596f80" font-weight="400">5</text>
+<rect x="84" y="328.5" width="253" height="1" fill="#dae5ec"/>
+<text x="70" y="333.5" text-anchor="end" font-size="14" fill="#596f80" font-weight="400">10</text>
+<rect x="84" y="274.25" width="253" height="1" fill="#dae5ec"/>
+<text x="70" y="279.25" text-anchor="end" font-size="14" fill="#596f80" font-weight="400">15</text>
+<rect x="84" y="220" width="253" height="1" fill="#dae5ec"/>
+<text x="70" y="225" text-anchor="end" font-size="14" fill="#596f80" font-weight="400">20</text>
+<text x="84" y="461" text-anchor="middle" font-size="15" fill="#596f80" font-weight="400">128</text>
+<text x="168" y="461" text-anchor="middle" font-size="15" fill="#596f80" font-weight="400">256</text>
+<text x="252" y="461" text-anchor="middle" font-size="15" fill="#596f80" font-weight="400">384</text>
+<text x="336" y="461" text-anchor="middle" font-size="15" fill="#596f80" font-weight="400">512</text>
+<polyline fill="none" stroke="#596f80" stroke-width="3" points="84,312.9192823918762 168,316.9891693854727 252,318.8009449106688 336,323.51272910688954"/><circle cx="84" cy="312.9192823918762" r="5" fill="#596f80" stroke="white"/><circle cx="168" cy="316.9891693854727" r="5" fill="#596f80" stroke="white"/><circle cx="252" cy="318.8009449106688" r="5" fill="#596f80" stroke="white"/><circle cx="336" cy="323.51272910688954" r="5" fill="#596f80" stroke="white"/><polyline fill="none" stroke="#4265ac" stroke-width="3" points="84,264.10504295970384 168,299.78369114316206 252,274.3222978471415 336,288.7697566890159"/><circle cx="84" cy="264.10504295970384" r="5" fill="#4265ac" stroke="white"/><circle cx="168" cy="299.78369114316206" r="5" fill="#4265ac" stroke="white"/><circle cx="252" cy="274.3222978471415" r="5" fill="#4265ac" stroke="white"/><circle cx="336" cy="288.7697566890159" r="5" fill="#4265ac" stroke="white"/><polyline fill="none" stroke="#007267" stroke-width="3" points="84,269.9545782410721 168,292.1945388071707 252,285.8040401480911 336,268.2122589280155"/><circle cx="84" cy="269.9545782410721" r="5" fill="#007267" stroke="white"/><circle cx="168" cy="292.1945388071707" r="5" fill="#007267" stroke="white"/><circle cx="252" cy="285.8040401480911" r="5" fill="#007267" stroke="white"/><circle cx="336" cy="268.2122589280155" r="5" fill="#007267" stroke="white"/><text x="433" y="195" text-anchor="start" font-size="18" fill="#102f43" font-weight="700">Fiction</text>
+<rect x="433" y="437" width="253" height="1" fill="#dae5ec"/>
+<text x="419" y="442" text-anchor="end" font-size="14" fill="#596f80" font-weight="400">0</text>
+<rect x="433" y="382.75" width="253" height="1" fill="#dae5ec"/>
+<text x="419" y="387.75" text-anchor="end" font-size="14" fill="#596f80" font-weight="400">5</text>
+<rect x="433" y="328.5" width="253" height="1" fill="#dae5ec"/>
+<text x="419" y="333.5" text-anchor="end" font-size="14" fill="#596f80" font-weight="400">10</text>
+<rect x="433" y="274.25" width="253" height="1" fill="#dae5ec"/>
+<text x="419" y="279.25" text-anchor="end" font-size="14" fill="#596f80" font-weight="400">15</text>
+<rect x="433" y="220" width="253" height="1" fill="#dae5ec"/>
+<text x="419" y="225" text-anchor="end" font-size="14" fill="#596f80" font-weight="400">20</text>
+<text x="433" y="461" text-anchor="middle" font-size="15" fill="#596f80" font-weight="400">128</text>
+<text x="517" y="461" text-anchor="middle" font-size="15" fill="#596f80" font-weight="400">256</text>
+<text x="601" y="461" text-anchor="middle" font-size="15" fill="#596f80" font-weight="400">384</text>
+<text x="685" y="461" text-anchor="middle" font-size="15" fill="#596f80" font-weight="400">512</text>
+<polyline fill="none" stroke="#596f80" stroke-width="3" points="433,308.77887697623123 517,319.14947336235394 601,319.6104773989948 685,320.0920113209885"/><circle cx="433" cy="308.77887697623123" r="5" fill="#596f80" stroke="white"/><circle cx="517" cy="319.14947336235394" r="5" fill="#596f80" stroke="white"/><circle cx="601" cy="319.6104773989948" r="5" fill="#596f80" stroke="white"/><circle cx="685" cy="320.0920113209885" r="5" fill="#596f80" stroke="white"/><polyline fill="none" stroke="#4265ac" stroke-width="3" points="433,288.00382987121435 517,311.1340342482215 601,303.9608669480545 685,312.4252059607546"/><circle cx="433" cy="288.00382987121435" r="5" fill="#4265ac" stroke="white"/><circle cx="517" cy="311.1340342482215" r="5" fill="#4265ac" stroke="white"/><circle cx="601" cy="303.9608669480545" r="5" fill="#4265ac" stroke="white"/><circle cx="685" cy="312.4252059607546" r="5" fill="#4265ac" stroke="white"/><polyline fill="none" stroke="#007267" stroke-width="3" points="433,329.86887151186966 517,322.05228678435344 601,316.4627077171572 685,322.66004864492425"/><circle cx="433" cy="329.86887151186966" r="5" fill="#007267" stroke="white"/><circle cx="517" cy="322.05228678435344" r="5" fill="#007267" stroke="white"/><circle cx="601" cy="316.4627077171572" r="5" fill="#007267" stroke="white"/><circle cx="685" cy="322.66004864492425" r="5" fill="#007267" stroke="white"/><text x="782" y="195" text-anchor="start" font-size="18" fill="#102f43" font-weight="700">Chinese</text>
+<rect x="782" y="437" width="253" height="1" fill="#dae5ec"/>
+<text x="768" y="442" text-anchor="end" font-size="14" fill="#596f80" font-weight="400">0</text>
+<rect x="782" y="382.75" width="253" height="1" fill="#dae5ec"/>
+<text x="768" y="387.75" text-anchor="end" font-size="14" fill="#596f80" font-weight="400">5</text>
+<rect x="782" y="328.5" width="253" height="1" fill="#dae5ec"/>
+<text x="768" y="333.5" text-anchor="end" font-size="14" fill="#596f80" font-weight="400">10</text>
+<rect x="782" y="274.25" width="253" height="1" fill="#dae5ec"/>
+<text x="768" y="279.25" text-anchor="end" font-size="14" fill="#596f80" font-weight="400">15</text>
+<rect x="782" y="220" width="253" height="1" fill="#dae5ec"/>
+<text x="768" y="225" text-anchor="end" font-size="14" fill="#596f80" font-weight="400">20</text>
+<text x="782" y="461" text-anchor="middle" font-size="15" fill="#596f80" font-weight="400">128</text>
+<text x="866" y="461" text-anchor="middle" font-size="15" fill="#596f80" font-weight="400">256</text>
+<text x="950" y="461" text-anchor="middle" font-size="15" fill="#596f80" font-weight="400">384</text>
+<text x="1034" y="461" text-anchor="middle" font-size="15" fill="#596f80" font-weight="400">512</text>
+<polyline fill="none" stroke="#596f80" stroke-width="3" points="782,312.4057320626872 866,324.8723904159355 950,346.54814534179644 1034,340.6730749593228"/><circle cx="782" cy="312.4057320626872" r="5" fill="#596f80" stroke="white"/><circle cx="866" cy="324.8723904159355" r="5" fill="#596f80" stroke="white"/><circle cx="950" cy="346.54814534179644" r="5" fill="#596f80" stroke="white"/><circle cx="1034" cy="340.6730749593228" r="5" fill="#596f80" stroke="white"/><polyline fill="none" stroke="#4265ac" stroke-width="3" points="782,329.6503720696425 866,339.5252146368243 950,320.8321314804011 1034,331.7300753673377"/><circle cx="782" cy="329.6503720696425" r="5" fill="#4265ac" stroke="white"/><circle cx="866" cy="339.5252146368243" r="5" fill="#4265ac" stroke="white"/><circle cx="950" cy="320.8321314804011" r="5" fill="#4265ac" stroke="white"/><circle cx="1034" cy="331.7300753673377" r="5" fill="#4265ac" stroke="white"/><polyline fill="none" stroke="#007267" stroke-width="3" points="782,318.00882488000843 866,326.80449326158725 950,327.9356826898239 1034,322.19915803071996"/><circle cx="782" cy="318.00882488000843" r="5" fill="#007267" stroke="white"/><circle cx="866" cy="326.80449326158725" r="5" fill="#007267" stroke="white"/><circle cx="950" cy="327.9356826898239" r="5" fill="#007267" stroke="white"/><circle cx="1034" cy="322.19915803071996" r="5" fill="#007267" stroke="white"/><text x="560" y="498" text-anchor="middle" font-size="16" fill="#596f80" font-weight="700">Tokens generated by the end of each segment</text>
+<rect x="40" y="519" width="1040" height="1" fill="#dae5ec"/>
+<text x="40" y="552" text-anchor="start" font-size="16" fill="#596f80" font-weight="400">The first segment excludes first-text latency. For each later segment we count tokens since the previous boundary.</text>
+</g></svg>

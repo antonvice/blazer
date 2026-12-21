@@ -1,0 +1,226 @@
+{
+  "orders": [
+    "base mtp mlx",
+    "mtp mlx base",
+    "mlx base mtp",
+    "mlx mtp base",
+    "mtp base mlx",
+    "base mlx mtp"
+  ],
+  "power": [
+    1
+  ],
+  "languages": [
+    "en",
+    "es",
+    "de",
+    "eu",
+    "zh",
+    "ru",
+    "pl"
+  ],
+  "input": [
+    16,
+    26,
+    45
+  ],
+  "base": {
+    "first_ms": 846.0877,
+    "decode_tps": 7.0627,
+    "total_ms": 7831.7659,
+    "output": 1440,
+    "full": 30,
+    "correct": 12,
+    "same_tokens": 30,
+    "vs": {
+      "decode": {
+        "n": 30,
+        "median": 5.6683,
+        "wins": 17,
+        "atLeast10": 12,
+        "interval": [
+          -7.3758,
+          16.3724
+        ]
+      },
+      "saved": {
+        "n": 30,
+        "median": 1.8591,
+        "wins": 16,
+        "atLeast10": 13,
+        "interval": [
+          -8.7651,
+          14.3258
+        ]
+      },
+      "first": {
+        "n": 30,
+        "median": -5.432,
+        "wins": 13,
+        "atLeast10": 12,
+        "interval": [
+          -15.2967,
+          8.6782
+        ]
+      },
+      "equal_length": {
+        "n": 30,
+        "median": 1.8591,
+        "wins": 16,
+        "atLeast10": 13,
+        "interval": [
+          -8.7651,
+          14.3258
+        ]
+      },
+      "equal_decode": {
+        "n": 30,
+        "median": 5.6683,
+        "wins": 17,
+        "atLeast10": 12,
+        "interval": [
+          -7.3758,
+          16.3724
+        ]
+      },
+      "identical": {
+        "n": 30,
+        "median": 1.8591,
+        "wins": 16,
+        "atLeast10": 13,
+        "interval": [
+          -8.7651,
+          14.3258
+        ]
+      },
+      "blocks": [
+        -15.0403,
+        0.9297,
+        24.7917,
+        11.7636,
+        -8.7651,
+        2.7885
+      ],
+      "dropOneBlock": [
+        8.0879,
+        2.7885,
+        -2.9702,
+        0.9297,
+        8.0879,
+        0.9297
+      ]
+    }
+  },
+  "mtp": {
+    "first_ms": 767.0518,
+    "decode_tps": 7.303,
+    "total_ms": 7036.8769,
+    "output": 1440,
+    "full": 30,
+    "correct": 12,
+    "same_tokens": 30
+  },
+  "mlx": {
+    "first_ms": 883.7744,
+    "decode_tps": 5.8733,
+    "total_ms": 8745.2633,
+    "output": 1440,
+    "full": 30,
+    "correct": 12,
+    "same_tokens": 18,
+    "vs": {
+      "decode": {
+        "n": 30,
+        "median": 20.4014,
+        "wins": 19,
+        "atLeast10": 17,
+        "interval": [
+          -17.0182,
+          78.0069
+        ]
+      },
+      "saved": {
+        "n": 30,
+        "median": 15.7304,
+        "wins": 21,
+        "atLeast10": 16,
+        "interval": [
+          -25.5566,
+          45.1171
+        ]
+      },
+      "first": {
+        "n": 30,
+        "median": 14.6137,
+        "wins": 19,
+        "atLeast10": 18,
+        "interval": [
+          -29.82,
+          48.2694
+        ]
+      },
+      "equal_length": {
+        "n": 30,
+        "median": 15.7304,
+        "wins": 21,
+        "atLeast10": 16,
+        "interval": [
+          -25.5566,
+          45.1171
+        ]
+      },
+      "equal_decode": {
+        "n": 30,
+        "median": 20.4014,
+        "wins": 19,
+        "atLeast10": 17,
+        "interval": [
+          -17.0182,
+          78.0069
+        ]
+      },
+      "identical": {
+        "n": 18,
+        "median": 24.655,
+        "wins": 14,
+        "atLeast10": 11,
+        "interval": [
+          -0.3955,
+          48.3276
+        ]
+      },
+      "blocks": [
+        48.3276,
+        3.8509,
+        31.5375,
+        13.1783,
+        -38.0882,
+        3.3197
+      ],
+      "dropOneBlock": [
+        3.8509,
+        18.2825,
+        3.8509,
+        19.2817,
+        30.8887,
+        18.2825
+      ]
+    }
+  },
+  "draft": {
+    "attempts": 793,
+    "accepted": 601,
+    "rejected": 192,
+    "rate": 75.7881,
+    "medianRate": 76.9231,
+    "verify_ms": 202.0679,
+    "draft_ms": 37.3347
+  },
+  "projections": {
+    "checked": 2760704,
+    "separate_ms": 216.8047,
+    "fused_ms": 179.673,
+    "wins": 13,
+    "saved": 18.9875
+  }
+}

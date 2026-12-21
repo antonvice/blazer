@@ -1,0 +1,42 @@
+d2
+LAB_SNAPSHOT inputs owned by Metal
+LAB_COPY rs_s_copy (view) n=0 backend=CPU host=1 weight=0 op=VIEW
+LAB_COPY rs_s_copy (view) n=0 backend=CPU host=1 weight=0 op=VIEW
+LAB_COPY rs_s_copy (view) n=0 backend=CPU host=1 weight=0 op=VIEW
+LAB_SYNC stage=3 ready=3
+1   libggml-base.1.2.0.dylib            [address] _ZL29ggml_backend_sched_copy_inputP18ggml_backend_schedP24ggml_backend_sched_spliti + 952
+LAB_SYNC stage=3 ready=4
+1   libggml-base.1.2.0.dylib            [address] _ZL29ggml_backend_sched_copy_inputP18ggml_backend_schedP24ggml_backend_sched_spliti + 1148
+LAB_GRAPH n=2054 start=model.input_embed end=greedy_argmax ready=4
+LAB_PIPE_PAIR pos=49 first=23554 early=0
+LAB_COPY rs_s_copy (view) n=0 backend=CPU host=1 weight=0 op=VIEW
+LAB_COPY rs_s_copy (view) n=0 backend=CPU host=1 weight=0 op=VIEW
+LAB_SYNC stage=3 ready=3
+1   libggml-base.1.2.0.dylib            [address] _ZL29ggml_backend_sched_copy_inputP18ggml_backend_schedP24ggml_backend_sched_spliti + 952
+LAB_SYNC stage=3 ready=4
+1   libggml-base.1.2.0.dylib            [address] _ZL29ggml_backend_sched_copy_inputP18ggml_backend_schedP24ggml_backend_sched_spliti + 1148
+LAB_GRAPH n=2054 start=model.input_embed end=greedy_argmax ready=4
+LAB_PIPE_PAIR pos=51 first=60031 early=0
+LAB_COPY rs_s_copy (view) n=0 backend=CPU host=1 weight=0 op=VIEW
+LAB_COPY rs_s_copy (view) n=0 backend=CPU host=1 weight=0 op=VIEW
+LAB_SYNC stage=3 ready=3
+1   libggml-base.1.2.0.dylib            [address] _ZL29ggml_backend_sched_copy_inputP18ggml_backend_schedP24ggml_backend_sched_spliti + 952
+LAB_SYNC stage=3 ready=4
+1   libggml-base.1.2.0.dylib            [address] _ZL29ggml_backend_sched_copy_inputP18ggml_backend_schedP24ggml_backend_sched_spliti + 1148
+LAB_GRAPH n=2054 start=model.input_embed end=greedy_argmax ready=4
+LAB_PIPE_PAIR pos=53 first=64 early=0
+LAB_COPY rs_s_copy (view) n=0 backend=CPU host=1 weight=0 op=VIEW
+d3
+LAB_SNAPSHOT inputs owned by Metal
+LAB_COPY rs_s_copy (view) n=0 backend=CPU host=1 weight=0 op=VIEW
+LAB_EMPTY_VIEW zero-byte recurrent input skipped
+LAB_COPY rs_s_copy (view) n=0 backend=CPU host=1 weight=0 op=VIEW
+LAB_COPY rs_s_copy (view) n=0 backend=CPU host=1 weight=0 op=VIEW
+LAB_PIPE_PAIR pos=49 first=23554 early=1
+LAB_COPY rs_s_copy (view) n=0 backend=CPU host=1 weight=0 op=VIEW
+LAB_COPY rs_s_copy (view) n=0 backend=CPU host=1 weight=0 op=VIEW
+LAB_PIPE_PAIR pos=51 first=60031 early=1
+LAB_COPY rs_s_copy (view) n=0 backend=CPU host=1 weight=0 op=VIEW
+LAB_COPY rs_s_copy (view) n=0 backend=CPU host=1 weight=0 op=VIEW
+LAB_PIPE_PAIR pos=53 first=64 early=1
+LAB_COPY rs_s_copy (view) n=0 backend=CPU host=1 weight=0 op=VIEW

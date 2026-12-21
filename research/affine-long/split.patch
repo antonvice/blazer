@@ -1,0 +1,40 @@
+--- before.metal
++++ affine_long.metal
+@@ -61,19 +61,27 @@
+     uint i [[thread_index_in_threadgroup]]){
+     threadgroup float sums[16],peaks[16],part[16*256];
+     uint l=i%32,g=i/32,h=row%16,t=row/16;
+-    float a[8],v[8]={},peak=-INFINITY,den=0;
+-    for(uint j=0;j<8;j++)a[j]=q[row*256+j*32+l];
+-    for(uint z=g;z<=pos+t;z+=16){
+-        uint base=(z/32*4+h/4)*16384;
++    float4 lo=0,hi=0;
++    float peak=-INFINITY,den=0;
++    // K lanes read adjacent keys. For V the same lanes switch to
++    // consecutive channels and exchange weights inside the SIMD group.
++    for(uint block=g;block<=(pos+t)/32;block+=16){
++        uint base=(block*4+h/4)*16384;
+         float s=0;
+-        for(uint j=0;j<8;j++)s+=a[j]*float(kv[base+(j*32+l)*32+z%32]);
+-        s=simd_sum(s)*(M_LOG2E_F/16);
+-        float top=max(peak,s),r=fast::exp2(peak-top),w=fast::exp2(s-top);
+-        for(uint j=0;j<8;j++)v[j]=r*v[j]+w*float(kv[base+8192+(z%32)*256+j*32+l]);
+-        den=r*den+w;peak=top;
++        for(uint j=0;j<256;j++)s+=q[row*256+j]*float(kv[base+j*32+l]);
++        s=block*32+l<=pos+t?s*(M_LOG2E_F/16):-INFINITY;
++        float top=max(peak,simd_max(s)),r=fast::exp2(peak-top),w=fast::exp2(s-top);
++        lo*=r;hi*=r;
++        for(ushort j=0;j<32;j++){
++            float f=simd_shuffle(w,j);
++            device const bfloat4 *v=(device const bfloat4*)(kv+base+8192+j*256);
++            lo+=f*float4(v[l]);hi+=f*float4(v[l+32]);
++        }
++        den=r*den+simd_sum(w);peak=top;
+     }
+     if(!l){sums[g]=den;peaks[g]=peak;}
+-    for(uint j=0;j<8;j++)part[g*256+j*32+l]=v[j];
++    threadgroup float4 *dst=(threadgroup float4*)(part+g*256);
++    dst[l]=lo;dst[l+32]=hi;
+     threadgroup_barrier(mem_flags::mem_threadgroup);
+     if(i<256){
+         float top=simd_max(l<16?peaks[l]:-INFINITY),u=0,d=0;

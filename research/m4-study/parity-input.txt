@@ -1,0 +1,26 @@
+# Mojo inference on Apple M4
+
+Run Qwen3.5 text and vision locally, inspect the GGUF and hardware, or expose an OpenAI-compatible chat endpoint. Mojo builds the Qwen decoder blocks and supplies CPU kernels. A pinned llama.cpp backend supplies the tokenizer, tensor storage, cache, Metal execution, vision encoder and local server.
+
+## Native 4B CLI on Apple Silicon
+
+With the [build prerequisites](#build-and-reproduce-on-the-mac) and the pinned 4B GGUF in `.cache/models`, build once from this directory. The native executable uses Mojo for command handling and optional token drafting, then runs the local llama.cpp CLI or server. Both run without Python. The build uses the existing Python source locator.
+
+```sh
+./engine/build.sh --native
+./qwen run "Why do retries need an idempotency key?" --tokens 128
+./qwen chat
+./qwen run --draft --tokens 160 "Change port 8080 to 9090. Keep everything else exactly as written. Return only the edited text.
+The inventory worker listens on port 8080 and flushes pending updates every fifteen seconds."
+./qwen serve --port 8080
+```
+
+The default is Qwen3.5-4B Q4_K_M on Metal with a 4,096-token context. Use `--device cpu`, `--context 8192`, or `--model /path/to/model.gguf` to override it. Use `--` before a prompt starting with a dash. In chat, use `/clear` to start over and `/exit` to quit. The server listens on loopback with one slot and prompt reuse. Stop it with Ctrl+C. From a second terminal, send a request with its own output budget.
+
+```sh
+curl -sS http://127.0.0.1:8080/v1/chat/completions \
+  -H 'Content-Type: application/json' \
+  -d '{"messages":[{"role":"user","content":"What is 17 + 25? Reply with the number only."}],"temperature":0,"max_tokens":8}'
+```
+
+Use `--draft` for edits and verbatim extraction. Mojo finds a matching passage and stops its guesses at message boundaries or a likely field ending. Qwen verifies every token. `--stock-lookup` selects lla

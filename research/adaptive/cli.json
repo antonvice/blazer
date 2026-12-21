@@ -1,0 +1,37 @@
+{
+  "prompt": "Tell me how rainbows form, in simple words.",
+  "tokens": 12,
+  "modes": [
+    "plain",
+    "--mtp-compact",
+    "--mtp-tokens 2 --mtp-adaptive"
+  ],
+  "identical": true,
+  "text": "Rainbows form when **sunlight** meets **raindrops\n",
+  "budgets": [
+    [
+      6,
+      0,
+      2,
+      2
+    ],
+    [
+      10,
+      0,
+      2,
+      2
+    ],
+    [
+      8,
+      0,
+      2,
+      2
+    ],
+    [
+      2,
+      0,
+      2,
+      2
+    ]
+  ]
+}

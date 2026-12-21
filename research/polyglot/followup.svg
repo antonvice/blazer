@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="828"><g font-family="Helvetica Neue,Arial,sans-serif">
+<rect x="0" y="0" width="1200" height="828" fill="white"/>
+<text x="38" y="39" font-weight="700" font-size="15" fill="#02705a" text-anchor="start">QWEN3.5-4B     /     APPLE M4     /     Q4_K_M FOLLOW-UP</text>
+<text x="38" y="83" font-weight="700" font-size="32" fill="#152c42" text-anchor="start">When should we measure ordinary decoding?</text>
+<text x="38" y="116" font-weight="400" font-size="17" fill="#536b80" text-anchor="start">12 additional conversations in 12 languages. Time saved against plain llama.cpp for the same 80 tokens. Green means faster.</text>
+<text x="420" y="167" font-weight="700" font-size="21" fill="#152c42" text-anchor="middle">Measure at the start</text>
+<text x="420" y="199" font-weight="700" font-size="17" fill="#536b80" text-anchor="middle">5 / 12 faster     ·     -1.5% median time saved</text>
+<rect x="420" y="223" width="1" height="405" fill="#9aafba"/>
+<text x="38" y="244" font-weight="700" font-size="17" fill="#152c42" text-anchor="start">Chinese</text>
+<rect x="417.80669895947585" y="230" width="2.1933010405241427" height="16" fill="#b04523"/>
+<text x="411.80669895947585" y="244" font-weight="700" font-size="16" fill="#b04523" text-anchor="end">-0.5%</text>
+<text x="38" y="278" font-weight="700" font-size="17" fill="#152c42" text-anchor="start">French</text>
+<rect x="420" y="264" width="28.4836012074203" height="16" fill="#02705a"/>
+<text x="454.4836012074203" y="278" font-weight="700" font-size="16" fill="#02705a" text-anchor="start">+6.0%</text>
+<text x="38" y="312" font-weight="700" font-size="17" fill="#152c42" text-anchor="start">Arabic</text>
+<rect x="420" y="298" width="57.10339777865748" height="16" fill="#02705a"/>
+<text x="483.1033977786575" y="312" font-weight="700" font-size="16" fill="#02705a" text-anchor="start">+12.0%</text>
+<text x="38" y="346" font-weight="700" font-size="17" fill="#152c42" text-anchor="start">Japanese</text>
+<rect x="339.56842147848323" y="332" width="80.43157852151676" height="16" fill="#b04523"/>
+<text x="333.56842147848323" y="346" font-weight="700" font-size="16" fill="#b04523" text-anchor="end">-16.9%</text>
+<text x="38" y="380" font-weight="700" font-size="17" fill="#152c42" text-anchor="start">English</text>
+<rect x="407.6013919095717" y="366" width="12.398608090428286" height="16" fill="#b04523"/>
+<text x="401.6013919095717" y="380" font-weight="700" font-size="16" fill="#b04523" text-anchor="end">-2.6%</text>
+<text x="38" y="414" font-weight="700" font-size="17" fill="#152c42" text-anchor="start">Russian</text>
+<rect x="405.2607524622901" y="400" width="14.739247537709897" height="16" fill="#b04523"/>
+<text x="399.2607524622901" y="414" font-weight="700" font-size="16" fill="#b04523" text-anchor="end">-3.1%</text>
+<text x="38" y="448" font-weight="700" font-size="17" fill="#152c42" text-anchor="start">Thai</text>
+<rect x="407.0179170139613" y="434" width="12.982082986038673" height="16" fill="#b04523"/>
+<text x="401.0179170139613" y="448" font-weight="700" font-size="16" fill="#b04523" text-anchor="end">-2.7%</text>
+<text x="38" y="482" font-weight="700" font-size="17" fill="#152c42" text-anchor="start">German</text>
+<rect x="404.6327377362878" y="468" width="15.3672622637122" height="16" fill="#b04523"/>
+<text x="398.6327377362878" y="482" font-weight="700" font-size="16" fill="#b04523" text-anchor="end">-3.2%</text>
+<text x="38" y="516" font-weight="700" font-size="17" fill="#152c42" text-anchor="start">Korean</text>
+<rect x="420" y="502" width="61.69585516085025" height="16" fill="#02705a"/>
+<text x="487.6958551608503" y="516" font-weight="700" font-size="16" fill="#02705a" text-anchor="start">+13.0%</text>
+<text x="38" y="550" font-weight="700" font-size="17" fill="#152c42" text-anchor="start">Hindi</text>
+<rect x="420" y="536" width="146.4188552272489" height="16" fill="#02705a"/>
+<text x="572.418855227249" y="550" font-weight="700" font-size="16" fill="#02705a" text-anchor="start">+30.8%</text>
+<text x="38" y="584" font-weight="700" font-size="17" fill="#152c42" text-anchor="start">Spanish</text>
+<rect x="420" y="570" width="61.602274866452774" height="16" fill="#02705a"/>
+<text x="487.6022748664528" y="584" font-weight="700" font-size="16" fill="#02705a" text-anchor="start">+13.0%</text>
+<text x="38" y="618" font-weight="700" font-size="17" fill="#152c42" text-anchor="start">Vietnamese</text>
+<rect x="406.5987259580973" y="604" width="13.401274041902672" height="16" fill="#b04523"/>
+<text x="400.5987259580973" y="618" font-weight="700" font-size="16" fill="#b04523" text-anchor="end">-2.8%</text>
+<text x="420" y="675" font-weight="700" font-size="17" fill="#152c42" text-anchor="middle">64.5 ms per reference token     ·     8 shutdowns</text>
+<text x="919" y="167" font-weight="700" font-size="21" fill="#152c42" text-anchor="middle">Measure after passes 2, 4 and 6</text>
+<text x="919" y="199" font-weight="700" font-size="17" fill="#536b80" text-anchor="middle">10 / 12 faster     ·     +9.6% median time saved</text>
+<rect x="919" y="223" width="1" height="405" fill="#9aafba"/>
+<rect x="919" y="230" width="43.32548101725737" height="16" fill="#02705a"/>
+<text x="968.3254810172574" y="244" font-weight="700" font-size="16" fill="#02705a" text-anchor="start">+9.1%</text>
+<rect x="919" y="264" width="1.6989755395504709" height="16" fill="#02705a"/>
+<text x="926.6989755395505" y="278" font-weight="700" font-size="16" fill="#02705a" text-anchor="start">+0.4%</text>
+<rect x="919" y="298" width="66.36221373264493" height="16" fill="#02705a"/>
+<text x="991.3622137326449" y="312" font-weight="700" font-size="16" fill="#02705a" text-anchor="start">+14.0%</text>
+<rect x="771.8183769294822" y="332" width="147.1816230705179" height="16" fill="#b04523"/>
+<text x="765.8183769294822" y="346" font-weight="700" font-size="16" fill="#b04523" text-anchor="end">-31.0%</text>
+<rect x="919" y="366" width="26.03166959095818" height="16" fill="#02705a"/>
+<text x="951.0316695909581" y="380" font-weight="700" font-size="16" fill="#02705a" text-anchor="start">+5.5%</text>
+<rect x="919" y="400" width="4.151820468295329" height="16" fill="#02705a"/>
+<text x="929.1518204682953" y="414" font-weight="700" font-size="16" fill="#02705a" text-anchor="start">+0.9%</text>
+<rect x="919" y="434" width="68.57767786413777" height="16" fill="#02705a"/>
+<text x="993.5776778641377" y="448" font-weight="700" font-size="16" fill="#02705a" text-anchor="start">+14.4%</text>
+<rect x="852.3001249688273" y="468" width="66.69987503117274" height="16" fill="#b04523"/>
+<text x="846.3001249688273" y="482" font-weight="700" font-size="16" fill="#b04523" text-anchor="end">-14.0%</text>
+<rect x="919" y="502" width="151.93768597871016" height="16" fill="#02705a"/>
+<text x="1076.93768597871" y="516" font-weight="700" font-size="16" fill="#02705a" text-anchor="start">+32.0%</text>
+<rect x="919" y="536" width="163.0887489784133" height="16" fill="#02705a"/>
+<text x="1088.0887489784134" y="550" font-weight="700" font-size="16" fill="#02705a" text-anchor="start">+34.3%</text>
+<rect x="919" y="570" width="75.69485281947337" height="16" fill="#02705a"/>
+<text x="1000.6948528194733" y="584" font-weight="700" font-size="16" fill="#02705a" text-anchor="start">+15.9%</text>
+<rect x="919" y="604" width="48.07757064135089" height="16" fill="#02705a"/>
+<text x="973.0775706413509" y="618" font-weight="700" font-size="16" fill="#02705a" text-anchor="start">+10.1%</text>
+<text x="919" y="675" font-weight="700" font-size="17" fill="#152c42" text-anchor="middle">88.7 ms per reference token     ·     7 shutdowns</text>
+<rect x="38" y="708" width="1120" height="1" fill="#dae5eb"/>
+<text x="38" y="749" font-weight="400" font-size="17" fill="#536b80" text-anchor="start">All three paths produced identical text. One observation per prompt and configuration. All six orders ran twice.</text>
+<text x="38" y="784" font-weight="400" font-size="16" fill="#536b80" text-anchor="start">The CLI measures at the start. The second schedule remains experimental. Neither schedule consistently won on first text.</text>
+</g></svg>

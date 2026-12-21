@@ -1,0 +1,6 @@
+Tue Dec 15 18:24:28 UTC 2026
+hw.memsize: 34359738368
+machdep.cpu.brand_string: Apple M4
+Available devices:
+  MTL0: Apple M4 (25559 MiB, 25558 MiB free)
+  BLAS: Accelerate (0 MiB, 0 MiB free)

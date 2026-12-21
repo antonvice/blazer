@@ -1,0 +1,51 @@
+{
+  "documents": {
+    "tools/server/README.md": "ba96a0a036f0a4b8bd8b5b42986d200da7cb9bda2691f70baf9f802f8b38aed9",
+    "tools/server/README-dev.md": "f0bf1eacc01fc02368cbc93d0eeff940fa3ca5b508c315acdba43320661b4df5",
+    "tools/llama-bench/README.md": "147d63dc5a1b257dd776a62f1da56dd85da5ae6556616de4e94b2dc0b7fdb49b",
+    "tools/quantize/README.md": "01cef4c81d03103432ed93f5a65254846d79f254732333c56bc1583da6028f8e",
+    "tools/perplexity/README.md": "f4af3dcb2b38f7c9dda5417cd159e789ab9e134e7dc45032bb4d4333da835d81",
+    "grammars/README.md": "ba3eb61f75f6a5c51b744d1cf65e7056070c8dda10ac95b51d47a48a10387f22",
+    "tools/mtmd/README-dev.md": "4ba20131096a7a47c9d4388534451e166f96b4b19919a7e3f3fd29d7927eea0c",
+    "examples/llama-eval/README.md": "a0411e34a2f6de0d857ab672fdcee90d4c2268f9e1fb1f28fc8566f67a29c56a",
+    "tools/cli/README.md": "bb9e011c3bdca5c80692a392a76184ad23486322cd9bd34fffde001fc4248e66"
+  },
+  "prompts": {
+    "128": {
+      "text": "752923721837f483cb8716b085b65b66ecfc49249a322e5c5c8c7fe57d351ff0",
+      "ids": "55bf75bc4d702aa8286a840e2288108394bd4ec4c924d39aa97772d733904bd5"
+    },
+    "512": {
+      "text": "1355d69f67fe3850b708e3f0367f98538d47b4d290e76b62a2012385abfa1c67",
+      "ids": "7fe8b05e81f17e6790fd29090ea0bd9e3572344e066d347607835120994468ba"
+    },
+    "1024": {
+      "text": "9f13f271b2dbc189c34abfa87e0accc78f76f28654f67d92053d25ad06b90076",
+      "ids": "ca70b21a7f2e9719d57e2c003f657f1f71c9098de34b6426d2ed05cbc4381b04"
+    },
+    "2048": {
+      "text": "aa66151f4a7d2bf1541d499b145734047d353efc0701e3b06f3332830c4291ea",
+      "ids": "ad49186007c9eca60c8ea40291f49042feb8abe59d97081910dc18beda99a8ff"
+    },
+    "4096": {
+      "text": "7534de4359f35b0d9ad2939ed60769e32308f7a37d0ff26dccd1001ca199800d",
+      "ids": "64a8838d81e64f50566b8bc24edce9b665a06ec2b7ebc1932be55f7a6881ae21"
+    },
+    "8192": {
+      "text": "c7e054e30d03e50c1766858b646ec1113e4e1a9db5bd49bddec38d27f0c7d250",
+      "ids": "ac17f535cdb859256920c2d07915ef85ed030af357313c3298519697ad3bdb66"
+    },
+    "16384": {
+      "text": "a307f737c800c27f8d4106ee21e02231237d888c00e7d27bc447129165f84983",
+      "ids": "41d45ba717fc95a303adaeef6b6fe51713b20b8a53da9285131dd3b9181a8114"
+    },
+    "32768": {
+      "text": "637507f3949c354adbc84f2ca2ae8e41729025a0f7ab4bb0030a3b37539c611f",
+      "ids": "63931e23613a651fea62570c4f2982d3dbd5c95eb9e261e08ec0fdc658164051"
+    },
+    "65536": {
+      "text": "b47e3c2f31c45b4b89663164ed218b3a580c3df42eb481e840f8e622c3a79a94",
+      "ids": "5d6b03160488deefe8593ebcfe59d1d2e6507a945a6bba66ae14f3006a057463"
+    }
+  }
+}

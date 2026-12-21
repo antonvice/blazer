@@ -1,0 +1,415 @@
+{
+  "max-bf16": {
+    "n": 4,
+    "first_text_ms": 1309.6596460000073,
+    "total_ms": 26028.964021,
+    "decode_tps": 2.5631873921196036,
+    "proposed": 0,
+    "accepted": 0,
+    "rounds": 1,
+    "lengths": [
+      64
+    ],
+    "stable": true,
+    "stock_reference": "stock-bf16",
+    "exact_text_matches": 1,
+    "mismatches": [
+      {
+        "task": "followup",
+        "round": 1
+      },
+      {
+        "task": "explain",
+        "round": 1
+      },
+      {
+        "task": "writing",
+        "round": 1
+      }
+    ],
+    "tasks": {
+      "dinner": {
+        "n": 1,
+        "first_text_ms": 1129.9814999999999,
+        "total_ms": 28301.166666999998,
+        "decode_tps": 2.318632757930445,
+        "proposed": 0,
+        "accepted": 0
+      },
+      "explain": {
+        "n": 1,
+        "first_text_ms": 1318.802542000005,
+        "total_ms": 23756.761375000002,
+        "decode_tps": 2.807742026308762,
+        "proposed": 0,
+        "accepted": 0
+      },
+      "followup": {
+        "n": 1,
+        "first_text_ms": 3313.288999999997,
+        "total_ms": 32078.020290999993,
+        "decode_tps": 2.1901821144323237,
+        "proposed": 0,
+        "accepted": 0
+      },
+      "writing": {
+        "n": 1,
+        "first_text_ms": 1300.5167500000098,
+        "total_ms": 19204.269792000006,
+        "decode_tps": 3.518815292648964,
+        "proposed": 0,
+        "accepted": 0
+      }
+    }
+  },
+  "mtp1-q4": {
+    "n": 4,
+    "first_text_ms": 2020.3250829999965,
+    "total_ms": 18005.131166500003,
+    "decode_tps": 3.915936444810697,
+    "proposed": 145,
+    "accepted": 104,
+    "rounds": 1,
+    "lengths": [
+      64
+    ],
+    "stable": true,
+    "stock_reference": "stock-q4",
+    "exact_text_matches": 4,
+    "mismatches": [],
+    "tasks": {
+      "dinner": {
+        "n": 1,
+        "first_text_ms": 2129.957958,
+        "total_ms": 18839.7785,
+        "decode_tps": 3.7702379772212393,
+        "proposed": 36,
+        "accepted": 27
+      },
+      "explain": {
+        "n": 1,
+        "first_text_ms": 1910.6922079999931,
+        "total_ms": 17058.840207999994,
+        "decode_tps": 4.158924246053049,
+        "proposed": 36,
+        "accepted": 26
+      },
+      "followup": {
+        "n": 1,
+        "first_text_ms": 2479.5206670000007,
+        "total_ms": 17990.515958000004,
+        "decode_tps": 4.061634912400154,
+        "proposed": 35,
+        "accepted": 27
+      },
+      "writing": {
+        "n": 1,
+        "first_text_ms": 956.5343330000032,
+        "total_ms": 18019.746375000002,
+        "decode_tps": 3.692153613571088,
+        "proposed": 38,
+        "accepted": 24
+      }
+    }
+  },
+  "mtp1-small-q4": {
+    "n": 4,
+    "first_text_ms": 1032.7111040000036,
+    "total_ms": 16353.936854,
+    "decode_tps": 4.136922215667011,
+    "proposed": 146,
+    "accepted": 103,
+    "rounds": 1,
+    "lengths": [
+      64
+    ],
+    "stable": true,
+    "stock_reference": "stock-q4",
+    "exact_text_matches": 4,
+    "mismatches": [],
+    "tasks": {
+      "dinner": {
+        "n": 1,
+        "first_text_ms": 1299.2257080000004,
+        "total_ms": 15694.513832999999,
+        "decode_tps": 4.376432027823688,
+        "proposed": 37,
+        "accepted": 26
+      },
+      "explain": {
+        "n": 1,
+        "first_text_ms": 899.7216670000053,
+        "total_ms": 17209.615167000004,
+        "decode_tps": 3.8626861665283103,
+        "proposed": 37,
+        "accepted": 25
+      },
+      "followup": {
+        "n": 1,
+        "first_text_ms": 1165.700541000002,
+        "total_ms": 14771.993999999999,
+        "decode_tps": 4.630210291277241,
+        "proposed": 35,
+        "accepted": 27
+      },
+      "writing": {
+        "n": 1,
+        "first_text_ms": 848.7887499999997,
+        "total_ms": 17013.359875000002,
+        "decode_tps": 3.8974124035103337,
+        "proposed": 37,
+        "accepted": 25
+      }
+    }
+  },
+  "mtp2-small-q4": {
+    "n": 4,
+    "first_text_ms": 1585.276062500001,
+    "total_ms": 19510.734562499998,
+    "decode_tps": 3.5603318028712896,
+    "proposed": 242,
+    "accepted": 128,
+    "rounds": 1,
+    "lengths": [
+      64
+    ],
+    "stable": true,
+    "stock_reference": "stock-q4",
+    "exact_text_matches": 4,
+    "mismatches": [],
+    "tasks": {
+      "dinner": {
+        "n": 1,
+        "first_text_ms": 1413.8227499999998,
+        "total_ms": 18974.140958,
+        "decode_tps": 3.5876343044455155,
+        "proposed": 57,
+        "accepted": 34
+      },
+      "explain": {
+        "n": 1,
+        "first_text_ms": 1610.1539580000026,
+        "total_ms": 18505.239375000005,
+        "decode_tps": 3.728895027462174,
+        "proposed": 63,
+        "accepted": 31
+      },
+      "followup": {
+        "n": 1,
+        "first_text_ms": 2215.605124999998,
+        "total_ms": 20047.328166999996,
+        "decode_tps": 3.5330293012970637,
+        "proposed": 58,
+        "accepted": 33
+      },
+      "writing": {
+        "n": 1,
+        "first_text_ms": 1560.3981669999994,
+        "total_ms": 20250.243666999995,
+        "decode_tps": 3.370814381531405,
+        "proposed": 64,
+        "accepted": 30
+      }
+    }
+  },
+  "native-bf16": {
+    "n": 4,
+    "first_text_ms": 1976.503916499998,
+    "total_ms": 33047.682667,
+    "decode_tps": 2.030087625758244,
+    "proposed": 0,
+    "accepted": 0,
+    "rounds": 1,
+    "lengths": [
+      64
+    ],
+    "stable": true,
+    "stock_reference": "stock-bf16",
+    "exact_text_matches": 4,
+    "mismatches": [],
+    "tasks": {
+      "dinner": {
+        "n": 1,
+        "first_text_ms": 2107.223832999999,
+        "total_ms": 39344.904292,
+        "decode_tps": 1.6918347013951425,
+        "proposed": 0,
+        "accepted": 0
+      },
+      "explain": {
+        "n": 1,
+        "first_text_ms": 1183.180582999994,
+        "total_ms": 30079.29658299999,
+        "decode_tps": 2.1802238058568153,
+        "proposed": 0,
+        "accepted": 0
+      },
+      "followup": {
+        "n": 1,
+        "first_text_ms": 1992.6048330000049,
+        "total_ms": 35504.10862500001,
+        "decode_tps": 1.8799514456596724,
+        "proposed": 0,
+        "accepted": 0
+      },
+      "writing": {
+        "n": 1,
+        "first_text_ms": 1960.4029999999912,
+        "total_ms": 30591.256708999994,
+        "decode_tps": 2.2004233838195395,
+        "proposed": 0,
+        "accepted": 0
+      }
+    }
+  },
+  "native-q4": {
+    "n": 12,
+    "first_text_ms": 1002.9617084999991,
+    "total_ms": 10259.366229000007,
+    "decode_tps": 6.894935806646144,
+    "proposed": 0,
+    "accepted": 0,
+    "rounds": 3,
+    "lengths": [
+      64
+    ],
+    "stable": true,
+    "stock_reference": "stock-q4",
+    "exact_text_matches": 12,
+    "mismatches": [],
+    "tasks": {
+      "dinner": {
+        "n": 3,
+        "first_text_ms": 886.3472919999913,
+        "total_ms": 10041.847041999994,
+        "decode_tps": 6.881109903367097,
+        "proposed": 0,
+        "accepted": 0
+      },
+      "explain": {
+        "n": 3,
+        "first_text_ms": 959.2224590000005,
+        "total_ms": 10380.037375,
+        "decode_tps": 6.740154229439416,
+        "proposed": 0,
+        "accepted": 0
+      },
+      "followup": {
+        "n": 3,
+        "first_text_ms": 1316.2632089999988,
+        "total_ms": 10565.743583000003,
+        "decode_tps": 6.908761709925192,
+        "proposed": 0,
+        "accepted": 0
+      },
+      "writing": {
+        "n": 3,
+        "first_text_ms": 1207.9010000000126,
+        "total_ms": 10138.695083000013,
+        "decode_tps": 7.05424393558935,
+        "proposed": 0,
+        "accepted": 0
+      }
+    }
+  },
+  "stock-bf16": {
+    "n": 4,
+    "first_text_ms": 1303.1821040000036,
+    "total_ms": 37655.1214995,
+    "decode_tps": 1.7735254467634123,
+    "proposed": 0,
+    "accepted": 0,
+    "rounds": 1,
+    "lengths": [
+      64
+    ],
+    "stable": true,
+    "stock_reference": "stock-bf16",
+    "exact_text_matches": 4,
+    "mismatches": [],
+    "tasks": {
+      "dinner": {
+        "n": 1,
+        "first_text_ms": 1249.247375,
+        "total_ms": 37947.359375,
+        "decode_tps": 1.7167095680562532,
+        "proposed": 0,
+        "accepted": 0
+      },
+      "explain": {
+        "n": 1,
+        "first_text_ms": 1357.1168330000073,
+        "total_ms": 37635.106541,
+        "decode_tps": 1.7365901613370625,
+        "proposed": 0,
+        "accepted": 0
+      },
+      "followup": {
+        "n": 1,
+        "first_text_ms": 3379.3099169999987,
+        "total_ms": 37675.13645799999,
+        "decode_tps": 1.836958206115392,
+        "proposed": 0,
+        "accepted": 0
+      },
+      "writing": {
+        "n": 1,
+        "first_text_ms": 1217.6962499999936,
+        "total_ms": 36015.468375,
+        "decode_tps": 1.8104607321897621,
+        "proposed": 0,
+        "accepted": 0
+      }
+    }
+  },
+  "stock-q4": {
+    "n": 12,
+    "first_text_ms": 1126.5714585000023,
+    "total_ms": 9665.731645500004,
+    "decode_tps": 7.639057404508822,
+    "proposed": 0,
+    "accepted": 0,
+    "rounds": 3,
+    "lengths": [
+      64
+    ],
+    "stable": true,
+    "stock_reference": "stock-q4",
+    "exact_text_matches": 12,
+    "mismatches": [],
+    "tasks": {
+      "dinner": {
+        "n": 3,
+        "first_text_ms": 1213.2899999999936,
+        "total_ms": 10029.586749999999,
+        "decode_tps": 7.272800035989695,
+        "proposed": 0,
+        "accepted": 0
+      },
+      "explain": {
+        "n": 3,
+        "first_text_ms": 858.9968750000044,
+        "total_ms": 8626.618750000001,
+        "decode_tps": 8.110590475929936,
+        "proposed": 0,
+        "accepted": 0
+      },
+      "followup": {
+        "n": 3,
+        "first_text_ms": 1550.2256249999991,
+        "total_ms": 9299.446833000002,
+        "decode_tps": 8.117380239489117,
+        "proposed": 0,
+        "accepted": 0
+      },
+      "writing": {
+        "n": 3,
+        "first_text_ms": 861.1293749999968,
+        "total_ms": 10808.327916999995,
+        "decode_tps": 6.411740229037084,
+        "proposed": 0,
+        "accepted": 0
+      }
+    }
+  }
+}

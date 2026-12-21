@@ -1,0 +1,4 @@
+{"fma":[2,2,0],"op":"in","separate":[4,2,2]}
+{"fma":[0,0,1],"op":"out","separate":[1,1,1]}
+{"fma":[2,1,0],"op":"up","separate":[3,2,2]}
+{"fma":[1,0,0],"op":"down","separate":[1,0,0]}

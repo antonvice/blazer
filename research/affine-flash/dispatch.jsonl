@@ -1,0 +1,11 @@
+{"device": {"device_name": "Apple M4", "max_recommended_working_set_size": 26800603136, "memory_size": 34359738368, "architecture": "applegpu_g16g", "max_buffer_length": 20100448256, "resource_limit": 499000}, "mlx": "0.32.4"}
+{"q": 128, "kv": 128, "graph": ["Matmul", "Softmax", "Matmul"], "ms": [2.0825, 0.9164, 0.919]}
+{"q": 2048, "kv": 2048, "graph": ["ScaledDotProductAttention"], "ms": [22.9975, 19.6815, 18.9115]}
+{"q": 128, "kv": 4096, "graph": ["Matmul", "Softmax", "Matmul"], "ms": [4.778, 4.4006, 4.9975]}
+{"q": 2048, "kv": 4096, "graph": ["Matmul", "Softmax", "Matmul"], "ms": [136.3485, 114.1491, 118.7313]}
+{"q": 128, "kv": 16384, "graph": ["Matmul", "Softmax", "Matmul"], "ms": [25.5428, 24.5824, 27.7586]}
+{"q": 512, "kv": 16384, "graph": ["Matmul", "Softmax", "Matmul"], "ms": [119.6212, 127.951, 108.8518]}
+{"q": 2048, "kv": 16384, "graph": ["Matmul", "Softmax", "Matmul"], "ms": [641.8947, 686.8124, 552.0057]}
+{"q": 128, "kv": 65536, "graph": ["Matmul", "Softmax", "Matmul"], "ms": [160.9917, 160.1565, 160.1857]}
+{"q": 512, "kv": 65536, "graph": ["Matmul", "Softmax", "Matmul"], "ms": [643.4935, 802.5434, 562.2216]}
+{"q": 2048, "kv": 65536, "graph": ["Matmul", "Softmax", "Matmul"], "ms": [2438.6232, 2578.1532, 2460.5593]}

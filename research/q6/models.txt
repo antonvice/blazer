@@ -1,0 +1,5 @@
+SHA2-256(.cache/models/Qwen3.5-4B-Q4_K_M.gguf)= 00fe7986ff5f6b463e62455821146049db6f9313603938a70800d1fb69ef11a4
+SHA2-256(.cache/models/Qwen3.5-4B-MTP-Q4_K_M.gguf)= db313217c9ef8dd4d8bd378fe34ca886702ab3c3d473ef5f22a93d156baaf3f0
+SHA2-256(.cache/models/Qwen3.5-4B-BF16.gguf)= 3a3974a19287f50638c990be3dbb9eb86be351b45fbe459fef8c0711651bd641
+SHA2-256(.cache/models/max-Qwen3.5-4B/model.safetensors-00001-of-00002.safetensors)= 26a93f066e1916adb13453dae5a0c707c0fbc71299ed98779571a907b8e74c61
+SHA2-256(.cache/models/max-Qwen3.5-4B/model.safetensors-00002-of-00002.safetensors)= cb544bd9bfae93dc59b0f22b292f5933573854a7f9b97835c67060d7d910e188

@@ -1,0 +1,17 @@
+{
+  "llama.cpp": {
+    "median_tg": 101.13338588861261,
+    "median_paired_tg_pct_vs_stock": 0.0,
+    "wins_vs_stock": 0
+  },
+  "mapped-repack": {
+    "median_tg": 106.62542807916637,
+    "median_paired_tg_pct_vs_stock": 4.708183520080289,
+    "wins_vs_stock": 10
+  },
+  "q6-head": {
+    "median_tg": 95.11139204994453,
+    "median_paired_tg_pct_vs_stock": -3.618994603314585,
+    "wins_vs_stock": 3
+  }
+}

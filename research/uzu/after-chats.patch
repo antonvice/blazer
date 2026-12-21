@@ -1,0 +1,167 @@
+--- experiments/trellis.mm
++++ experiments/trellis.mm
+@@ -13,6 +13,7 @@
+ using Ms=std::chrono::duration<double,std::milli>;
+ constexpr int K=2560,N=248320,B=16,CTX=512;
+ static id<MTLDevice> gpu;
++static bool direct;
+ static Buffer alloc(size_t bytes,const void *src=nullptr){
+     auto b=[gpu newBufferWithLength:bytes options:MTLResourceStorageModeShared];
+     if(!b)throw std::runtime_error("Metal allocation failed");
+@@ -22,7 +23,9 @@
+ struct Matrix{
+     int n,k;
+     float level,offset[4];
+-    Buffer levels,scales,signs,mix;
++    Buffer levels,scales,signs,mix,tape;
++    string op;
++    int stride;
+     void load(const Tape& t,string name,int rows,int cols){
+         n=rows;k=cols;
+         auto spec=t.spec(name);
+@@ -30,6 +33,12 @@
+         Format f(spec.at("quantization_spec"),k);
+         level=f.scale;memcpy(offset,f.offsets,sizeof offset);
+         auto codes=t.get<uint8_t>(name+".quantized.codes",size_t(f.stride)*n);
++        if(direct){
++            stride=f.stride;
++            op="q"+std::to_string(f.width)+std::to_string(f.bits);
++            tape=alloc(size_t(n)*stride+8); // pad the last aligned load
++            memcpy(tape.contents,codes,size_t(n)*stride);
++        }
+         scales=alloc(4*n,t.get<float>(name+".quantized.scales",n));
+         signs=alloc(4*k,t.get<int>(name+".incoherence_signs.signs",k));
+         int d=k/(k&-k);
+@@ -81,7 +90,7 @@
+     std::array<Layer,32> layers;
+     Matrix head;
+     Layer *layer;
+-    Buffer table,lastNorm;
++    Buffer table,lastNorm,lut;
+     Buffer x=alloc(B*K*4),norm=alloc(B*K*4),temp=alloc(B*18432*4),mix=alloc(B*9216*4),proj=alloc(B*K*4);
+     Buffer q=alloc(B*9216),meta=alloc(B*8),query=alloc(B*4096*4),logits=alloc(N*4),winner=alloc(4);
+     int pos=0,count=0,rows=2;
+@@ -91,6 +100,13 @@
+             pipes[op.UTF8String]=pipeline(@".cache/uzu/air/state.metallib",op);
+         for(NSString *op in @[@"one",@"two",@"four",@"aligned"])
+             pipes[op.UTF8String]=pipeline([NSString stringWithFormat:@".cache/uzu/air/%@.metallib",op]);
++        if(direct){
++            for(NSString *op in @[@"q26",@"q46",@"q47",@"q48",@"h26",@"h46",@"h47",@"h48"])
++                pipes[op.UTF8String]=pipeline([NSString stringWithFormat:@".cache/uzu/air/%@.metallib",op]);
++            lut=alloc(4*65536);
++            auto p=(int8_t*)lut.contents;
++            for(int i=0;i<65536;i++)for(int j=0;j<4;j++)p[4*i+j]=int((levels(i)>>(8*j))&255)-54;
++        }
+         lastNorm=alloc(K*4,t.get<float>("decoder.transformer.output_norm.scales",K));
+         table=alloc(size_t(N)*K*2,t.get<uint16_t>("decoder.embedding.input_embedding.weights",size_t(N)*K));
+         head.load(t,"decoder.embedding.output_embedding",N,K);
+@@ -116,13 +132,66 @@
+         bind("rotateQ",{input,m.signs,m.mix,q,meta});
+         if(final)[enc setBufferOffset:(count-1)*K*4 atIndex:0];
+         arg(5,m.k);arg(6,m.offset);launch(batch*512,512);
++        project(m,batch,output);
++    }
++    void project(Matrix &m,int batch,Buffer output){
+         bool air=batch==1;
++        if(air&&rows>=5){
++            auto op=m.op;
++            if(rows==6)op[0]='h';
++            bind(op.c_str(),{m.tape,q,m.scales,meta,output},true);
++            arg(5,m.k);arg(6,m.level);arg(7,m.stride);
++            [enc useResource:lut usage:MTLResourceUsageRead];
++            arg(8,lut.gpuAddress);launch(m.n*32);return;
++        }
+         static const char *names[]={"two","one","two","aligned","four"};
+         static constexpr int tile[]={2,1,2,1,4}; // mode 0 uses CPU after prompt
+         bind(air?names[rows]:"prefill",{m.levels,q,m.scales,meta,output},air);
+         arg(5,m.k);arg(6,m.level);
+         if(!air){arg(7,m.n);arg(8,batch);}
+         launch(air?m.n*32/tile[rows]:m.n*4);
++    }
++    // Check all Mojo paths against ARM SDOT on the same signed inputs, separately
++    // from BF16 rounding, token choice, recurrent math and timing.
++    void check(){
++        for(int j=0;j<9216;j++)((int8_t*)q.contents)[j]=(j*73+j/127)%255-127;
++        ptr(meta)[0]=1;ptr(meta)[1]=0;
++        auto tempCheck=alloc(N*4),hashCheck=alloc(N*4);
++        size_t matrices=0,products=0,bytes=0,packedBytes=0;
++        auto test=[&](Matrix &m){
++            auto cmd=[queue commandBuffer];
++            enc=[cmd computeCommandEncoder];
++            auto scales=m.scales;
++            m.scales=alloc(m.n*4);
++            std::fill_n(ptr(m.scales),m.n,1.f);
++            float f=m.level;m.level=1;
++            rows=2;project(m,1,logits);
++            rows=5;project(m,1,tempCheck);
++            rows=6;project(m,1,hashCheck);
++            [enc endEncoding];enc=nil;[cmd commit];[cmd waitUntilCompleted];
++            if(cmd.error)throw std::runtime_error(cmd.error.localizedDescription.UTF8String);
++            auto w=(int8_t*)m.levels.contents;
++            auto input=(int8_t*)q.contents;
++            for(int i=0;i<m.n;i+=4){
++                int exact[4];
++                trellis_dot4(w+size_t(i)*m.k,input,m.k,exact);
++                for(int j=0;j<4;j++){
++                    if(i==0){
++                        int64_t ref=0;
++                        for(int z=0;z<m.k;z++)ref+=w[j*m.k+z]*input[z];
++                        if(ref!=exact[j])throw std::runtime_error("SDOT");
++                    }
++                    if(exact[j]!=ptr(logits)[i+j]||exact[j]!=ptr(tempCheck)[i+j]||exact[j]!=ptr(hashCheck)[i+j])
++                        throw std::runtime_error(m.op+" row "+std::to_string(i+j));
++                }
++            }
++            m.level=f;m.scales=scales;
++            products+=m.n;matrices++;bytes+=m.levels.length;packedBytes+=size_t(m.stride)*m.n;
++        };
++        for(auto &l:layers){test(l.in);test(l.out);test(l.up);test(l.down);}
++        test(head);
++        std::cout<<Json{{"kernels",{"expanded","packed","hash","sdot"}},{"matrices",matrices},{"outputs",products},{"scalar",4*matrices},
++            {"expanded",bytes},{"packed",packedBytes},{"ok",true}}.dump()<<std::endl;
+     }
+     // Fixed scratch slots implement engine/graph.mojo's node order.
+     void cpuNode(int op){
+@@ -205,7 +274,9 @@
+     ((Run*)b->context)->node(op);
+     return nullptr;
+ }
+-int main()try{
++int main(int argc,char **argv)try{
++    bool cli=argc==4;
++    if(cli&&chdir(argv[1]))throw std::runtime_error("cannot open project root");
+     @autoreleasepool{
+         gpu=MTLCreateSystemDefaultDevice();
+         if(!gpu)throw std::runtime_error("Metal required");
+@@ -217,15 +288,17 @@
+         if(!model)throw std::runtime_error("missing tokenizer");
+         auto vocab=llama_model_get_vocab(model);
+         Tape t(".cache/uzu/split/model.safetensors");
++        direct=getenv("LAB_QTIP")!=nullptr;
+         Run run(t);
++        if(getenv("LAB_QTIP_CHECK")&&direct){run.check();llama_model_free(model);return 0;}
+         fprintf(stderr,"Ready in %.2f s, %.2f GB allocated on %s\n",Ms(Clock::now()-loaded).count()/1000,gpu.currentAllocatedSize/1e9,gpu.name.UTF8String);
+-        for(string line;std::getline(std::cin,line);)@autoreleasepool{
++        for(string line;cli||std::getline(std::cin,line);)@autoreleasepool{
+             try{
+                 auto start=Clock::now();
+-                Json req=Json::parse(line);
++                Json req=cli?Json{{"user",argv[2]},{"limit",std::stoi(argv[3])}}:Json::parse(line);
+                 int batch=req.value("batch",16),cap=req.value("limit",32);
+                 run.rows=req.value("rows",2);
+-                if((run.rows<0||run.rows>4)||batch>B||batch<1||cap<=0||cap>=CTX)throw std::runtime_error("invalid rows, batch or limit");
++                if((run.rows<0||run.rows>(direct?6:4))||batch>B||batch<1||cap<=0||cap>=CTX)throw std::runtime_error("invalid rows, batch or limit");
+                 string prompt=req.contains("prompt")?req.at("prompt").get<string>():
+                     "<|im_start|>user\n"+req.at("user").get<string>()+"<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n";
+                 int ids[CTX];
+@@ -254,8 +327,9 @@
+                 double ms=Ms(Clock::now()-start).count();
+                 Json result={{"text",text},{"tokens",tokens},{"prompt_tokens",n},{"ms",ms},
+                     {"ttft_ms",Ms(first-start).count()},{"gpu_ms",run.gpuMs},{"ids",std::vector<int>(ids,ids+n)}};
++                if(cli){std::cout<<text<<std::endl;break;}
+                 std::cout<<result.dump(-1,' ',false,Json::error_handler_t::replace)<<std::endl;
+-            }catch(const std::exception& e){std::cout<<Json{{"error",e.what()}}.dump()<<std::endl;}
++            }catch(const std::exception& e){if(cli)throw;std::cout<<Json{{"error",e.what()}}.dump()<<std::endl;}
+         }
+         llama_model_free(model);
+     }

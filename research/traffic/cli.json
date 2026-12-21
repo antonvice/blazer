@@ -1,0 +1,108 @@
+{
+  "cli": "Clouds stay in the sky primarily because of **buoy\n",
+  "fallback": "25 of 39 prompt tokens outside the draft head subset, drafting with the full head",
+  "batches": [
+    97,
+    2,
+    1,
+    39,
+    2,
+    512,
+    105,
+    2,
+    97,
+    2
+  ],
+  "requests": [
+    {
+      "case": "plain-again",
+      "prompt": 97,
+      "output": 24,
+      "cached": 0,
+      "proposed": null,
+      "accepted": null,
+      "text": "Since it's going to rain and you need to wrap up by 4, here's a relaxed, indoor-friendly plan"
+    },
+    {
+      "case": "plain-chat",
+      "prompt": 97,
+      "output": 24,
+      "cached": 0,
+      "proposed": null,
+      "accepted": null,
+      "text": "Since it's going to rain and you need to wrap up by 4, here's a relaxed, indoor-friendly plan"
+    },
+    {
+      "case": "plain-language",
+      "prompt": 39,
+      "output": 24,
+      "cached": 0,
+      "proposed": null,
+      "accepted": null,
+      "text": "城市里的树木就像街道的“天然空调”，它们能让夏天变得凉爽舒适。这主要靠两个神奇的魔法："
+    },
+    {
+      "case": "plain-long",
+      "prompt": 617,
+      "output": 24,
+      "cached": 0,
+      "proposed": null,
+      "accepted": null,
+      "text": "Based on the list provided:\n\n1.  Items 1 through 42 all arrived at the **blue warehouse"
+    },
+    {
+      "case": "compact-again",
+      "prompt": 97,
+      "output": 24,
+      "cached": 0,
+      "proposed": 13,
+      "accepted": 9,
+      "text": "Since it's going to rain and you need to wrap up by 4, here's a relaxed, indoor-friendly plan"
+    },
+    {
+      "case": "compact-chat",
+      "prompt": 97,
+      "output": 24,
+      "cached": 0,
+      "proposed": 13,
+      "accepted": 9,
+      "text": "Since it's going to rain and you need to wrap up by 4, here's a relaxed, indoor-friendly plan"
+    },
+    {
+      "case": "compact-language",
+      "prompt": 39,
+      "output": 24,
+      "cached": 0,
+      "proposed": 14,
+      "accepted": 9,
+      "text": "城市里的树木就像街道的“天然空调”，它们能让夏天变得凉爽舒适。这主要靠两个神奇的魔法："
+    },
+    {
+      "case": "compact-long",
+      "prompt": 617,
+      "output": 24,
+      "cached": 0,
+      "proposed": 13,
+      "accepted": 10,
+      "text": "Based on the list provided:\n\n1.  Items 1 through 42 all arrived at the **blue warehouse"
+    },
+    {
+      "case": "cached-again",
+      "prompt": 97,
+      "output": 24,
+      "cached": 93,
+      "proposed": 13,
+      "accepted": 9,
+      "text": "Since it's going to rain and you need to wrap up by 4, here's a relaxed, indoor-friendly plan"
+    },
+    {
+      "case": "cached-chat",
+      "prompt": 97,
+      "output": 24,
+      "cached": 0,
+      "proposed": 13,
+      "accepted": 9,
+      "text": "Since it's going to rain and you need to wrap up by 4, here's a relaxed, indoor-friendly plan"
+    }
+  ]
+}

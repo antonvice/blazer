@@ -1,0 +1,8 @@
+8b47a31846ddb6e6447dbfef93f3f868648f937ecfa8d5e3b1902e4fc9875977  .cache/uzu/v19/config.json
+ed2dba94f087f651cd4b066dc928c31298b11e6f82b4094d9971ce6e5a8eec5f  .cache/uzu/v19/model.safetensors
+87a7830d63fcf43bf241c3c5242e96e62dd3fdc29224ca26fed8ea333db72de4  .cache/uzu/v19/tokenizer.json
+a6dd15ca906c287ea8e661e7f039c358f7c5fcdbae842f3a188e8952987fb65f  .cache/uzu/split/config.json
+d9160566f868a8cb0373c0b584dfc2a5967d5b746eee04943a12ed80b6ef767b  .cache/uzu/split/model.safetensors
+87a7830d63fcf43bf241c3c5242e96e62dd3fdc29224ca26fed8ea333db72de4  .cache/uzu/split/tokenizer.json
+c6eada3b2c84dad3300878215561fe06d815a23086b2ae1e136a5ea7e6a07912  .cache/uzu/split/encoding.json
+3b545704ccb2f57202a91dde470a3d29e05b1546ecc567bc21951054b93f1c4f  .cache/uzu/0.7.5/cli.tgz

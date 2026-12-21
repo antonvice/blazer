@@ -1,0 +1,90 @@
+{
+  "bike": [
+    {
+      "role": "user",
+      "content": "My six-year-old wants to learn to ride a bike this weekend. We have a flat empty parking lot and about half an hour. How should we start?"
+    }
+  ],
+  "neighbors": [
+    {
+      "role": "user",
+      "content": "Help me write a friendly note to the neighbors upstairs. Their washing machine wakes me up at midnight, but we just moved in and I'd like us to get along."
+    }
+  ],
+  "tidal": [
+    {
+      "role": "user",
+      "content": "I live near a beach and noticed the tide is high at a different hour each morning. Can you explain what makes the timing shift in everyday language?"
+    }
+  ],
+  "dialogue": [
+    {
+      "role": "user",
+      "content": "Write the opening lines of a play where two astronauts are trying to return a library book. Let the audience figure out where they are through their dialogue."
+    }
+  ],
+  "budget": [
+    {
+      "role": "user",
+      "content": "My dad is retiring and I want to organize a surprise lunch for ten people. Any ideas?"
+    },
+    {
+      "role": "assistant",
+      "content": "Try a catered lunch in a private room at his favorite restaurant, with a little slideshow of photos from work."
+    },
+    {
+      "role": "user",
+      "content": "The private room alone costs more than I can spend. I have $120 and access to a backyard. Can you rework the menu and plan?"
+    }
+  ],
+  "sort": [
+    {
+      "role": "user",
+      "content": "A coworker says sorting a list of purchases by price and then by date can scramble the price order. Can you show a tiny example in JavaScript and how to get it right?"
+    }
+  ],
+  "spanish": [
+    {
+      "role": "user",
+      "content": "Me gustaría aprender a dibujar a lápiz durante mis viajes en metro. ¿Qué ejercicios sencillos puedo hacer sin una mesa y con muy poco espacio?"
+    }
+  ],
+  "parcel": [
+    {
+      "role": "user",
+      "content": "Turn this messy voicemail into a short, clear message for our office chat. 'Hey, um, delivery guy says three boxes came for Lin, two are in the lobby and one is by reception, he needs someone to sign before he leaves at eleven.'"
+    }
+  ],
+  "clay": [
+    {
+      "role": "user",
+      "content": "陶艺课上我做了一个小碗，晾干以后底部出现了一条裂缝。请用简单的话解释可能的原因，并告诉我下一次应该怎么做。"
+    }
+  ],
+  "coffee": [
+    {
+      "role": "user",
+      "content": "My coffee tastes bitter and I use a French press every morning. What can I change?"
+    },
+    {
+      "role": "assistant",
+      "content": "Try coarser grounds, a shorter steep, and slightly cooler water."
+    },
+    {
+      "role": "user",
+      "content": "I only have pre-ground coffee and no thermometer. Could you give me a specific routine to try tomorrow with my kettle and phone timer?"
+    }
+  ],
+  "fable": [
+    {
+      "role": "user",
+      "content": "Tell a bedtime story about a fox who collects other animals' lost socks. Give the fox an unexpected reason for doing this, and use a gentle voice."
+    }
+  ],
+  "checklist": [
+    {
+      "role": "user",
+      "content": "Make a checklist in Markdown for volunteers opening a small community theater before a show. Group tasks by ticket desk, seating area and backstage, with two tasks per section."
+    }
+  ]
+}

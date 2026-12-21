@@ -1,0 +1,715 @@
+{
+  "chosen": {
+    "parts": 8,
+    "batch": 32,
+    "rows": 2,
+    "p": [
+      {
+        "batch": 32,
+        "parts": 8,
+        "ms": 1390.715062,
+        "equal": true
+      },
+      {
+        "batch": 16,
+        "parts": 0,
+        "ms": 1642.0302915000002,
+        "equal": true
+      },
+      {
+        "batch": 32,
+        "parts": 4,
+        "ms": 1675.6648125000002,
+        "equal": true
+      },
+      {
+        "batch": 16,
+        "parts": 4,
+        "ms": 1847.8636035,
+        "equal": true
+      },
+      {
+        "batch": 16,
+        "parts": 16,
+        "ms": 2490.0330415,
+        "equal": true
+      }
+    ],
+    "d": [
+      {
+        "rows": 2,
+        "ms": 309.5406459166667,
+        "equal": true
+      },
+      {
+        "rows": 8,
+        "ms": 619.0722604166667,
+        "equal": true
+      },
+      {
+        "rows": 7,
+        "ms": 743.7711770833333,
+        "equal": true
+      },
+      {
+        "rows": 6,
+        "ms": 872.5936389166667,
+        "equal": true
+      }
+    ]
+  },
+  "sme": [
+    {
+      "op": "in",
+      "sdot": 14.2566665,
+      "sme": 2.1392290000000003,
+      "prep": 10.015459,
+      "wins": 10,
+      "ratio": 6.664394742217873
+    },
+    {
+      "op": "up",
+      "sdot": 26.922771,
+      "sme": 8.0363955,
+      "prep": 16.104208,
+      "wins": 10,
+      "ratio": 3.3501052804083624
+    },
+    {
+      "op": "down",
+      "sdot": 12.783875,
+      "sme": 2.753479,
+      "prep": 8.664125,
+      "wins": 10,
+      "ratio": 4.642808243680086
+    }
+  ],
+  "chat": {
+    "uzu": {
+      "ms": 7409.972707999994,
+      "ttft": 1345,
+      "load": 6.713623046875
+    },
+    "prior": {
+      "ms": 6335.013999999996,
+      "ttft": 1678.9596035,
+      "load": 5.91748046875
+    },
+    "tuned": {
+      "ms": 7447.970270500009,
+      "ttft": 2922.922875,
+      "load": 7.553466796875
+    }
+  },
+  "comparisons": [
+    {
+      "arm": "tuned",
+      "other": "prior",
+      "key": "ms",
+      "wins": 6,
+      "both": 2,
+      "same": 12,
+      "matchedWins": 6,
+      "saved": -11.65459964876645,
+      "interval": [
+        -60.46590210701519,
+        23.142148075178653
+      ],
+      "pair": [
+        {
+          "task": "guitar",
+          "saved": 13.328099441704921
+        },
+        {
+          "task": "sphere",
+          "saved": -57.78679545004004
+        },
+        {
+          "task": "circuit",
+          "saved": -9.803822102628201
+        },
+        {
+          "task": "facts",
+          "saved": 32.956196708652385
+        },
+        {
+          "task": "travel",
+          "saved": -63.14500876399034
+        },
+        {
+          "task": "ethics",
+          "saved": -13.5053771949047
+        }
+      ]
+    },
+    {
+      "arm": "tuned",
+      "other": "uzu",
+      "key": "ms",
+      "wins": 5,
+      "both": 1,
+      "same": 4,
+      "matchedWins": 1,
+      "saved": 0.6820660461050903,
+      "interval": [
+        -97.93813516560652,
+        21.21323770132839
+      ],
+      "pair": [
+        {
+          "task": "guitar",
+          "saved": 18.890615395183364
+        },
+        {
+          "task": "sphere",
+          "saved": 23.53586000747341
+        },
+        {
+          "task": "circuit",
+          "saved": -38.54974005802243
+        },
+        {
+          "task": "facts",
+          "saved": 15.854375974824464
+        },
+        {
+          "task": "travel",
+          "saved": -14.490243882614283
+        },
+        {
+          "task": "ethics",
+          "saved": -157.32653027319063
+        }
+      ]
+    },
+    {
+      "arm": "prior",
+      "other": "uzu",
+      "key": "ms",
+      "wins": 6,
+      "both": 3,
+      "same": 4,
+      "matchedWins": 0,
+      "saved": -9.545264302796896,
+      "interval": [
+        -76.4440055985899,
+        40.681300062642975
+      ],
+      "pair": [
+        {
+          "task": "guitar",
+          "saved": 6.417900054859338
+        },
+        {
+          "task": "sphere",
+          "saved": 51.539582400139814
+        },
+        {
+          "task": "circuit",
+          "saved": -26.17934185253301
+        },
+        {
+          "task": "facts",
+          "saved": -25.50842866045313
+        },
+        {
+          "task": "travel",
+          "saved": 29.82301772514613
+        },
+        {
+          "task": "ethics",
+          "saved": -126.70866934464678
+        }
+      ]
+    },
+    {
+      "arm": "tuned",
+      "other": "prior",
+      "key": "ttft",
+      "wins": 3,
+      "both": 0,
+      "same": 12,
+      "matchedWins": 3,
+      "saved": -77.2769897526102,
+      "interval": [
+        -126.95971350607465,
+        16.72420946094552
+      ],
+      "pair": [
+        {
+          "task": "guitar",
+          "saved": -1.6082770599776586
+        },
+        {
+          "task": "sphere",
+          "saved": -135.09042543791176
+        },
+        {
+          "task": "circuit",
+          "saved": -108.08754663016265
+        },
+        {
+          "task": "facts",
+          "saved": 35.0566959818687
+        },
+        {
+          "task": "travel",
+          "saved": -46.46643287505776
+        },
+        {
+          "task": "ethics",
+          "saved": -118.82900157423752
+        }
+      ]
+    },
+    {
+      "arm": "tuned",
+      "other": "uzu",
+      "key": "ttft",
+      "wins": 4,
+      "both": 0,
+      "same": 4,
+      "matchedWins": 1,
+      "saved": -39.14407007434944,
+      "interval": [
+        -322.6752999978128,
+        -10.537126547619048
+      ],
+      "pair": [
+        {
+          "task": "guitar",
+          "saved": -1.8674579824561555
+        },
+        {
+          "task": "sphere",
+          "saved": -45.645590148698886
+        },
+        {
+          "task": "circuit",
+          "saved": -305.8506382658959
+        },
+        {
+          "task": "facts",
+          "saved": -32.64255
+        },
+        {
+          "task": "travel",
+          "saved": -19.20679511278194
+        },
+        {
+          "task": "ethics",
+          "saved": -339.4999617297297
+        }
+      ]
+    },
+    {
+      "arm": "prior",
+      "other": "uzu",
+      "key": "ttft",
+      "wins": 5,
+      "both": 1,
+      "same": 4,
+      "matchedWins": 1,
+      "saved": -47.64674329365684,
+      "interval": [
+        -102.54267320144146,
+        28.32925882347597
+      ],
+      "pair": [
+        {
+          "task": "guitar",
+          "saved": -0.2550785526315824
+        },
+        {
+          "task": "sphere",
+          "saved": 38.04699197026022
+        },
+        {
+          "task": "circuit",
+          "saved": -95.03840803468209
+        },
+        {
+          "task": "facts",
+          "saved": -104.2436121866667
+        },
+        {
+          "task": "travel",
+          "saved": 18.61152567669172
+        },
+        {
+          "task": "ethics",
+          "saved": -100.84173421621622
+        }
+      ]
+    }
+  ],
+  "corrected": {
+    "chat": {
+      "uzu": {
+        "ms": 2828.6211040000053,
+        "ttft": 685,
+        "load": 7.349853515625
+      },
+      "prior": {
+        "ms": 3890.8291045000005,
+        "ttft": 1400.9647705,
+        "load": 7.174560546875
+      },
+      "tuned": {
+        "ms": 3425.013499499997,
+        "ttft": 968.6311665,
+        "load": 7.38623046875
+      }
+    },
+    "comparisons": [
+      {
+        "arm": "tuned",
+        "other": "prior",
+        "key": "ms",
+        "wins": 8,
+        "both": 3,
+        "same": 12,
+        "matchedWins": 8,
+        "saved": 9.686839597472858,
+        "interval": [
+          -2.8269025027071737,
+          17.428987704796462
+        ],
+        "pair": [
+          {
+            "task": "guitar",
+            "saved": 22.885832905023474
+          },
+          {
+            "task": "sphere",
+            "saved": -1.4477945838957673
+          },
+          {
+            "task": "circuit",
+            "saved": 7.977342351793815
+          },
+          {
+            "task": "facts",
+            "saved": 11.97214250456945
+          },
+          {
+            "task": "travel",
+            "saved": -4.20601042151858
+          },
+          {
+            "task": "ethics",
+            "saved": 11.3963368431519
+          }
+        ]
+      },
+      {
+        "arm": "tuned",
+        "other": "uzu",
+        "key": "ms",
+        "wins": 2,
+        "both": 0,
+        "same": 6,
+        "matchedWins": 1,
+        "saved": -25.228808518400456,
+        "interval": [
+          -31.42579534311765,
+          -4.171244034471921
+        ],
+        "pair": [
+          {
+            "task": "guitar",
+            "saved": 2.2408386379227263
+          },
+          {
+            "task": "sphere",
+            "saved": -19.385439397591007
+          },
+          {
+            "task": "circuit",
+            "saved": -10.583326706866568
+          },
+          {
+            "task": "facts",
+            "saved": -31.15206606170531
+          },
+          {
+            "task": "travel",
+            "saved": -31.072177639209908
+          },
+          {
+            "task": "ethics",
+            "saved": -31.699524624529985
+          }
+        ]
+      },
+      {
+        "arm": "prior",
+        "other": "uzu",
+        "key": "ms",
+        "wins": 0,
+        "both": 0,
+        "same": 6,
+        "matchedWins": 0,
+        "saved": -26.2768845352903,
+        "interval": [
+          -48.814095245542276,
+          -18.9256618746207
+        ],
+        "pair": [
+          {
+            "task": "guitar",
+            "saved": -26.771986322141885
+          },
+          {
+            "task": "sphere",
+            "saved": -17.68165083062605
+          },
+          {
+            "task": "circuit",
+            "saved": -20.169672918615355
+          },
+          {
+            "task": "facts",
+            "saved": -48.98927429707498
+          },
+          {
+            "task": "travel",
+            "saved": -25.78178274843872
+          },
+          {
+            "task": "ethics",
+            "saved": -48.638916194009575
+          }
+        ]
+      },
+      {
+        "arm": "tuned",
+        "other": "prior",
+        "key": "ttft",
+        "wins": 11,
+        "both": 5,
+        "same": 12,
+        "matchedWins": 11,
+        "saved": 16.07408174305671,
+        "interval": [
+          6.284239016954868,
+          34.17028880829653
+        ],
+        "pair": [
+          {
+            "task": "guitar",
+            "saved": 38.271640908184104
+          },
+          {
+            "task": "sphere",
+            "saved": 3.36397163037655
+          },
+          {
+            "task": "circuit",
+            "saved": 14.99024038472021
+          },
+          {
+            "task": "facts",
+            "saved": 17.157923101393212
+          },
+          {
+            "task": "travel",
+            "saved": 9.204506403533186
+          },
+          {
+            "task": "ethics",
+            "saved": 30.068936708408955
+          }
+        ]
+      },
+      {
+        "arm": "tuned",
+        "other": "uzu",
+        "key": "ttft",
+        "wins": 1,
+        "both": 0,
+        "same": 6,
+        "matchedWins": 1,
+        "saved": -64.49780110305315,
+        "interval": [
+          -104.21148228806831,
+          -15.521720853174598
+        ],
+        "pair": [
+          {
+            "task": "guitar",
+            "saved": -92.78313356164382
+          },
+          {
+            "task": "sphere",
+            "saved": -115.63983101449278
+          },
+          {
+            "task": "circuit",
+            "saved": 13.164155833333336
+          },
+          {
+            "task": "facts",
+            "saved": -75.84671401515153
+          },
+          {
+            "task": "travel",
+            "saved": -53.14888819095478
+          },
+          {
+            "task": "ethics",
+            "saved": -44.20759753968253
+          }
+        ]
+      },
+      {
+        "arm": "prior",
+        "other": "uzu",
+        "key": "ttft",
+        "wins": 1,
+        "both": 0,
+        "same": 6,
+        "matchedWins": 1,
+        "saved": -109.24066233405486,
+        "interval": [
+          -167.72763569982135,
+          -35.41131793184673
+        ],
+        "pair": [
+          {
+            "task": "guitar",
+            "saved": -212.3088583561644
+          },
+          {
+            "task": "sphere",
+            "saved": -123.14641304347829
+          },
+          {
+            "task": "circuit",
+            "saved": -2.148088125000003
+          },
+          {
+            "task": "facts",
+            "saved": -112.26738946969697
+          },
+          {
+            "task": "travel",
+            "saved": -68.67454773869346
+          },
+          {
+            "task": "ethics",
+            "saved": -106.21393519841274
+          }
+        ]
+      }
+    ]
+  },
+  "amc": [
+    {
+      "name": "idle",
+      "read": 13.952069519000824,
+      "write": 2.070373865999794,
+      "total": 16.62531007148263
+    },
+    {
+      "name": "prior",
+      "read": 10.866157593334819,
+      "write": 2.41953005131778,
+      "total": 12.950691742033735
+    },
+    {
+      "name": "tuned",
+      "read": 10.770493797708191,
+      "write": 3.853568686894681,
+      "total": 13.791899070568917
+    },
+    {
+      "name": "decode",
+      "read": 17.239453139139634,
+      "write": 2.9821756617461332,
+      "total": 20.221628800885767
+    },
+    {
+      "name": "hash4",
+      "read": 8.427383781609898,
+      "write": 2.7376490631154256,
+      "total": 11.439076854449265
+    }
+  ],
+  "prefill": {
+    "base": 1266.9725415,
+    "wide": 1039.1819375,
+    "wins": 11,
+    "both": 5,
+    "same": 12,
+    "saved": 19.461003445685023,
+    "interval": [
+      13.462336640122174,
+      22.223810933940783
+    ],
+    "pair": [
+      {
+        "task": "guitar",
+        "saved": 19.116792062231937
+      },
+      {
+        "task": "sphere",
+        "saved": 8.09420873011215
+      },
+      {
+        "task": "circuit",
+        "saved": 18.8304645501322
+      },
+      {
+        "task": "facts",
+        "saved": 20.787881976843458
+      },
+      {
+        "task": "travel",
+        "saved": 23.65973989103811
+      },
+      {
+        "task": "ethics",
+        "saved": 19.80521482913811
+      }
+    ]
+  },
+  "validation": {
+    "reference": 3,
+    "prior": 3,
+    "commands": 112,
+    "singleTokenCommands": 91,
+    "waitMs": 161.704875,
+    "gpuMs": 158.76487456262112,
+    "medianGapMs": 2.60766688734293,
+    "maxGapMs": 127.36895773559809,
+    "gapFraction": 0.030160686183145432
+  },
+  "attention": {
+    "matchingReplies": 5,
+    "traces": [
+      {
+        "name": "deep",
+        "query": {
+          "codes": 98304,
+          "scales": 384,
+          "badCodes": 0,
+          "badScales": 0
+        },
+        "baseline": 75894,
+        "packed": 13
+      },
+      {
+        "name": "sphere",
+        "query": {
+          "codes": 77824,
+          "scales": 304,
+          "badCodes": 0,
+          "badScales": 0
+        },
+        "baseline": 61590,
+        "packed": 8
+      }
+    ]
+  }
+}

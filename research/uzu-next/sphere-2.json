@@ -1,0 +1,154 @@
+{
+  "task": "sphere",
+  "layer": 2,
+  "ids": [
+    248045,
+    846,
+    198,
+    3710,
+    369,
+    264,
+    40563,
+    901,
+    52669,
+    30,
+    248046,
+    198,
+    248045,
+    74455,
+    198,
+    248068,
+    271,
+    248069,
+    271
+  ],
+  "traceReplyMatchesRelease": true,
+  "labReplyMatchesRelease": false,
+  "matchedScales": 19,
+  "matchedSums": 76,
+  "state": {
+    "n": 0,
+    "values": 524288,
+    "max": 0,
+    "rms": 0
+  },
+  "trace": [
+    {
+      "name": "residual",
+      "id": 67,
+      "n": 48640,
+      "count": 0,
+      "first": null,
+      "ours": "2a024f933f134b2ff3564e8c0dc0c391224a847e4dcb551e576fbd2f45db507a",
+      "uzu": "2a024f933f134b2ff3564e8c0dc0c391224a847e4dcb551e576fbd2f45db507a"
+    },
+    {
+      "name": "pre",
+      "id": 68,
+      "n": 48640,
+      "count": 0,
+      "first": null,
+      "ours": "10c5b8270e0923edc5f2ddc0475b987f7259169eb4f7d387889ed63810943000",
+      "uzu": "10c5b8270e0923edc5f2ddc0475b987f7259169eb4f7d387889ed63810943000"
+    },
+    {
+      "name": "in.q",
+      "id": 69,
+      "n": 48640,
+      "count": 0,
+      "first": null,
+      "ours": "b91703c1aabc7fb0efbaabbf2187625eb1543fa6107c1e7970d7a69198f88b8e",
+      "uzu": "b91703c1aabc7fb0efbaabbf2187625eb1543fa6107c1e7970d7a69198f88b8e"
+    },
+    {
+      "name": "in",
+      "id": 72,
+      "n": 234688,
+      "count": 0,
+      "first": null,
+      "ours": "3cb6710f52d7eef280c420d3d09fedc23a69dda3de781d84a270187baec4a317",
+      "uzu": "3cb6710f52d7eef280c420d3d09fedc23a69dda3de781d84a270187baec4a317"
+    },
+    {
+      "name": "conv",
+      "id": 74,
+      "n": 234688,
+      "count": 0,
+      "first": null,
+      "ours": "a0bc6f58bbd24045fa97985add28c86b56349cd6721a99b464352f094e74fb8e",
+      "uzu": "a0bc6f58bbd24045fa97985add28c86b56349cd6721a99b464352f094e74fb8e"
+    },
+    {
+      "name": "delta",
+      "id": 82,
+      "n": 77824,
+      "count": 0,
+      "first": null,
+      "ours": "0a94f4becc9dc77b88e39bf888a90dc632e9d4e5d0a821f39d05b000a66c481a",
+      "uzu": "0a94f4becc9dc77b88e39bf888a90dc632e9d4e5d0a821f39d05b000a66c481a"
+    },
+    {
+      "name": "out.q",
+      "id": 83,
+      "n": 77824,
+      "count": 0,
+      "first": null,
+      "ours": "abfaa00f5f33b24803b7a4dee8fd2b2817cf955091bc1f8d713730c0072e9aed",
+      "uzu": "abfaa00f5f33b24803b7a4dee8fd2b2817cf955091bc1f8d713730c0072e9aed"
+    },
+    {
+      "name": "out",
+      "id": 87,
+      "n": 48640,
+      "count": 0,
+      "first": null,
+      "ours": "3d5909671c70fb3d8ca751592670882fa5c3c6369b26b5942d57d15d649ec9a0",
+      "uzu": "3d5909671c70fb3d8ca751592670882fa5c3c6369b26b5942d57d15d649ec9a0"
+    },
+    {
+      "name": "post",
+      "id": 89,
+      "n": 48640,
+      "count": 0,
+      "first": null,
+      "ours": "aa58c583d7676fff7fa1e3fb35ccdf4848bfc47401999dfea0e55c06829bd0f0",
+      "uzu": "aa58c583d7676fff7fa1e3fb35ccdf4848bfc47401999dfea0e55c06829bd0f0"
+    },
+    {
+      "name": "up.q",
+      "id": 90,
+      "n": 48640,
+      "count": 0,
+      "first": null,
+      "ours": "a527e862639e7e4ef60ddc96745f4880515b3246288581cca6be77956838eb20",
+      "uzu": "a527e862639e7e4ef60ddc96745f4880515b3246288581cca6be77956838eb20"
+    },
+    {
+      "name": "up",
+      "id": 93,
+      "n": 350208,
+      "count": 0,
+      "first": null,
+      "ours": "f39d12fe657b593069dbdaf7d8de5c8e6c1b85a29c048cdb680ab2af1cdb2678",
+      "uzu": "f39d12fe657b593069dbdaf7d8de5c8e6c1b85a29c048cdb680ab2af1cdb2678"
+    },
+    {
+      "name": "down.q",
+      "id": 95,
+      "n": 175104,
+      "count": 0,
+      "first": null,
+      "ours": "16b0f68b7fedd2cc487404ba033c106327761d2c65f8e5e831f8cd5b4357f308",
+      "uzu": "16b0f68b7fedd2cc487404ba033c106327761d2c65f8e5e831f8cd5b4357f308"
+    },
+    {
+      "name": "down",
+      "id": 99,
+      "n": 48640,
+      "count": 0,
+      "first": null,
+      "ours": "666aefa3a7074255b136c8071d6e18a30854a714fbe82715a55cf4f46894852c",
+      "uzu": "666aefa3a7074255b136c8071d6e18a30854a714fbe82715a55cf4f46894852c"
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+d58b87def677c7b3235e21cdca85289a162a5ba8949687b9573592e3c74cd477  .cache/bench001/mlx4/model.safetensors
+a5cd9732badce41de57e6efce8302930ded1c1188c5f81feb2bd6c24c4a1941f  .cache/bench001/mlx4/tokenizer.json
+27e50d1a38a116d24cb6dfc483c2a9436fbd6de2cac39757810f2c9e78c73b96  .cache/models/Qwen3.5-4B-MTP-BF16.gguf
+00fe7986ff5f6b463e62455821146049db6f9313603938a70800d1fb69ef11a4  .cache/models/Qwen3.5-4B-Q4_K_M.gguf

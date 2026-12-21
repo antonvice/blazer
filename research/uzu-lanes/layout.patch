@@ -1,0 +1,79 @@
+--- experiments/trellis_prefill.mojo
++++ experiments/trellis_prefill.mojo
+@@ -11,6 +11,14 @@
+ 
+ 
+ @always_inline
++def cell(row: Int, col: Int) -> Int:
++    comptime if is_defined["SWIZZLE"]():
++        return row * 32 + (col ^ ((row & 1) << 4))
++    else:
++        return row * 40 + col
++
++
++@always_inline
+ def prefill[v: Int, bits: Int, tiles: Int, narrow: Bool = False](
+     w: Codes, x: Input, s: F, m: F, y: Out, k: Int32, scale: Float32,
+     stride: Int32, n: Int32, count: Int32, reduce: Int32, parts: Int32,
+@@ -18,9 +26,10 @@
+     # Arrange four SIMD groups as 4x1 for 24 tokens and 2x2 otherwise.
+     comptime bands = 2 if narrow else 4
+     comptime lanes = 4 if tiles == 3 else tiles
+-    comptime pitch = 40
++    comptime pitch = 32 if is_defined["SWIZZLE"]() else 40
++    comptime direct = is_defined["TRANSPOSE"]()
+     comptime tokens = tiles * (8 if narrow else 16)
+-    var stage = stack_allocation[(64 + tokens) * pitch, Float16, address_space=AddressSpace.SHARED]()
++    var stage = stack_allocation[(64 if direct else 64 + tokens) * pitch, Float16, address_space=AddressSpace.SHARED]()
+     # A second grid dimension keeps every tile of a layer in one dispatch.
+     var token_start = global_idx.y * tokens if is_defined["LAYERED"]() else 0
+     var id = global_idx.x
+@@ -48,24 +57,34 @@
+         var off = UInt32(base + local) * (UInt32(stride) >> 1) + (bit >> 4)
+         var u = window[v, bits](w.unsafe_load[width=4](Int(off)), bit & 15)
+         var signed = bitcast[DType.int8, 16](u) - 54
+-        stage.unsafe_store[alignment=16](local * pitch + z, signed.cast[DType.float16]())
+-        # Use complete 8- or 16-token loads and mask the last tail.
+-        comptime width_x = 4 if tokens <= 24 else 8 if tokens <= 48 else 16
+-        comptime chunk = width_x * 4
+-        comptime for segment in range((tokens + chunk - 1) // chunk):
+-            var t = tid // (32 // width_x) + segment * chunk
+-            if t < tokens:
+-                var offset = (tid * width_x) & 31
+-                var input = min(token_start + t, Int(count) - 1) * Int(k) + j + offset
+-                var a = x.unsafe_load[width=width_x, alignment=width_x](input)
+-                stage.unsafe_store((64 + t) * pitch + offset, a.cast[DType.float16]())
++        stage.unsafe_store[alignment=16](cell(local, z), signed.cast[DType.float16]())
++        comptime if not direct:
++            # Use complete 8- or 16-token loads and mask the last tail.
++            comptime width_x = 4 if tokens <= 24 else 8 if tokens <= 48 else 16
++            comptime chunk = width_x * 4
++            comptime for segment in range((tokens + chunk - 1) // chunk):
++                var t = tid // (32 // width_x) + segment * chunk
++                if t < tokens:
++                    var offset = (tid * width_x) & 31
++                    var input = min(token_start + t, Int(count) - 1) * Int(k) + j + offset
++                    var a = x.unsafe_load[width=width_x, alignment=width_x](input)
++                    stage.unsafe_store(cell(64 + t, offset), a.cast[DType.float16]())
+         barrier()
+         comptime for step in range(4):
+             var b = SIMD[DType.float16, lanes * 2](0)
+-            comptime for t in range(tiles * 2):
+-                b[t] = stage.unsafe_load((64 + c + (t // 2) * 8 + (t % 2)) * pitch + step * 8 + (r & 7))
++            comptime if direct:
++                comptime for t in range(tiles):
++                    var token = token_start + (c & ~7) + t * 8
++                    var addr = token * Int(k) + (j + step * 8 + (r & 7)) * 8 + (c & 7)
++                    if token < Int(count):
++                        var pair = x.unsafe_load[width=2, alignment=2](addr).cast[DType.float16]()
++                        b[2 * t] = pair[0]
++                        b[2 * t + 1] = pair[1]
++            else:
++                comptime for t in range(tiles * 2):
++                    b[t] = stage.unsafe_load(cell(64 + c + (t // 2) * 8 + (t % 2), step * 8 + (r & 7)))
+             comptime for i in range(bands):
+-                var weight = stage.unsafe_load[width=2]((r + i * 8) * pitch + step * 8 + (c & 7))
++                var weight = stage.unsafe_load[width=2](cell(r + i * 8, step * 8 + (c & 7)))
+                 comptime for t in range(tiles):
+                     comptime ix = (i * tiles + t) * 2
+                     var out = mma(weight, b[t * 2], b[t * 2 + 1], acc[ix], acc[ix + 1])

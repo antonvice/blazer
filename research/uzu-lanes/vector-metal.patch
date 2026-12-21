@@ -1,0 +1,51 @@
+--- experiments/trellis.metal
++++ experiments/trellis.metal
+@@ -281,7 +281,6 @@
+     }
+ }
+ 
+-#ifdef LAB_PACKED_ROTATION
+ // Keep token order within each independent state row. Prepare the shared
+ // coefficients once per token and pair of value heads before updating rows.
+ kernel void coefficients(device float *p,device const float *logA,device const float *bias,ID){
+@@ -298,7 +297,24 @@
+         float raw=bf(v[12320+t])+bias[t];
+         v[12288+t]=1/(1+fast::exp(-bf(v[12288+t])));
+         v[12320+t]=fast::exp(-fast::exp(logA[t])*(raw>20.f?raw:fast::log(1+fast::exp(raw))));
++    }
++}
++
++kernel void recurrentRows(device const float *p,device float4 *state,device float *out,constant uint &n,ID){
++    uint row=i/32*2,h=row/128,l=i%32;
++    float4 s[2]={state[row*32+l],state[(row+1)*32+l]};
++    for(uint u=0;u<n;u++){
++        device const float *v=p+u*12352;
++        device const float4 *a=(device const float4*)v+h/2*32+l;
++        float4 q=a[0],k=a[512];
++        for(uint j=0;j<2;j++){
++            s[j]*=v[12320+h];
++            s[j]+=k*(v[12288+h]*(v[4096+row+j]-simd_sum(dot(s[j],k))));
++            float val=simd_sum(dot(s[j],q));
++            if(!l)out[4096*u+row+j]=bf(val);
++        }
+     }
++    state[row*32+l]=s[0];state[(row+1)*32+l]=s[1];
+ }
+ 
+ kernel void recurrentGate(device const float *p,device const float *norm,device float *out,TG){
+@@ -310,4 +326,14 @@
+     float inv=rsqrt(simd_sum(l<4?partial[l]:0.f)/128+1e-6f);
+     out[j]=bf(value*inv*norm[i]*silu(bf(p[t/32*12352+8192+j%4096])));
+ }
+-#endif
++
++kernel void transposeQ(device const char *raw,device char *tiles,constant uint &k,constant uint &n,ID){
++    uint z=i%k,first=i/k*8;
++    // Store a column of eight activations as two aligned words.
++    device char4 *q=(device char4*)tiles+i*2;
++    for(uint a=0;a<2;a++){
++        char4 v;
++        for(uint b=0;b<4;b++)v[b]=raw[min(first+4*a+b,n-1)*k+z];
++        q[a]=v;
++    }
++}

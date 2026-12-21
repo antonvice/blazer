@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="674"><rect width="100%" height="100%" fill="white"/><g font-family="Helvetica Neue,Arial,sans-serif">
+<text x="40" y="39" font-size="14" fill="#00796f" font-weight="700" text-anchor="start">APPLE M4    /    QWEN3.5-4B</text>
+<text x="40" y="79" font-size="30" fill="#152e44" font-weight="700" text-anchor="start">BF16 speed changed with run order</text>
+<text x="40" y="109" font-size="17" fill="#496276" font-weight="400" text-anchor="start">All servers used the same source weights. Each row shows four 32-token replies in one warm server session.</text>
+<path d="M294 170 L294 535" stroke="#d8e3e9" stroke-linecap="round" stroke-width="1"/>
+<text x="294" y="559" font-size="14" fill="#496276" font-weight="400" text-anchor="middle">0</text>
+<path d="M396.6 170 L396.6 535" stroke="#d8e3e9" stroke-linecap="round" stroke-width="1"/>
+<text x="396.6" y="559" font-size="14" fill="#496276" font-weight="400" text-anchor="middle">1</text>
+<path d="M499.2 170 L499.2 535" stroke="#d8e3e9" stroke-linecap="round" stroke-width="1"/>
+<text x="499.2" y="559" font-size="14" fill="#496276" font-weight="400" text-anchor="middle">2</text>
+<path d="M601.8 170 L601.8 535" stroke="#d8e3e9" stroke-linecap="round" stroke-width="1"/>
+<text x="601.8" y="559" font-size="14" fill="#496276" font-weight="400" text-anchor="middle">3</text>
+<path d="M704.4 170 L704.4 535" stroke="#d8e3e9" stroke-linecap="round" stroke-width="1"/>
+<text x="704.4" y="559" font-size="14" fill="#496276" font-weight="400" text-anchor="middle">4</text>
+<path d="M807 170 L807 535" stroke="#d8e3e9" stroke-linecap="round" stroke-width="1"/>
+<text x="807" y="559" font-size="14" fill="#496276" font-weight="400" text-anchor="middle">5</text>
+<text x="40" y="150" font-size="15" fill="#496276" font-weight="600" text-anchor="start">Run order</text>
+<text x="899" y="150" font-size="15" fill="#496276" font-weight="600" text-anchor="end">tok/s</text>
+<text x="1034" y="150" font-size="15" fill="#496276" font-weight="600" text-anchor="end">Total</text>
+<text x="40" y="197" font-size="15" fill="#496276" font-weight="600" text-anchor="start">1</text>
+<text x="76" y="197" font-size="18" fill="#152e44" font-weight="600" text-anchor="start">Stock llama.cpp</text>
+<path d="M294 191 L748.1779121359001 191" stroke="#152e44" stroke-linecap="round" stroke-width="4"/>
+<path d="M748.1779121359001 179 L748.1779121359001 203" stroke="#152e44" stroke-linecap="round" stroke-width="3"/>
+<circle cx="741.8055489912599" cy="182" r="4.6" fill="#152e44" stroke="white" stroke-width="1.4"/>
+<circle cx="754.5502752805403" cy="188" r="4.6" fill="#152e44" stroke="white" stroke-width="1.4"/>
+<circle cx="776.389714273027" cy="194" r="4.6" fill="#152e44" stroke="white" stroke-width="1.4"/>
+<circle cx="721.2974213938694" cy="200" r="4.6" fill="#152e44" stroke="white" stroke-width="1.4"/>
+<text x="899" y="197" font-size="18" fill="#152e44" font-weight="700" text-anchor="end">4.43</text>
+<text x="1034" y="197" font-size="18" fill="#152e44" font-weight="500" text-anchor="end">8.05 s</text>
+<text x="40" y="250" font-size="15" fill="#496276" font-weight="600" text-anchor="start">2</text>
+<text x="76" y="250" font-size="18" fill="#00796f" font-weight="600" text-anchor="start">Our native build</text>
+<path d="M294 244 L740.806113070197 244" stroke="#00796f" stroke-linecap="round" stroke-width="4"/>
+<path d="M740.806113070197 232 L740.806113070197 256" stroke="#00796f" stroke-linecap="round" stroke-width="3"/>
+<circle cx="769.0276555340563" cy="235" r="4.6" fill="#00796f" stroke="white" stroke-width="1.4"/>
+<circle cx="688.1149499208724" cy="241" r="4.6" fill="#00796f" stroke="white" stroke-width="1.4"/>
+<circle cx="791.067691013229" cy="247" r="4.6" fill="#00796f" stroke="white" stroke-width="1.4"/>
+<circle cx="712.5845706063377" cy="253" r="4.6" fill="#00796f" stroke="white" stroke-width="1.4"/>
+<text x="899" y="250" font-size="18" fill="#00796f" font-weight="700" text-anchor="end">4.35</text>
+<text x="1034" y="250" font-size="18" fill="#152e44" font-weight="500" text-anchor="end">7.95 s</text>
+<text x="40" y="303" font-size="15" fill="#496276" font-weight="600" text-anchor="start">3</text>
+<text x="76" y="303" font-size="18" fill="#6651ac" font-weight="600" text-anchor="start">MAX · overlap</text>
+<path d="M294 297 L691.2879877817682 297" stroke="#6651ac" stroke-linecap="round" stroke-width="4"/>
+<path d="M691.2879877817682 285 L691.2879877817682 309" stroke="#6651ac" stroke-linecap="round" stroke-width="3"/>
+<circle cx="684.4460149827205" cy="288" r="4.6" fill="#6651ac" stroke="white" stroke-width="1.4"/>
+<circle cx="720.2639682153075" cy="294" r="4.6" fill="#6651ac" stroke="white" stroke-width="1.4"/>
+<circle cx="698.1299605808158" cy="300" r="4.6" fill="#6651ac" stroke="white" stroke-width="1.4"/>
+<circle cx="613.1026933233675" cy="306" r="4.6" fill="#6651ac" stroke="white" stroke-width="1.4"/>
+<text x="899" y="303" font-size="18" fill="#6651ac" font-weight="700" text-anchor="end">3.87</text>
+<text x="1034" y="303" font-size="18" fill="#152e44" font-weight="500" text-anchor="end">9.27 s</text>
+<text x="40" y="356" font-size="15" fill="#496276" font-weight="600" text-anchor="start">4</text>
+<text x="76" y="356" font-size="18" fill="#b34e20" font-weight="600" text-anchor="start">MAX · standard</text>
+<path d="M294 350 L566.5805477602988 350" stroke="#b34e20" stroke-linecap="round" stroke-width="4"/>
+<path d="M566.5805477602988 338 L566.5805477602988 362" stroke="#b34e20" stroke-linecap="round" stroke-width="3"/>
+<circle cx="533.418125738744" cy="341" r="4.6" fill="#b34e20" stroke="white" stroke-width="1.4"/>
+<circle cx="553.7388871997595" cy="347" r="4.6" fill="#b34e20" stroke="white" stroke-width="1.4"/>
+<circle cx="608.9366901726764" cy="353" r="4.6" fill="#b34e20" stroke="white" stroke-width="1.4"/>
+<circle cx="579.4222083208383" cy="359" r="4.6" fill="#b34e20" stroke="white" stroke-width="1.4"/>
+<text x="899" y="356" font-size="18" fill="#b34e20" font-weight="700" text-anchor="end">2.66</text>
+<text x="1034" y="356" font-size="18" fill="#152e44" font-weight="500" text-anchor="end">13.37 s</text>
+<text x="40" y="409" font-size="15" fill="#496276" font-weight="600" text-anchor="start">5</text>
+<text x="76" y="409" font-size="18" fill="#00796f" font-weight="600" text-anchor="start">Our native build</text>
+<path d="M294 403 L677.2610982904239 403" stroke="#00796f" stroke-linecap="round" stroke-width="4"/>
+<path d="M677.2610982904239 391 L677.2610982904239 415" stroke="#00796f" stroke-linecap="round" stroke-width="3"/>
+<circle cx="679.020849763306" cy="394" r="4.6" fill="#00796f" stroke="white" stroke-width="1.4"/>
+<circle cx="675.5013468175416" cy="400" r="4.6" fill="#00796f" stroke="white" stroke-width="1.4"/>
+<circle cx="653.1240415068278" cy="406" r="4.6" fill="#00796f" stroke="white" stroke-width="1.4"/>
+<circle cx="694.2796352575447" cy="412" r="4.6" fill="#00796f" stroke="white" stroke-width="1.4"/>
+<text x="899" y="409" font-size="18" fill="#00796f" font-weight="700" text-anchor="end">3.74</text>
+<text x="1034" y="409" font-size="18" fill="#152e44" font-weight="500" text-anchor="end">9.69 s</text>
+<text x="40" y="462" font-size="15" fill="#496276" font-weight="600" text-anchor="start">6</text>
+<text x="76" y="462" font-size="18" fill="#b34e20" font-weight="600" text-anchor="start">MAX · standard</text>
+<path d="M294 456 L693.2529240303924 456" stroke="#b34e20" stroke-linecap="round" stroke-width="4"/>
+<path d="M693.2529240303924 444 L693.2529240303924 468" stroke="#b34e20" stroke-linecap="round" stroke-width="3"/>
+<circle cx="738.2110707390855" cy="447" r="4.6" fill="#b34e20" stroke="white" stroke-width="1.4"/>
+<circle cx="676.8910600283343" cy="453" r="4.6" fill="#b34e20" stroke="white" stroke-width="1.4"/>
+<circle cx="658.373113186224" cy="459" r="4.6" fill="#b34e20" stroke="white" stroke-width="1.4"/>
+<circle cx="709.6147880324504" cy="465" r="4.6" fill="#b34e20" stroke="white" stroke-width="1.4"/>
+<text x="899" y="462" font-size="18" fill="#b34e20" font-weight="700" text-anchor="end">3.89</text>
+<text x="1034" y="462" font-size="18" fill="#152e44" font-weight="500" text-anchor="end">9.11 s</text>
+<text x="40" y="515" font-size="15" fill="#496276" font-weight="600" text-anchor="start">7</text>
+<text x="76" y="515" font-size="18" fill="#6651ac" font-weight="600" text-anchor="start">MAX · overlap</text>
+<path d="M294 509 L743.6145780216741 509" stroke="#6651ac" stroke-linecap="round" stroke-width="4"/>
+<path d="M743.6145780216741 497 L743.6145780216741 521" stroke="#6651ac" stroke-linecap="round" stroke-width="3"/>
+<circle cx="745.5997432117476" cy="500" r="4.6" fill="#6651ac" stroke="white" stroke-width="1.4"/>
+<circle cx="768.7171530135018" cy="506" r="4.6" fill="#6651ac" stroke="white" stroke-width="1.4"/>
+<circle cx="672.9084295051746" cy="512" r="4.6" fill="#6651ac" stroke="white" stroke-width="1.4"/>
+<circle cx="741.6294128316007" cy="518" r="4.6" fill="#6651ac" stroke="white" stroke-width="1.4"/>
+<text x="899" y="515" font-size="18" fill="#6651ac" font-weight="700" text-anchor="end">4.38</text>
+<text x="1034" y="515" font-size="18" fill="#152e44" font-weight="500" text-anchor="end">8.30 s</text>
+<path d="M40 580 L1040 580" stroke="#d8e3e9" stroke-linecap="round" stroke-width="1"/>
+<text x="40" y="610" font-size="16" fill="#496276" font-weight="400" text-anchor="start">Circles represent prompts. Lines show median generation speed. Total is median client time per request.</text>
+<text x="40" y="639" font-size="16" fill="#496276" font-weight="400" text-anchor="start">MAX rejected Q4_K. The two MAX modes ran in reverse order after the separate Q4 experiments.</text>
+</g></svg>

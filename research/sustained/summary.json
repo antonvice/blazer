@@ -1,0 +1,4365 @@
+{
+  "long": {
+    "all": {
+      "data": {
+        "stock-fresh-q4": {
+          "n": 9,
+          "drafts": 0,
+          "accepted": 0,
+          "targetPasses": 2679,
+          "totalMs": 265761.294709,
+          "pooledTps": 10.383151208456278,
+          "ttft_ms": 886.2991250000196,
+          "decode_tps": 10.355021469146735,
+          "ms": 25873.032166999998
+        },
+        "mtp3-kv-q4": {
+          "n": 9,
+          "drafts": 3966,
+          "accepted": 1349,
+          "targetPasses": 1330,
+          "totalMs": 251908.49412399996,
+          "pooledTps": 10.945843201788767,
+          "ttft_ms": 775.3042920000153,
+          "decode_tps": 12.27119142956938,
+          "ms": 21541.603083
+        },
+        "mtp3-cost-q4": {
+          "n": 9,
+          "drafts": 2186,
+          "accepted": 1190,
+          "targetPasses": 1489,
+          "totalMs": 247565.01045800006,
+          "pooledTps": 11.151428159304679,
+          "ttft_ms": 742.6708329999819,
+          "decode_tps": 11.39598975086569,
+          "ms": 24485.093917000006
+        }
+      },
+      "fixed": {
+        "n": 9,
+        "matches": 9,
+        "ttft_ms": {
+          "pct": -9.603180555337886,
+          "wins": 6
+        },
+        "decode_tps": {
+          "pct": 16.658682118470793,
+          "wins": 6
+        },
+        "ms": {
+          "pct": -14.249188517236256,
+          "wins": 6
+        },
+        "joint": 5,
+        "pairs": [
+          {
+            "block": "long",
+            "task": "week",
+            "budget": 128,
+            "match": true,
+            "ttft_ms": -27.915894584599464,
+            "decode_tps": 33.629757198340315,
+            "ms": -25.373560313796506
+          },
+          {
+            "block": "long",
+            "task": "radio",
+            "budget": 256,
+            "match": true,
+            "ttft_ms": -21.32586977449017,
+            "decode_tps": 9.42526172275706,
+            "ms": -9.132273859963158
+          },
+          {
+            "block": "long",
+            "task": "rivers",
+            "budget": 512,
+            "match": true,
+            "ttft_ms": -10.339234503593175,
+            "decode_tps": -19.4734535197969,
+            "ms": 23.605214895717985
+          },
+          {
+            "block": "long",
+            "task": "radio",
+            "budget": 512,
+            "match": true,
+            "ttft_ms": -12.523405458625703,
+            "decode_tps": 16.658682118470793,
+            "ms": -14.249188517236256
+          },
+          {
+            "block": "long",
+            "task": "rivers",
+            "budget": 128,
+            "match": true,
+            "ttft_ms": 15.234124281975593,
+            "decode_tps": -18.07466625642461,
+            "ms": 21.688265936911865
+          },
+          {
+            "block": "long",
+            "task": "week",
+            "budget": 256,
+            "match": true,
+            "ttft_ms": -9.603180555337886,
+            "decode_tps": 27.884607000364902,
+            "ms": -21.353390624414846
+          },
+          {
+            "block": "long",
+            "task": "rivers",
+            "budget": 256,
+            "match": true,
+            "ttft_ms": 7.440860093240831,
+            "decode_tps": -15.73930478380724,
+            "ms": 18.366218740383687
+          },
+          {
+            "block": "long",
+            "task": "week",
+            "budget": 512,
+            "match": true,
+            "ttft_ms": 6.779640354478578,
+            "decode_tps": 30.30045395198058,
+            "ms": -22.712311311891177
+          },
+          {
+            "block": "long",
+            "task": "radio",
+            "budget": 128,
+            "match": true,
+            "ttft_ms": -5.6184527664632995,
+            "decode_tps": 18.621710346799468,
+            "ms": -15.087201535358785
+          }
+        ]
+      },
+      "cost": {
+        "n": 9,
+        "matches": 9,
+        "ttft_ms": {
+          "pct": -7.790165816279981,
+          "wins": 6
+        },
+        "decode_tps": {
+          "pct": 7.153082526101118,
+          "wins": 6
+        },
+        "ms": {
+          "pct": -6.948315350509848,
+          "wins": 6
+        },
+        "joint": 4,
+        "pairs": [
+          {
+            "block": "long",
+            "task": "week",
+            "budget": 128,
+            "match": true,
+            "ttft_ms": -9.263569932783044,
+            "decode_tps": 43.73726511057014,
+            "ms": -28.833717537790328
+          },
+          {
+            "block": "long",
+            "task": "radio",
+            "budget": 256,
+            "match": true,
+            "ttft_ms": 19.635245579326053,
+            "decode_tps": -2.523024508129479,
+            "ms": 3.2840870751568163
+          },
+          {
+            "block": "long",
+            "task": "rivers",
+            "budget": 512,
+            "match": true,
+            "ttft_ms": -7.790165816279981,
+            "decode_tps": -12.879290851022995,
+            "ms": 14.405693129067632
+          },
+          {
+            "block": "long",
+            "task": "radio",
+            "budget": 512,
+            "match": true,
+            "ttft_ms": -22.300776050074933,
+            "decode_tps": 7.153082526101118,
+            "ms": -6.948315350509848
+          },
+          {
+            "block": "long",
+            "task": "rivers",
+            "budget": 128,
+            "match": true,
+            "ttft_ms": 3.9190102640505042,
+            "decode_tps": 5.4946590837923415,
+            "ms": -4.708403534386707
+          },
+          {
+            "block": "long",
+            "task": "week",
+            "budget": 256,
+            "match": true,
+            "ttft_ms": -13.881301787083977,
+            "decode_tps": 42.28970495355966,
+            "ms": -29.135216422815024
+          },
+          {
+            "block": "long",
+            "task": "rivers",
+            "budget": 256,
+            "match": true,
+            "ttft_ms": -3.3747747875924494,
+            "decode_tps": -6.794714737724417,
+            "ms": 6.99295507952129
+          },
+          {
+            "block": "long",
+            "task": "week",
+            "budget": 512,
+            "match": true,
+            "ttft_ms": -23.622439184497136,
+            "decode_tps": 24.224468415349687,
+            "ms": -19.574943564077806
+          },
+          {
+            "block": "long",
+            "task": "radio",
+            "budget": 128,
+            "match": true,
+            "ttft_ms": 13.172216059651465,
+            "decode_tps": 16.085891629247495,
+            "ms": -12.217976157797306
+          }
+        ]
+      },
+      "direct": {
+        "n": 9,
+        "matches": 9,
+        "ttft_ms": {
+          "pct": -4.732601498623534,
+          "wins": 5
+        },
+        "decode_tps": {
+          "pct": 7.563815219111514,
+          "wins": 5
+        },
+        "ms": {
+          "pct": -4.6366371470264784,
+          "wins": 5
+        },
+        "joint": 3,
+        "pairs": [
+          {
+            "block": "long",
+            "task": "week",
+            "budget": 128,
+            "match": true,
+            "ttft_ms": 25.875780165860828,
+            "decode_tps": 7.563815219111514,
+            "ms": -4.6366371470264784
+          },
+          {
+            "block": "long",
+            "task": "radio",
+            "budget": 256,
+            "match": true,
+            "ttft_ms": 52.06427479580158,
+            "decode_tps": -10.919129680639061,
+            "ms": 13.664214416442011
+          },
+          {
+            "block": "long",
+            "task": "rivers",
+            "budget": 512,
+            "match": true,
+            "ttft_ms": 2.8430146376737575,
+            "decode_tps": 8.1888059987709,
+            "ms": -7.4426647568322295
+          },
+          {
+            "block": "long",
+            "task": "radio",
+            "budget": 512,
+            "match": true,
+            "ttft_ms": -11.177127599342896,
+            "decode_tps": -8.148214448982394,
+            "ms": 8.514057232209304
+          },
+          {
+            "block": "long",
+            "task": "rivers",
+            "budget": 128,
+            "match": true,
+            "ttft_ms": -9.819238952375986,
+            "decode_tps": 28.76927595313612,
+            "ms": -21.69204176595275
+          },
+          {
+            "block": "long",
+            "task": "week",
+            "budget": 256,
+            "match": true,
+            "ttft_ms": -4.732601498623534,
+            "decode_tps": 11.26413748384405,
+            "ms": -9.894674239848344
+          },
+          {
+            "block": "long",
+            "task": "rivers",
+            "budget": 256,
+            "match": true,
+            "ttft_ms": -10.066593725559446,
+            "decode_tps": 10.615376508742468,
+            "ms": -9.608538468063877
+          },
+          {
+            "block": "long",
+            "task": "week",
+            "budget": 512,
+            "match": true,
+            "ttft_ms": -28.471794284050123,
+            "decode_tps": -4.663057842354156,
+            "ms": 4.059337005760488
+          },
+          {
+            "block": "long",
+            "task": "radio",
+            "budget": 128,
+            "match": true,
+            "ttft_ms": 19.909261266526322,
+            "decode_tps": -2.137735756918624,
+            "ms": 3.3790258117052385
+          }
+        ]
+      }
+    },
+    "byTask": {
+      "week": {
+        "data": {
+          "stock-fresh-q4": {
+            "n": 3,
+            "drafts": 0,
+            "accepted": 0,
+            "targetPasses": 893,
+            "totalMs": 93020.58620799996,
+            "pooledTps": 9.912078751388965,
+            "ttft_ms": 972.3678330000257,
+            "decode_tps": 10.234207959229908,
+            "ms": 25873.032166999998
+          },
+          "mtp3-kv-q4": {
+            "n": 3,
+            "drafts": 1163,
+            "accepted": 504,
+            "targetPasses": 389,
+            "totalMs": 71892.06424999995,
+            "pooledTps": 12.891854417614136,
+            "ttft_ms": 864.7314170000027,
+            "decode_tps": 13.087976628261233,
+            "ms": 20348.262541999982
+          },
+          "mtp3-cost-q4": {
+            "n": 3,
+            "drafts": 967,
+            "accepted": 493,
+            "targetPasses": 400,
+            "totalMs": 71110.23312399996,
+            "pooledTps": 13.010508721875215,
+            "ttft_ms": 823.8071249999921,
+            "decode_tps": 14.562224309521955,
+            "ms": 18334.86825
+          }
+        },
+        "fixed": {
+          "n": 3,
+          "matches": 3,
+          "ttft_ms": {
+            "pct": -9.603180555337886,
+            "wins": 2
+          },
+          "decode_tps": {
+            "pct": 30.30045395198058,
+            "wins": 3
+          },
+          "ms": {
+            "pct": -22.712311311891177,
+            "wins": 3
+          },
+          "joint": 2,
+          "pairs": [
+            {
+              "block": "long",
+              "task": "week",
+              "budget": 128,
+              "match": true,
+              "ttft_ms": -27.915894584599464,
+              "decode_tps": 33.629757198340315,
+              "ms": -25.373560313796506
+            },
+            {
+              "block": "long",
+              "task": "week",
+              "budget": 256,
+              "match": true,
+              "ttft_ms": -9.603180555337886,
+              "decode_tps": 27.884607000364902,
+              "ms": -21.353390624414846
+            },
+            {
+              "block": "long",
+              "task": "week",
+              "budget": 512,
+              "match": true,
+              "ttft_ms": 6.779640354478578,
+              "decode_tps": 30.30045395198058,
+              "ms": -22.712311311891177
+            }
+          ]
+        },
+        "cost": {
+          "n": 3,
+          "matches": 3,
+          "ttft_ms": {
+            "pct": -13.881301787083977,
+            "wins": 3
+          },
+          "decode_tps": {
+            "pct": 42.28970495355966,
+            "wins": 3
+          },
+          "ms": {
+            "pct": -28.833717537790328,
+            "wins": 3
+          },
+          "joint": 3,
+          "pairs": [
+            {
+              "block": "long",
+              "task": "week",
+              "budget": 128,
+              "match": true,
+              "ttft_ms": -9.263569932783044,
+              "decode_tps": 43.73726511057014,
+              "ms": -28.833717537790328
+            },
+            {
+              "block": "long",
+              "task": "week",
+              "budget": 256,
+              "match": true,
+              "ttft_ms": -13.881301787083977,
+              "decode_tps": 42.28970495355966,
+              "ms": -29.135216422815024
+            },
+            {
+              "block": "long",
+              "task": "week",
+              "budget": 512,
+              "match": true,
+              "ttft_ms": -23.622439184497136,
+              "decode_tps": 24.224468415349687,
+              "ms": -19.574943564077806
+            }
+          ]
+        },
+        "direct": {
+          "n": 3,
+          "matches": 3,
+          "ttft_ms": {
+            "pct": -4.732601498623534,
+            "wins": 2
+          },
+          "decode_tps": {
+            "pct": 7.563815219111514,
+            "wins": 2
+          },
+          "ms": {
+            "pct": -4.6366371470264784,
+            "wins": 2
+          },
+          "joint": 1,
+          "pairs": [
+            {
+              "block": "long",
+              "task": "week",
+              "budget": 128,
+              "match": true,
+              "ttft_ms": 25.875780165860828,
+              "decode_tps": 7.563815219111514,
+              "ms": -4.6366371470264784
+            },
+            {
+              "block": "long",
+              "task": "week",
+              "budget": 256,
+              "match": true,
+              "ttft_ms": -4.732601498623534,
+              "decode_tps": 11.26413748384405,
+              "ms": -9.894674239848344
+            },
+            {
+              "block": "long",
+              "task": "week",
+              "budget": 512,
+              "match": true,
+              "ttft_ms": -28.471794284050123,
+              "decode_tps": -4.663057842354156,
+              "ms": 4.059337005760488
+            }
+          ]
+        }
+      },
+      "radio": {
+        "data": {
+          "mtp3-kv-q4": {
+            "n": 3,
+            "drafts": 1333,
+            "accepted": 446,
+            "targetPasses": 447,
+            "totalMs": 75866.47249899997,
+            "pooledTps": 12.132640369358871,
+            "ttft_ms": 761.2247910000006,
+            "decode_tps": 12.27119142956938,
+            "ms": 21541.603083
+          },
+          "mtp3-cost-q4": {
+            "n": 3,
+            "drafts": 600,
+            "accepted": 371,
+            "targetPasses": 522,
+            "totalMs": 82881.42608399999,
+            "pooledTps": 11.13970805858647,
+            "ttft_ms": 871.546875,
+            "decode_tps": 10.975376235991341,
+            "ms": 24485.093917000006
+          },
+          "stock-fresh-q4": {
+            "n": 3,
+            "drafts": 0,
+            "accepted": 0,
+            "targetPasses": 893,
+            "totalMs": 87182.68741700002,
+            "pooledTps": 10.560709243083075,
+            "ttft_ms": 886.2991250000196,
+            "decode_tps": 10.644917842241224,
+            "ms": 23706.550166999994
+          }
+        },
+        "fixed": {
+          "n": 3,
+          "matches": 3,
+          "ttft_ms": {
+            "pct": -12.523405458625703,
+            "wins": 3
+          },
+          "decode_tps": {
+            "pct": 16.658682118470793,
+            "wins": 3
+          },
+          "ms": {
+            "pct": -14.249188517236256,
+            "wins": 3
+          },
+          "joint": 3,
+          "pairs": [
+            {
+              "block": "long",
+              "task": "radio",
+              "budget": 256,
+              "match": true,
+              "ttft_ms": -21.32586977449017,
+              "decode_tps": 9.42526172275706,
+              "ms": -9.132273859963158
+            },
+            {
+              "block": "long",
+              "task": "radio",
+              "budget": 512,
+              "match": true,
+              "ttft_ms": -12.523405458625703,
+              "decode_tps": 16.658682118470793,
+              "ms": -14.249188517236256
+            },
+            {
+              "block": "long",
+              "task": "radio",
+              "budget": 128,
+              "match": true,
+              "ttft_ms": -5.6184527664632995,
+              "decode_tps": 18.621710346799468,
+              "ms": -15.087201535358785
+            }
+          ]
+        },
+        "cost": {
+          "n": 3,
+          "matches": 3,
+          "ttft_ms": {
+            "pct": 13.172216059651465,
+            "wins": 1
+          },
+          "decode_tps": {
+            "pct": 7.153082526101118,
+            "wins": 2
+          },
+          "ms": {
+            "pct": -6.948315350509848,
+            "wins": 2
+          },
+          "joint": 1,
+          "pairs": [
+            {
+              "block": "long",
+              "task": "radio",
+              "budget": 256,
+              "match": true,
+              "ttft_ms": 19.635245579326053,
+              "decode_tps": -2.523024508129479,
+              "ms": 3.2840870751568163
+            },
+            {
+              "block": "long",
+              "task": "radio",
+              "budget": 512,
+              "match": true,
+              "ttft_ms": -22.300776050074933,
+              "decode_tps": 7.153082526101118,
+              "ms": -6.948315350509848
+            },
+            {
+              "block": "long",
+              "task": "radio",
+              "budget": 128,
+              "match": true,
+              "ttft_ms": 13.172216059651465,
+              "decode_tps": 16.085891629247495,
+              "ms": -12.217976157797306
+            }
+          ]
+        },
+        "direct": {
+          "n": 3,
+          "matches": 3,
+          "ttft_ms": {
+            "pct": 19.909261266526322,
+            "wins": 1
+          },
+          "decode_tps": {
+            "pct": -8.148214448982394,
+            "wins": 0
+          },
+          "ms": {
+            "pct": 8.514057232209304,
+            "wins": 0
+          },
+          "joint": 0,
+          "pairs": [
+            {
+              "block": "long",
+              "task": "radio",
+              "budget": 256,
+              "match": true,
+              "ttft_ms": 52.06427479580158,
+              "decode_tps": -10.919129680639061,
+              "ms": 13.664214416442011
+            },
+            {
+              "block": "long",
+              "task": "radio",
+              "budget": 512,
+              "match": true,
+              "ttft_ms": -11.177127599342896,
+              "decode_tps": -8.148214448982394,
+              "ms": 8.514057232209304
+            },
+            {
+              "block": "long",
+              "task": "radio",
+              "budget": 128,
+              "match": true,
+              "ttft_ms": 19.909261266526322,
+              "decode_tps": -2.137735756918624,
+              "ms": 3.3790258117052385
+            }
+          ]
+        }
+      },
+      "rivers": {
+        "data": {
+          "mtp3-cost-q4": {
+            "n": 3,
+            "drafts": 619,
+            "accepted": 326,
+            "targetPasses": 567,
+            "totalMs": 93573.35125000011,
+            "pooledTps": 9.766203624218079,
+            "ttft_ms": 708.150250000006,
+            "decode_tps": 9.62288674982379,
+            "ms": 27892.674916000105
+          },
+          "stock-fresh-q4": {
+            "n": 3,
+            "drafts": 0,
+            "accepted": 0,
+            "targetPasses": 893,
+            "totalMs": 85558.02108399998,
+            "pooledTps": 10.712142680653182,
+            "ttft_ms": 726.2410839999793,
+            "decode_tps": 10.80243289076282,
+            "ms": 26069.636916999996
+          },
+          "mtp3-kv-q4": {
+            "n": 3,
+            "drafts": 1470,
+            "accepted": 399,
+            "targetPasses": 494,
+            "totalMs": 104149.95737500003,
+            "pooledTps": 8.765317600093525,
+            "ttft_ms": 780.2796670000535,
+            "decode_tps": 8.8499291981832,
+            "ms": 30857.643458000035
+          }
+        },
+        "fixed": {
+          "n": 3,
+          "matches": 3,
+          "ttft_ms": {
+            "pct": 7.440860093240831,
+            "wins": 1
+          },
+          "decode_tps": {
+            "pct": -18.07466625642461,
+            "wins": 0
+          },
+          "ms": {
+            "pct": 21.688265936911865,
+            "wins": 0
+          },
+          "joint": 0,
+          "pairs": [
+            {
+              "block": "long",
+              "task": "rivers",
+              "budget": 512,
+              "match": true,
+              "ttft_ms": -10.339234503593175,
+              "decode_tps": -19.4734535197969,
+              "ms": 23.605214895717985
+            },
+            {
+              "block": "long",
+              "task": "rivers",
+              "budget": 128,
+              "match": true,
+              "ttft_ms": 15.234124281975593,
+              "decode_tps": -18.07466625642461,
+              "ms": 21.688265936911865
+            },
+            {
+              "block": "long",
+              "task": "rivers",
+              "budget": 256,
+              "match": true,
+              "ttft_ms": 7.440860093240831,
+              "decode_tps": -15.73930478380724,
+              "ms": 18.366218740383687
+            }
+          ]
+        },
+        "cost": {
+          "n": 3,
+          "matches": 3,
+          "ttft_ms": {
+            "pct": -3.3747747875924494,
+            "wins": 2
+          },
+          "decode_tps": {
+            "pct": -6.794714737724417,
+            "wins": 1
+          },
+          "ms": {
+            "pct": 6.99295507952129,
+            "wins": 1
+          },
+          "joint": 0,
+          "pairs": [
+            {
+              "block": "long",
+              "task": "rivers",
+              "budget": 512,
+              "match": true,
+              "ttft_ms": -7.790165816279981,
+              "decode_tps": -12.879290851022995,
+              "ms": 14.405693129067632
+            },
+            {
+              "block": "long",
+              "task": "rivers",
+              "budget": 128,
+              "match": true,
+              "ttft_ms": 3.9190102640505042,
+              "decode_tps": 5.4946590837923415,
+              "ms": -4.708403534386707
+            },
+            {
+              "block": "long",
+              "task": "rivers",
+              "budget": 256,
+              "match": true,
+              "ttft_ms": -3.3747747875924494,
+              "decode_tps": -6.794714737724417,
+              "ms": 6.99295507952129
+            }
+          ]
+        },
+        "direct": {
+          "n": 3,
+          "matches": 3,
+          "ttft_ms": {
+            "pct": -9.819238952375986,
+            "wins": 2
+          },
+          "decode_tps": {
+            "pct": 10.615376508742468,
+            "wins": 3
+          },
+          "ms": {
+            "pct": -9.608538468063877,
+            "wins": 3
+          },
+          "joint": 2,
+          "pairs": [
+            {
+              "block": "long",
+              "task": "rivers",
+              "budget": 512,
+              "match": true,
+              "ttft_ms": 2.8430146376737575,
+              "decode_tps": 8.1888059987709,
+              "ms": -7.4426647568322295
+            },
+            {
+              "block": "long",
+              "task": "rivers",
+              "budget": 128,
+              "match": true,
+              "ttft_ms": -9.819238952375986,
+              "decode_tps": 28.76927595313612,
+              "ms": -21.69204176595275
+            },
+            {
+              "block": "long",
+              "task": "rivers",
+              "budget": 256,
+              "match": true,
+              "ttft_ms": -10.066593725559446,
+              "decode_tps": 10.615376508742468,
+              "ms": -9.608538468063877
+            }
+          ]
+        }
+      }
+    },
+    "byLength": {
+      "128": {
+        "data": {
+          "stock-fresh-q4": {
+            "n": 3,
+            "drafts": 0,
+            "accepted": 0,
+            "targetPasses": 381,
+            "totalMs": 38402.84133299999,
+            "pooledTps": 10.597531732077451,
+            "ttft_ms": 770.1067500000354,
+            "decode_tps": 10.644917842241224,
+            "ms": 12700.682625000016
+          },
+          "mtp3-kv-q4": {
+            "n": 3,
+            "drafts": 540,
+            "accepted": 199,
+            "targetPasses": 182,
+            "totalMs": 35818.68695799996,
+            "pooledTps": 11.343980284803944,
+            "ttft_ms": 726.8386659999378,
+            "decode_tps": 12.62718360947816,
+            "ms": 10784.505040999968
+          },
+          "mtp3-cost-q4": {
+            "n": 3,
+            "drafts": 343,
+            "accepted": 186,
+            "targetPasses": 195,
+            "totalMs": 32440.907000000014,
+            "pooledTps": 12.719384801607436,
+            "ttft_ms": 871.546875,
+            "decode_tps": 12.357247790366578,
+            "ms": 11148.91625000001
+          }
+        },
+        "fixed": {
+          "n": 3,
+          "matches": 3,
+          "ttft_ms": {
+            "pct": -5.6184527664632995,
+            "wins": 2
+          },
+          "decode_tps": {
+            "pct": 18.621710346799468,
+            "wins": 2
+          },
+          "ms": {
+            "pct": -15.087201535358785,
+            "wins": 2
+          },
+          "joint": 2,
+          "pairs": [
+            {
+              "block": "long",
+              "task": "week",
+              "budget": 128,
+              "match": true,
+              "ttft_ms": -27.915894584599464,
+              "decode_tps": 33.629757198340315,
+              "ms": -25.373560313796506
+            },
+            {
+              "block": "long",
+              "task": "rivers",
+              "budget": 128,
+              "match": true,
+              "ttft_ms": 15.234124281975593,
+              "decode_tps": -18.07466625642461,
+              "ms": 21.688265936911865
+            },
+            {
+              "block": "long",
+              "task": "radio",
+              "budget": 128,
+              "match": true,
+              "ttft_ms": -5.6184527664632995,
+              "decode_tps": 18.621710346799468,
+              "ms": -15.087201535358785
+            }
+          ]
+        },
+        "cost": {
+          "n": 3,
+          "matches": 3,
+          "ttft_ms": {
+            "pct": 3.9190102640505042,
+            "wins": 1
+          },
+          "decode_tps": {
+            "pct": 16.085891629247495,
+            "wins": 3
+          },
+          "ms": {
+            "pct": -12.217976157797306,
+            "wins": 3
+          },
+          "joint": 1,
+          "pairs": [
+            {
+              "block": "long",
+              "task": "week",
+              "budget": 128,
+              "match": true,
+              "ttft_ms": -9.263569932783044,
+              "decode_tps": 43.73726511057014,
+              "ms": -28.833717537790328
+            },
+            {
+              "block": "long",
+              "task": "rivers",
+              "budget": 128,
+              "match": true,
+              "ttft_ms": 3.9190102640505042,
+              "decode_tps": 5.4946590837923415,
+              "ms": -4.708403534386707
+            },
+            {
+              "block": "long",
+              "task": "radio",
+              "budget": 128,
+              "match": true,
+              "ttft_ms": 13.172216059651465,
+              "decode_tps": 16.085891629247495,
+              "ms": -12.217976157797306
+            }
+          ]
+        },
+        "direct": {
+          "n": 3,
+          "matches": 3,
+          "ttft_ms": {
+            "pct": 19.909261266526322,
+            "wins": 1
+          },
+          "decode_tps": {
+            "pct": 7.563815219111514,
+            "wins": 2
+          },
+          "ms": {
+            "pct": -4.6366371470264784,
+            "wins": 2
+          },
+          "joint": 1,
+          "pairs": [
+            {
+              "block": "long",
+              "task": "week",
+              "budget": 128,
+              "match": true,
+              "ttft_ms": 25.875780165860828,
+              "decode_tps": 7.563815219111514,
+              "ms": -4.6366371470264784
+            },
+            {
+              "block": "long",
+              "task": "rivers",
+              "budget": 128,
+              "match": true,
+              "ttft_ms": -9.819238952375986,
+              "decode_tps": 28.76927595313612,
+              "ms": -21.69204176595275
+            },
+            {
+              "block": "long",
+              "task": "radio",
+              "budget": 128,
+              "match": true,
+              "ttft_ms": 19.909261266526322,
+              "decode_tps": -2.137735756918624,
+              "ms": 3.3790258117052385
+            }
+          ]
+        }
+      },
+      "256": {
+        "data": {
+          "mtp3-kv-q4": {
+            "n": 3,
+            "drafts": 1140,
+            "accepted": 381,
+            "targetPasses": 384,
+            "totalMs": 72747.50908300001,
+            "pooledTps": 10.875549518955763,
+            "ttft_ms": 780.2796670000535,
+            "decode_tps": 12.27119142956938,
+            "ms": 21541.603083
+          },
+          "mtp3-cost-q4": {
+            "n": 3,
+            "drafts": 622,
+            "accepted": 336,
+            "targetPasses": 429,
+            "totalMs": 70712.63708300011,
+            "pooledTps": 11.245113846390058,
+            "ttft_ms": 823.8071249999921,
+            "decode_tps": 10.931284124015232,
+            "ms": 24485.093917000006
+          },
+          "stock-fresh-q4": {
+            "n": 3,
+            "drafts": 0,
+            "accepted": 0,
+            "targetPasses": 765,
+            "totalMs": 75649.21925099999,
+            "pooledTps": 10.47962197181584,
+            "ttft_ms": 956.5949580000015,
+            "decode_tps": 10.234207959229908,
+            "ms": 25873.032166999998
+          }
+        },
+        "fixed": {
+          "n": 3,
+          "matches": 3,
+          "ttft_ms": {
+            "pct": -9.603180555337886,
+            "wins": 2
+          },
+          "decode_tps": {
+            "pct": 9.42526172275706,
+            "wins": 2
+          },
+          "ms": {
+            "pct": -9.132273859963158,
+            "wins": 2
+          },
+          "joint": 2,
+          "pairs": [
+            {
+              "block": "long",
+              "task": "radio",
+              "budget": 256,
+              "match": true,
+              "ttft_ms": -21.32586977449017,
+              "decode_tps": 9.42526172275706,
+              "ms": -9.132273859963158
+            },
+            {
+              "block": "long",
+              "task": "week",
+              "budget": 256,
+              "match": true,
+              "ttft_ms": -9.603180555337886,
+              "decode_tps": 27.884607000364902,
+              "ms": -21.353390624414846
+            },
+            {
+              "block": "long",
+              "task": "rivers",
+              "budget": 256,
+              "match": true,
+              "ttft_ms": 7.440860093240831,
+              "decode_tps": -15.73930478380724,
+              "ms": 18.366218740383687
+            }
+          ]
+        },
+        "cost": {
+          "n": 3,
+          "matches": 3,
+          "ttft_ms": {
+            "pct": -3.3747747875924494,
+            "wins": 2
+          },
+          "decode_tps": {
+            "pct": -2.523024508129479,
+            "wins": 1
+          },
+          "ms": {
+            "pct": 3.2840870751568163,
+            "wins": 1
+          },
+          "joint": 1,
+          "pairs": [
+            {
+              "block": "long",
+              "task": "radio",
+              "budget": 256,
+              "match": true,
+              "ttft_ms": 19.635245579326053,
+              "decode_tps": -2.523024508129479,
+              "ms": 3.2840870751568163
+            },
+            {
+              "block": "long",
+              "task": "week",
+              "budget": 256,
+              "match": true,
+              "ttft_ms": -13.881301787083977,
+              "decode_tps": 42.28970495355966,
+              "ms": -29.135216422815024
+            },
+            {
+              "block": "long",
+              "task": "rivers",
+              "budget": 256,
+              "match": true,
+              "ttft_ms": -3.3747747875924494,
+              "decode_tps": -6.794714737724417,
+              "ms": 6.99295507952129
+            }
+          ]
+        },
+        "direct": {
+          "n": 3,
+          "matches": 3,
+          "ttft_ms": {
+            "pct": -4.732601498623534,
+            "wins": 2
+          },
+          "decode_tps": {
+            "pct": 10.615376508742468,
+            "wins": 2
+          },
+          "ms": {
+            "pct": -9.608538468063877,
+            "wins": 2
+          },
+          "joint": 2,
+          "pairs": [
+            {
+              "block": "long",
+              "task": "radio",
+              "budget": 256,
+              "match": true,
+              "ttft_ms": 52.06427479580158,
+              "decode_tps": -10.919129680639061,
+              "ms": 13.664214416442011
+            },
+            {
+              "block": "long",
+              "task": "week",
+              "budget": 256,
+              "match": true,
+              "ttft_ms": -4.732601498623534,
+              "decode_tps": 11.26413748384405,
+              "ms": -9.894674239848344
+            },
+            {
+              "block": "long",
+              "task": "rivers",
+              "budget": 256,
+              "match": true,
+              "ttft_ms": -10.066593725559446,
+              "decode_tps": 10.615376508742468,
+              "ms": -9.608538468063877
+            }
+          ]
+        }
+      },
+      "512": {
+        "data": {
+          "mtp3-cost-q4": {
+            "n": 3,
+            "drafts": 1221,
+            "accepted": 668,
+            "targetPasses": 865,
+            "totalMs": 144411.46637499996,
+            "pooledTps": 10.776463430930809,
+            "ttft_ms": 725.6867080000084,
+            "decode_tps": 10.975376235991341,
+            "ms": 47247.41591699998
+          },
+          "stock-fresh-q4": {
+            "n": 3,
+            "drafts": 0,
+            "accepted": 0,
+            "targetPasses": 1533,
+            "totalMs": 151709.234125,
+            "pooledTps": 10.284202752292492,
+            "ttft_ms": 886.2991250000196,
+            "decode_tps": 10.24270695462063,
+            "ms": 50775.45462500001
+          },
+          "mtp3-kv-q4": {
+            "n": 3,
+            "drafts": 2286,
+            "accepted": 769,
+            "targetPasses": 764,
+            "totalMs": 143342.29808299997,
+            "pooledTps": 10.885999865557457,
+            "ttft_ms": 775.3042920000153,
+            "decode_tps": 11.94900694651738,
+            "ms": 43540.364375000005
+          }
+        },
+        "fixed": {
+          "n": 3,
+          "matches": 3,
+          "ttft_ms": {
+            "pct": -10.339234503593175,
+            "wins": 2
+          },
+          "decode_tps": {
+            "pct": 16.658682118470793,
+            "wins": 2
+          },
+          "ms": {
+            "pct": -14.249188517236256,
+            "wins": 2
+          },
+          "joint": 1,
+          "pairs": [
+            {
+              "block": "long",
+              "task": "rivers",
+              "budget": 512,
+              "match": true,
+              "ttft_ms": -10.339234503593175,
+              "decode_tps": -19.4734535197969,
+              "ms": 23.605214895717985
+            },
+            {
+              "block": "long",
+              "task": "radio",
+              "budget": 512,
+              "match": true,
+              "ttft_ms": -12.523405458625703,
+              "decode_tps": 16.658682118470793,
+              "ms": -14.249188517236256
+            },
+            {
+              "block": "long",
+              "task": "week",
+              "budget": 512,
+              "match": true,
+              "ttft_ms": 6.779640354478578,
+              "decode_tps": 30.30045395198058,
+              "ms": -22.712311311891177
+            }
+          ]
+        },
+        "cost": {
+          "n": 3,
+          "matches": 3,
+          "ttft_ms": {
+            "pct": -22.300776050074933,
+            "wins": 3
+          },
+          "decode_tps": {
+            "pct": 7.153082526101118,
+            "wins": 2
+          },
+          "ms": {
+            "pct": -6.948315350509848,
+            "wins": 2
+          },
+          "joint": 2,
+          "pairs": [
+            {
+              "block": "long",
+              "task": "rivers",
+              "budget": 512,
+              "match": true,
+              "ttft_ms": -7.790165816279981,
+              "decode_tps": -12.879290851022995,
+              "ms": 14.405693129067632
+            },
+            {
+              "block": "long",
+              "task": "radio",
+              "budget": 512,
+              "match": true,
+              "ttft_ms": -22.300776050074933,
+              "decode_tps": 7.153082526101118,
+              "ms": -6.948315350509848
+            },
+            {
+              "block": "long",
+              "task": "week",
+              "budget": 512,
+              "match": true,
+              "ttft_ms": -23.622439184497136,
+              "decode_tps": 24.224468415349687,
+              "ms": -19.574943564077806
+            }
+          ]
+        },
+        "direct": {
+          "n": 3,
+          "matches": 3,
+          "ttft_ms": {
+            "pct": -11.177127599342896,
+            "wins": 2
+          },
+          "decode_tps": {
+            "pct": -4.663057842354156,
+            "wins": 1
+          },
+          "ms": {
+            "pct": 4.059337005760488,
+            "wins": 1
+          },
+          "joint": 0,
+          "pairs": [
+            {
+              "block": "long",
+              "task": "rivers",
+              "budget": 512,
+              "match": true,
+              "ttft_ms": 2.8430146376737575,
+              "decode_tps": 8.1888059987709,
+              "ms": -7.4426647568322295
+            },
+            {
+              "block": "long",
+              "task": "radio",
+              "budget": 512,
+              "match": true,
+              "ttft_ms": -11.177127599342896,
+              "decode_tps": -8.148214448982394,
+              "ms": 8.514057232209304
+            },
+            {
+              "block": "long",
+              "task": "week",
+              "budget": 512,
+              "match": true,
+              "ttft_ms": -28.471794284050123,
+              "decode_tps": -4.663057842354156,
+              "ms": 4.059337005760488
+            }
+          ]
+        }
+      }
+    }
+  },
+  "revised": {
+    "all": {
+      "data": {
+        "mtp3-cost-q4": {
+          "n": 9,
+          "drafts": 2792,
+          "accepted": 1287,
+          "targetPasses": 1392,
+          "totalMs": 242403.6840840001,
+          "pooledTps": 11.43168104332306,
+          "ttft_ms": 844.1950829999987,
+          "decode_tps": 10.888441668640635,
+          "ms": 24771.601250000007
+        },
+        "mtp3-kv-q4": {
+          "n": 9,
+          "drafts": 3966,
+          "accepted": 1349,
+          "targetPasses": 1330,
+          "totalMs": 234582.4049620001,
+          "pooledTps": 11.78185793923542,
+          "ttft_ms": 715.8614170000073,
+          "decode_tps": 12.417459099873687,
+          "ms": 21238.565334
+        },
+        "stock-fresh-q4": {
+          "n": 9,
+          "drafts": 0,
+          "accepted": 0,
+          "targetPasses": 2679,
+          "totalMs": 256674.36670700024,
+          "pooledTps": 10.713167217210872,
+          "ttft_ms": 685.9095830000006,
+          "decode_tps": 11.050568919031464,
+          "ms": 23020.283250000037
+        }
+      },
+      "fixed": {
+        "n": 9,
+        "matches": 9,
+        "ttft_ms": {
+          "pct": 5.579413485736429,
+          "wins": 2
+        },
+        "decode_tps": {
+          "pct": 15.944919571249905,
+          "wins": 7
+        },
+        "ms": {
+          "pct": -14.244891137874482,
+          "wins": 7
+        },
+        "joint": 2,
+        "pairs": [
+          {
+            "block": "revised",
+            "task": "week",
+            "budget": 128,
+            "match": true,
+            "ttft_ms": 68.44145224639671,
+            "decode_tps": 50.189662019447255,
+            "ms": -28.61600519976988
+          },
+          {
+            "block": "revised",
+            "task": "radio",
+            "budget": 256,
+            "match": true,
+            "ttft_ms": -26.510048866060377,
+            "decode_tps": 15.944919571249905,
+            "ms": -14.244891137874482
+          },
+          {
+            "block": "revised",
+            "task": "rivers",
+            "budget": 512,
+            "match": true,
+            "ttft_ms": 37.62016137336936,
+            "decode_tps": 1.8859819864043725,
+            "ms": -1.3488094401487127
+          },
+          {
+            "block": "revised",
+            "task": "radio",
+            "budget": 512,
+            "match": true,
+            "ttft_ms": 3.057424140215037,
+            "decode_tps": 10.441426794808862,
+            "ms": -9.273513450082172
+          },
+          {
+            "block": "revised",
+            "task": "rivers",
+            "budget": 128,
+            "match": true,
+            "ttft_ms": 6.39811565395032,
+            "decode_tps": -18.400978697227455,
+            "ms": 21.526075625933096
+          },
+          {
+            "block": "revised",
+            "task": "week",
+            "budget": 256,
+            "match": true,
+            "ttft_ms": 5.579413485736429,
+            "decode_tps": 23.506014669435316,
+            "ms": -18.30737917180064
+          },
+          {
+            "block": "revised",
+            "task": "rivers",
+            "budget": 256,
+            "match": true,
+            "ttft_ms": 5.913201589961603,
+            "decode_tps": -17.62211972574358,
+            "ms": 20.933330732954293
+          },
+          {
+            "block": "revised",
+            "task": "week",
+            "budget": 512,
+            "match": true,
+            "ttft_ms": -5.2443908186885935,
+            "decode_tps": 29.633349763327054,
+            "ms": -22.581542456449945
+          },
+          {
+            "block": "revised",
+            "task": "radio",
+            "budget": 128,
+            "match": true,
+            "ttft_ms": 1.8657578108473682,
+            "decode_tps": 19.125891753968084,
+            "ms": -14.886024364647055
+          }
+        ]
+      },
+      "cost": {
+        "n": 9,
+        "matches": 9,
+        "ttft_ms": {
+          "pct": 22.664069418374755,
+          "wins": 2
+        },
+        "decode_tps": {
+          "pct": 2.560151552344636,
+          "wins": 6
+        },
+        "ms": {
+          "pct": -0.8547770212698702,
+          "wins": 5
+        },
+        "joint": 1,
+        "pairs": [
+          {
+            "block": "revised",
+            "task": "week",
+            "budget": 128,
+            "match": true,
+            "ttft_ms": 41.79871302450775,
+            "decode_tps": 24.57004245022427,
+            "ms": -16.8237726044682
+          },
+          {
+            "block": "revised",
+            "task": "radio",
+            "budget": 256,
+            "match": true,
+            "ttft_ms": 41.370716065374324,
+            "decode_tps": 1.6681016118367031,
+            "ms": 0.020473533691056645
+          },
+          {
+            "block": "revised",
+            "task": "rivers",
+            "budget": 512,
+            "match": true,
+            "ttft_ms": 49.8302193862219,
+            "decode_tps": 8.57402394163367,
+            "ms": -7.162374722783593
+          },
+          {
+            "block": "revised",
+            "task": "radio",
+            "budget": 512,
+            "match": true,
+            "ttft_ms": 4.3503035940402945,
+            "decode_tps": -4.877084578746437,
+            "ms": 5.115916769433104
+          },
+          {
+            "block": "revised",
+            "task": "rivers",
+            "budget": 128,
+            "match": true,
+            "ttft_ms": -5.521448896229753,
+            "decode_tps": -11.791586976087187,
+            "ms": 12.169875033167576
+          },
+          {
+            "block": "revised",
+            "task": "week",
+            "budget": 256,
+            "match": true,
+            "ttft_ms": 18.16109139512594,
+            "decode_tps": 12.604810844151594,
+            "ms": -10.329237586596685
+          },
+          {
+            "block": "revised",
+            "task": "rivers",
+            "budget": 256,
+            "match": true,
+            "ttft_ms": 24.952539997323232,
+            "decode_tps": -8.022208137930742,
+            "ms": 9.202651651262638
+          },
+          {
+            "block": "revised",
+            "task": "week",
+            "budget": 512,
+            "match": true,
+            "ttft_ms": -3.725473751230446,
+            "decode_tps": 32.370493339781305,
+            "ms": -24.127536042521736
+          },
+          {
+            "block": "revised",
+            "task": "radio",
+            "budget": 128,
+            "match": true,
+            "ttft_ms": 22.664069418374755,
+            "decode_tps": 2.560151552344636,
+            "ms": -0.8547770212698702
+          }
+        ]
+      },
+      "direct": {
+        "n": 9,
+        "matches": 9,
+        "ttft_ms": {
+          "pct": 8.872288690118669,
+          "wins": 2
+        },
+        "decode_tps": {
+          "pct": -8.826455824407308,
+          "wins": 4
+        },
+        "ms": {
+          "pct": 9.76604925184381,
+          "wins": 4
+        },
+        "joint": 1,
+        "pairs": [
+          {
+            "block": "revised",
+            "task": "week",
+            "budget": 128,
+            "match": true,
+            "ttft_ms": -15.817210589538167,
+            "decode_tps": -17.058177789830598,
+            "ms": 16.51943496340116
+          },
+          {
+            "block": "revised",
+            "task": "radio",
+            "budget": 256,
+            "match": true,
+            "ttft_ms": 92.36741062423368,
+            "decode_tps": -12.313448499690294,
+            "ms": 16.635002696458546
+          },
+          {
+            "block": "revised",
+            "task": "rivers",
+            "budget": 512,
+            "match": true,
+            "ttft_ms": 8.872288690118669,
+            "decode_tps": 6.564241542199345,
+            "ms": -5.893051315085563
+          },
+          {
+            "block": "revised",
+            "task": "radio",
+            "budget": 512,
+            "match": true,
+            "ttft_ms": 1.254523353956749,
+            "decode_tps": -13.870258487348085,
+            "ms": 15.860230861688018
+          },
+          {
+            "block": "revised",
+            "task": "rivers",
+            "budget": 128,
+            "match": true,
+            "ttft_ms": -11.20279666319216,
+            "decode_tps": 8.09984190449562,
+            "ms": -7.69892432103595
+          },
+          {
+            "block": "revised",
+            "task": "week",
+            "budget": 256,
+            "match": true,
+            "ttft_ms": 11.91679087238846,
+            "decode_tps": -8.826455824407308,
+            "ms": 9.76604925184381
+          },
+          {
+            "block": "revised",
+            "task": "rivers",
+            "budget": 256,
+            "match": true,
+            "ttft_ms": 17.976360001911363,
+            "decode_tps": 11.653506445968675,
+            "ms": -9.700120728168326
+          },
+          {
+            "block": "revised",
+            "task": "week",
+            "budget": 512,
+            "match": true,
+            "ttft_ms": 1.6029838028393195,
+            "decode_tps": 2.111450164214279,
+            "ms": -1.9969315265705445
+          },
+          {
+            "block": "revised",
+            "task": "radio",
+            "budget": 128,
+            "match": true,
+            "ttft_ms": 20.417372878281004,
+            "decode_tps": -13.906078651513344,
+            "ms": 16.48524491851977
+          }
+        ]
+      }
+    },
+    "byTask": {
+      "week": {
+        "data": {
+          "mtp3-cost-q4": {
+            "n": 3,
+            "drafts": 1064,
+            "accepted": 503,
+            "targetPasses": 390,
+            "totalMs": 68605.53745900004,
+            "pooledTps": 13.505554859789076,
+            "ttft_ms": 801.1691250000149,
+            "decode_tps": 12.851984108521652,
+            "ms": 20642.463500000013
+          },
+          "mtp3-kv-q4": {
+            "n": 3,
+            "drafts": 1163,
+            "accepted": 504,
+            "targetPasses": 389,
+            "totalMs": 65802.13804300012,
+            "pooledTps": 14.122334276472717,
+            "ttft_ms": 715.8614170000073,
+            "decode_tps": 14.096176938970142,
+            "ms": 18805.872709000017
+          },
+          "stock-fresh-q4": {
+            "n": 3,
+            "drafts": 0,
+            "accepted": 0,
+            "targetPasses": 893,
+            "totalMs": 84848.06325000014,
+            "pooledTps": 10.792484334385593,
+            "ttft_ms": 679.4914159999971,
+            "decode_tps": 10.950314000253943,
+            "ms": 23020.283250000037
+          }
+        },
+        "fixed": {
+          "n": 3,
+          "matches": 3,
+          "ttft_ms": {
+            "pct": 5.579413485736429,
+            "wins": 1
+          },
+          "decode_tps": {
+            "pct": 29.633349763327054,
+            "wins": 3
+          },
+          "ms": {
+            "pct": -22.581542456449945,
+            "wins": 3
+          },
+          "joint": 1,
+          "pairs": [
+            {
+              "block": "revised",
+              "task": "week",
+              "budget": 128,
+              "match": true,
+              "ttft_ms": 68.44145224639671,
+              "decode_tps": 50.189662019447255,
+              "ms": -28.61600519976988
+            },
+            {
+              "block": "revised",
+              "task": "week",
+              "budget": 256,
+              "match": true,
+              "ttft_ms": 5.579413485736429,
+              "decode_tps": 23.506014669435316,
+              "ms": -18.30737917180064
+            },
+            {
+              "block": "revised",
+              "task": "week",
+              "budget": 512,
+              "match": true,
+              "ttft_ms": -5.2443908186885935,
+              "decode_tps": 29.633349763327054,
+              "ms": -22.581542456449945
+            }
+          ]
+        },
+        "cost": {
+          "n": 3,
+          "matches": 3,
+          "ttft_ms": {
+            "pct": 18.16109139512594,
+            "wins": 1
+          },
+          "decode_tps": {
+            "pct": 24.57004245022427,
+            "wins": 3
+          },
+          "ms": {
+            "pct": -16.8237726044682,
+            "wins": 3
+          },
+          "joint": 1,
+          "pairs": [
+            {
+              "block": "revised",
+              "task": "week",
+              "budget": 128,
+              "match": true,
+              "ttft_ms": 41.79871302450775,
+              "decode_tps": 24.57004245022427,
+              "ms": -16.8237726044682
+            },
+            {
+              "block": "revised",
+              "task": "week",
+              "budget": 256,
+              "match": true,
+              "ttft_ms": 18.16109139512594,
+              "decode_tps": 12.604810844151594,
+              "ms": -10.329237586596685
+            },
+            {
+              "block": "revised",
+              "task": "week",
+              "budget": 512,
+              "match": true,
+              "ttft_ms": -3.725473751230446,
+              "decode_tps": 32.370493339781305,
+              "ms": -24.127536042521736
+            }
+          ]
+        },
+        "direct": {
+          "n": 3,
+          "matches": 3,
+          "ttft_ms": {
+            "pct": 1.6029838028393195,
+            "wins": 1
+          },
+          "decode_tps": {
+            "pct": -8.826455824407308,
+            "wins": 1
+          },
+          "ms": {
+            "pct": 9.76604925184381,
+            "wins": 1
+          },
+          "joint": 0,
+          "pairs": [
+            {
+              "block": "revised",
+              "task": "week",
+              "budget": 128,
+              "match": true,
+              "ttft_ms": -15.817210589538167,
+              "decode_tps": -17.058177789830598,
+              "ms": 16.51943496340116
+            },
+            {
+              "block": "revised",
+              "task": "week",
+              "budget": 256,
+              "match": true,
+              "ttft_ms": 11.91679087238846,
+              "decode_tps": -8.826455824407308,
+              "ms": 9.76604925184381
+            },
+            {
+              "block": "revised",
+              "task": "week",
+              "budget": 512,
+              "match": true,
+              "ttft_ms": 1.6029838028393195,
+              "decode_tps": 2.111450164214279,
+              "ms": -1.9969315265705445
+            }
+          ]
+        }
+      },
+      "radio": {
+        "data": {
+          "stock-fresh-q4": {
+            "n": 3,
+            "drafts": 0,
+            "accepted": 0,
+            "targetPasses": 893,
+            "totalMs": 83379.10312400004,
+            "pooledTps": 11.027157907668371,
+            "ttft_ms": 762.8401669999585,
+            "decode_tps": 11.050568919031464,
+            "ms": 24766.530666
+          },
+          "mtp3-cost-q4": {
+            "n": 3,
+            "drafts": 834,
+            "accepted": 411,
+            "targetPasses": 482,
+            "totalMs": 85684.60454200004,
+            "pooledTps": 10.799465706454825,
+            "ttft_ms": 935.7307920000749,
+            "decode_tps": 10.888441668640635,
+            "ms": 24771.601250000007
+          },
+          "mtp3-kv-q4": {
+            "n": 3,
+            "drafts": 1333,
+            "accepted": 446,
+            "targetPasses": 447,
+            "totalMs": 73759.43491799997,
+            "pooledTps": 12.475406003290294,
+            "ttft_ms": 702.9631669999944,
+            "decode_tps": 12.417459099873687,
+            "ms": 21238.565334
+          }
+        },
+        "fixed": {
+          "n": 3,
+          "matches": 3,
+          "ttft_ms": {
+            "pct": 1.8657578108473682,
+            "wins": 1
+          },
+          "decode_tps": {
+            "pct": 15.944919571249905,
+            "wins": 3
+          },
+          "ms": {
+            "pct": -14.244891137874482,
+            "wins": 3
+          },
+          "joint": 1,
+          "pairs": [
+            {
+              "block": "revised",
+              "task": "radio",
+              "budget": 256,
+              "match": true,
+              "ttft_ms": -26.510048866060377,
+              "decode_tps": 15.944919571249905,
+              "ms": -14.244891137874482
+            },
+            {
+              "block": "revised",
+              "task": "radio",
+              "budget": 512,
+              "match": true,
+              "ttft_ms": 3.057424140215037,
+              "decode_tps": 10.441426794808862,
+              "ms": -9.273513450082172
+            },
+            {
+              "block": "revised",
+              "task": "radio",
+              "budget": 128,
+              "match": true,
+              "ttft_ms": 1.8657578108473682,
+              "decode_tps": 19.125891753968084,
+              "ms": -14.886024364647055
+            }
+          ]
+        },
+        "cost": {
+          "n": 3,
+          "matches": 3,
+          "ttft_ms": {
+            "pct": 22.664069418374755,
+            "wins": 0
+          },
+          "decode_tps": {
+            "pct": 1.6681016118367031,
+            "wins": 2
+          },
+          "ms": {
+            "pct": 0.020473533691056645,
+            "wins": 1
+          },
+          "joint": 0,
+          "pairs": [
+            {
+              "block": "revised",
+              "task": "radio",
+              "budget": 256,
+              "match": true,
+              "ttft_ms": 41.370716065374324,
+              "decode_tps": 1.6681016118367031,
+              "ms": 0.020473533691056645
+            },
+            {
+              "block": "revised",
+              "task": "radio",
+              "budget": 512,
+              "match": true,
+              "ttft_ms": 4.3503035940402945,
+              "decode_tps": -4.877084578746437,
+              "ms": 5.115916769433104
+            },
+            {
+              "block": "revised",
+              "task": "radio",
+              "budget": 128,
+              "match": true,
+              "ttft_ms": 22.664069418374755,
+              "decode_tps": 2.560151552344636,
+              "ms": -0.8547770212698702
+            }
+          ]
+        },
+        "direct": {
+          "n": 3,
+          "matches": 3,
+          "ttft_ms": {
+            "pct": 20.417372878281004,
+            "wins": 0
+          },
+          "decode_tps": {
+            "pct": -13.870258487348085,
+            "wins": 0
+          },
+          "ms": {
+            "pct": 16.48524491851977,
+            "wins": 0
+          },
+          "joint": 0,
+          "pairs": [
+            {
+              "block": "revised",
+              "task": "radio",
+              "budget": 256,
+              "match": true,
+              "ttft_ms": 92.36741062423368,
+              "decode_tps": -12.313448499690294,
+              "ms": 16.635002696458546
+            },
+            {
+              "block": "revised",
+              "task": "radio",
+              "budget": 512,
+              "match": true,
+              "ttft_ms": 1.254523353956749,
+              "decode_tps": -13.870258487348085,
+              "ms": 15.860230861688018
+            },
+            {
+              "block": "revised",
+              "task": "radio",
+              "budget": 128,
+              "match": true,
+              "ttft_ms": 20.417372878281004,
+              "decode_tps": -13.906078651513344,
+              "ms": 16.48524491851977
+            }
+          ]
+        }
+      },
+      "rivers": {
+        "data": {
+          "mtp3-kv-q4": {
+            "n": 3,
+            "drafts": 1470,
+            "accepted": 399,
+            "targetPasses": 494,
+            "totalMs": 95020.832001,
+            "pooledTps": 9.646807715316072,
+            "ttft_ms": 791.8364999999758,
+            "decode_tps": 9.490721024405323,
+            "ms": 27583.911416999996
+          },
+          "stock-fresh-q4": {
+            "n": 3,
+            "drafts": 0,
+            "accepted": 0,
+            "targetPasses": 893,
+            "totalMs": 88447.20033300004,
+            "pooledTps": 10.34265604578583,
+            "ttft_ms": 685.9095830000006,
+            "decode_tps": 11.520958044572591,
+            "ms": 22809.188542000018
+          },
+          "mtp3-cost-q4": {
+            "n": 3,
+            "drafts": 894,
+            "accepted": 373,
+            "targetPasses": 520,
+            "totalMs": 88113.54208300001,
+            "pooledTps": 10.439741249434903,
+            "ttft_ms": 844.1950829999987,
+            "decode_tps": 10.425360249106845,
+            "ms": 24908.23870799999
+          }
+        },
+        "fixed": {
+          "n": 3,
+          "matches": 3,
+          "ttft_ms": {
+            "pct": 6.39811565395032,
+            "wins": 0
+          },
+          "decode_tps": {
+            "pct": -17.62211972574358,
+            "wins": 1
+          },
+          "ms": {
+            "pct": 20.933330732954293,
+            "wins": 1
+          },
+          "joint": 0,
+          "pairs": [
+            {
+              "block": "revised",
+              "task": "rivers",
+              "budget": 512,
+              "match": true,
+              "ttft_ms": 37.62016137336936,
+              "decode_tps": 1.8859819864043725,
+              "ms": -1.3488094401487127
+            },
+            {
+              "block": "revised",
+              "task": "rivers",
+              "budget": 128,
+              "match": true,
+              "ttft_ms": 6.39811565395032,
+              "decode_tps": -18.400978697227455,
+              "ms": 21.526075625933096
+            },
+            {
+              "block": "revised",
+              "task": "rivers",
+              "budget": 256,
+              "match": true,
+              "ttft_ms": 5.913201589961603,
+              "decode_tps": -17.62211972574358,
+              "ms": 20.933330732954293
+            }
+          ]
+        },
+        "cost": {
+          "n": 3,
+          "matches": 3,
+          "ttft_ms": {
+            "pct": 24.952539997323232,
+            "wins": 1
+          },
+          "decode_tps": {
+            "pct": -8.022208137930742,
+            "wins": 1
+          },
+          "ms": {
+            "pct": 9.202651651262638,
+            "wins": 1
+          },
+          "joint": 0,
+          "pairs": [
+            {
+              "block": "revised",
+              "task": "rivers",
+              "budget": 512,
+              "match": true,
+              "ttft_ms": 49.8302193862219,
+              "decode_tps": 8.57402394163367,
+              "ms": -7.162374722783593
+            },
+            {
+              "block": "revised",
+              "task": "rivers",
+              "budget": 128,
+              "match": true,
+              "ttft_ms": -5.521448896229753,
+              "decode_tps": -11.791586976087187,
+              "ms": 12.169875033167576
+            },
+            {
+              "block": "revised",
+              "task": "rivers",
+              "budget": 256,
+              "match": true,
+              "ttft_ms": 24.952539997323232,
+              "decode_tps": -8.022208137930742,
+              "ms": 9.202651651262638
+            }
+          ]
+        },
+        "direct": {
+          "n": 3,
+          "matches": 3,
+          "ttft_ms": {
+            "pct": 8.872288690118669,
+            "wins": 1
+          },
+          "decode_tps": {
+            "pct": 8.09984190449562,
+            "wins": 3
+          },
+          "ms": {
+            "pct": -7.69892432103595,
+            "wins": 3
+          },
+          "joint": 1,
+          "pairs": [
+            {
+              "block": "revised",
+              "task": "rivers",
+              "budget": 512,
+              "match": true,
+              "ttft_ms": 8.872288690118669,
+              "decode_tps": 6.564241542199345,
+              "ms": -5.893051315085563
+            },
+            {
+              "block": "revised",
+              "task": "rivers",
+              "budget": 128,
+              "match": true,
+              "ttft_ms": -11.20279666319216,
+              "decode_tps": 8.09984190449562,
+              "ms": -7.69892432103595
+            },
+            {
+              "block": "revised",
+              "task": "rivers",
+              "budget": 256,
+              "match": true,
+              "ttft_ms": 17.976360001911363,
+              "decode_tps": 11.653506445968675,
+              "ms": -9.700120728168326
+            }
+          ]
+        }
+      }
+    },
+    "byLength": {
+      "128": {
+        "data": {
+          "mtp3-cost-q4": {
+            "n": 3,
+            "drafts": 415,
+            "accepted": 195,
+            "targetPasses": 186,
+            "totalMs": 36744.919250000006,
+            "pooledTps": 11.15909629651146,
+            "ttft_ms": 935.7307920000749,
+            "decode_tps": 11.518152422703373,
+            "ms": 11989.583999999999
+          },
+          "mtp3-kv-q4": {
+            "n": 3,
+            "drafts": 540,
+            "accepted": 199,
+            "targetPasses": 182,
+            "totalMs": 34502.36346000001,
+            "pooledTps": 11.985312298373056,
+            "ttft_ms": 791.8364999999758,
+            "decode_tps": 13.84179609075259,
+            "ms": 10289.771834
+          },
+          "stock-fresh-q4": {
+            "n": 3,
+            "drafts": 0,
+            "accepted": 0,
+            "targetPasses": 381,
+            "totalMs": 37841.89162500006,
+            "pooledTps": 10.685636541598328,
+            "ttft_ms": 744.2204170000041,
+            "decode_tps": 11.555725265666496,
+            "ms": 11734.443625000014
+          }
+        },
+        "fixed": {
+          "n": 3,
+          "matches": 3,
+          "ttft_ms": {
+            "pct": 6.39811565395032,
+            "wins": 0
+          },
+          "decode_tps": {
+            "pct": 19.125891753968084,
+            "wins": 2
+          },
+          "ms": {
+            "pct": -14.886024364647055,
+            "wins": 2
+          },
+          "joint": 0,
+          "pairs": [
+            {
+              "block": "revised",
+              "task": "week",
+              "budget": 128,
+              "match": true,
+              "ttft_ms": 68.44145224639671,
+              "decode_tps": 50.189662019447255,
+              "ms": -28.61600519976988
+            },
+            {
+              "block": "revised",
+              "task": "rivers",
+              "budget": 128,
+              "match": true,
+              "ttft_ms": 6.39811565395032,
+              "decode_tps": -18.400978697227455,
+              "ms": 21.526075625933096
+            },
+            {
+              "block": "revised",
+              "task": "radio",
+              "budget": 128,
+              "match": true,
+              "ttft_ms": 1.8657578108473682,
+              "decode_tps": 19.125891753968084,
+              "ms": -14.886024364647055
+            }
+          ]
+        },
+        "cost": {
+          "n": 3,
+          "matches": 3,
+          "ttft_ms": {
+            "pct": 22.664069418374755,
+            "wins": 1
+          },
+          "decode_tps": {
+            "pct": 2.560151552344636,
+            "wins": 2
+          },
+          "ms": {
+            "pct": -0.8547770212698702,
+            "wins": 2
+          },
+          "joint": 0,
+          "pairs": [
+            {
+              "block": "revised",
+              "task": "week",
+              "budget": 128,
+              "match": true,
+              "ttft_ms": 41.79871302450775,
+              "decode_tps": 24.57004245022427,
+              "ms": -16.8237726044682
+            },
+            {
+              "block": "revised",
+              "task": "rivers",
+              "budget": 128,
+              "match": true,
+              "ttft_ms": -5.521448896229753,
+              "decode_tps": -11.791586976087187,
+              "ms": 12.169875033167576
+            },
+            {
+              "block": "revised",
+              "task": "radio",
+              "budget": 128,
+              "match": true,
+              "ttft_ms": 22.664069418374755,
+              "decode_tps": 2.560151552344636,
+              "ms": -0.8547770212698702
+            }
+          ]
+        },
+        "direct": {
+          "n": 3,
+          "matches": 3,
+          "ttft_ms": {
+            "pct": -11.20279666319216,
+            "wins": 2
+          },
+          "decode_tps": {
+            "pct": -13.906078651513344,
+            "wins": 1
+          },
+          "ms": {
+            "pct": 16.48524491851977,
+            "wins": 1
+          },
+          "joint": 1,
+          "pairs": [
+            {
+              "block": "revised",
+              "task": "week",
+              "budget": 128,
+              "match": true,
+              "ttft_ms": -15.817210589538167,
+              "decode_tps": -17.058177789830598,
+              "ms": 16.51943496340116
+            },
+            {
+              "block": "revised",
+              "task": "rivers",
+              "budget": 128,
+              "match": true,
+              "ttft_ms": -11.20279666319216,
+              "decode_tps": 8.09984190449562,
+              "ms": -7.69892432103595
+            },
+            {
+              "block": "revised",
+              "task": "radio",
+              "budget": 128,
+              "match": true,
+              "ttft_ms": 20.417372878281004,
+              "decode_tps": -13.906078651513344,
+              "ms": 16.48524491851977
+            }
+          ]
+        }
+      },
+      "256": {
+        "data": {
+          "stock-fresh-q4": {
+            "n": 3,
+            "drafts": 0,
+            "accepted": 0,
+            "targetPasses": 765,
+            "totalMs": 70596.00245800006,
+            "pooledTps": 11.202912285646835,
+            "ttft_ms": 678.03125,
+            "decode_tps": 11.41335260205639,
+            "ms": 23020.283250000037
+          },
+          "mtp3-cost-q4": {
+            "n": 3,
+            "drafts": 764,
+            "accepted": 351,
+            "targetPasses": 414,
+            "totalMs": 70322.30345800001,
+            "pooledTps": 11.362848592129353,
+            "ttft_ms": 844.1950829999987,
+            "decode_tps": 10.888441668640635,
+            "ms": 24771.601250000007
+          },
+          "mtp3-kv-q4": {
+            "n": 3,
+            "drafts": 1140,
+            "accepted": 381,
+            "targetPasses": 384,
+            "totalMs": 67628.34946000001,
+            "pooledTps": 11.680466063099038,
+            "ttft_ms": 715.5629169999156,
+            "decode_tps": 12.417459099873687,
+            "ms": 21238.565334
+          }
+        },
+        "fixed": {
+          "n": 3,
+          "matches": 3,
+          "ttft_ms": {
+            "pct": 5.579413485736429,
+            "wins": 1
+          },
+          "decode_tps": {
+            "pct": 15.944919571249905,
+            "wins": 2
+          },
+          "ms": {
+            "pct": -14.244891137874482,
+            "wins": 2
+          },
+          "joint": 1,
+          "pairs": [
+            {
+              "block": "revised",
+              "task": "radio",
+              "budget": 256,
+              "match": true,
+              "ttft_ms": -26.510048866060377,
+              "decode_tps": 15.944919571249905,
+              "ms": -14.244891137874482
+            },
+            {
+              "block": "revised",
+              "task": "week",
+              "budget": 256,
+              "match": true,
+              "ttft_ms": 5.579413485736429,
+              "decode_tps": 23.506014669435316,
+              "ms": -18.30737917180064
+            },
+            {
+              "block": "revised",
+              "task": "rivers",
+              "budget": 256,
+              "match": true,
+              "ttft_ms": 5.913201589961603,
+              "decode_tps": -17.62211972574358,
+              "ms": 20.933330732954293
+            }
+          ]
+        },
+        "cost": {
+          "n": 3,
+          "matches": 3,
+          "ttft_ms": {
+            "pct": 24.952539997323232,
+            "wins": 0
+          },
+          "decode_tps": {
+            "pct": 1.6681016118367031,
+            "wins": 2
+          },
+          "ms": {
+            "pct": 0.020473533691056645,
+            "wins": 1
+          },
+          "joint": 0,
+          "pairs": [
+            {
+              "block": "revised",
+              "task": "radio",
+              "budget": 256,
+              "match": true,
+              "ttft_ms": 41.370716065374324,
+              "decode_tps": 1.6681016118367031,
+              "ms": 0.020473533691056645
+            },
+            {
+              "block": "revised",
+              "task": "week",
+              "budget": 256,
+              "match": true,
+              "ttft_ms": 18.16109139512594,
+              "decode_tps": 12.604810844151594,
+              "ms": -10.329237586596685
+            },
+            {
+              "block": "revised",
+              "task": "rivers",
+              "budget": 256,
+              "match": true,
+              "ttft_ms": 24.952539997323232,
+              "decode_tps": -8.022208137930742,
+              "ms": 9.202651651262638
+            }
+          ]
+        },
+        "direct": {
+          "n": 3,
+          "matches": 3,
+          "ttft_ms": {
+            "pct": 17.976360001911363,
+            "wins": 0
+          },
+          "decode_tps": {
+            "pct": -8.826455824407308,
+            "wins": 1
+          },
+          "ms": {
+            "pct": 9.76604925184381,
+            "wins": 1
+          },
+          "joint": 0,
+          "pairs": [
+            {
+              "block": "revised",
+              "task": "radio",
+              "budget": 256,
+              "match": true,
+              "ttft_ms": 92.36741062423368,
+              "decode_tps": -12.313448499690294,
+              "ms": 16.635002696458546
+            },
+            {
+              "block": "revised",
+              "task": "week",
+              "budget": 256,
+              "match": true,
+              "ttft_ms": 11.91679087238846,
+              "decode_tps": -8.826455824407308,
+              "ms": 9.76604925184381
+            },
+            {
+              "block": "revised",
+              "task": "rivers",
+              "budget": 256,
+              "match": true,
+              "ttft_ms": 17.976360001911363,
+              "decode_tps": 11.653506445968675,
+              "ms": -9.700120728168326
+            }
+          ]
+        }
+      },
+      "512": {
+        "data": {
+          "mtp3-kv-q4": {
+            "n": 3,
+            "drafts": 2286,
+            "accepted": 769,
+            "targetPasses": 764,
+            "totalMs": 132451.69204200007,
+            "pooledTps": 11.783187399483728,
+            "ttft_ms": 708.5588750001043,
+            "decode_tps": 12.204405983122037,
+            "ms": 42568.686791999964
+          },
+          "stock-fresh-q4": {
+            "n": 3,
+            "drafts": 0,
+            "accepted": 0,
+            "targetPasses": 1533,
+            "totalMs": 148236.4726240001,
+            "pooledTps": 10.491021541896096,
+            "ttft_ms": 685.9095830000006,
+            "decode_tps": 10.950314000253943,
+            "ms": 47413.103625000105
+          },
+          "mtp3-cost-q4": {
+            "n": 3,
+            "drafts": 1613,
+            "accepted": 741,
+            "targetPasses": 792,
+            "totalMs": 135336.46137600008,
+            "pooledTps": 11.53659299992705,
+            "ttft_ms": 719.9169589999365,
+            "decode_tps": 10.511623326417634,
+            "ms": 49320.17879200005
+          }
+        },
+        "fixed": {
+          "n": 3,
+          "matches": 3,
+          "ttft_ms": {
+            "pct": 3.057424140215037,
+            "wins": 1
+          },
+          "decode_tps": {
+            "pct": 10.441426794808862,
+            "wins": 3
+          },
+          "ms": {
+            "pct": -9.273513450082172,
+            "wins": 3
+          },
+          "joint": 1,
+          "pairs": [
+            {
+              "block": "revised",
+              "task": "rivers",
+              "budget": 512,
+              "match": true,
+              "ttft_ms": 37.62016137336936,
+              "decode_tps": 1.8859819864043725,
+              "ms": -1.3488094401487127
+            },
+            {
+              "block": "revised",
+              "task": "radio",
+              "budget": 512,
+              "match": true,
+              "ttft_ms": 3.057424140215037,
+              "decode_tps": 10.441426794808862,
+              "ms": -9.273513450082172
+            },
+            {
+              "block": "revised",
+              "task": "week",
+              "budget": 512,
+              "match": true,
+              "ttft_ms": -5.2443908186885935,
+              "decode_tps": 29.633349763327054,
+              "ms": -22.581542456449945
+            }
+          ]
+        },
+        "cost": {
+          "n": 3,
+          "matches": 3,
+          "ttft_ms": {
+            "pct": 4.3503035940402945,
+            "wins": 1
+          },
+          "decode_tps": {
+            "pct": 8.57402394163367,
+            "wins": 2
+          },
+          "ms": {
+            "pct": -7.162374722783593,
+            "wins": 2
+          },
+          "joint": 1,
+          "pairs": [
+            {
+              "block": "revised",
+              "task": "rivers",
+              "budget": 512,
+              "match": true,
+              "ttft_ms": 49.8302193862219,
+              "decode_tps": 8.57402394163367,
+              "ms": -7.162374722783593
+            },
+            {
+              "block": "revised",
+              "task": "radio",
+              "budget": 512,
+              "match": true,
+              "ttft_ms": 4.3503035940402945,
+              "decode_tps": -4.877084578746437,
+              "ms": 5.115916769433104
+            },
+            {
+              "block": "revised",
+              "task": "week",
+              "budget": 512,
+              "match": true,
+              "ttft_ms": -3.725473751230446,
+              "decode_tps": 32.370493339781305,
+              "ms": -24.127536042521736
+            }
+          ]
+        },
+        "direct": {
+          "n": 3,
+          "matches": 3,
+          "ttft_ms": {
+            "pct": 1.6029838028393195,
+            "wins": 0
+          },
+          "decode_tps": {
+            "pct": 2.111450164214279,
+            "wins": 2
+          },
+          "ms": {
+            "pct": -1.9969315265705445,
+            "wins": 2
+          },
+          "joint": 0,
+          "pairs": [
+            {
+              "block": "revised",
+              "task": "rivers",
+              "budget": 512,
+              "match": true,
+              "ttft_ms": 8.872288690118669,
+              "decode_tps": 6.564241542199345,
+              "ms": -5.893051315085563
+            },
+            {
+              "block": "revised",
+              "task": "radio",
+              "budget": 512,
+              "match": true,
+              "ttft_ms": 1.254523353956749,
+              "decode_tps": -13.870258487348085,
+              "ms": 15.860230861688018
+            },
+            {
+              "block": "revised",
+              "task": "week",
+              "budget": 512,
+              "match": true,
+              "ttft_ms": 1.6029838028393195,
+              "decode_tps": 2.111450164214279,
+              "ms": -1.9969315265705445
+            }
+          ]
+        }
+      }
+    },
+    "intervals": {
+      "week": {
+        "stock-fresh-q4": [
+          11.436010839458417,
+          11.06090604742187,
+          10.893922128048956,
+          10.459656303512483
+        ],
+        "mtp3-kv-q4": [
+          15.935019082054943,
+          12.646664410768473,
+          14.993336603950095,
+          13.661773577049228
+        ],
+        "mtp3-cost-q4": [
+          15.395891406352803,
+          13.346125455560301,
+          13.935111507088378,
+          15.556473831519309
+        ]
+      },
+      "radio": {
+        "stock-fresh-q4": [
+          11.817615025232145,
+          10.861799690105629,
+          10.81931083880232,
+          10.77492983216696
+        ],
+        "mtp3-kv-q4": [
+          13.732365910487156,
+          11.600549838873595,
+          12.261671249027236,
+          11.481547837718468
+        ],
+        "mtp3-cost-q4": [
+          9.873836727016622,
+          10.594259282548068,
+          11.109427860169847,
+          10.538244364523111
+        ]
+      },
+      "rivers": {
+        "stock-fresh-q4": [
+          11.483342667033439,
+          10.334341897148802,
+          8.336576466193877,
+          8.878057607435686
+        ],
+        "mtp3-kv-q4": [
+          9.893974924456913,
+          8.983851185546149,
+          10.706715992589764,
+          9.702297201167035
+        ],
+        "mtp3-cost-q4": [
+          10.966928582487704,
+          10.15626790215786,
+          10.052010811997798,
+          10.580722762145628
+        ]
+      }
+    }
+  },
+  "shared": {
+    "all": {
+      "data": {
+        "mtp3-kv-q4": {
+          "n": 16,
+          "drafts": 92,
+          "accepted": 40,
+          "targetPasses": 40,
+          "totalMs": 16023.333666000013,
+          "pooledTps": 13.248376831806802,
+          "ttft_ms": 519.9317500000016,
+          "decode_tps": 12.606056260658468,
+          "ms": 954.8901040000019
+        },
+        "mtp3-fused-q4": {
+          "n": 16,
+          "drafts": 92,
+          "accepted": 40,
+          "targetPasses": 40,
+          "totalMs": 18260.619708000006,
+          "pooledTps": 13.045548443354113,
+          "ttft_ms": 639.2714375000005,
+          "decode_tps": 12.044925906751331,
+          "ms": 1066.6833125000012
+        }
+      },
+      "shared": {
+        "n": 16,
+        "matches": 16,
+        "ttft_ms": {
+          "pct": 15.977396737351635,
+          "wins": 1
+        },
+        "decode_tps": {
+          "pct": -1.9683096720538584,
+          "wins": 7
+        },
+        "ms": {
+          "pct": 9.440516896018181,
+          "wins": 3
+        },
+        "joint": 0,
+        "pairs": [
+          {
+            "block": "shared",
+            "task": "dinner",
+            "budget": 6,
+            "match": true,
+            "ttft_ms": 32.88254526733094,
+            "decode_tps": 51.63986608492222,
+            "ms": -3.3719954350485026
+          },
+          {
+            "block": "shared",
+            "task": "followup",
+            "budget": 6,
+            "match": true,
+            "ttft_ms": 8.408776914136062,
+            "decode_tps": -6.13119212665898,
+            "ms": 7.977543035593371
+          },
+          {
+            "block": "shared",
+            "task": "explain",
+            "budget": 6,
+            "match": true,
+            "ttft_ms": 54.306436568489524,
+            "decode_tps": -17.037635975008115,
+            "ms": 38.34189361677775
+          },
+          {
+            "block": "shared",
+            "task": "writing",
+            "budget": 6,
+            "match": true,
+            "ttft_ms": 9.864481617459141,
+            "decode_tps": 10.148977024407202,
+            "ms": 2.7015593687574224
+          },
+          {
+            "block": "shared",
+            "task": "followup",
+            "budget": 6,
+            "match": true,
+            "ttft_ms": 4.637525910522067,
+            "decode_tps": -34.03956017016624,
+            "ms": 15.15401467210944
+          },
+          {
+            "block": "shared",
+            "task": "explain",
+            "budget": 6,
+            "match": true,
+            "ttft_ms": 22.090311857244128,
+            "decode_tps": 1.9998198578475401,
+            "ms": 10.857336906824244
+          },
+          {
+            "block": "shared",
+            "task": "writing",
+            "budget": 6,
+            "match": true,
+            "ttft_ms": 7.856167982110529,
+            "decode_tps": -7.704587108552952,
+            "ms": 8.023696885212118
+          },
+          {
+            "block": "shared",
+            "task": "dinner",
+            "budget": 6,
+            "match": true,
+            "ttft_ms": 5.8165114443262445,
+            "decode_tps": -3.5348500234877567,
+            "ms": 4.8426093774640355
+          },
+          {
+            "block": "shared",
+            "task": "explain",
+            "budget": 6,
+            "match": true,
+            "ttft_ms": 79.14769071482051,
+            "decode_tps": -28.600008975789702,
+            "ms": 59.752859586028876
+          },
+          {
+            "block": "shared",
+            "task": "writing",
+            "budget": 6,
+            "match": true,
+            "ttft_ms": 23.851978349480053,
+            "decode_tps": 8.951879275271146,
+            "ms": 11.86209614667051
+          },
+          {
+            "block": "shared",
+            "task": "dinner",
+            "budget": 6,
+            "match": true,
+            "ttft_ms": -17.08583750999354,
+            "decode_tps": -5.343243614379956,
+            "ms": -8.426654906378495
+          },
+          {
+            "block": "shared",
+            "task": "followup",
+            "budget": 6,
+            "match": true,
+            "ttft_ms": 50.48400511142752,
+            "decode_tps": 8.979994012542925,
+            "ms": 36.28146135611703
+          },
+          {
+            "block": "shared",
+            "task": "writing",
+            "budget": 6,
+            "match": true,
+            "ttft_ms": 3.4544666137201308,
+            "decode_tps": -4.774408835959443,
+            "ms": 3.972028763494051
+          },
+          {
+            "block": "shared",
+            "task": "dinner",
+            "budget": 6,
+            "match": true,
+            "ttft_ms": 22.63457640696307,
+            "decode_tps": -0.4017693206199602,
+            "ms": 12.920423659499658
+          },
+          {
+            "block": "shared",
+            "task": "followup",
+            "budget": 6,
+            "match": true,
+            "ttft_ms": 37.87798981581256,
+            "decode_tps": 33.99833506543122,
+            "ms": 19.452805289531284
+          },
+          {
+            "block": "shared",
+            "task": "explain",
+            "budget": 6,
+            "match": true,
+            "ttft_ms": 4.168303841941978,
+            "decode_tps": 8.28107809900449,
+            "ms": -1.4262409988313074
+          }
+        ]
+      }
+    },
+    "byTask": {
+      "dinner": {
+        "data": {
+          "mtp3-kv-q4": {
+            "n": 4,
+            "drafts": 24,
+            "accepted": 8,
+            "targetPasses": 12,
+            "totalMs": 4188.236333000004,
+            "pooledTps": 10.511719486885898,
+            "ttft_ms": 532.7835210000003,
+            "decode_tps": 11.616017430274297,
+            "ms": 1040.456166500002
+          },
+          "mtp3-fused-q4": {
+            "n": 4,
+            "drafts": 24,
+            "accepted": 8,
+            "targetPasses": 12,
+            "totalMs": 4223.2559169999995,
+            "pooledTps": 11.552366862525725,
+            "ttft_ms": 618.2627709999997,
+            "decode_tps": 11.583297283371945,
+            "ms": 1054.1671669999996
+          }
+        },
+        "shared": {
+          "n": 4,
+          "matches": 4,
+          "ttft_ms": {
+            "pct": 14.225543925644658,
+            "wins": 1
+          },
+          "decode_tps": {
+            "pct": -1.9683096720538584,
+            "wins": 1
+          },
+          "ms": {
+            "pct": 0.7353069712077664,
+            "wins": 2
+          },
+          "joint": 0,
+          "pairs": [
+            {
+              "block": "shared",
+              "task": "dinner",
+              "budget": 6,
+              "match": true,
+              "ttft_ms": 32.88254526733094,
+              "decode_tps": 51.63986608492222,
+              "ms": -3.3719954350485026
+            },
+            {
+              "block": "shared",
+              "task": "dinner",
+              "budget": 6,
+              "match": true,
+              "ttft_ms": 5.8165114443262445,
+              "decode_tps": -3.5348500234877567,
+              "ms": 4.8426093774640355
+            },
+            {
+              "block": "shared",
+              "task": "dinner",
+              "budget": 6,
+              "match": true,
+              "ttft_ms": -17.08583750999354,
+              "decode_tps": -5.343243614379956,
+              "ms": -8.426654906378495
+            },
+            {
+              "block": "shared",
+              "task": "dinner",
+              "budget": 6,
+              "match": true,
+              "ttft_ms": 22.63457640696307,
+              "decode_tps": -0.4017693206199602,
+              "ms": 12.920423659499658
+            }
+          ]
+        }
+      },
+      "followup": {
+        "data": {
+          "mtp3-fused-q4": {
+            "n": 4,
+            "drafts": 24,
+            "accepted": 12,
+            "targetPasses": 8,
+            "totalMs": 5929.173291999999,
+            "pooledTps": 15.773006972090208,
+            "ttft_ms": 1143.217562499999,
+            "decode_tps": 17.33576052642149,
+            "ms": 1496.7806874999987
+          },
+          "mtp3-kv-q4": {
+            "n": 4,
+            "drafts": 24,
+            "accepted": 12,
+            "targetPasses": 8,
+            "totalMs": 4954.752458,
+            "pooledTps": 16.317544866637725,
+            "ttft_ms": 924.0288124999997,
+            "decode_tps": 17.535748589884825,
+            "ms": 1225.8630624999992
+          }
+        },
+        "shared": {
+          "n": 4,
+          "matches": 4,
+          "ttft_ms": {
+            "pct": 23.143383364974312,
+            "wins": 0
+          },
+          "decode_tps": {
+            "pct": 1.4244009429419724,
+            "wins": 2
+          },
+          "ms": {
+            "pct": 17.303409980820362,
+            "wins": 0
+          },
+          "joint": 0,
+          "pairs": [
+            {
+              "block": "shared",
+              "task": "followup",
+              "budget": 6,
+              "match": true,
+              "ttft_ms": 8.408776914136062,
+              "decode_tps": -6.13119212665898,
+              "ms": 7.977543035593371
+            },
+            {
+              "block": "shared",
+              "task": "followup",
+              "budget": 6,
+              "match": true,
+              "ttft_ms": 4.637525910522067,
+              "decode_tps": -34.03956017016624,
+              "ms": 15.15401467210944
+            },
+            {
+              "block": "shared",
+              "task": "followup",
+              "budget": 6,
+              "match": true,
+              "ttft_ms": 50.48400511142752,
+              "decode_tps": 8.979994012542925,
+              "ms": 36.28146135611703
+            },
+            {
+              "block": "shared",
+              "task": "followup",
+              "budget": 6,
+              "match": true,
+              "ttft_ms": 37.87798981581256,
+              "decode_tps": 33.99833506543122,
+              "ms": 19.452805289531284
+            }
+          ]
+        }
+      },
+      "explain": {
+        "data": {
+          "mtp3-kv-q4": {
+            "n": 4,
+            "drafts": 28,
+            "accepted": 8,
+            "targetPasses": 12,
+            "totalMs": 3801.801333000005,
+            "pooledTps": 11.017308419033709,
+            "ttft_ms": 496.82137500000135,
+            "decode_tps": 11.135230674318496,
+            "ms": 954.8901040000019
+          },
+          "mtp3-fused-q4": {
+            "n": 4,
+            "drafts": 28,
+            "accepted": 8,
+            "targetPasses": 12,
+            "totalMs": 4825.885584000005,
+            "pooledTps": 9.733685356347081,
+            "ttft_ms": 684.0261460000002,
+            "decode_tps": 10.49780978802299,
+            "ms": 1164.1447500000004
+          }
+        },
+        "shared": {
+          "n": 4,
+          "matches": 4,
+          "ttft_ms": {
+            "pct": 38.198374212866824,
+            "wins": 0
+          },
+          "decode_tps": {
+            "pct": -7.518908058580287,
+            "wins": 2
+          },
+          "ms": {
+            "pct": 24.599615261801,
+            "wins": 1
+          },
+          "joint": 0,
+          "pairs": [
+            {
+              "block": "shared",
+              "task": "explain",
+              "budget": 6,
+              "match": true,
+              "ttft_ms": 54.306436568489524,
+              "decode_tps": -17.037635975008115,
+              "ms": 38.34189361677775
+            },
+            {
+              "block": "shared",
+              "task": "explain",
+              "budget": 6,
+              "match": true,
+              "ttft_ms": 22.090311857244128,
+              "decode_tps": 1.9998198578475401,
+              "ms": 10.857336906824244
+            },
+            {
+              "block": "shared",
+              "task": "explain",
+              "budget": 6,
+              "match": true,
+              "ttft_ms": 79.14769071482051,
+              "decode_tps": -28.600008975789702,
+              "ms": 59.752859586028876
+            },
+            {
+              "block": "shared",
+              "task": "explain",
+              "budget": 6,
+              "match": true,
+              "ttft_ms": 4.168303841941978,
+              "decode_tps": 8.28107809900449,
+              "ms": -1.4262409988313074
+            }
+          ]
+        }
+      },
+      "writing": {
+        "data": {
+          "mtp3-fused-q4": {
+            "n": 4,
+            "drafts": 16,
+            "accepted": 12,
+            "targetPasses": 8,
+            "totalMs": 3282.3049150000006,
+            "pooledTps": 18.545928146752047,
+            "ttft_ms": 535.548145499999,
+            "decode_tps": 18.654036810104294,
+            "ms": 808.7686035000006
+          },
+          "mtp3-kv-q4": {
+            "n": 4,
+            "drafts": 16,
+            "accepted": 12,
+            "targetPasses": 8,
+            "totalMs": 3078.543542000003,
+            "pooledTps": 18.267554607801475,
+            "ttft_ms": 490.64166699999987,
+            "decode_tps": 18.356239279710383,
+            "ms": 774.497021000001
+          }
+        },
+        "shared": {
+          "n": 4,
+          "matches": 4,
+          "ttft_ms": {
+            "pct": 8.860324799784834,
+            "wins": 0
+          },
+          "decode_tps": {
+            "pct": 2.0887352196558515,
+            "wins": 2
+          },
+          "ms": {
+            "pct": 5.997862824353085,
+            "wins": 0
+          },
+          "joint": 0,
+          "pairs": [
+            {
+              "block": "shared",
+              "task": "writing",
+              "budget": 6,
+              "match": true,
+              "ttft_ms": 9.864481617459141,
+              "decode_tps": 10.148977024407202,
+              "ms": 2.7015593687574224
+            },
+            {
+              "block": "shared",
+              "task": "writing",
+              "budget": 6,
+              "match": true,
+              "ttft_ms": 7.856167982110529,
+              "decode_tps": -7.704587108552952,
+              "ms": 8.023696885212118
+            },
+            {
+              "block": "shared",
+              "task": "writing",
+              "budget": 6,
+              "match": true,
+              "ttft_ms": 23.851978349480053,
+              "decode_tps": 8.951879275271146,
+              "ms": 11.86209614667051
+            },
+            {
+              "block": "shared",
+              "task": "writing",
+              "budget": 6,
+              "match": true,
+              "ttft_ms": 3.4544666137201308,
+              "decode_tps": -4.774408835959443,
+              "ms": 3.972028763494051
+            }
+          ]
+        }
+      }
+    },
+    "byLength": {
+      "6": {
+        "data": {
+          "mtp3-kv-q4": {
+            "n": 16,
+            "drafts": 92,
+            "accepted": 40,
+            "targetPasses": 40,
+            "totalMs": 16023.333666000013,
+            "pooledTps": 13.248376831806802,
+            "ttft_ms": 519.9317500000016,
+            "decode_tps": 12.606056260658468,
+            "ms": 954.8901040000019
+          },
+          "mtp3-fused-q4": {
+            "n": 16,
+            "drafts": 92,
+            "accepted": 40,
+            "targetPasses": 40,
+            "totalMs": 18260.619708000006,
+            "pooledTps": 13.045548443354113,
+            "ttft_ms": 639.2714375000005,
+            "decode_tps": 12.044925906751331,
+            "ms": 1066.6833125000012
+          }
+        },
+        "shared": {
+          "n": 16,
+          "matches": 16,
+          "ttft_ms": {
+            "pct": 15.977396737351635,
+            "wins": 1
+          },
+          "decode_tps": {
+            "pct": -1.9683096720538584,
+            "wins": 7
+          },
+          "ms": {
+            "pct": 9.440516896018181,
+            "wins": 3
+          },
+          "joint": 0,
+          "pairs": [
+            {
+              "block": "shared",
+              "task": "dinner",
+              "budget": 6,
+              "match": true,
+              "ttft_ms": 32.88254526733094,
+              "decode_tps": 51.63986608492222,
+              "ms": -3.3719954350485026
+            },
+            {
+              "block": "shared",
+              "task": "followup",
+              "budget": 6,
+              "match": true,
+              "ttft_ms": 8.408776914136062,
+              "decode_tps": -6.13119212665898,
+              "ms": 7.977543035593371
+            },
+            {
+              "block": "shared",
+              "task": "explain",
+              "budget": 6,
+              "match": true,
+              "ttft_ms": 54.306436568489524,
+              "decode_tps": -17.037635975008115,
+              "ms": 38.34189361677775
+            },
+            {
+              "block": "shared",
+              "task": "writing",
+              "budget": 6,
+              "match": true,
+              "ttft_ms": 9.864481617459141,
+              "decode_tps": 10.148977024407202,
+              "ms": 2.7015593687574224
+            },
+            {
+              "block": "shared",
+              "task": "followup",
+              "budget": 6,
+              "match": true,
+              "ttft_ms": 4.637525910522067,
+              "decode_tps": -34.03956017016624,
+              "ms": 15.15401467210944
+            },
+            {
+              "block": "shared",
+              "task": "explain",
+              "budget": 6,
+              "match": true,
+              "ttft_ms": 22.090311857244128,
+              "decode_tps": 1.9998198578475401,
+              "ms": 10.857336906824244
+            },
+            {
+              "block": "shared",
+              "task": "writing",
+              "budget": 6,
+              "match": true,
+              "ttft_ms": 7.856167982110529,
+              "decode_tps": -7.704587108552952,
+              "ms": 8.023696885212118
+            },
+            {
+              "block": "shared",
+              "task": "dinner",
+              "budget": 6,
+              "match": true,
+              "ttft_ms": 5.8165114443262445,
+              "decode_tps": -3.5348500234877567,
+              "ms": 4.8426093774640355
+            },
+            {
+              "block": "shared",
+              "task": "explain",
+              "budget": 6,
+              "match": true,
+              "ttft_ms": 79.14769071482051,
+              "decode_tps": -28.600008975789702,
+              "ms": 59.752859586028876
+            },
+            {
+              "block": "shared",
+              "task": "writing",
+              "budget": 6,
+              "match": true,
+              "ttft_ms": 23.851978349480053,
+              "decode_tps": 8.951879275271146,
+              "ms": 11.86209614667051
+            },
+            {
+              "block": "shared",
+              "task": "dinner",
+              "budget": 6,
+              "match": true,
+              "ttft_ms": -17.08583750999354,
+              "decode_tps": -5.343243614379956,
+              "ms": -8.426654906378495
+            },
+            {
+              "block": "shared",
+              "task": "followup",
+              "budget": 6,
+              "match": true,
+              "ttft_ms": 50.48400511142752,
+              "decode_tps": 8.979994012542925,
+              "ms": 36.28146135611703
+            },
+            {
+              "block": "shared",
+              "task": "writing",
+              "budget": 6,
+              "match": true,
+              "ttft_ms": 3.4544666137201308,
+              "decode_tps": -4.774408835959443,
+              "ms": 3.972028763494051
+            },
+            {
+              "block": "shared",
+              "task": "dinner",
+              "budget": 6,
+              "match": true,
+              "ttft_ms": 22.63457640696307,
+              "decode_tps": -0.4017693206199602,
+              "ms": 12.920423659499658
+            },
+            {
+              "block": "shared",
+              "task": "followup",
+              "budget": 6,
+              "match": true,
+              "ttft_ms": 37.87798981581256,
+              "decode_tps": 33.99833506543122,
+              "ms": 19.452805289531284
+            },
+            {
+              "block": "shared",
+              "task": "explain",
+              "budget": 6,
+              "match": true,
+              "ttft_ms": 4.168303841941978,
+              "decode_tps": 8.28107809900449,
+              "ms": -1.4262409988313074
+            }
+          ]
+        }
+      }
+    }
+  },
+  "repeated": {
+    "all": {
+      "data": {
+        "stock-fresh-q4": {
+          "n": 18,
+          "drafts": 0,
+          "accepted": 0,
+          "targetPasses": 5358,
+          "totalMs": 522435.66141600016,
+          "pooledTps": 10.545577943347668,
+          "ttft_ms": 755.3076460000011,
+          "decode_tps": 10.756112177679094,
+          "ms": 24236.540416499996
+        },
+        "mtp3-kv-q4": {
+          "n": 18,
+          "drafts": 7932,
+          "accepted": 2698,
+          "targetPasses": 2660,
+          "totalMs": 486490.89908600005,
+          "pooledTps": 11.348474606245158,
+          "ttft_ms": 768.2645415000079,
+          "decode_tps": 12.344325264721533,
+          "ms": 21390.0842085
+        }
+      },
+      "fixed": {
+        "n": 18,
+        "matches": 18,
+        "ttft_ms": {
+          "pct": 2.4615909755312027,
+          "wins": 8
+        },
+        "decode_tps": {
+          "pct": 16.30180084486035,
+          "wins": 13
+        },
+        "ms": {
+          "pct": -14.24703982755537,
+          "wins": 13
+        },
+        "joint": 7,
+        "pairs": [
+          {
+            "block": "long",
+            "task": "week",
+            "budget": 128,
+            "match": true,
+            "ttft_ms": -27.915894584599464,
+            "decode_tps": 33.629757198340315,
+            "ms": -25.373560313796506
+          },
+          {
+            "block": "long",
+            "task": "radio",
+            "budget": 256,
+            "match": true,
+            "ttft_ms": -21.32586977449017,
+            "decode_tps": 9.42526172275706,
+            "ms": -9.132273859963158
+          },
+          {
+            "block": "long",
+            "task": "rivers",
+            "budget": 512,
+            "match": true,
+            "ttft_ms": -10.339234503593175,
+            "decode_tps": -19.4734535197969,
+            "ms": 23.605214895717985
+          },
+          {
+            "block": "long",
+            "task": "radio",
+            "budget": 512,
+            "match": true,
+            "ttft_ms": -12.523405458625703,
+            "decode_tps": 16.658682118470793,
+            "ms": -14.249188517236256
+          },
+          {
+            "block": "long",
+            "task": "rivers",
+            "budget": 128,
+            "match": true,
+            "ttft_ms": 15.234124281975593,
+            "decode_tps": -18.07466625642461,
+            "ms": 21.688265936911865
+          },
+          {
+            "block": "long",
+            "task": "week",
+            "budget": 256,
+            "match": true,
+            "ttft_ms": -9.603180555337886,
+            "decode_tps": 27.884607000364902,
+            "ms": -21.353390624414846
+          },
+          {
+            "block": "long",
+            "task": "rivers",
+            "budget": 256,
+            "match": true,
+            "ttft_ms": 7.440860093240831,
+            "decode_tps": -15.73930478380724,
+            "ms": 18.366218740383687
+          },
+          {
+            "block": "long",
+            "task": "week",
+            "budget": 512,
+            "match": true,
+            "ttft_ms": 6.779640354478578,
+            "decode_tps": 30.30045395198058,
+            "ms": -22.712311311891177
+          },
+          {
+            "block": "long",
+            "task": "radio",
+            "budget": 128,
+            "match": true,
+            "ttft_ms": -5.6184527664632995,
+            "decode_tps": 18.621710346799468,
+            "ms": -15.087201535358785
+          },
+          {
+            "block": "revised",
+            "task": "week",
+            "budget": 128,
+            "match": true,
+            "ttft_ms": 68.44145224639671,
+            "decode_tps": 50.189662019447255,
+            "ms": -28.61600519976988
+          },
+          {
+            "block": "revised",
+            "task": "radio",
+            "budget": 256,
+            "match": true,
+            "ttft_ms": -26.510048866060377,
+            "decode_tps": 15.944919571249905,
+            "ms": -14.244891137874482
+          },
+          {
+            "block": "revised",
+            "task": "rivers",
+            "budget": 512,
+            "match": true,
+            "ttft_ms": 37.62016137336936,
+            "decode_tps": 1.8859819864043725,
+            "ms": -1.3488094401487127
+          },
+          {
+            "block": "revised",
+            "task": "radio",
+            "budget": 512,
+            "match": true,
+            "ttft_ms": 3.057424140215037,
+            "decode_tps": 10.441426794808862,
+            "ms": -9.273513450082172
+          },
+          {
+            "block": "revised",
+            "task": "rivers",
+            "budget": 128,
+            "match": true,
+            "ttft_ms": 6.39811565395032,
+            "decode_tps": -18.400978697227455,
+            "ms": 21.526075625933096
+          },
+          {
+            "block": "revised",
+            "task": "week",
+            "budget": 256,
+            "match": true,
+            "ttft_ms": 5.579413485736429,
+            "decode_tps": 23.506014669435316,
+            "ms": -18.30737917180064
+          },
+          {
+            "block": "revised",
+            "task": "rivers",
+            "budget": 256,
+            "match": true,
+            "ttft_ms": 5.913201589961603,
+            "decode_tps": -17.62211972574358,
+            "ms": 20.933330732954293
+          },
+          {
+            "block": "revised",
+            "task": "week",
+            "budget": 512,
+            "match": true,
+            "ttft_ms": -5.2443908186885935,
+            "decode_tps": 29.633349763327054,
+            "ms": -22.581542456449945
+          },
+          {
+            "block": "revised",
+            "task": "radio",
+            "budget": 128,
+            "match": true,
+            "ttft_ms": 1.8657578108473682,
+            "decode_tps": 19.125891753968084,
+            "ms": -14.886024364647055
+          }
+        ]
+      }
+    },
+    "byLength": {
+      "128": {
+        "data": {
+          "stock-fresh-q4": {
+            "n": 6,
+            "drafts": 0,
+            "accepted": 0,
+            "targetPasses": 762,
+            "totalMs": 76244.73295800005,
+            "pooledTps": 10.641401775420622,
+            "ttft_ms": 753.5302919999813,
+            "decode_tps": 10.723675366502022,
+            "ms": 12569.368937499996
+          },
+          "mtp3-kv-q4": {
+            "n": 6,
+            "drafts": 1080,
+            "accepted": 398,
+            "targetPasses": 364,
+            "totalMs": 70321.05041799997,
+            "pooledTps": 11.655831048902462,
+            "ttft_ms": 781.1646875000151,
+            "decode_tps": 13.232286828267476,
+            "ms": 10537.138437499983
+          }
+        },
+        "fixed": {
+          "n": 6,
+          "matches": 6,
+          "ttft_ms": {
+            "pct": 4.131936732398844,
+            "wins": 2
+          },
+          "decode_tps": {
+            "pct": 18.873801050383776,
+            "wins": 4
+          },
+          "ms": {
+            "pct": -14.98661295000292,
+            "wins": 4
+          },
+          "joint": 2,
+          "pairs": [
+            {
+              "block": "long",
+              "task": "week",
+              "budget": 128,
+              "match": true,
+              "ttft_ms": -27.915894584599464,
+              "decode_tps": 33.629757198340315,
+              "ms": -25.373560313796506
+            },
+            {
+              "block": "long",
+              "task": "rivers",
+              "budget": 128,
+              "match": true,
+              "ttft_ms": 15.234124281975593,
+              "decode_tps": -18.07466625642461,
+              "ms": 21.688265936911865
+            },
+            {
+              "block": "long",
+              "task": "radio",
+              "budget": 128,
+              "match": true,
+              "ttft_ms": -5.6184527664632995,
+              "decode_tps": 18.621710346799468,
+              "ms": -15.087201535358785
+            },
+            {
+              "block": "revised",
+              "task": "week",
+              "budget": 128,
+              "match": true,
+              "ttft_ms": 68.44145224639671,
+              "decode_tps": 50.189662019447255,
+              "ms": -28.61600519976988
+            },
+            {
+              "block": "revised",
+              "task": "rivers",
+              "budget": 128,
+              "match": true,
+              "ttft_ms": 6.39811565395032,
+              "decode_tps": -18.400978697227455,
+              "ms": 21.526075625933096
+            },
+            {
+              "block": "revised",
+              "task": "radio",
+              "budget": 128,
+              "match": true,
+              "ttft_ms": 1.8657578108473682,
+              "decode_tps": 19.125891753968084,
+              "ms": -14.886024364647055
+            }
+          ]
+        }
+      },
+      "256": {
+        "data": {
+          "mtp3-kv-q4": {
+            "n": 6,
+            "drafts": 2280,
+            "accepted": 762,
+            "targetPasses": 768,
+            "totalMs": 140375.858543,
+            "pooledTps": 11.26364597608986,
+            "ttft_ms": 738.543104000004,
+            "decode_tps": 12.344325264721533,
+            "ms": 21390.0842085
+          },
+          "stock-fresh-q4": {
+            "n": 6,
+            "drafts": 0,
+            "accepted": 0,
+            "targetPasses": 1530,
+            "totalMs": 146245.22170900003,
+            "pooledTps": 10.829203297265197,
+            "ttft_ms": 841.3921669999872,
+            "decode_tps": 10.96200657506634,
+            "ms": 24236.540416499996
+          }
+        },
+        "fixed": {
+          "n": 6,
+          "matches": 6,
+          "ttft_ms": {
+            "pct": -2.0118835348007287,
+            "wins": 3
+          },
+          "decode_tps": {
+            "pct": 12.685090647003483,
+            "wins": 4
+          },
+          "ms": {
+            "pct": -11.68858249891882,
+            "wins": 4
+          },
+          "joint": 3,
+          "pairs": [
+            {
+              "block": "long",
+              "task": "radio",
+              "budget": 256,
+              "match": true,
+              "ttft_ms": -21.32586977449017,
+              "decode_tps": 9.42526172275706,
+              "ms": -9.132273859963158
+            },
+            {
+              "block": "long",
+              "task": "week",
+              "budget": 256,
+              "match": true,
+              "ttft_ms": -9.603180555337886,
+              "decode_tps": 27.884607000364902,
+              "ms": -21.353390624414846
+            },
+            {
+              "block": "long",
+              "task": "rivers",
+              "budget": 256,
+              "match": true,
+              "ttft_ms": 7.440860093240831,
+              "decode_tps": -15.73930478380724,
+              "ms": 18.366218740383687
+            },
+            {
+              "block": "revised",
+              "task": "radio",
+              "budget": 256,
+              "match": true,
+              "ttft_ms": -26.510048866060377,
+              "decode_tps": 15.944919571249905,
+              "ms": -14.244891137874482
+            },
+            {
+              "block": "revised",
+              "task": "week",
+              "budget": 256,
+              "match": true,
+              "ttft_ms": 5.579413485736429,
+              "decode_tps": 23.506014669435316,
+              "ms": -18.30737917180064
+            },
+            {
+              "block": "revised",
+              "task": "rivers",
+              "budget": 256,
+              "match": true,
+              "ttft_ms": 5.913201589961603,
+              "decode_tps": -17.62211972574358,
+              "ms": 20.933330732954293
+            }
+          ]
+        }
+      },
+      "512": {
+        "data": {
+          "stock-fresh-q4": {
+            "n": 6,
+            "drafts": 0,
+            "accepted": 0,
+            "targetPasses": 3066,
+            "totalMs": 299945.7067490001,
+            "pooledTps": 10.38658269944243,
+            "ttft_ms": 767.3850210000237,
+            "decode_tps": 10.596510477437286,
+            "ms": 49094.27912500006
+          },
+          "mtp3-kv-q4": {
+            "n": 6,
+            "drafts": 4572,
+            "accepted": 1538,
+            "targetPasses": 1528,
+            "totalMs": 275793.990125,
+            "pooledTps": 11.316839456739576,
+            "ttft_ms": 741.9315835000598,
+            "decode_tps": 12.076706464819708,
+            "ms": 43054.525583499984
+          }
+        },
+        "fixed": {
+          "n": 6,
+          "matches": 6,
+          "ttft_ms": {
+            "pct": -1.0934833392367782,
+            "wins": 3
+          },
+          "decode_tps": {
+            "pct": 13.550054456639828,
+            "wins": 5
+          },
+          "ms": {
+            "pct": -11.761350983659213,
+            "wins": 5
+          },
+          "joint": 2,
+          "pairs": [
+            {
+              "block": "long",
+              "task": "rivers",
+              "budget": 512,
+              "match": true,
+              "ttft_ms": -10.339234503593175,
+              "decode_tps": -19.4734535197969,
+              "ms": 23.605214895717985
+            },
+            {
+              "block": "long",
+              "task": "radio",
+              "budget": 512,
+              "match": true,
+              "ttft_ms": -12.523405458625703,
+              "decode_tps": 16.658682118470793,
+              "ms": -14.249188517236256
+            },
+            {
+              "block": "long",
+              "task": "week",
+              "budget": 512,
+              "match": true,
+              "ttft_ms": 6.779640354478578,
+              "decode_tps": 30.30045395198058,
+              "ms": -22.712311311891177
+            },
+            {
+              "block": "revised",
+              "task": "rivers",
+              "budget": 512,
+              "match": true,
+              "ttft_ms": 37.62016137336936,
+              "decode_tps": 1.8859819864043725,
+              "ms": -1.3488094401487127
+            },
+            {
+              "block": "revised",
+              "task": "radio",
+              "budget": 512,
+              "match": true,
+              "ttft_ms": 3.057424140215037,
+              "decode_tps": 10.441426794808862,
+              "ms": -9.273513450082172
+            },
+            {
+              "block": "revised",
+              "task": "week",
+              "budget": 512,
+              "match": true,
+              "ttft_ms": -5.2443908186885935,
+              "decode_tps": 29.633349763327054,
+              "ms": -22.581542456449945
+            }
+          ]
+        }
+      }
+    },
+    "byTask": {
+      "week": {
+        "data": {
+          "stock-fresh-q4": {
+            "n": 6,
+            "drafts": 0,
+            "accepted": 0,
+            "targetPasses": 1786,
+            "totalMs": 177868.6494580001,
+            "pooledTps": 10.333563109000012,
+            "ttft_ms": 852.1850415000226,
+            "decode_tps": 10.29461471418832,
+            "ms": 24446.657708500017
+          },
+          "mtp3-kv-q4": {
+            "n": 6,
+            "drafts": 2326,
+            "accepted": 1008,
+            "targetPasses": 778,
+            "totalMs": 137694.20229300007,
+            "pooledTps": 13.479070542586399,
+            "ttft_ms": 792.6141045000004,
+            "decode_tps": 13.862208028051672,
+            "ms": 19577.0676255
+          }
+        },
+        "fixed": {
+          "n": 6,
+          "matches": 6,
+          "ttft_ms": {
+            "pct": 0.16751133352391756,
+            "wins": 3
+          },
+          "decode_tps": {
+            "pct": 29.966901857653816,
+            "wins": 6
+          },
+          "ms": {
+            "pct": -22.64692688417056,
+            "wins": 6
+          },
+          "joint": 3,
+          "pairs": [
+            {
+              "block": "long",
+              "task": "week",
+              "budget": 128,
+              "match": true,
+              "ttft_ms": -27.915894584599464,
+              "decode_tps": 33.629757198340315,
+              "ms": -25.373560313796506
+            },
+            {
+              "block": "long",
+              "task": "week",
+              "budget": 256,
+              "match": true,
+              "ttft_ms": -9.603180555337886,
+              "decode_tps": 27.884607000364902,
+              "ms": -21.353390624414846
+            },
+            {
+              "block": "long",
+              "task": "week",
+              "budget": 512,
+              "match": true,
+              "ttft_ms": 6.779640354478578,
+              "decode_tps": 30.30045395198058,
+              "ms": -22.712311311891177
+            },
+            {
+              "block": "revised",
+              "task": "week",
+              "budget": 128,
+              "match": true,
+              "ttft_ms": 68.44145224639671,
+              "decode_tps": 50.189662019447255,
+              "ms": -28.61600519976988
+            },
+            {
+              "block": "revised",
+              "task": "week",
+              "budget": 256,
+              "match": true,
+              "ttft_ms": 5.579413485736429,
+              "decode_tps": 23.506014669435316,
+              "ms": -18.30737917180064
+            },
+            {
+              "block": "revised",
+              "task": "week",
+              "budget": 512,
+              "match": true,
+              "ttft_ms": -5.2443908186885935,
+              "decode_tps": 29.633349763327054,
+              "ms": -22.581542456449945
+            }
+          ]
+        }
+      },
+      "radio": {
+        "data": {
+          "mtp3-kv-q4": {
+            "n": 6,
+            "drafts": 2666,
+            "accepted": 892,
+            "targetPasses": 894,
+            "totalMs": 149625.90741699992,
+            "pooledTps": 12.301635993980558,
+            "ttft_ms": 744.0317284999692,
+            "decode_tps": 12.344325264721533,
+            "ms": 21390.0842085
+          },
+          "stock-fresh-q4": {
+            "n": 6,
+            "drafts": 0,
+            "accepted": 0,
+            "targetPasses": 1786,
+            "totalMs": 170561.79054100005,
+            "pooledTps": 10.788894301343369,
+            "ttft_ms": 828.2029375000275,
+            "decode_tps": 10.880180191813416,
+            "ms": 24236.540416499996
+          }
+        },
+        "fixed": {
+          "n": 6,
+          "matches": 6,
+          "ttft_ms": {
+            "pct": -9.070929112544501,
+            "wins": 4
+          },
+          "decode_tps": {
+            "pct": 16.30180084486035,
+            "wins": 6
+          },
+          "ms": {
+            "pct": -14.24703982755537,
+            "wins": 6
+          },
+          "joint": 4,
+          "pairs": [
+            {
+              "block": "long",
+              "task": "radio",
+              "budget": 256,
+              "match": true,
+              "ttft_ms": -21.32586977449017,
+              "decode_tps": 9.42526172275706,
+              "ms": -9.132273859963158
+            },
+            {
+              "block": "long",
+              "task": "radio",
+              "budget": 512,
+              "match": true,
+              "ttft_ms": -12.523405458625703,
+              "decode_tps": 16.658682118470793,
+              "ms": -14.249188517236256
+            },
+            {
+              "block": "long",
+              "task": "radio",
+              "budget": 128,
+              "match": true,
+              "ttft_ms": -5.6184527664632995,
+              "decode_tps": 18.621710346799468,
+              "ms": -15.087201535358785
+            },
+            {
+              "block": "revised",
+              "task": "radio",
+              "budget": 256,
+              "match": true,
+              "ttft_ms": -26.510048866060377,
+              "decode_tps": 15.944919571249905,
+              "ms": -14.244891137874482
+            },
+            {
+              "block": "revised",
+              "task": "radio",
+              "budget": 512,
+              "match": true,
+              "ttft_ms": 3.057424140215037,
+              "decode_tps": 10.441426794808862,
+              "ms": -9.273513450082172
+            },
+            {
+              "block": "revised",
+              "task": "radio",
+              "budget": 128,
+              "match": true,
+              "ttft_ms": 1.8657578108473682,
+              "decode_tps": 19.125891753968084,
+              "ms": -14.886024364647055
+            }
+          ]
+        }
+      },
+      "rivers": {
+        "data": {
+          "stock-fresh-q4": {
+            "n": 6,
+            "drafts": 0,
+            "accepted": 0,
+            "targetPasses": 1786,
+            "totalMs": 174005.22141700002,
+            "pooledTps": 10.524157338085013,
+            "ttft_ms": 706.0753334999899,
+            "decode_tps": 10.923948551113348,
+            "ms": 24439.412729500007
+          },
+          "mtp3-kv-q4": {
+            "n": 6,
+            "drafts": 2940,
+            "accepted": 798,
+            "targetPasses": 988,
+            "totalMs": 199170.78937600003,
+            "pooledTps": 9.184961757892196,
+            "ttft_ms": 782.7680625000212,
+            "decode_tps": 9.161944796709864,
+            "ms": 29220.777437500015
+          }
+        },
+        "fixed": {
+          "n": 6,
+          "matches": 6,
+          "ttft_ms": {
+            "pct": 6.919487873595576,
+            "wins": 1
+          },
+          "decode_tps": {
+            "pct": -17.848392991084097,
+            "wins": 1
+          },
+          "ms": {
+            "pct": 21.229703179443696,
+            "wins": 1
+          },
+          "joint": 0,
+          "pairs": [
+            {
+              "block": "long",
+              "task": "rivers",
+              "budget": 512,
+              "match": true,
+              "ttft_ms": -10.339234503593175,
+              "decode_tps": -19.4734535197969,
+              "ms": 23.605214895717985
+            },
+            {
+              "block": "long",
+              "task": "rivers",
+              "budget": 128,
+              "match": true,
+              "ttft_ms": 15.234124281975593,
+              "decode_tps": -18.07466625642461,
+              "ms": 21.688265936911865
+            },
+            {
+              "block": "long",
+              "task": "rivers",
+              "budget": 256,
+              "match": true,
+              "ttft_ms": 7.440860093240831,
+              "decode_tps": -15.73930478380724,
+              "ms": 18.366218740383687
+            },
+            {
+              "block": "revised",
+              "task": "rivers",
+              "budget": 512,
+              "match": true,
+              "ttft_ms": 37.62016137336936,
+              "decode_tps": 1.8859819864043725,
+              "ms": -1.3488094401487127
+            },
+            {
+              "block": "revised",
+              "task": "rivers",
+              "budget": 128,
+              "match": true,
+              "ttft_ms": 6.39811565395032,
+              "decode_tps": -18.400978697227455,
+              "ms": 21.526075625933096
+            },
+            {
+              "block": "revised",
+              "task": "rivers",
+              "budget": 256,
+              "match": true,
+              "ttft_ms": 5.913201589961603,
+              "decode_tps": -17.62211972574358,
+              "ms": 20.933330732954293
+            }
+          ]
+        }
+      }
+    }
+  }
+}

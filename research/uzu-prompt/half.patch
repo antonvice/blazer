@@ -1,0 +1,57 @@
+--- experiments/trellis_prefill.mojo
++++ experiments/trellis_prefill.mojo
+@@ -3,7 +3,6 @@
+ from max.gpu.host import DeviceContext
+ from max.gpu.memory import AddressSpace
+ from max.gpu.sync import barrier
+-from std.sys.defines import is_defined
+ from std.ffi import external_call
+ from std.memory import bitcast, stack_allocation
+ from qtip import Codes, Input, F, Out, window
+@@ -20,9 +19,9 @@
+     comptime lanes = 4 if tiles == 3 else tiles
+     comptime pitch = 40
+     comptime tokens = tiles * (8 if narrow else 16)
+-    var stage = stack_allocation[(64 + tokens) * pitch, Float16, address_space=AddressSpace.SHARED]()
+-    # A second grid dimension keeps every tile of a layer in one dispatch.
+-    var token_start = global_idx.y * tokens if is_defined["LAYERED"]() else 0
++    comptime span = (64 + tokens) * pitch
++    var token_start = global_idx.y * tokens
++    var scratch = stack_allocation[2 * span, Float16, address_space=AddressSpace.SHARED]()
+     var id = global_idx.x
+     var tid = id & 127
+     var group = UInt32(id >> 7)
+@@ -39,6 +38,8 @@
+     var width = UInt32(k) // UInt32(parts)
+     var j = Int(part * width)
+     while j < Int((part + 1) * width):
++        # Alternate two banks. The next load barrier also protects the prior readers.
++        var stage = scratch.unsafe_offset(((j >> 5) & 1) * span)
+         var col = UInt32(j + z)
+         var bit: UInt32
+         comptime if v == 2:
+@@ -47,8 +48,14 @@
+             bit = (col >> 6) * UInt32(16 + 15 * bits) + (12 - ((col & 63) >> 2)) * UInt32(bits)
+         var off = UInt32(base + local) * (UInt32(stride) >> 1) + (bit >> 4)
+         var u = window[v, bits](w.unsafe_load[width=4](Int(off)), bit & 15)
+-        var signed = bitcast[DType.int8, 16](u) - 54
+-        stage.unsafe_store[alignment=16](local * pitch + z, signed.cast[DType.float16]())
++        # 0x6400 represents 1024+h for each byte h placed in its low bits.
++        var weights = SIMD[DType.float16, 16](0)
++        comptime for parity in range(2):
++            var raw = ((u >> UInt32(8 * parity)) & 0x00ff00ff) | 0x64006400
++            var halves = bitcast[DType.float16, 8](raw) - 1078
++            comptime for h in range(8):
++                weights[2 * h + parity] = halves[h]
++        stage.unsafe_store[alignment=16](local * pitch + z, weights)
+         # Use complete 8- or 16-token loads and mask the last tail.
+         comptime width_x = 4 if tokens <= 24 else 8 if tokens <= 48 else 16
+         comptime chunk = width_x * 4
+@@ -71,7 +78,6 @@
+                     var out = mma(weight, b[t * 2], b[t * 2 + 1], acc[ix], acc[ix + 1])
+                     acc[ix] = out[0]
+                     acc[ix + 1] = out[1]
+-        barrier()
+         j += 32
+     comptime for i in range(bands):
+         var row = base + r + i * 8

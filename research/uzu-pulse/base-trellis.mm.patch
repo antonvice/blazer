@@ -1,0 +1,87 @@
+--- experiments/trellis.mm
++++ experiments/trellis.mm
+@@ -161,8 +161,6 @@
+     int pos=0,count=0,rows=2,promptSize=0;
+     Buffer partial;
+     const bool scan=layered&&getenv("LAB_SCAN")&&[gpu.name isEqualToString:@"Apple M4"];
+-    const bool fastDecode=layered&&[gpu.name isEqualToString:@"Apple M4"]&&
+-        getenv("LAB_FAST_DECODE")&&!strcmp(getenv("LAB_FAST_DECODE"),"1");
+     int parts=0,width=0,capacity=B;
+     // M4 sweep in research/uzu-prompt. Charge narrower tiles for extra tape reads.
+     int tileWidth(int n)const{
+@@ -274,8 +272,6 @@
+                 pipes[op]=pipeline([NSString stringWithFormat:@".cache/uzu/air/%s.metallib",op.c_str()]);
+             }
+         }
+-        if(fastDecode)for(string op:{"x26","x46","x47","x48","w46","w47","w48"})
+-            pipes[op]=pipeline([NSString stringWithFormat:@".cache/uzu/air/fast%s.metallib",op.c_str()]);
+         if(lean&&(experiment||fusedCLI)){
+             lut=alloc(65536*2);
+             auto cb=[queue commandBuffer];auto e=[cb computeCommandEncoder];
+@@ -442,10 +438,7 @@
+             arg(5,m.k);arg(6,m.level);arg(7,m.stride);
+             if(lut)[enc useResource:lut usage:MTLResourceUsageRead];
+             arg(8,lut?lut.gpuAddress:m.tape.gpuAddress);
+-            if(eight){
+-                launch(m.n*4,kind==Vocab?(fastDecode?64:128):32);
+-                return;
+-            }
++            if(eight){launch(m.n*4,kind==Vocab?128:32);return;}
+             launch(m.n*32/(rows<7?1:rows==7||rows==12?2:4));return;
+         }
+         static const char *names[]={"two","one","two","aligned","four"};
+@@ -513,21 +506,13 @@
+         default:throw std::runtime_error("unsupported node");
+         }
+     }
+-    id<MTLCommandBuffer> blocks(){
++    void blocks(){
+         lab_node_builder builder{this,nullptr};
+-        id<MTLCommandBuffer> first=nil;
+         for(auto &l:layers){
+             layer=&l;
+             if(trace&&(rows||count>1))sample("embedding",x,K*count*4);
+             lab_qwen_block(&builder,nullptr,l.recurrent,0);
+-            // Let the GPU start while the CPU encodes the remaining 30 layers.
+-            // Both buffers use one ordered queue. Only the last needs a host wait.
+-            if(fastDecode&&layer==&layers[1]&&rows&&count==1&&!prompt()&&!trace){
+-                [enc endEncoding];first=cmd;[first commit];
+-                cmd=[queue commandBuffer];enc=[cmd computeCommandEncoder];
+-            }
+         }
+-        return first;
+     }
+     int cpuStep(int id,bool output){
+         auto src=(const uint16_t*)table.contents+size_t(id)*K;
+@@ -609,7 +594,7 @@
+             }else{
+                 bind("lookup",{table,x});[enc setBytes:ids length:n*4 atIndex:2];launch(K*n);
+             }
+-            auto first=blocks();
++            blocks();
+             if(output){
+                 bind("rms",{x,lastNorm,norm});launch(1024*count,1024);
+                 linear(head,norm,logits,true);
+@@ -618,7 +603,6 @@
+             [enc endEncoding];enc=nil;[cmd commit];
+             auto submitted=profile?Clock::now():Clock::time_point{};
+             [cmd waitUntilCompleted];
+-            if(first.error)throw std::runtime_error(first.error.localizedDescription.UTF8String);
+             if(cmd.error)throw std::runtime_error(cmd.error.localizedDescription.UTF8String);
+             if(stages.buffer)stages.report(pos,n);
+             if(profile&&cpuRows&&prompt())for(auto &s:spans){
+@@ -627,11 +611,9 @@
+                     {"gpu_end",s.projection.GPUEndTime},{"cpu_rows",cpuRows},{"position",pos}}.dump()<<'\n';
+                 s.projection=nil;
+             }
+-            double begin=first?first.GPUStartTime:cmd.GPUStartTime;
+-            if(profile)std::cerr<<Json{{"tokens",n},{"position",pos},{"gpu_start",begin},
+-                {"gpu_end",cmd.GPUEndTime},{"wait_ms",Ms(Clock::now()-submitted).count()},
+-                {"split_gap_ms",first?1000*(cmd.GPUStartTime-first.GPUEndTime):0}}.dump()<<'\n';
+-            gpuMs+=1000*(cmd.GPUEndTime-begin);
++            if(profile)std::cerr<<Json{{"tokens",n},{"position",pos},{"gpu_start",cmd.GPUStartTime},
++                {"gpu_end",cmd.GPUEndTime},{"wait_ms",Ms(Clock::now()-submitted).count()}}.dump()<<'\n';
++            gpuMs+=1000*(cmd.GPUEndTime-cmd.GPUStartTime);
+             pos+=n;
+             return output?*(int*)winner.contents:-1;
+         }

@@ -1,0 +1,42 @@
+{
+  "chip": "Apple M4",
+  "cpu_cores": 10,
+  "performance_cores": 4,
+  "gpu_cores": 10,
+  "unified_memory_bytes": 34359738368,
+  "macOS": "26.6.2 (25G83)",
+  "mojo": "1.2.0 (2016d0cd)",
+  "clang": "21.0.0 (clang-2100.1.1.101)",
+  "MLX": "0.32.5",
+  "mlx_lm": "0.32.2",
+  "source": {
+    "repo": "https://github.com/unslothai/llama.cpp",
+    "revision": "963971fd8d6e3a8f3c9fb980c1f4a4aea3cf499a",
+    "tag": "b13146-mix-b2e591c",
+    "archive": "https://github.com/unslothai/llama.cpp/releases/download/b13146-mix-b2e591c/llama.cpp-source-commit-963971fd8d6e3a8f3c9fb980c1f4a4aea3cf499a.tar.gz",
+    "archive_sha256": "5d52bd803181897725f57827593b4f49d93a8c6a01d458604cb0faeab4a83eed"
+  },
+  "binaries": {
+    "stock": {
+      "llama-bench": "451a8275cba00363d8b6fb4ca009b858258a72d4828a61e6ca1b670abbbb97a1",
+      "llama-server": "f9d3d3a23f1a1381abb77b4ff24046f1f30b6c41eb564eaaa5192aab31be1557",
+      "libllama.dylib": "290268dba3ae9783ffefa0fd6a59febed66aa2c3a922094041083e93119e6189",
+      "libggml-cpu.dylib": "05a068c9abd2327b4eecf5be678ef1cfa4cba7c6ca9dfc87efc62c06a97f1532",
+      "libggml-metal.dylib": "7c07e41e206f6336f0952c7250a36a3fa179e4dfd098de07649119066706a538"
+    },
+    "mojo": {
+      "llama-bench": "0551c47e48017434338ea04c4b6de58cd2e79c25bea46de2fc499ab7ca7c0463",
+      "llama-server": "550066354ce6446828e33a34f52998387438e7feb167025b1fa56f07ede9f9a7",
+      "libllama.dylib": "717ea3da2b8b4bcfeffec5bf889c9b758fcb779f7c7cef0821b4d30387e62616",
+      "libggml-cpu.dylib": "054ee32c793daf5ac0b6aed6c169dc5a7a1a2faa3862d4c4918a1cc9a25984bc",
+      "libggml-metal.dylib": "ee9e0a581352fa05596f9db8f4114a0177c6812f246eaec5db13094f0f06ffc6"
+    }
+  },
+  "project_patch_sha256": "35bbb9b6e418d92b1a274ba0f036c9a2259a0b4725e83aaaba9fc30fdb959c93",
+  "mojo_sources_sha256": {
+    "engine/cpu.mojo": "67e617b2f70000001e3fbdbe40786df39364b6387831f1100a58ee131d3a4bb9",
+    "engine/graph.mojo": "88f122ce0cff2afa16ebb7f580e03088abdf030d7288d168f65f5c6baa04acb5",
+    "engine/packed_arm.mojo": "698fd5ad5748a365942bc44dc499056b34441f41df16f860b59157091249355e",
+    "mojo/kernels.mojo": "9c7d73e0247b718fc502d42dfef148682e789c3b7faae1e8d73b6cdd9660b3e1"
+  }
+}

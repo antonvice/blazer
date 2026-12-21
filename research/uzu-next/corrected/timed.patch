@@ -1,0 +1,113 @@
+--- experiments/trellis.mm
++++ experiments/trellis.mm
+@@ -14,8 +14,6 @@
+ constexpr int K=2560,N=248320,B=32,CTX=512;
+ static id<MTLDevice> gpu;
+ static bool direct;
+-static const bool kv8=getenv("LAB_KV8")!=nullptr;
+-static const size_t headBytes=kv8?260:256*sizeof(float);
+ static Buffer alloc(size_t bytes,const void *src=nullptr){
+     auto b=[gpu newBufferWithLength:bytes options:MTLResourceStorageModeShared];
+     if(!b)throw std::runtime_error("Metal allocation failed");
+@@ -71,7 +69,7 @@
+             history=alloc(8192*16); ssm=alloc(32*128*128*4);
+         }else{
+             a=vec("query_norm.scales",256);b=vec("key_norm.scales",256);
+-            history=alloc(CTX*8*headBytes);
++            history=alloc(CTX*2048*4);
+         }
+     }
+ };
+@@ -94,7 +92,7 @@
+     Layer *layer;
+     Buffer table,lastNorm,lut;
+     Buffer x=alloc(B*K*4),norm=alloc(B*K*4),temp=alloc(B*18432*4),mix=alloc(B*9216*4),proj=alloc(B*K*4);
+-    Buffer q=alloc(B*9216),meta=alloc(B*8),query=alloc(B*16*headBytes),logits=alloc(N*4),winner=alloc(4);
++    Buffer q=alloc(B*9216),meta=alloc(B*8),query=alloc(B*4096*4),logits=alloc(N*4),winner=alloc(4);
+     int pos=0,count=0,rows=2;
+     Buffer partial;
+     int parts=0;
+@@ -102,24 +100,20 @@
+     const char *trace=getenv("LAB_TRACE_DIR");
+     bool profile=getenv("LAB_STEP_TIMES");
+     id<MTLCommandBuffer> cmd;
+-    // Sample the first prompt tile in the first four blocks. Never enable readbacks in timing runs.
++    // Only the first prompt tile is sampled. Never enable readbacks in timing runs.
+     void sample(const char *name,Buffer buf,int bytes){
+-        if(!trace||pos||layer>=&layers[4])return;
++        if(!trace||pos||layer!=&layers[0])return;
+         [enc endEncoding];[cmd commit];[cmd waitUntilCompleted];
+         if(cmd.error)throw std::runtime_error(cmd.error.localizedDescription.UTF8String);
+-        auto index=layer-layers.data();
+-        auto prefix=index?std::to_string(index)+"-":"";
+-        std::ofstream f(string(trace)+"/"+prefix+name,std::ios::binary);
++        std::ofstream f(string(trace)+"/"+name,std::ios::binary);
+         f.exceptions(std::ios::badbit|std::ios::failbit);
+         f.write((char*)buf.contents,bytes);
+         cmd=[queue commandBuffer];enc=[cmd computeCommandEncoder];
+     }
+     Run(const Tape &t){
+         NSString *state=[NSString stringWithUTF8String:getenv("LAB_STATE")?:".cache/uzu/air/state.metallib"];
+-        for(NSString *op in @[@"lookup",@"rotateQ",@"rms",@"residual",@"swiglu",@"prefill",@"splitK",@"combine",@"conv",@"delta",@"best"])
++        for(NSString *op in @[@"lookup",@"rotateQ",@"rms",@"residual",@"swiglu",@"prefill",@"splitK",@"combine",@"conv",@"delta",@"prepare",@"attention",@"best"])
+             pipes[op.UTF8String]=pipeline(state,op);
+-        for(NSString *op in @[@"prepare",@"attention"])
+-            pipes[op.UTF8String]=pipeline(kv8?@".cache/uzu/air/kv8.metallib":state,op);
+         for(NSString *op in @[@"one",@"two",@"four",@"aligned"])
+             pipes[op.UTF8String]=pipeline([NSString stringWithFormat:@".cache/uzu/air/%@.metallib",op]);
+         if(direct){
+@@ -154,7 +148,7 @@
+         bind("rotateQ",{input,m.signs,m.mix,q,meta});
+         if(final)[enc setBufferOffset:(count-1)*K*4 atIndex:0];
+         arg(5,m.k);arg(6,m.offset);launch(batch*512,512);
+-        if(trace&&!pos&&layer<&layers[4]&&!final){
++        if(trace&&layer==&layers[0]&&!final){
+             const char *name=&m==&layer->in?"in":&m==&layer->out?"out":&m==&layer->up?"up":"down";
+             sample((string(name)+".q").c_str(),q,batch*m.k);
+             sample((string(name)+".meta").c_str(),meta,batch*8);
+@@ -247,11 +241,7 @@
+     }
+     void blocks(){
+         lab_node_builder builder{this,nullptr};
+-        for(auto &l:layers){
+-            layer=&l;
+-            if(trace&&(rows||count>1))sample("embedding",x,K*count*4);
+-            lab_qwen_block(&builder,nullptr,l.recurrent,0);
+-        }
++        for(auto &l:layers){layer=&l;lab_qwen_block(&builder,nullptr,l.recurrent,0);}
+     }
+     int cpuStep(int id,bool output){
+         auto src=(const uint16_t*)table.contents+size_t(id)*K;
+@@ -280,10 +270,7 @@
+                 sample("state",l.ssm,l.ssm.length);
+             }else{
+                 bind("prepare",{temp,l.a,l.b,query,l.history});arg(5,pos);launch(20*32*count);
+-                sample("query",query,count*16*headBytes);
+-                sample("kv",l.history,count*8*headBytes);
+                 bind("attention",{temp,query,l.history,mix});arg(4,pos);launch(512*count);
+-                sample("attention",mix,count*4096*4);
+             }
+             linear(l.out,mix,proj);break;
+         case 4:case 7:bind("residual",{x,proj});launch(K*count);break;
+@@ -300,7 +287,9 @@
+             if(!rows&&count==1)return cpuStep(*ids,output);
+             cmd=[queue commandBuffer];
+             enc=[cmd computeCommandEncoder];
++            layer=&layers[0];
+             bind("lookup",{table,x});[enc setBytes:ids length:n*4 atIndex:2];launch(K*n);
++            sample("embedding",x,K*n*4);
+             blocks();
+             if(output){
+                 bind("rms",{x,lastNorm,norm});launch(512*count,512);
+@@ -345,10 +334,8 @@
+             try{
+                 auto start=Clock::now();
+                 Json req=cli?Json{{"user",argv[2]},{"limit",std::stoi(argv[3])}}:Json::parse(line);
+-                // Preserve the original 16-token control for JSON experiment requests.
+-                int batch=req.value("batch",cli?B:16),cap=req.value("limit",32);
++                int batch=req.value("batch",16),cap=req.value("limit",32);
+                 run.rows=req.value("rows",2);
+-                if(kv8&&!run.rows)throw std::runtime_error("INT8 attention requires GPU decode");
+                 run.parts=req.value("parts",0);
+                 if(run.parts<0||run.parts>16||(run.parts&(run.parts-1)))throw std::runtime_error("invalid split");
+                 if(run.parts&&!run.partial)run.partial=alloc(16*B*18432*4);

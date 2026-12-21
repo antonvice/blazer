@@ -1,0 +1,32 @@
+--- a/src/ggml-metal/ggml-metal-ops.cpp
++++ b/src/ggml-metal/ggml-metal-ops.cpp
+@@ -2657,9 +2657,15 @@
+     ggml_metal_encoder_set_buffer  (enc, ggml_metal_get_buffer_id(pgb ? pgb : op->src[0]), ida++); // pend_gb
+     ggml_metal_encoder_set_buffer  (enc, ggml_metal_get_buffer_id(rep ? rep : op->src[0]), ida++); // n_rep
+ 
+-    const int nsg = pipeline.nsg;
+-
+-    ggml_metal_encoder_dispatch_threadgroups(enc, op->src[2]->ne[0]/nsg, op->src[2]->ne[1], op->src[2]->ne[3], 32, nsg, 1);
++    // Each SIMD group owns one state row. Pack more rows into a threadgroup
++    // on 128-wide prefills, retaining the lane-local arithmetic of the shader.
++    const bool wide = ne20 == 128 && ne22 >= 32 &&
++                      ggml_metal_pipeline_max_theads_per_threadgroup(pipeline) >= 256;
++    const int groups = wide ? 8 : pipeline.nsg;
++    if (wide && debug_fusion > 1) {
++        GGML_LOG_DEBUG("%s: eight SIMD groups per threadgroup (%d tokens)\n", __func__, ne22);
++    }
++    ggml_metal_encoder_dispatch_threadgroups(enc, ne20/groups, ne21, ne23, 32, groups, 1);
+ 
+     return n_fuse;
+ }
+--- a/src/ggml-metal/kernels/gated_delta_net.metal
++++ b/src/ggml-metal/kernels/gated_delta_net.metal
+@@ -33,7 +33,7 @@
+ 
+     const uint i23 = tgpig.z; // B (n_seqs)
+     const uint i21 = tgpig.y; // H (head)
+-    const uint i20 = tgpig.x*NSG + ty; // row within S_v
++    const uint i20 = tgpig.x*ntg.y + ty; // one state row per SIMD group
+ 
+     const uint i01 = i21 % args.ne01;
+     const uint i11 = i21 % args.ne11;

@@ -1,0 +1,155 @@
+{
+  "config": {
+    "inputs": 141,
+    "outputs": 89,
+    "medians": {
+      "matched": {
+        "seconds": 4.475721,
+        "prompt_ms": 1172.951,
+        "decode_ms": 3294.374,
+        "decode_share": 0.7360543697875715,
+        "decode_tps": 26.712206932181957,
+        "proposed": 336,
+        "accepted": 225
+      },
+      "mojo": {
+        "seconds": 5.366508,
+        "prompt_ms": 1998.054,
+        "decode_ms": 3447.834,
+        "decode_share": 0.6424725352128423,
+        "decode_tps": 25.523270551888523,
+        "proposed": 288,
+        "accepted": 219
+      },
+      "previous": {
+        "seconds": 5.356539,
+        "prompt_ms": 1774.982,
+        "decode_ms": 3572.025,
+        "decode_share": 0.6713524983687262,
+        "decode_tps": 24.635885807070217,
+        "proposed": 264,
+        "accepted": 201
+      }
+    },
+    "vs_previous": {
+      "median_speedup": 0.8781455277808214,
+      "wins": 1,
+      "ratios": [
+        1.422758706919336,
+        0.8773499425586885,
+        0.8781455277808214
+      ]
+    },
+    "vs_matched": {
+      "median_speedup": 0.8200610154685319,
+      "wins": 0,
+      "ratios": [
+        0.8825249160106228,
+        0.7330803644403067,
+        0.8200610154685319
+      ]
+    }
+  },
+  "edit": {
+    "inputs": 132,
+    "outputs": 88,
+    "medians": {
+      "matched": {
+        "seconds": 4.751192,
+        "prompt_ms": 1079.812,
+        "decode_ms": 3522.09,
+        "decode_share": 0.7461226655887898,
+        "decode_tps": 24.70124272803932,
+        "proposed": 384,
+        "accepted": 225
+      },
+      "mojo": {
+        "seconds": 4.257038,
+        "prompt_ms": 1327.795,
+        "decode_ms": 2791.726,
+        "decode_share": 0.6676925954771739,
+        "decode_tps": 31.16351676346461,
+        "proposed": 312,
+        "accepted": 228
+      },
+      "previous": {
+        "seconds": 4.509618,
+        "prompt_ms": 1242.887,
+        "decode_ms": 3411.06,
+        "decode_share": 0.7069722148478497,
+        "decode_tps": 25.50526815711245,
+        "proposed": 264,
+        "accepted": 216
+      }
+    },
+    "vs_previous": {
+      "median_speedup": 1.061611946179408,
+      "wins": 3,
+      "ratios": [
+        1.1346853996618265,
+        1.0593323338903717,
+        1.061611946179408
+      ]
+    },
+    "vs_matched": {
+      "median_speedup": 1.065886469903587,
+      "wins": 3,
+      "ratios": [
+        1.0290355418098165,
+        1.1160793020875077,
+        1.065886469903587
+      ]
+    }
+  },
+  "extract": {
+    "inputs": 130,
+    "outputs": 60,
+    "medians": {
+      "matched": {
+        "seconds": 2.786947,
+        "prompt_ms": 1152.632,
+        "decode_ms": 1593.999,
+        "decode_share": 0.5838403098444284,
+        "decode_tps": 37.013824977305504,
+        "proposed": 192,
+        "accepted": 156
+      },
+      "mojo": {
+        "seconds": 3.212453,
+        "prompt_ms": 1177.02,
+        "decode_ms": 2041.912,
+        "decode_share": 0.5520570553626981,
+        "decode_tps": 28.894487127750853,
+        "proposed": 156,
+        "accepted": 156
+      },
+      "previous": {
+        "seconds": 3.600088,
+        "prompt_ms": 1206.62,
+        "decode_ms": 2384.22,
+        "decode_share": 0.6622671445809102,
+        "decode_tps": 24.746038536712216,
+        "proposed": 168,
+        "accepted": 144
+      }
+    },
+    "vs_previous": {
+      "median_speedup": 1.1206663568307458,
+      "wins": 3,
+      "ratios": [
+        1.1206663568307458,
+        1.1111222232145865,
+        1.2925129903517758
+      ]
+    },
+    "vs_matched": {
+      "median_speedup": 0.9371514540446195,
+      "wins": 0,
+      "ratios": [
+        0.9371514540446195,
+        0.7452395481307689,
+        0.9717235233220971
+      ]
+    }
+  }
+}

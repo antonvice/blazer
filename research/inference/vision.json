@@ -1,0 +1,82 @@
+[
+  {
+    "device": "cpu",
+    "engine": "stock",
+    "expected": "red",
+    "answer": "red",
+    "prompt_tokens": 75,
+    "output_tokens": 2,
+    "request_ms": 673.2512079179287,
+    "correct": true
+  },
+  {
+    "device": "cpu",
+    "engine": "stock",
+    "expected": "blue",
+    "answer": "blue",
+    "prompt_tokens": 75,
+    "output_tokens": 2,
+    "request_ms": 864.0409596264362,
+    "correct": true
+  },
+  {
+    "device": "cpu",
+    "engine": "mojo",
+    "expected": "red",
+    "answer": "red",
+    "prompt_tokens": 75,
+    "output_tokens": 2,
+    "request_ms": 704.3782910332084,
+    "correct": true
+  },
+  {
+    "device": "cpu",
+    "engine": "mojo",
+    "expected": "blue",
+    "answer": "blue",
+    "prompt_tokens": 75,
+    "output_tokens": 2,
+    "request_ms": 1035.4579165577888,
+    "correct": true
+  },
+  {
+    "device": "MTL0",
+    "engine": "stock",
+    "expected": "red",
+    "answer": "red",
+    "prompt_tokens": 75,
+    "output_tokens": 2,
+    "request_ms": 157.3062501847744,
+    "correct": true
+  },
+  {
+    "device": "MTL0",
+    "engine": "stock",
+    "expected": "blue",
+    "answer": "blue",
+    "prompt_tokens": 75,
+    "output_tokens": 2,
+    "request_ms": 127.4960832670331,
+    "correct": true
+  },
+  {
+    "device": "MTL0",
+    "engine": "mojo",
+    "expected": "red",
+    "answer": "red",
+    "prompt_tokens": 75,
+    "output_tokens": 2,
+    "request_ms": 141.12387504428625,
+    "correct": true
+  },
+  {
+    "device": "MTL0",
+    "engine": "mojo",
+    "expected": "blue",
+    "answer": "blue",
+    "prompt_tokens": 75,
+    "output_tokens": 2,
+    "request_ms": 116.21929239481688,
+    "correct": true
+  }
+]

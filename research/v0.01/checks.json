@@ -1,0 +1,14 @@
+[
+  ["What is 17 + 26? Reply with the number only.", "43"],
+  ["Return only the two-letter country code for Japan in uppercase.", "JP"],
+  ["What is 8 times 7? Reply with just the number.", "56"],
+  ["From 'Order AB-041 arrived Tuesday', extract the order ID. Reply with only that ID.", "AB-041"],
+  ["Sort these numbers in ascending order: 8, 2, 5. Output only the numbers with commas and no spaces.", "2,5,8"],
+  ["Translate 'cat' to Spanish. Reply with just the lowercase noun, no article.", "gato"],
+  ["Return the ISO date only, YYYY-MM-DD. The date is 9 April 2023.", "2023-04-09"],
+  ["If a box has 12 pencils and I remove 5, how many are left? Output only the digit.", "7"],
+  ["Return only the capital of France, in English, with normal capitalization.", "Paris"],
+  ["Is 19 a prime number? Answer only yes or no in lowercase.", "yes"],
+  ["The key for violet is 3621 and the key for lime is 1853. Reply with only the key for lime.", "1853"],
+  ["Complete this sequence: 3, 6, 12, 24, ... Return only the next number.", "48"]
+]

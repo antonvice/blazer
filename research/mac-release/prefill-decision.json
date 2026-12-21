@@ -1,0 +1,6 @@
+{
+  "fixed_workload": "discard",
+  "observed_prefill_panel": true,
+  "late_parity_1k": true,
+  "accept": false
+}

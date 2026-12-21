@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="803"><g font-family="Helvetica Neue,Arial,sans-serif">
+<rect x="0" y="0" width="1200" height="803" fill="#fff"/>
+<text x="40" y="42" font-size="16" font-weight="700" text-anchor="start" fill="#047664">QWEN3.5-4B   /   APPLE M4   /   BF16   /   10 CONVERSATIONS</text>
+<text x="40" y="90" font-size="34" font-weight="700" text-anchor="start" fill="#142e44">Interleaved MTP compared with Modular MAX</text>
+<text x="40" y="129" font-size="18" font-weight="400" text-anchor="start" fill="#52697a">128 generated tokens per request. Both engines received the same input IDs. Green means the interleaved path was faster.</text>
+<text x="520" y="182" font-size="17" font-weight="700" text-anchor="middle" fill="#52697a">Time saved</text>
+<text x="850" y="182" font-size="17" font-weight="700" text-anchor="middle" fill="#52697a">Decode gain</text>
+<text x="999" y="182" font-size="17" font-weight="700" text-anchor="middle" fill="#52697a">Earlier text</text>
+<text x="1117" y="182" font-size="17" font-weight="700" text-anchor="middle" fill="#52697a">Match</text>
+<rect x="40" y="196" width="1120" height="1" fill="#d5dfe5"/>
+<rect x="520" y="206" width="1" height="365" fill="#92a6b2"/>
+<text x="40" y="231" font-size="18" font-weight="700" text-anchor="start" fill="#142e44">English</text>
+<rect x="520" y="217" width="171" height="16" fill="#047664"/>
+<text x="698" y="231" font-size="16" font-weight="700" text-anchor="start" fill="#047664">+44.8%</text>
+<text x="850" y="231" font-size="20" font-weight="700" text-anchor="middle" fill="#047664">+82.7%</text>
+<text x="999" y="231" font-size="20" font-weight="700" text-anchor="middle" fill="#047664">+31.1%</text>
+<text x="1117" y="231" font-size="17" font-weight="700" text-anchor="middle" fill="#52697a">No</text>
+<text x="40" y="268" font-size="18" font-weight="700" text-anchor="start" fill="#142e44">French</text>
+<rect x="520" y="254" width="71.76153856053112" height="16" fill="#047664"/>
+<text x="598.7615385605311" y="268" font-size="16" font-weight="700" text-anchor="start" fill="#047664">+18.8%</text>
+<text x="850" y="268" font-size="20" font-weight="700" text-anchor="middle" fill="#047664">+21.6%</text>
+<text x="999" y="268" font-size="20" font-weight="700" text-anchor="middle" fill="#047664">+41.5%</text>
+<text x="1117" y="268" font-size="17" font-weight="700" text-anchor="middle" fill="#52697a">No</text>
+<text x="40" y="305" font-size="18" font-weight="700" text-anchor="start" fill="#142e44">German</text>
+<rect x="520" y="291" width="122.52630393457153" height="16" fill="#047664"/>
+<text x="649.5263039345715" y="305" font-size="16" font-weight="700" text-anchor="start" fill="#047664">+32.1%</text>
+<text x="850" y="305" font-size="20" font-weight="700" text-anchor="middle" fill="#047664">+48.1%</text>
+<text x="999" y="305" font-size="20" font-weight="700" text-anchor="middle" fill="#047664">+22.8%</text>
+<text x="1117" y="305" font-size="17" font-weight="700" text-anchor="middle" fill="#52697a">No</text>
+<text x="40" y="342" font-size="18" font-weight="700" text-anchor="start" fill="#142e44">Russian</text>
+<rect x="520" y="328" width="147.5214100564862" height="16" fill="#047664"/>
+<text x="674.5214100564862" y="342" font-size="16" font-weight="700" text-anchor="start" fill="#047664">+38.6%</text>
+<text x="850" y="342" font-size="20" font-weight="700" text-anchor="middle" fill="#047664">+62.5%</text>
+<text x="999" y="342" font-size="20" font-weight="700" text-anchor="middle" fill="#047664">+42.0%</text>
+<text x="1117" y="342" font-size="17" font-weight="700" text-anchor="middle" fill="#52697a">No</text>
+<text x="40" y="379" font-size="18" font-weight="700" text-anchor="start" fill="#142e44">Japanese</text>
+<rect x="520" y="365" width="16.617049484976693" height="16" fill="#047664"/>
+<text x="543.6170494849767" y="379" font-size="16" font-weight="700" text-anchor="start" fill="#047664">+4.3%</text>
+<text x="850" y="379" font-size="20" font-weight="700" text-anchor="middle" fill="#047664">+3.1%</text>
+<text x="999" y="379" font-size="20" font-weight="700" text-anchor="middle" fill="#047664">+36.6%</text>
+<text x="1117" y="379" font-size="17" font-weight="700" text-anchor="middle" fill="#52697a">No</text>
+<text x="40" y="416" font-size="18" font-weight="700" text-anchor="start" fill="#142e44">Korean</text>
+<rect x="520" y="402" width="120.60545117366523" height="16" fill="#047664"/>
+<text x="647.6054511736652" y="416" font-size="16" font-weight="700" text-anchor="start" fill="#047664">+31.6%</text>
+<text x="850" y="416" font-size="20" font-weight="700" text-anchor="middle" fill="#047664">+44.2%</text>
+<text x="999" y="416" font-size="20" font-weight="700" text-anchor="middle" fill="#047664">+48.7%</text>
+<text x="1117" y="416" font-size="17" font-weight="700" text-anchor="middle" fill="#52697a">No</text>
+<text x="40" y="453" font-size="18" font-weight="700" text-anchor="start" fill="#142e44">Chinese</text>
+<rect x="520" y="439" width="126.50112642073138" height="16" fill="#047664"/>
+<text x="653.5011264207313" y="453" font-size="16" font-weight="700" text-anchor="start" fill="#047664">+33.1%</text>
+<text x="850" y="453" font-size="20" font-weight="700" text-anchor="middle" fill="#047664">+48.5%</text>
+<text x="999" y="453" font-size="20" font-weight="700" text-anchor="middle" fill="#047664">+45.3%</text>
+<text x="1117" y="453" font-size="17" font-weight="700" text-anchor="middle" fill="#52697a">No</text>
+<text x="40" y="490" font-size="18" font-weight="700" text-anchor="start" fill="#142e44">Spanish</text>
+<rect x="520" y="476" width="124.89039079088433" height="16" fill="#047664"/>
+<text x="651.8903907908843" y="490" font-size="16" font-weight="700" text-anchor="start" fill="#047664">+32.7%</text>
+<text x="850" y="490" font-size="20" font-weight="700" text-anchor="middle" fill="#047664">+47.8%</text>
+<text x="999" y="490" font-size="20" font-weight="700" text-anchor="middle" fill="#047664">+40.6%</text>
+<text x="1117" y="490" font-size="17" font-weight="700" text-anchor="middle" fill="#047664">Yes</text>
+<text x="40" y="527" font-size="18" font-weight="700" text-anchor="start" fill="#142e44">Hindi</text>
+<rect x="520" y="513" width="142.38544548977308" height="16" fill="#047664"/>
+<text x="669.385445489773" y="527" font-size="16" font-weight="700" text-anchor="start" fill="#047664">+37.3%</text>
+<text x="850" y="527" font-size="20" font-weight="700" text-anchor="middle" fill="#047664">+60.8%</text>
+<text x="999" y="527" font-size="20" font-weight="700" text-anchor="middle" fill="#047664">+26.1%</text>
+<text x="1117" y="527" font-size="17" font-weight="700" text-anchor="middle" fill="#52697a">No</text>
+<text x="40" y="564" font-size="18" font-weight="700" text-anchor="start" fill="#142e44">Arabic</text>
+<rect x="520" y="550" width="104.40106676162172" height="16" fill="#047664"/>
+<text x="631.4010667616217" y="564" font-size="16" font-weight="700" text-anchor="start" fill="#047664">+27.3%</text>
+<text x="850" y="564" font-size="20" font-weight="700" text-anchor="middle" fill="#047664">+33.4%</text>
+<text x="999" y="564" font-size="20" font-weight="700" text-anchor="middle" fill="#047664">+64.4%</text>
+<text x="1117" y="564" font-size="17" font-weight="700" text-anchor="middle" fill="#52697a">No</text>
+<rect x="40" y="590" width="1120" height="1" fill="#d5dfe5"/>
+<text x="40" y="629" font-size="20" font-weight="700" text-anchor="start" fill="#142e44">Paired median</text>
+<text x="520" y="629" font-size="20" font-weight="700" text-anchor="middle" fill="#047664">+32.4%</text>
+<text x="850" y="629" font-size="20" font-weight="700" text-anchor="middle" fill="#047664">+48.0%</text>
+<text x="999" y="629" font-size="20" font-weight="700" text-anchor="middle" fill="#047664">+41.1%</text>
+<text x="1117" y="629" font-size="17" font-weight="700" text-anchor="middle" fill="#142e44">1/10</text>
+<text x="40" y="680" font-size="18" font-weight="700" text-anchor="start" fill="#52697a">Pooled decode rate</text>
+<text x="282" y="680" font-size="18" font-weight="700" text-anchor="start" fill="#047664">Our BF16 GGUF + Q4 draft     6.34 tokens/s</text>
+<text x="777" y="680" font-size="18" font-weight="700" text-anchor="start" fill="#3659a6">MAX BF16     4.47 tokens/s</text>
+<rect x="40" y="708" width="1120" height="1" fill="#d5dfe5"/>
+<text x="40" y="742" font-size="17" font-weight="400" text-anchor="start" fill="#52697a">MAX used the original BF16 safetensors and no draft model. Each engine ran alone with a warm server.</text>
+<text x="40" y="773" font-size="17" font-weight="400" text-anchor="start" fill="#52697a">Match means identical output text. Different outputs can change workload. Answer quality was not scored.</text>
+</g></svg>

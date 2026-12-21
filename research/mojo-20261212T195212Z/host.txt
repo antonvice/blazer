@@ -1,0 +1,13 @@
+Sat Dec 12 19:52:14 UTC 2026
+Apple M4
+ProductName:		macOS
+ProductVersion:		26.6.2
+BuildVersion:		25G83
+Apple clang version 21.0.0 (clang-2100.1.1.101)
+Target: arm64-apple-darwin25.6.0
+Thread model: posix
+InstalledDir: /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin
+Mojo 1.2.0 (2016d0cd)
+c7a75c96d7ae060be2bc11bf34cac4f5e8081adb7ddf394e5883d0673d709e8a  /Users/antonvice/.unsloth/llama.cpp/build/bin/libggml-cpu.dylib
+2868b5ad9ce2bcab9ef85e5d271786b3ed8f9d81eb3a5f417bd573162c094859  /Users/antonvice/.unsloth/llama.cpp/build/bin/libggml-base.dylib
+9c7d73e0247b718fc502d42dfef148682e789c3b7faae1e8d73b6cdd9660b3e1  mojo/kernels.mojo

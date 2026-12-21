@@ -1,0 +1,168 @@
+{
+  "dataset": "https://huggingface.co/datasets/OpenAssistant/oasst1",
+  "split": "validation",
+  "license": "Apache-2.0",
+  "sha256": "24454ba2d0baa07e1a9e62b8125ca9d55b190d8e9327f8a994ea3b39d87c0141",
+  "sources": {
+    "forecast": [
+      {
+        "index": 41,
+        "message": "0f45ff5d-5875-4fd9-ba8d-301089f34b2a"
+      }
+    ],
+    "pc": [
+      {
+        "index": 77,
+        "message": "75e05b0b-c904-4f8a-a617-b561e78e6f1d"
+      },
+      {
+        "index": 85,
+        "message": "2a712e54-b8de-4789-b3c4-0ea5df23a0fd"
+      },
+      {
+        "index": 86,
+        "message": "340ec363-a5ec-4ee7-b951-98a806db5e10"
+      }
+    ],
+    "france": [
+      {
+        "index": 231,
+        "message": "0fffcbd9-66e8-4281-8a60-961941bf2545"
+      }
+    ],
+    "libraries": [
+      {
+        "index": 301,
+        "message": "5e521777-71f2-423e-b0ef-9cf9ef5bf639"
+      },
+      {
+        "index": 312,
+        "message": "6f36895a-5f91-42cd-8b9d-86c15d3f52b5"
+      },
+      {
+        "index": 313,
+        "message": "2d0a3e46-f25c-4b60-a483-d9a525adf955"
+      }
+    ],
+    "romeo": [
+      {
+        "index": 326,
+        "message": "c94025c3-cf01-4e44-a673-4edc51a1cc2a"
+      }
+    ],
+    "advice": [
+      {
+        "index": 664,
+        "message": "6a09fd9e-f5d2-4dc5-b5f8-ae3983e2d01f"
+      },
+      {
+        "index": 672,
+        "message": "7ed10c7c-0cab-4ad2-a62d-eb49eb79621e"
+      },
+      {
+        "index": 673,
+        "message": "ffbb824d-6763-4c14-acc9-8c48658c17c0"
+      }
+    ],
+    "pygame": [
+      {
+        "index": 467,
+        "message": "23a7bd91-8001-4c74-9255-03de3f68fed4"
+      }
+    ],
+    "diffusion": [
+      {
+        "index": 886,
+        "message": "110b22eb-b22e-4602-ba9b-ef8aab6c1775"
+      },
+      {
+        "index": 887,
+        "message": "cfa59520-23c6-43c1-8bb1-12a02a20dcd0"
+      },
+      {
+        "index": 888,
+        "message": "36682848-7875-477a-8d96-85bc0711a512"
+      }
+    ],
+    "planets": [
+      {
+        "index": 509,
+        "message": "88b7eabd-7125-4ed9-a247-11e6851837ec"
+      }
+    ],
+    "steel": [
+      {
+        "index": 996,
+        "message": "34737995-d79c-4584-9d92-daaf6a797bc3"
+      },
+      {
+        "index": 997,
+        "message": "f24523fe-1dd9-4323-85fb-a2cbee23aed7"
+      },
+      {
+        "index": 998,
+        "message": "e2d69e3f-ce54-43c9-856d-0594fc8eb435"
+      }
+    ],
+    "film": [
+      {
+        "index": 770,
+        "message": "a0655e7d-5e6b-44f5-878f-3968be245c02"
+      }
+    ],
+    "memoir": [
+      {
+        "index": 1026,
+        "message": "bb86283e-27a8-43ce-9b50-edc21fdcfc46"
+      },
+      {
+        "index": 1027,
+        "message": "bd7d9c31-993e-4202-8ba9-b83959d189e0"
+      },
+      {
+        "index": 1028,
+        "message": "a5c8a481-16e3-4536-aeb2-b2dd181b065e"
+      }
+    ],
+    "cat": [
+      {
+        "index": 786,
+        "message": "d79ad19b-9d11-43bb-b835-e344d060c01f"
+      }
+    ],
+    "oceans": [
+      {
+        "index": 1308,
+        "message": "9913dcda-930f-4e5d-9091-bf13f0fbc9e1"
+      },
+      {
+        "index": 1310,
+        "message": "aed71faa-3872-4947-b455-b228893fa320"
+      },
+      {
+        "index": 1311,
+        "message": "c00e3bed-fff4-4549-a49b-fef6c9bc524d"
+      }
+    ],
+    "calculus": [
+      {
+        "index": 65,
+        "message": "c8262e6c-2b29-45cd-9c8e-b313f8e3e6df"
+      }
+    ],
+    "culture": [
+      {
+        "index": 1333,
+        "message": "918dd990-6e3f-4fda-b563-b4e40857ccb3"
+      },
+      {
+        "index": 1334,
+        "message": "1f584938-938e-4b60-ad59-d0fb1b27704a"
+      },
+      {
+        "index": 1335,
+        "message": "12fe161e-5278-4ec9-a8f8-178ae24322be"
+      }
+    ]
+  }
+}

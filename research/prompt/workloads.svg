@@ -1,0 +1,171 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="848"><g font-family="Helvetica Neue,Arial,sans-serif">
+<rect x="0" y="0" width="1120" height="848" fill="white"/>
+<text x="42" y="38" text-anchor="start" font-size="14" fill="#00756e" font-weight="700">QWEN3.5-4B    /    APPLE M4    /    Q4_K_M</text>
+<text x="42" y="80" text-anchor="start" font-size="30" fill="#152f45" font-weight="700">Where does depth three help?</text>
+<text x="42" y="113" text-anchor="start" font-size="17" fill="#546b7d" font-weight="400">Median paired improvement against stock llama.cpp · positive numbers always favor compact MTP</text>
+<text x="398" y="154" text-anchor="middle" font-size="16" fill="#b05421" font-weight="700">Less time to first text</text>
+<text x="667" y="154" text-anchor="middle" font-size="16" fill="#00756e" font-weight="700">Faster decode</text>
+<text x="936" y="154" text-anchor="middle" font-size="16" fill="#6551aa" font-weight="700">Less total time</text>
+<rect x="42" y="172" width="1036" height="1" fill="#d7e3eb"/>
+<text x="42" y="197" text-anchor="start" font-size="15" fill="#546b7d" font-weight="700">Eight pairs per prompt · two four-server studies</text>
+<text x="42" y="231" text-anchor="start" font-size="17" fill="#152f45" font-weight="700">Recipe</text>
+<rect x="279" y="223" width="166" height="2" fill="#d7e3eb"/>
+<rect x="362" y="211" width="1" height="26" fill="#546b7d"/>
+<rect x="340.8701566836285" y="217" width="21.12984331637146" height="14" fill="#8597a4"/>
+<text x="516" y="230" text-anchor="end" font-size="16" fill="#546b7d" font-weight="700">-11.7%</text>
+<rect x="548" y="223" width="166" height="2" fill="#d7e3eb"/>
+<rect x="631" y="211" width="1" height="26" fill="#546b7d"/>
+<rect x="631" y="217" width="21.82075398072615" height="14" fill="#00756e"/>
+<text x="785" y="230" text-anchor="end" font-size="16" fill="#00756e" font-weight="700">+12.1%</text>
+<rect x="817" y="223" width="166" height="2" fill="#d7e3eb"/>
+<rect x="900" y="211" width="1" height="26" fill="#546b7d"/>
+<rect x="900" y="217" width="8.395446180481278" height="14" fill="#6551aa"/>
+<text x="1054" y="230" text-anchor="end" font-size="16" fill="#6551aa" font-weight="700">+4.7%</text>
+<text x="42" y="275" text-anchor="start" font-size="17" fill="#152f45" font-weight="700">Rainy afternoon</text>
+<rect x="279" y="267" width="166" height="2" fill="#d7e3eb"/>
+<rect x="362" y="255" width="1" height="26" fill="#546b7d"/>
+<rect x="361.22039227205386" y="261" width="0.7796077279461606" height="14" fill="#8597a4"/>
+<text x="516" y="274" text-anchor="end" font-size="16" fill="#546b7d" font-weight="700">-0.4%</text>
+<rect x="548" y="267" width="166" height="2" fill="#d7e3eb"/>
+<rect x="631" y="255" width="1" height="26" fill="#546b7d"/>
+<rect x="631" y="261" width="69.89766567467716" height="14" fill="#00756e"/>
+<text x="785" y="274" text-anchor="end" font-size="16" fill="#00756e" font-weight="700">+38.7%</text>
+<rect x="817" y="267" width="166" height="2" fill="#d7e3eb"/>
+<rect x="900" y="255" width="1" height="26" fill="#546b7d"/>
+<rect x="900" y="261" width="34.576017763124234" height="14" fill="#6551aa"/>
+<text x="1054" y="274" text-anchor="end" font-size="16" fill="#6551aa" font-weight="700">+19.2%</text>
+<text x="42" y="319" text-anchor="start" font-size="17" fill="#152f45" font-weight="700">Database index</text>
+<rect x="279" y="311" width="166" height="2" fill="#d7e3eb"/>
+<rect x="362" y="299" width="1" height="26" fill="#546b7d"/>
+<rect x="353.9354545934515" y="305" width="8.0645454065485" height="14" fill="#8597a4"/>
+<text x="516" y="318" text-anchor="end" font-size="16" fill="#546b7d" font-weight="700">-4.5%</text>
+<rect x="548" y="311" width="166" height="2" fill="#d7e3eb"/>
+<rect x="631" y="299" width="1" height="26" fill="#546b7d"/>
+<rect x="631" y="305" width="54.79029911701697" height="14" fill="#00756e"/>
+<text x="785" y="318" text-anchor="end" font-size="16" fill="#00756e" font-weight="700">+30.4%</text>
+<rect x="817" y="311" width="166" height="2" fill="#d7e3eb"/>
+<rect x="900" y="299" width="1" height="26" fill="#546b7d"/>
+<rect x="900" y="305" width="30.179841558270827" height="14" fill="#6551aa"/>
+<text x="1054" y="318" text-anchor="end" font-size="16" fill="#6551aa" font-weight="700">+16.7%</text>
+<text x="42" y="363" text-anchor="start" font-size="17" fill="#152f45" font-weight="700">Hotel story</text>
+<rect x="279" y="355" width="166" height="2" fill="#d7e3eb"/>
+<rect x="362" y="343" width="1" height="26" fill="#546b7d"/>
+<rect x="362" y="349" width="5.183360452853708" height="14" fill="#b05421"/>
+<text x="516" y="362" text-anchor="end" font-size="16" fill="#b05421" font-weight="700">+2.9%</text>
+<rect x="548" y="355" width="166" height="2" fill="#d7e3eb"/>
+<rect x="631" y="343" width="1" height="26" fill="#546b7d"/>
+<rect x="631" y="349" width="16.18707565000381" height="14" fill="#00756e"/>
+<text x="785" y="362" text-anchor="end" font-size="16" fill="#00756e" font-weight="700">+9.0%</text>
+<rect x="817" y="355" width="166" height="2" fill="#d7e3eb"/>
+<rect x="900" y="343" width="1" height="26" fill="#546b7d"/>
+<rect x="900" y="349" width="10.59106579544523" height="14" fill="#6551aa"/>
+<text x="1054" y="362" text-anchor="end" font-size="16" fill="#6551aa" font-weight="700">+5.9%</text>
+<text x="42" y="407" text-anchor="start" font-size="17" fill="#152f45" font-weight="700">Herb garden</text>
+<rect x="279" y="399" width="166" height="2" fill="#d7e3eb"/>
+<rect x="362" y="387" width="1" height="26" fill="#546b7d"/>
+<rect x="352.6929608548149" y="393" width="9.307039145185126" height="14" fill="#8597a4"/>
+<text x="516" y="406" text-anchor="end" font-size="16" fill="#546b7d" font-weight="700">-5.2%</text>
+<rect x="548" y="399" width="166" height="2" fill="#d7e3eb"/>
+<rect x="631" y="387" width="1" height="26" fill="#546b7d"/>
+<rect x="631" y="393" width="13.08996524985246" height="14" fill="#00756e"/>
+<text x="785" y="406" text-anchor="end" font-size="16" fill="#00756e" font-weight="700">+7.3%</text>
+<rect x="817" y="399" width="166" height="2" fill="#d7e3eb"/>
+<rect x="900" y="387" width="1" height="26" fill="#546b7d"/>
+<rect x="900" y="393" width="10.52866894374743" height="14" fill="#6551aa"/>
+<text x="1054" y="406" text-anchor="end" font-size="16" fill="#6551aa" font-weight="700">+5.8%</text>
+<text x="42" y="451" text-anchor="start" font-size="17" fill="#152f45" font-weight="700">Late train</text>
+<rect x="279" y="443" width="166" height="2" fill="#d7e3eb"/>
+<rect x="362" y="431" width="1" height="26" fill="#546b7d"/>
+<rect x="345.7163386772851" y="437" width="16.283661322714902" height="14" fill="#8597a4"/>
+<text x="516" y="450" text-anchor="end" font-size="16" fill="#546b7d" font-weight="700">-9.0%</text>
+<rect x="548" y="443" width="166" height="2" fill="#d7e3eb"/>
+<rect x="631" y="431" width="1" height="26" fill="#546b7d"/>
+<rect x="631" y="437" width="70.42657126594227" height="14" fill="#00756e"/>
+<text x="785" y="450" text-anchor="end" font-size="16" fill="#00756e" font-weight="700">+39.0%</text>
+<rect x="817" y="443" width="166" height="2" fill="#d7e3eb"/>
+<rect x="900" y="431" width="1" height="26" fill="#546b7d"/>
+<rect x="900" y="437" width="29.767223713072198" height="14" fill="#6551aa"/>
+<text x="1054" y="450" text-anchor="end" font-size="16" fill="#6551aa" font-weight="700">+16.5%</text>
+<text x="42" y="495" text-anchor="start" font-size="17" fill="#152f45" font-weight="700">Dense bread</text>
+<rect x="279" y="487" width="166" height="2" fill="#d7e3eb"/>
+<rect x="362" y="475" width="1" height="26" fill="#546b7d"/>
+<rect x="360.82030398366936" y="481" width="1.1796960163306351" height="14" fill="#8597a4"/>
+<text x="516" y="494" text-anchor="end" font-size="16" fill="#546b7d" font-weight="700">-0.7%</text>
+<rect x="548" y="487" width="166" height="2" fill="#d7e3eb"/>
+<rect x="631" y="475" width="1" height="26" fill="#546b7d"/>
+<rect x="631" y="481" width="58.61357857195539" height="14" fill="#00756e"/>
+<text x="785" y="494" text-anchor="end" font-size="16" fill="#00756e" font-weight="700">+32.5%</text>
+<rect x="817" y="487" width="166" height="2" fill="#d7e3eb"/>
+<rect x="900" y="475" width="1" height="26" fill="#546b7d"/>
+<rect x="900" y="481" width="36.917020100679686" height="14" fill="#6551aa"/>
+<text x="1054" y="494" text-anchor="end" font-size="16" fill="#6551aa" font-weight="700">+20.5%</text>
+<text x="42" y="539" text-anchor="start" font-size="17" fill="#152f45" font-weight="700">Laundromat story</text>
+<rect x="279" y="531" width="166" height="2" fill="#d7e3eb"/>
+<rect x="362" y="519" width="1" height="26" fill="#546b7d"/>
+<rect x="357.71129247041415" y="525" width="4.288707529585868" height="14" fill="#8597a4"/>
+<text x="516" y="538" text-anchor="end" font-size="16" fill="#546b7d" font-weight="700">-2.4%</text>
+<rect x="548" y="531" width="166" height="2" fill="#d7e3eb"/>
+<rect x="631" y="519" width="1" height="26" fill="#546b7d"/>
+<rect x="631" y="525" width="83" height="14" fill="#00756e"/>
+<text x="785" y="538" text-anchor="end" font-size="16" fill="#00756e" font-weight="700">+46.0%</text>
+<rect x="817" y="531" width="166" height="2" fill="#d7e3eb"/>
+<rect x="900" y="519" width="1" height="26" fill="#546b7d"/>
+<rect x="900" y="525" width="46.76105997501277" height="14" fill="#6551aa"/>
+<text x="1054" y="538" text-anchor="end" font-size="16" fill="#6551aa" font-weight="700">+25.9%</text>
+<rect x="42" y="582" width="1036" height="1" fill="#d7e3eb"/>
+<text x="42" y="607" text-anchor="start" font-size="15" fill="#546b7d" font-weight="700">Two pairs per prompt · public CLI vs stock, no stage timers</text>
+<text x="42" y="641" text-anchor="start" font-size="17" fill="#152f45" font-weight="700">Moving apartments</text>
+<rect x="279" y="633" width="166" height="2" fill="#d7e3eb"/>
+<rect x="362" y="621" width="1" height="26" fill="#546b7d"/>
+<rect x="362" y="627" width="35.84684533972955" height="14" fill="#b05421"/>
+<text x="516" y="640" text-anchor="end" font-size="16" fill="#b05421" font-weight="700">+19.9%</text>
+<rect x="548" y="633" width="166" height="2" fill="#d7e3eb"/>
+<rect x="631" y="621" width="1" height="26" fill="#546b7d"/>
+<rect x="631" y="627" width="31.791722171371156" height="14" fill="#00756e"/>
+<text x="785" y="640" text-anchor="end" font-size="16" fill="#00756e" font-weight="700">+17.6%</text>
+<rect x="817" y="633" width="166" height="2" fill="#d7e3eb"/>
+<rect x="900" y="621" width="1" height="26" fill="#546b7d"/>
+<rect x="900" y="627" width="29.13099212493771" height="14" fill="#6551aa"/>
+<text x="1054" y="640" text-anchor="end" font-size="16" fill="#6551aa" font-weight="700">+16.1%</text>
+<text x="42" y="685" text-anchor="start" font-size="17" fill="#152f45" font-weight="700">Piano practice</text>
+<rect x="279" y="677" width="166" height="2" fill="#d7e3eb"/>
+<rect x="362" y="665" width="1" height="26" fill="#546b7d"/>
+<rect x="322.82736856651326" y="671" width="39.17263143348675" height="14" fill="#8597a4"/>
+<text x="516" y="684" text-anchor="end" font-size="16" fill="#546b7d" font-weight="700">-21.7%</text>
+<rect x="548" y="677" width="166" height="2" fill="#d7e3eb"/>
+<rect x="631" y="665" width="1" height="26" fill="#546b7d"/>
+<rect x="631" y="671" width="47.81622640523209" height="14" fill="#00756e"/>
+<text x="785" y="684" text-anchor="end" font-size="16" fill="#00756e" font-weight="700">+26.5%</text>
+<rect x="817" y="677" width="166" height="2" fill="#d7e3eb"/>
+<rect x="900" y="665" width="1" height="26" fill="#546b7d"/>
+<rect x="900" y="671" width="25.820723397539286" height="14" fill="#6551aa"/>
+<text x="1054" y="684" text-anchor="end" font-size="16" fill="#6551aa" font-weight="700">+14.3%</text>
+<text x="42" y="729" text-anchor="start" font-size="17" fill="#152f45" font-weight="700">Airport story</text>
+<rect x="279" y="721" width="166" height="2" fill="#d7e3eb"/>
+<rect x="362" y="709" width="1" height="26" fill="#546b7d"/>
+<rect x="362" y="715" width="11.330816910856088" height="14" fill="#b05421"/>
+<text x="516" y="728" text-anchor="end" font-size="16" fill="#b05421" font-weight="700">+6.3%</text>
+<rect x="548" y="721" width="166" height="2" fill="#d7e3eb"/>
+<rect x="631" y="709" width="1" height="26" fill="#546b7d"/>
+<rect x="597.7376545661386" y="715" width="33.262345433861384" height="14" fill="#8597a4"/>
+<text x="785" y="728" text-anchor="end" font-size="16" fill="#546b7d" font-weight="700">-18.4%</text>
+<rect x="817" y="721" width="166" height="2" fill="#d7e3eb"/>
+<rect x="900" y="709" width="1" height="26" fill="#546b7d"/>
+<rect x="867.092102332276" y="715" width="32.90789766772395" height="14" fill="#8597a4"/>
+<text x="1054" y="728" text-anchor="end" font-size="16" fill="#546b7d" font-weight="700">-18.2%</text>
+<text x="42" y="773" text-anchor="start" font-size="17" fill="#152f45" font-weight="700">Tree colors · Chinese</text>
+<rect x="279" y="765" width="166" height="2" fill="#d7e3eb"/>
+<rect x="362" y="753" width="1" height="26" fill="#546b7d"/>
+<rect x="362" y="759" width="42.415665372460026" height="14" fill="#b05421"/>
+<text x="516" y="772" text-anchor="end" font-size="16" fill="#b05421" font-weight="700">+23.5%</text>
+<rect x="548" y="765" width="166" height="2" fill="#d7e3eb"/>
+<rect x="631" y="753" width="1" height="26" fill="#546b7d"/>
+<rect x="574.7444202092148" y="759" width="56.25557979078517" height="14" fill="#8597a4"/>
+<text x="785" y="772" text-anchor="end" font-size="16" fill="#546b7d" font-weight="700">-31.2%</text>
+<rect x="817" y="765" width="166" height="2" fill="#d7e3eb"/>
+<rect x="900" y="753" width="1" height="26" fill="#546b7d"/>
+<rect x="842.2266350267462" y="759" width="57.77336497325383" height="14" fill="#8597a4"/>
+<text x="1054" y="772" text-anchor="end" font-size="16" fill="#546b7d" font-weight="700">-32.0%</text>
+<rect x="42" y="794" width="1036" height="1" fill="#d7e3eb"/>
+<text x="42" y="824" text-anchor="start" font-size="15" fill="#546b7d" font-weight="400">Bars use the same scale. Gray bars mark regressions. The public CLI results are excluded from the main estimate.</text>
+</g></svg>

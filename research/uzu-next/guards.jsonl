@@ -1,0 +1,4 @@
+{"error":"INT8 attention requires GPU decode"}
+{"error":"invalid rows, batch or limit"}
+{"error":"invalid split"}
+{"gpu_ms":479.7658743336797,"ids":[248045,846,198,5834,248046,198,248045,74455,198,248068,271,248069,271],"ms":611.429083,"prompt_tokens":13,"text":"Hello!","tokens":[9419,0],"ttft_ms":473.487417}

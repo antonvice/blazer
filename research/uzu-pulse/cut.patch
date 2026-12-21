@@ -1,0 +1,50 @@
+--- experiments/trellis.mm
++++ experiments/trellis.mm
+@@ -512,6 +512,11 @@
+             cpuLinear(l.down,mid,v);break;
+         default:throw std::runtime_error("unsupported node");
+         }
++    }
++    int phase=0;
++    int cut()const{
++        constexpr int choices[]={0,1,2,4,8};
++        return choices[(pos+phase)%5];
+     }
+     id<MTLCommandBuffer> blocks(){
+         lab_node_builder builder{this,nullptr};
+@@ -522,7 +527,7 @@
+             lab_qwen_block(&builder,nullptr,l.recurrent,0);
+             // Let the GPU start while the CPU encodes the remaining 30 layers.
+             // Both buffers use one ordered queue. Only the last needs a host wait.
+-            if(fastDecode&&layer==&layers[1]&&rows&&count==1&&!prompt()&&!trace){
++            if(fastDecode&&layer-layers.data()+1==cut()&&rows&&count==1&&!prompt()&&!trace){
+                 [enc endEncoding];first=cmd;[first commit];
+                 cmd=[queue commandBuffer];enc=[cmd computeCommandEncoder];
+             }
+@@ -594,6 +599,7 @@
+     }
+     int step(const int *ids,int n,bool output){
+         @autoreleasepool{
++            auto stepBegin=Clock::now();
+             reserve(n);
+             count=n;
+             if(!rows&&count==1)return cpuStep(*ids,output);
+@@ -627,8 +633,9 @@
+                     {"gpu_end",s.projection.GPUEndTime},{"cpu_rows",cpuRows},{"position",pos}}.dump()<<'\n';
+                 s.projection=nil;
+             }
++            auto wallMs=Ms(Clock::now()-stepBegin).count();
+             double begin=first?first.GPUStartTime:cmd.GPUStartTime;
+-            if(profile)std::cerr<<Json{{"tokens",n},{"position",pos},{"gpu_start",begin},
++            if(profile)std::cerr<<Json{{"tokens",n},{"position",pos},{"gpu_start",begin},{"cut",count==1&&!prompt()?cut():-1},{"wall",wallMs},
+                 {"gpu_end",cmd.GPUEndTime},{"wait_ms",Ms(Clock::now()-submitted).count()},
+                 {"split_gap_ms",first?1000*(cmd.GPUStartTime-first.GPUEndTime):0}}.dump()<<'\n';
+             gpuMs+=1000*(cmd.GPUEndTime-begin);
+@@ -697,6 +704,7 @@
+                 auto start=Clock::now();
+                 Json req=cli?Json{{"user",chat?line:string(argv[2])},{"limit",std::stoi(argv[3])}}:Json::parse(line);
+                 // Preserve the original 16-token control for JSON experiment requests.
++                run.phase=req.value("pulse",0);
+                 int batch=req.value("batch",layered?CTX:lean?B:cli?32:16),cap=req.value("limit",32);
+                 run.rows=req.value("rows",packed||lean?14:2);
+                 if(lean){

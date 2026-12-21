@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="710"><g font-family="Helvetica Neue,Arial,sans-serif">
+<rect x="0" y="0" width="1120" height="710" fill="white"/>
+<text x="42" y="38" text-anchor="start" font-size="14" fill="#00756e" font-weight="700">QWEN3.5-4B    /    APPLE M4    /    Q4_K_M</text>
+<text x="42" y="80" text-anchor="start" font-size="30" fill="#152f45" font-weight="700">Where prompt time goes</text>
+<text x="42" y="113" text-anchor="start" font-size="17" fill="#546b7d" font-weight="400">Stock Metal group timings include synchronization. Each bar averages two profiles with reversed input order.</text>
+<rect x="42" y="145" width="14" height="14" fill="#00756e"/>
+<text x="65" y="158" text-anchor="start" font-size="16" fill="#152f45" font-weight="400">Gate, up and activation</text>
+<rect x="328" y="145" width="14" height="14" fill="#419e97"/>
+<text x="351" y="158" text-anchor="start" font-size="16" fill="#152f45" font-weight="400">Down and residual</text>
+<rect x="608" y="145" width="14" height="14" fill="#6551aa"/>
+<text x="631" y="158" text-anchor="start" font-size="16" fill="#152f45" font-weight="400">Recurrent update</text>
+<rect x="874" y="145" width="14" height="14" fill="#d5e1eb"/>
+<text x="897" y="158" text-anchor="start" font-size="16" fill="#152f45" font-weight="400">Other operations</text>
+<text x="42" y="215" text-anchor="start" font-size="17" fill="#152f45" font-weight="700">48 tokens</text>
+<rect x="169" y="189" width="301.08878653939354" height="39" fill="#00756e"/>
+<text x="320.0443932696968" y="215" text-anchor="middle" font-size="17" fill="white" font-weight="700">33.3%</text>
+<rect x="471.08878653939354" y="189" width="160.17533478394733" height="39" fill="#419e97"/>
+<text x="551.6764539313672" y="215" text-anchor="middle" font-size="17" fill="white" font-weight="700">17.8%</text>
+<rect x="632.2641213233409" y="189" width="119.07154567564713" height="39" fill="#6551aa"/>
+<text x="692.2998941611644" y="215" text-anchor="middle" font-size="17" fill="white" font-weight="700">13.2%</text>
+<rect x="752.335666998988" y="189" width="322.664333001012" height="39" fill="#d5e1eb"/>
+<text x="914.167833499494" y="215" text-anchor="middle" font-size="17" fill="#152f45" font-weight="700">35.7%</text>
+<text x="42" y="276" text-anchor="start" font-size="17" fill="#152f45" font-weight="700">112 tokens</text>
+<rect x="169" y="250" width="301.82314724559956" height="39" fill="#00756e"/>
+<text x="320.4115736227998" y="276" text-anchor="middle" font-size="17" fill="white" font-weight="700">33.4%</text>
+<rect x="471.82314724559956" y="250" width="173.4484410627759" height="39" fill="#419e97"/>
+<text x="559.0473677769875" y="276" text-anchor="middle" font-size="17" fill="white" font-weight="700">19.2%</text>
+<rect x="646.2715883083755" y="250" width="115.45459574892482" height="39" fill="#6551aa"/>
+<text x="704.4988861828379" y="276" text-anchor="middle" font-size="17" fill="white" font-weight="700">12.8%</text>
+<rect x="762.7261840573003" y="250" width="312.2738159426997" height="39" fill="#d5e1eb"/>
+<text x="919.3630920286502" y="276" text-anchor="middle" font-size="17" fill="#152f45" font-weight="700">34.5%</text>
+<text x="42" y="337" text-anchor="start" font-size="17" fill="#152f45" font-weight="700">512 tokens</text>
+<rect x="169" y="311" width="330.60730978650344" height="39" fill="#00756e"/>
+<text x="334.80365489325175" y="337" text-anchor="middle" font-size="17" fill="white" font-weight="700">36.6%</text>
+<rect x="500.60730978650344" y="311" width="163.99063894680907" height="39" fill="#419e97"/>
+<text x="583.102629259908" y="337" text-anchor="middle" font-size="17" fill="white" font-weight="700">18.2%</text>
+<rect x="665.5979487333125" y="311" width="116.85261518306928" height="39" fill="#6551aa"/>
+<text x="724.5242563248471" y="337" text-anchor="middle" font-size="17" fill="white" font-weight="700">13.0%</text>
+<rect x="783.4505639163817" y="311" width="291.5494360836183" height="39" fill="#d5e1eb"/>
+<text x="929.7252819581909" y="337" text-anchor="middle" font-size="17" fill="#152f45" font-weight="700">32.3%</text>
+<rect x="42" y="386" width="1036" height="1" fill="#d7e3eb"/>
+<text x="42" y="427" text-anchor="start" font-size="23" fill="#152f45" font-weight="700">Isolated GPU operators vs the stock dispatch</text>
+<text x="42" y="459" text-anchor="start" font-size="16" fill="#546b7d" font-weight="400">One warmed graph at a time · median paired time change across 12 rotations · lower is better</text>
+<text x="332" y="502" text-anchor="middle" font-size="16" fill="#546b7d" font-weight="700">Two-row recurrent</text>
+<text x="622" y="502" text-anchor="middle" font-size="16" fill="#546b7d" font-weight="700">SwiGLU, width 4</text>
+<text x="912" y="502" text-anchor="middle" font-size="16" fill="#546b7d" font-weight="700">Cached gate matrix</text>
+<text x="42" y="542" text-anchor="start" font-size="17" fill="#152f45" font-weight="700">48 tokens</text>
+<rect x="200" y="517" width="264" height="37" fill="#f9eee9"/>
+<text x="332" y="542" text-anchor="middle" font-size="17" fill="#b05421" font-weight="700">+12.5%</text>
+<rect x="490" y="517" width="264" height="37" fill="#f9eee9"/>
+<text x="622" y="542" text-anchor="middle" font-size="17" fill="#b05421" font-weight="700">+0.8%</text>
+<rect x="780" y="517" width="264" height="37" fill="#e1f3ef"/>
+<text x="912" y="542" text-anchor="middle" font-size="17" fill="#00756e" font-weight="700">-7.1%</text>
+<text x="42" y="586" text-anchor="start" font-size="17" fill="#152f45" font-weight="700">112 tokens</text>
+<rect x="200" y="561" width="264" height="37" fill="#f9eee9"/>
+<text x="332" y="586" text-anchor="middle" font-size="17" fill="#b05421" font-weight="700">+19.5%</text>
+<rect x="490" y="561" width="264" height="37" fill="#e1f3ef"/>
+<text x="622" y="586" text-anchor="middle" font-size="17" fill="#00756e" font-weight="700">-40.8%</text>
+<rect x="780" y="561" width="264" height="37" fill="#e1f3ef"/>
+<text x="912" y="586" text-anchor="middle" font-size="17" fill="#00756e" font-weight="700">-35.2%</text>
+<text x="42" y="630" text-anchor="start" font-size="17" fill="#152f45" font-weight="700">512 tokens</text>
+<rect x="200" y="605" width="264" height="37" fill="#f9eee9"/>
+<text x="332" y="630" text-anchor="middle" font-size="17" fill="#b05421" font-weight="700">+9.7%</text>
+<rect x="490" y="605" width="264" height="37" fill="#f9eee9"/>
+<text x="622" y="630" text-anchor="middle" font-size="17" fill="#b05421" font-weight="700">+0.7%</text>
+<rect x="780" y="605" width="264" height="37" fill="#e1f3ef"/>
+<text x="912" y="630" text-anchor="middle" font-size="17" fill="#00756e" font-weight="700">-11.7%</text>
+<text x="42" y="684" text-anchor="start" font-size="15" fill="#546b7d" font-weight="400">The matrix test uses the first gate only. It excludes unpacking and cannot predict the cost of keeping all layers resident.</text>
+</g></svg>

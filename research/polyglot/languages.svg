@@ -1,0 +1,321 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1276"><g font-family="Helvetica Neue,Arial,sans-serif">
+<rect x="0" y="0" width="1200" height="1276" fill="white"/>
+<text x="38" y="39" font-weight="700" font-size="15" fill="#02705a" text-anchor="start">QWEN3.5-4B     /     APPLE M4     /     16 LANGUAGES</text>
+<text x="38" y="83" font-weight="700" font-size="32" fill="#152c42" text-anchor="start">Where did adaptive MTP save time?</text>
+<text x="38" y="116" font-weight="400" font-size="17" fill="#536b80" text-anchor="start">Whole-request time saved for each 80-token answer. Green means faster. Orange means slower. Every column uses the same scale.</text>
+<text x="340" y="159" font-weight="700" font-size="17" fill="#152c42" text-anchor="middle">vs plain llama.cpp</text>
+<rect x="38" y="175" width="1120" height="1" fill="#dae5eb"/>
+<text x="38" y="204" font-weight="700" font-size="17" fill="#152c42" text-anchor="start">Conversation</text>
+<text x="340" y="204" font-weight="700" font-size="15" fill="#536b80" text-anchor="middle">8 / 16 faster</text>
+<rect x="340" y="217" width="1" height="449" fill="#9aafba"/>
+<text x="38" y="235" font-weight="700" font-size="16" fill="#152c42" text-anchor="start">Chinese</text>
+<rect x="340" y="223" width="4.529972108674587" height="14" fill="#02705a"/>
+<text x="349.5299721086746" y="235" font-weight="700" font-size="14" fill="#02705a" text-anchor="start">+3.7%</text>
+<text x="38" y="263" font-weight="700" font-size="16" fill="#152c42" text-anchor="start">Japanese</text>
+<rect x="325.90462296809653" y="251" width="14.095377031903448" height="14" fill="#b04523"/>
+<text x="320.90462296809653" y="263" font-weight="700" font-size="14" fill="#b04523" text-anchor="end">-11.7%</text>
+<text x="38" y="291" font-weight="700" font-size="16" fill="#152c42" text-anchor="start">Korean</text>
+<rect x="340" y="279" width="19.609221641883646" height="14" fill="#02705a"/>
+<text x="364.60922164188366" y="291" font-weight="700" font-size="14" fill="#02705a" text-anchor="start">+16.2%</text>
+<text x="38" y="319" font-weight="700" font-size="16" fill="#152c42" text-anchor="start">Arabic</text>
+<rect x="329.443998288802" y="307" width="10.556001711198014" height="14" fill="#b04523"/>
+<text x="324.443998288802" y="319" font-weight="700" font-size="14" fill="#b04523" text-anchor="end">-8.7%</text>
+<text x="38" y="347" font-weight="700" font-size="16" fill="#152c42" text-anchor="start">Hindi</text>
+<rect x="340" y="335" width="12.29765633019664" height="14" fill="#02705a"/>
+<text x="357.2976563301966" y="347" font-weight="700" font-size="14" fill="#02705a" text-anchor="start">+10.2%</text>
+<text x="38" y="375" font-weight="700" font-size="16" fill="#152c42" text-anchor="start">Thai</text>
+<rect x="334.71166253107" y="363" width="5.288337468930039" height="14" fill="#b04523"/>
+<text x="329.71166253107" y="375" font-weight="700" font-size="14" fill="#b04523" text-anchor="end">-4.4%</text>
+<text x="38" y="403" font-weight="700" font-size="16" fill="#152c42" text-anchor="start">Russian</text>
+<rect x="334.28153788999947" y="391" width="5.718462110000534" height="14" fill="#b04523"/>
+<text x="329.28153788999947" y="403" font-weight="700" font-size="14" fill="#b04523" text-anchor="end">-4.7%</text>
+<text x="38" y="431" font-weight="700" font-size="16" fill="#152c42" text-anchor="start">Greek</text>
+<rect x="340" y="419" width="7.13251661190723" height="14" fill="#02705a"/>
+<text x="352.13251661190725" y="431" font-weight="700" font-size="14" fill="#02705a" text-anchor="start">+5.9%</text>
+<text x="38" y="459" font-weight="700" font-size="16" fill="#152c42" text-anchor="start">Vietnamese</text>
+<rect x="332.51378449471446" y="447" width="7.486215505285517" height="14" fill="#b04523"/>
+<text x="327.51378449471446" y="459" font-weight="700" font-size="14" fill="#b04523" text-anchor="end">-6.2%</text>
+<text x="38" y="487" font-weight="700" font-size="16" fill="#152c42" text-anchor="start">Turkish</text>
+<rect x="340" y="475" width="4.883900279812762" height="14" fill="#02705a"/>
+<text x="349.88390027981274" y="487" font-weight="700" font-size="14" fill="#02705a" text-anchor="start">+4.0%</text>
+<text x="38" y="515" font-weight="700" font-size="16" fill="#152c42" text-anchor="start">German</text>
+<rect x="315.3534841671194" y="503" width="24.64651583288062" height="14" fill="#b04523"/>
+<text x="310.3534841671194" y="515" font-weight="700" font-size="14" fill="#b04523" text-anchor="end">-20.4%</text>
+<text x="38" y="543" font-weight="700" font-size="16" fill="#152c42" text-anchor="start">French</text>
+<rect x="340" y="531" width="2.577033900392683" height="14" fill="#02705a"/>
+<text x="347.5770339003927" y="543" font-weight="700" font-size="14" fill="#02705a" text-anchor="start">+2.1%</text>
+<text x="38" y="571" font-weight="700" font-size="16" fill="#152c42" text-anchor="start">Spanish</text>
+<rect x="340" y="559" width="7.0404012293312075" height="14" fill="#02705a"/>
+<text x="352.0404012293312" y="571" font-weight="700" font-size="14" fill="#02705a" text-anchor="start">+5.8%</text>
+<text x="38" y="599" font-weight="700" font-size="16" fill="#152c42" text-anchor="start">Portuguese</text>
+<rect x="317.0119303471623" y="587" width="22.98806965283771" height="14" fill="#b04523"/>
+<text x="312.0119303471623" y="599" font-weight="700" font-size="14" fill="#b04523" text-anchor="end">-19.0%</text>
+<text x="38" y="627" font-weight="700" font-size="16" fill="#152c42" text-anchor="start">Italian</text>
+<rect x="312.67884194146694" y="615" width="27.321158058533083" height="14" fill="#b04523"/>
+<text x="307.67884194146694" y="627" font-weight="700" font-size="14" fill="#b04523" text-anchor="end">-22.6%</text>
+<text x="38" y="655" font-weight="700" font-size="16" fill="#152c42" text-anchor="start">English</text>
+<rect x="340" y="643" width="1.2245121638601506" height="14" fill="#02705a"/>
+<text x="346.22451216386014" y="655" font-weight="700" font-size="14" fill="#02705a" text-anchor="start">+1.0%</text>
+<rect x="38" y="689" width="1120" height="1" fill="#dae5eb"/>
+<text x="38" y="718" font-weight="700" font-size="17" fill="#152c42" text-anchor="start">Document report</text>
+<text x="340" y="718" font-weight="700" font-size="15" fill="#536b80" text-anchor="middle">7 / 16 faster</text>
+<rect x="340" y="731" width="1" height="449" fill="#9aafba"/>
+<text x="38" y="749" font-weight="700" font-size="16" fill="#152c42" text-anchor="start">Chinese</text>
+<rect x="340" y="737" width="14.661817862123552" height="14" fill="#02705a"/>
+<text x="359.66181786212354" y="749" font-weight="700" font-size="14" fill="#02705a" text-anchor="start">+12.1%</text>
+<text x="38" y="777" font-weight="700" font-size="16" fill="#152c42" text-anchor="start">Japanese</text>
+<rect x="340" y="765" width="0.8769254711977447" height="14" fill="#02705a"/>
+<text x="345.87692547119775" y="777" font-weight="700" font-size="14" fill="#02705a" text-anchor="start">+0.7%</text>
+<text x="38" y="805" font-weight="700" font-size="16" fill="#152c42" text-anchor="start">Korean</text>
+<rect x="340" y="793" width="16.146755689114485" height="14" fill="#02705a"/>
+<text x="361.14675568911446" y="805" font-weight="700" font-size="14" fill="#02705a" text-anchor="start">+13.3%</text>
+<text x="38" y="833" font-weight="700" font-size="16" fill="#152c42" text-anchor="start">Arabic</text>
+<rect x="315.83472883305274" y="821" width="24.165271166947267" height="14" fill="#b04523"/>
+<text x="310.83472883305274" y="833" font-weight="700" font-size="14" fill="#b04523" text-anchor="end">-20.0%</text>
+<text x="38" y="861" font-weight="700" font-size="16" fill="#152c42" text-anchor="start">Hindi</text>
+<rect x="340" y="849" width="1.8584617054814414" height="14" fill="#02705a"/>
+<text x="346.85846170548143" y="861" font-weight="700" font-size="14" fill="#02705a" text-anchor="start">+1.5%</text>
+<text x="38" y="889" font-weight="700" font-size="16" fill="#152c42" text-anchor="start">Thai</text>
+<rect x="336.48040371058204" y="877" width="3.519596289417971" height="14" fill="#b04523"/>
+<text x="331.48040371058204" y="889" font-weight="700" font-size="14" fill="#b04523" text-anchor="end">-2.9%</text>
+<text x="38" y="917" font-weight="700" font-size="16" fill="#152c42" text-anchor="start">Russian</text>
+<rect x="337.3276443574179" y="905" width="2.6723556425821147" height="14" fill="#b04523"/>
+<text x="332.3276443574179" y="917" font-weight="700" font-size="14" fill="#b04523" text-anchor="end">-2.2%</text>
+<text x="38" y="945" font-weight="700" font-size="16" fill="#152c42" text-anchor="start">Greek</text>
+<rect x="340" y="933" width="0.8453872893015303" height="14" fill="#02705a"/>
+<text x="345.8453872893015" y="945" font-weight="700" font-size="14" fill="#02705a" text-anchor="start">+0.7%</text>
+<text x="38" y="973" font-weight="700" font-size="16" fill="#152c42" text-anchor="start">Vietnamese</text>
+<rect x="333.9462315355391" y="961" width="6.05376846446091" height="14" fill="#b04523"/>
+<text x="328.9462315355391" y="973" font-weight="700" font-size="14" fill="#b04523" text-anchor="end">-5.0%</text>
+<text x="38" y="1001" font-weight="700" font-size="16" fill="#152c42" text-anchor="start">Turkish</text>
+<rect x="332.33310686470884" y="989" width="7.666893135291148" height="14" fill="#b04523"/>
+<text x="327.33310686470884" y="1001" font-weight="700" font-size="14" fill="#b04523" text-anchor="end">-6.3%</text>
+<text x="38" y="1029" font-weight="700" font-size="16" fill="#152c42" text-anchor="start">German</text>
+<rect x="338.9165894306546" y="1017" width="1.0834105693454121" height="14" fill="#b04523"/>
+<text x="333.9165894306546" y="1029" font-weight="700" font-size="14" fill="#b04523" text-anchor="end">-0.9%</text>
+<text x="38" y="1057" font-weight="700" font-size="16" fill="#152c42" text-anchor="start">French</text>
+<rect x="338.8445659217573" y="1045" width="1.1554340782426793" height="14" fill="#b04523"/>
+<text x="333.8445659217573" y="1057" font-weight="700" font-size="14" fill="#b04523" text-anchor="end">-1.0%</text>
+<text x="38" y="1085" font-weight="700" font-size="16" fill="#152c42" text-anchor="start">Spanish</text>
+<rect x="338.74314210586687" y="1073" width="1.2568578941331487" height="14" fill="#b04523"/>
+<text x="333.74314210586687" y="1085" font-weight="700" font-size="14" fill="#b04523" text-anchor="end">-1.0%</text>
+<text x="38" y="1113" font-weight="700" font-size="16" fill="#152c42" text-anchor="start">Portuguese</text>
+<rect x="340" y="1101" width="14.715655223198572" height="14" fill="#02705a"/>
+<text x="359.71565522319855" y="1113" font-weight="700" font-size="14" fill="#02705a" text-anchor="start">+12.2%</text>
+<text x="38" y="1141" font-weight="700" font-size="16" fill="#152c42" text-anchor="start">Italian</text>
+<rect x="328.24461939331985" y="1129" width="11.75538060668013" height="14" fill="#b04523"/>
+<text x="323.24461939331985" y="1141" font-weight="700" font-size="14" fill="#b04523" text-anchor="end">-9.7%</text>
+<text x="38" y="1169" font-weight="700" font-size="16" fill="#152c42" text-anchor="start">English</text>
+<rect x="340" y="1157" width="19.968882241452388" height="14" fill="#02705a"/>
+<text x="364.9688822414524" y="1169" font-weight="700" font-size="14" fill="#02705a" text-anchor="start">+16.5%</text>
+<text x="565" y="159" font-weight="700" font-size="17" fill="#152c42" text-anchor="middle">vs stock + MTP</text>
+<text x="565" y="204" font-weight="700" font-size="15" fill="#536b80" text-anchor="middle">12 / 16 faster</text>
+<rect x="565" y="217" width="1" height="449" fill="#9aafba"/>
+<rect x="565" y="223" width="27.328582915819204" height="14" fill="#02705a"/>
+<text x="597.3285829158192" y="235" font-weight="700" font-size="14" fill="#02705a" text-anchor="start">+22.6%</text>
+<rect x="565" y="251" width="9.614475624178068" height="14" fill="#02705a"/>
+<text x="579.6144756241781" y="263" font-weight="700" font-size="14" fill="#02705a" text-anchor="start">+7.9%</text>
+<rect x="565" y="279" width="18.325283054596515" height="14" fill="#02705a"/>
+<text x="588.3252830545965" y="291" font-weight="700" font-size="14" fill="#02705a" text-anchor="start">+15.1%</text>
+<rect x="565" y="307" width="10.178477073704975" height="14" fill="#02705a"/>
+<text x="580.1784770737049" y="319" font-weight="700" font-size="14" fill="#02705a" text-anchor="start">+8.4%</text>
+<rect x="565" y="335" width="10.464262238602053" height="14" fill="#02705a"/>
+<text x="580.464262238602" y="347" font-weight="700" font-size="14" fill="#02705a" text-anchor="start">+8.7%</text>
+<rect x="565" y="363" width="14.755638158149926" height="14" fill="#02705a"/>
+<text x="584.75563815815" y="375" font-weight="700" font-size="14" fill="#02705a" text-anchor="start">+12.2%</text>
+<rect x="565" y="391" width="20.7741534087618" height="14" fill="#02705a"/>
+<text x="590.7741534087618" y="403" font-weight="700" font-size="14" fill="#02705a" text-anchor="start">+17.2%</text>
+<rect x="553.2871160112088" y="419" width="11.712883988791146" height="14" fill="#b04523"/>
+<text x="548.2871160112088" y="431" font-weight="700" font-size="14" fill="#b04523" text-anchor="end">-9.7%</text>
+<rect x="565" y="447" width="23.11438307244902" height="14" fill="#02705a"/>
+<text x="593.1143830724491" y="459" font-weight="700" font-size="14" fill="#02705a" text-anchor="start">+19.1%</text>
+<rect x="565" y="475" width="12.335683012888834" height="14" fill="#02705a"/>
+<text x="582.3356830128888" y="487" font-weight="700" font-size="14" fill="#02705a" text-anchor="start">+10.2%</text>
+<rect x="549.8074543658981" y="503" width="15.192545634101807" height="14" fill="#b04523"/>
+<text x="544.8074543658981" y="515" font-weight="700" font-size="14" fill="#b04523" text-anchor="end">-12.6%</text>
+<rect x="565" y="531" width="29.644294457963422" height="14" fill="#02705a"/>
+<text x="599.6442944579634" y="543" font-weight="700" font-size="14" fill="#02705a" text-anchor="start">+24.5%</text>
+<rect x="562.4719257084865" y="559" width="2.528074291513441" height="14" fill="#b04523"/>
+<text x="557.4719257084865" y="571" font-weight="700" font-size="14" fill="#b04523" text-anchor="end">-2.1%</text>
+<rect x="565" y="587" width="19.891188773487652" height="14" fill="#02705a"/>
+<text x="589.8911887734877" y="599" font-weight="700" font-size="14" fill="#02705a" text-anchor="start">+16.4%</text>
+<rect x="548.4472249909778" y="615" width="16.552775009022135" height="14" fill="#b04523"/>
+<text x="543.4472249909778" y="627" font-weight="700" font-size="14" fill="#b04523" text-anchor="end">-13.7%</text>
+<rect x="565" y="643" width="12.187563211191291" height="14" fill="#02705a"/>
+<text x="582.1875632111913" y="655" font-weight="700" font-size="14" fill="#02705a" text-anchor="start">+10.1%</text>
+<text x="565" y="718" font-weight="700" font-size="15" fill="#536b80" text-anchor="middle">7 / 16 faster</text>
+<rect x="565" y="731" width="1" height="449" fill="#9aafba"/>
+<rect x="565" y="737" width="13.836969409600158" height="14" fill="#02705a"/>
+<text x="583.8369694096002" y="749" font-weight="700" font-size="14" fill="#02705a" text-anchor="start">+11.4%</text>
+<rect x="559.1351898128657" y="765" width="5.8648101871342515" height="14" fill="#b04523"/>
+<text x="554.1351898128657" y="777" font-weight="700" font-size="14" fill="#b04523" text-anchor="end">-4.8%</text>
+<rect x="565" y="793" width="16.268700261462033" height="14" fill="#02705a"/>
+<text x="586.2687002614621" y="805" font-weight="700" font-size="14" fill="#02705a" text-anchor="start">+13.4%</text>
+<rect x="550.6000430674757" y="821" width="14.399956932524322" height="14" fill="#b04523"/>
+<text x="545.6000430674757" y="833" font-weight="700" font-size="14" fill="#b04523" text-anchor="end">-11.9%</text>
+<rect x="562.9047998215439" y="849" width="2.095200178456118" height="14" fill="#b04523"/>
+<text x="557.9047998215439" y="861" font-weight="700" font-size="14" fill="#b04523" text-anchor="end">-1.7%</text>
+<rect x="565" y="877" width="15.936524562449138" height="14" fill="#02705a"/>
+<text x="585.9365245624491" y="889" font-weight="700" font-size="14" fill="#02705a" text-anchor="start">+13.2%</text>
+<rect x="565" y="905" width="2.944009273609084" height="14" fill="#02705a"/>
+<text x="572.9440092736091" y="917" font-weight="700" font-size="14" fill="#02705a" text-anchor="start">+2.4%</text>
+<rect x="560.1750741365713" y="933" width="4.824925863428662" height="14" fill="#b04523"/>
+<text x="555.1750741365713" y="945" font-weight="700" font-size="14" fill="#b04523" text-anchor="end">-4.0%</text>
+<rect x="546.1872027326069" y="961" width="18.81279726739306" height="14" fill="#b04523"/>
+<text x="541.1872027326069" y="973" font-weight="700" font-size="14" fill="#b04523" text-anchor="end">-15.6%</text>
+<rect x="562.047166787892" y="989" width="2.952833212107924" height="14" fill="#b04523"/>
+<text x="557.047166787892" y="1001" font-weight="700" font-size="14" fill="#b04523" text-anchor="end">-2.4%</text>
+<rect x="558.5299880092604" y="1017" width="6.470011990739651" height="14" fill="#b04523"/>
+<text x="553.5299880092604" y="1029" font-weight="700" font-size="14" fill="#b04523" text-anchor="end">-5.3%</text>
+<rect x="565" y="1045" width="2.9932121073051974" height="14" fill="#02705a"/>
+<text x="572.9932121073052" y="1057" font-weight="700" font-size="14" fill="#02705a" text-anchor="start">+2.5%</text>
+<rect x="555.7761066470197" y="1073" width="9.223893352980317" height="14" fill="#b04523"/>
+<text x="550.7761066470197" y="1085" font-weight="700" font-size="14" fill="#b04523" text-anchor="end">-7.6%</text>
+<rect x="565" y="1101" width="16.032250229840837" height="14" fill="#02705a"/>
+<text x="586.0322502298409" y="1113" font-weight="700" font-size="14" fill="#02705a" text-anchor="start">+13.3%</text>
+<rect x="565" y="1129" width="7.145551698829558" height="14" fill="#02705a"/>
+<text x="577.1455516988295" y="1141" font-weight="700" font-size="14" fill="#02705a" text-anchor="start">+5.9%</text>
+<rect x="553.9124785063608" y="1157" width="11.087521493639253" height="14" fill="#b04523"/>
+<text x="548.9124785063608" y="1169" font-weight="700" font-size="14" fill="#b04523" text-anchor="end">-9.2%</text>
+<text x="790" y="159" font-weight="700" font-size="17" fill="#152c42" text-anchor="middle">vs fixed MTP</text>
+<text x="790" y="204" font-weight="700" font-size="15" fill="#536b80" text-anchor="middle">14 / 16 faster</text>
+<rect x="790" y="217" width="1" height="449" fill="#9aafba"/>
+<rect x="790" y="223" width="27.457922586011904" height="14" fill="#02705a"/>
+<text x="822.4579225860119" y="235" font-weight="700" font-size="14" fill="#02705a" text-anchor="start">+22.7%</text>
+<rect x="790" y="251" width="16.96848012476228" height="14" fill="#02705a"/>
+<text x="811.9684801247623" y="263" font-weight="700" font-size="14" fill="#02705a" text-anchor="start">+14.0%</text>
+<rect x="790" y="279" width="20.83126082635224" height="14" fill="#02705a"/>
+<text x="815.8312608263523" y="291" font-weight="700" font-size="14" fill="#02705a" text-anchor="start">+17.2%</text>
+<rect x="790" y="307" width="10.829510445659784" height="14" fill="#02705a"/>
+<text x="805.8295104456598" y="319" font-weight="700" font-size="14" fill="#02705a" text-anchor="start">+9.0%</text>
+<rect x="790" y="335" width="15.83648835918876" height="14" fill="#02705a"/>
+<text x="810.8364883591887" y="347" font-weight="700" font-size="14" fill="#02705a" text-anchor="start">+13.1%</text>
+<rect x="790" y="363" width="10.021274381194635" height="14" fill="#02705a"/>
+<text x="805.0212743811946" y="375" font-weight="700" font-size="14" fill="#02705a" text-anchor="start">+8.3%</text>
+<rect x="790" y="391" width="24.83009029316274" height="14" fill="#02705a"/>
+<text x="819.8300902931627" y="403" font-weight="700" font-size="14" fill="#02705a" text-anchor="start">+20.5%</text>
+<rect x="781.6362534398173" y="419" width="8.36374656018269" height="14" fill="#b04523"/>
+<text x="776.6362534398173" y="431" font-weight="700" font-size="14" fill="#b04523" text-anchor="end">-6.9%</text>
+<rect x="790" y="447" width="15.709120471191362" height="14" fill="#02705a"/>
+<text x="810.7091204711913" y="459" font-weight="700" font-size="14" fill="#02705a" text-anchor="start">+13.0%</text>
+<rect x="790" y="475" width="11.203610458211985" height="14" fill="#02705a"/>
+<text x="806.203610458212" y="487" font-weight="700" font-size="14" fill="#02705a" text-anchor="start">+9.3%</text>
+<rect x="790" y="503" width="7.4271883908860294" height="14" fill="#02705a"/>
+<text x="802.427188390886" y="515" font-weight="700" font-size="14" fill="#02705a" text-anchor="start">+6.1%</text>
+<rect x="790" y="531" width="27.85686733334331" height="14" fill="#02705a"/>
+<text x="822.8568673333433" y="543" font-weight="700" font-size="14" fill="#02705a" text-anchor="start">+23.0%</text>
+<rect x="790" y="559" width="1.4557350949375232" height="14" fill="#02705a"/>
+<text x="796.4557350949375" y="571" font-weight="700" font-size="14" fill="#02705a" text-anchor="start">+1.2%</text>
+<rect x="790" y="587" width="4.550506487129754" height="14" fill="#02705a"/>
+<text x="799.5505064871297" y="599" font-weight="700" font-size="14" fill="#02705a" text-anchor="start">+3.8%</text>
+<rect x="774.0406501918276" y="615" width="15.95934980817245" height="14" fill="#b04523"/>
+<text x="769.0406501918276" y="627" font-weight="700" font-size="14" fill="#b04523" text-anchor="end">-13.2%</text>
+<rect x="790" y="643" width="1.1248547475499688" height="14" fill="#02705a"/>
+<text x="796.12485474755" y="655" font-weight="700" font-size="14" fill="#02705a" text-anchor="start">+0.9%</text>
+<text x="790" y="718" font-weight="700" font-size="15" fill="#536b80" text-anchor="middle">6 / 16 faster</text>
+<rect x="790" y="731" width="1" height="449" fill="#9aafba"/>
+<rect x="790" y="737" width="23.980119475549113" height="14" fill="#02705a"/>
+<text x="818.9801194755491" y="749" font-weight="700" font-size="14" fill="#02705a" text-anchor="start">+19.8%</text>
+<rect x="790" y="765" width="5.266026379775327" height="14" fill="#02705a"/>
+<text x="800.2660263797753" y="777" font-weight="700" font-size="14" fill="#02705a" text-anchor="start">+4.4%</text>
+<rect x="790" y="793" width="22.63595659299908" height="14" fill="#02705a"/>
+<text x="817.635956592999" y="805" font-weight="700" font-size="14" fill="#02705a" text-anchor="start">+18.7%</text>
+<rect x="770.8278006620063" y="821" width="19.172199337993654" height="14" fill="#b04523"/>
+<text x="765.8278006620063" y="833" font-weight="700" font-size="14" fill="#b04523" text-anchor="end">-15.9%</text>
+<rect x="786.1965091563189" y="849" width="3.8034908436810615" height="14" fill="#b04523"/>
+<text x="781.1965091563189" y="861" font-weight="700" font-size="14" fill="#b04523" text-anchor="end">-3.1%</text>
+<rect x="790" y="877" width="29.47224990015149" height="14" fill="#02705a"/>
+<text x="824.4722499001515" y="889" font-weight="700" font-size="14" fill="#02705a" text-anchor="start">+24.4%</text>
+<rect x="788.9129456454941" y="905" width="1.0870543545058498" height="14" fill="#b04523"/>
+<text x="783.9129456454941" y="917" font-weight="700" font-size="14" fill="#b04523" text-anchor="end">-0.9%</text>
+<rect x="788.0717808470669" y="933" width="1.9282191529330823" height="14" fill="#b04523"/>
+<text x="783.0717808470669" y="945" font-weight="700" font-size="14" fill="#b04523" text-anchor="end">-1.6%</text>
+<rect x="770.4718008944302" y="961" width="19.528199105569815" height="14" fill="#b04523"/>
+<text x="765.4718008944302" y="973" font-weight="700" font-size="14" fill="#b04523" text-anchor="end">-16.1%</text>
+<rect x="783.2786313036662" y="989" width="6.721368696333805" height="14" fill="#b04523"/>
+<text x="778.2786313036662" y="1001" font-weight="700" font-size="14" fill="#b04523" text-anchor="end">-5.6%</text>
+<rect x="783.1534779965968" y="1017" width="6.846522003403193" height="14" fill="#b04523"/>
+<text x="778.1534779965968" y="1029" font-weight="700" font-size="14" fill="#b04523" text-anchor="end">-5.7%</text>
+<rect x="790" y="1045" width="1.6199819855159376" height="14" fill="#02705a"/>
+<text x="796.6199819855159" y="1057" font-weight="700" font-size="14" fill="#02705a" text-anchor="start">+1.3%</text>
+<rect x="775.2508680929698" y="1073" width="14.74913190703018" height="14" fill="#b04523"/>
+<text x="770.2508680929698" y="1085" font-weight="700" font-size="14" fill="#b04523" text-anchor="end">-12.2%</text>
+<rect x="790" y="1101" width="10.930514323248717" height="14" fill="#02705a"/>
+<text x="805.9305143232488" y="1113" font-weight="700" font-size="14" fill="#02705a" text-anchor="start">+9.0%</text>
+<rect x="786.1497226652101" y="1129" width="3.8502773347898787" height="14" fill="#b04523"/>
+<text x="781.1497226652101" y="1141" font-weight="700" font-size="14" fill="#b04523" text-anchor="end">-3.2%</text>
+<rect x="788.9059114566395" y="1157" width="1.0940885433604788" height="14" fill="#b04523"/>
+<text x="783.9059114566395" y="1169" font-weight="700" font-size="14" fill="#b04523" text-anchor="end">-0.9%</text>
+<text x="1015" y="159" font-weight="700" font-size="17" fill="#152c42" text-anchor="middle">vs MAX · BF16</text>
+<text x="1015" y="204" font-weight="700" font-size="15" fill="#536b80" text-anchor="middle">16 / 16 faster</text>
+<rect x="1015" y="217" width="1" height="449" fill="#9aafba"/>
+<rect x="1015" y="223" width="53.944242367898376" height="14" fill="#02705a"/>
+<text x="1073.9442423678984" y="235" font-weight="700" font-size="14" fill="#02705a" text-anchor="start">+44.6%</text>
+<rect x="1015" y="251" width="35.264223908624274" height="14" fill="#02705a"/>
+<text x="1055.2642239086242" y="263" font-weight="700" font-size="14" fill="#02705a" text-anchor="start">+29.2%</text>
+<rect x="1015" y="279" width="52.88690225731354" height="14" fill="#02705a"/>
+<text x="1072.8869022573135" y="291" font-weight="700" font-size="14" fill="#02705a" text-anchor="start">+43.7%</text>
+<rect x="1015" y="307" width="32.072511406172175" height="14" fill="#02705a"/>
+<text x="1052.0725114061722" y="319" font-weight="700" font-size="14" fill="#02705a" text-anchor="start">+26.5%</text>
+<rect x="1015" y="335" width="56.07777853233618" height="14" fill="#02705a"/>
+<text x="1076.0777785323362" y="347" font-weight="700" font-size="14" fill="#02705a" text-anchor="start">+46.4%</text>
+<rect x="1015" y="363" width="30.289661080772845" height="14" fill="#02705a"/>
+<text x="1050.289661080773" y="375" font-weight="700" font-size="14" fill="#02705a" text-anchor="start">+25.0%</text>
+<rect x="1015" y="391" width="43.837027365385694" height="14" fill="#02705a"/>
+<text x="1063.8370273653857" y="403" font-weight="700" font-size="14" fill="#02705a" text-anchor="start">+36.2%</text>
+<rect x="1015" y="419" width="56.55462267862931" height="14" fill="#02705a"/>
+<text x="1076.5546226786294" y="431" font-weight="700" font-size="14" fill="#02705a" text-anchor="start">+46.8%</text>
+<rect x="1015" y="447" width="30.55280227314563" height="14" fill="#02705a"/>
+<text x="1050.5528022731455" y="459" font-weight="700" font-size="14" fill="#02705a" text-anchor="start">+25.3%</text>
+<rect x="1015" y="475" width="29.77321128872856" height="14" fill="#02705a"/>
+<text x="1049.7732112887286" y="487" font-weight="700" font-size="14" fill="#02705a" text-anchor="start">+24.6%</text>
+<rect x="1015" y="503" width="58" height="14" fill="#02705a"/>
+<text x="1078" y="515" font-weight="700" font-size="14" fill="#02705a" text-anchor="start">+48.0%</text>
+<rect x="1015" y="531" width="26.458134018668407" height="14" fill="#02705a"/>
+<text x="1046.4581340186685" y="543" font-weight="700" font-size="14" fill="#02705a" text-anchor="start">+21.9%</text>
+<rect x="1015" y="559" width="37.515344460020984" height="14" fill="#02705a"/>
+<text x="1057.515344460021" y="571" font-weight="700" font-size="14" fill="#02705a" text-anchor="start">+31.0%</text>
+<rect x="1015" y="587" width="41.85841162754349" height="14" fill="#02705a"/>
+<text x="1061.8584116275435" y="599" font-weight="700" font-size="14" fill="#02705a" text-anchor="start">+34.6%</text>
+<rect x="1015" y="615" width="44.54651647181947" height="14" fill="#02705a"/>
+<text x="1064.5465164718194" y="627" font-weight="700" font-size="14" fill="#02705a" text-anchor="start">+36.8%</text>
+<rect x="1015" y="643" width="52.61048552738913" height="14" fill="#02705a"/>
+<text x="1072.610485527389" y="655" font-weight="700" font-size="14" fill="#02705a" text-anchor="start">+43.5%</text>
+<text x="1015" y="718" font-weight="700" font-size="15" fill="#536b80" text-anchor="middle">16 / 16 faster</text>
+<rect x="1015" y="731" width="1" height="449" fill="#9aafba"/>
+<rect x="1015" y="737" width="48.64542606516314" height="14" fill="#02705a"/>
+<text x="1068.645426065163" y="749" font-weight="700" font-size="14" fill="#02705a" text-anchor="start">+40.2%</text>
+<rect x="1015" y="765" width="27.595857581143765" height="14" fill="#02705a"/>
+<text x="1047.5958575811437" y="777" font-weight="700" font-size="14" fill="#02705a" text-anchor="start">+22.8%</text>
+<rect x="1015" y="793" width="46.674818138884596" height="14" fill="#02705a"/>
+<text x="1066.6748181388846" y="805" font-weight="700" font-size="14" fill="#02705a" text-anchor="start">+38.6%</text>
+<rect x="1015" y="821" width="40.02364468561966" height="14" fill="#02705a"/>
+<text x="1060.0236446856197" y="833" font-weight="700" font-size="14" fill="#02705a" text-anchor="start">+33.1%</text>
+<rect x="1015" y="849" width="46.768241799753206" height="14" fill="#02705a"/>
+<text x="1066.7682417997532" y="861" font-weight="700" font-size="14" fill="#02705a" text-anchor="start">+38.7%</text>
+<rect x="1015" y="877" width="43.26953877580854" height="14" fill="#02705a"/>
+<text x="1063.2695387758085" y="889" font-weight="700" font-size="14" fill="#02705a" text-anchor="start">+35.8%</text>
+<rect x="1015" y="905" width="32.62847272820425" height="14" fill="#02705a"/>
+<text x="1052.6284727282043" y="917" font-weight="700" font-size="14" fill="#02705a" text-anchor="start">+27.0%</text>
+<rect x="1015" y="933" width="50.02418140932634" height="14" fill="#02705a"/>
+<text x="1070.0241814093263" y="945" font-weight="700" font-size="14" fill="#02705a" text-anchor="start">+41.4%</text>
+<rect x="1015" y="961" width="46.60000330467399" height="14" fill="#02705a"/>
+<text x="1066.600003304674" y="973" font-weight="700" font-size="14" fill="#02705a" text-anchor="start">+38.5%</text>
+<rect x="1015" y="989" width="39.80987424184164" height="14" fill="#02705a"/>
+<text x="1059.8098742418417" y="1001" font-weight="700" font-size="14" fill="#02705a" text-anchor="start">+32.9%</text>
+<rect x="1015" y="1017" width="38.593393667638715" height="14" fill="#02705a"/>
+<text x="1058.5933936676388" y="1029" font-weight="700" font-size="14" fill="#02705a" text-anchor="start">+31.9%</text>
+<rect x="1015" y="1045" width="17.128271435082276" height="14" fill="#02705a"/>
+<text x="1037.1282714350823" y="1057" font-weight="700" font-size="14" fill="#02705a" text-anchor="start">+14.2%</text>
+<rect x="1015" y="1073" width="42.10281406004857" height="14" fill="#02705a"/>
+<text x="1062.1028140600486" y="1085" font-weight="700" font-size="14" fill="#02705a" text-anchor="start">+34.8%</text>
+<rect x="1015" y="1101" width="43.87703289242805" height="14" fill="#02705a"/>
+<text x="1063.8770328924281" y="1113" font-weight="700" font-size="14" fill="#02705a" text-anchor="start">+36.3%</text>
+<rect x="1015" y="1129" width="36.69262497261433" height="14" fill="#02705a"/>
+<text x="1056.6926249726143" y="1141" font-weight="700" font-size="14" fill="#02705a" text-anchor="start">+30.3%</text>
+<rect x="1015" y="1157" width="50.23677028073285" height="14" fill="#02705a"/>
+<text x="1070.2367702807328" y="1169" font-weight="700" font-size="14" fill="#02705a" text-anchor="start">+41.5%</text>
+<rect x="38" y="1196" width="1120" height="1" fill="#dae5eb"/>
+<text x="38" y="1230" font-weight="400" font-size="16" fill="#536b80" text-anchor="start">The three Q4 columns share one target GGUF. MAX uses BF16 with no draft model. All prompts are synthetic.</text>
+<text x="38" y="1257" font-weight="400" font-size="16" fill="#536b80" text-anchor="start">One request per cell. Individual timings include background load and the cost of the policy itself.</text>
+</g></svg>

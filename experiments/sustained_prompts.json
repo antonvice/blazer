@@ -1,0 +1,11 @@
+{
+  "week": [
+    {"role":"user","content":"I just moved to a new city and I work from home. I'm a little shy and I want to meet people without spending much. Could you walk me through the first month, week by week? Give me a detailed 900-word plan with concrete low-pressure activities, example conversations and what to do if they feel awkward. Keep it conversational."}
+  ],
+  "radio": [
+    {"role":"user","content":"Write a 1,200-word short story about a radio repairer in a small town who starts hearing tomorrow's weather reports on a broken radio. Use vivid everyday detail and dialogue, and give the characters time to make a mistake before the mystery is solved. Begin with the story itself."}
+  ],
+  "rivers": [
+    {"role":"user","content":"请用通俗中文写一篇约两千字的科普文章，解释一条河流从高山到海洋的旅程。用一个小水滴的视角，分段讲解侵蚀、沉积、河湾、湿地、城市用水和河口生态。每一部分都要有生动的例子，再加一个适合小学生思考的问题。"}
+  ]
+}

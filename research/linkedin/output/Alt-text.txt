@@ -1,0 +1,9 @@
+01. Apple M4 with 4-bit Qwen3.5-4B. An exploded illustration shows layers of a matrix tile. Median time to first token across 12 matched chats fell from 844 milliseconds in the previous build to 397 milliseconds in the tiled build.
+
+02. In a four-token example, the previous kernel loads the same block of weights four times. The tiled Mojo GPU kernel loads it once and shares it across the four tokens. A tile can cover up to 32 prompt tokens.
+
+03. Twelve paired lines show first-token times for prompts with 20 to 120 tokens. The tiled build is faster in 11 cases. On the 35-token prompt, it takes 779 ms versus 706 ms previously. Across the 12 pairs, the median time saved for the complete 32-token reply is 17.3%.
+
+04. Across 96 generation steps, matrix projections account for 88.8% of profiled GPU time. Feed-forward gate and up projections take 32.9%, attention inputs 21%, feed-forward down 14.8%, vocabulary 12.1%, attention outputs 8%, and all other stages 11.2%.
+
+05. Orange squares show wins for the optional fused build. It took less time on 66 of 96 replayed token steps, with a median reduction of 10.7%. In 18 complete chats, it generated tokens faster on nine. Median paired decode speed rose 0.14%. All 18 replies matched the previous build token for token.

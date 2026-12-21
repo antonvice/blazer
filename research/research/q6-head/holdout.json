@@ -1,0 +1,536 @@
+[
+  {
+    "llama.cpp": {
+      "engine": "stock",
+      "device": "cpu",
+      "quant": "Q4_K_M",
+      "ready_s": 1.206819542683661,
+      "idle_physical": 711607928,
+      "peak_physical": 787007144,
+      "physical": 787007144,
+      "rss": 1018544128,
+      "input_hash": "02f9124e7b5a58555af1861a7b908b485888ad95f444b8b68288b4cf72c29507",
+      "runs": [
+        {
+          "prompt": 64,
+          "output": 128,
+          "seconds": 20.51186979096383,
+          "pp": 11.091827506831006,
+          "tg": 8.617609848231677,
+          "token_hash": "49fa6375b4a82e27d5270e9168e6863cb33263473e2354c4cbbd90f80392bfac"
+        },
+        {
+          "prompt": 512,
+          "output": 128,
+          "seconds": 6.546431957744062,
+          "pp": 183.9993186275232,
+          "tg": 33.82551679796472,
+          "token_hash": "eee77605ab7f8137a47cff93e74d941426d0f3e069f6af22c4525f9efccc2a17"
+        }
+      ]
+    },
+    "mapped-repack": {
+      "engine": "mojo",
+      "device": "cpu",
+      "quant": "Q4_K_M",
+      "ready_s": 2.4572287928313017,
+      "idle_physical": 140265104,
+      "peak_physical": 241321664,
+      "physical": 241321664,
+      "rss": 974405632,
+      "input_hash": "02f9124e7b5a58555af1861a7b908b485888ad95f444b8b68288b4cf72c29507",
+      "runs": [
+        {
+          "prompt": 64,
+          "output": 128,
+          "seconds": 4.2916776249185205,
+          "pp": 170.25487687114102,
+          "tg": 32.456330901238196,
+          "token_hash": "49fa6375b4a82e27d5270e9168e6863cb33263473e2354c4cbbd90f80392bfac"
+        },
+        {
+          "prompt": 512,
+          "output": 128,
+          "seconds": 6.514299000613391,
+          "pp": 190.22199501261707,
+          "tg": 33.37205718236305,
+          "token_hash": "eee77605ab7f8137a47cff93e74d941426d0f3e069f6af22c4525f9efccc2a17"
+        }
+      ]
+    },
+    "q6-head": {
+      "engine": "mojo",
+      "device": "cpu",
+      "quant": "Q4_K_M",
+      "ready_s": 3.0247803339734674,
+      "idle_physical": 166299328,
+      "peak_physical": 263063280,
+      "physical": 263063280,
+      "rss": 1125695488,
+      "input_hash": "02f9124e7b5a58555af1861a7b908b485888ad95f444b8b68288b4cf72c29507",
+      "runs": [
+        {
+          "prompt": 64,
+          "output": 128,
+          "seconds": 2.97797045763582,
+          "pp": 264.09940041183,
+          "tg": 46.443268450502636,
+          "token_hash": "49fa6375b4a82e27d5270e9168e6863cb33263473e2354c4cbbd90f80392bfac"
+        },
+        {
+          "prompt": 512,
+          "output": 128,
+          "seconds": 5.854845250025392,
+          "pp": 201.30059053415425,
+          "tg": 38.41710632070298,
+          "token_hash": "eee77605ab7f8137a47cff93e74d941426d0f3e069f6af22c4525f9efccc2a17"
+        }
+      ]
+    }
+  },
+  {
+    "llama.cpp": {
+      "engine": "stock",
+      "device": "cpu",
+      "quant": "Q4_K_M",
+      "ready_s": 1.089163958095014,
+      "idle_physical": 707741328,
+      "peak_physical": 809109208,
+      "physical": 809109208,
+      "rss": 1118912512,
+      "input_hash": "02f9124e7b5a58555af1861a7b908b485888ad95f444b8b68288b4cf72c29507",
+      "runs": [
+        {
+          "prompt": 512,
+          "output": 128,
+          "seconds": 6.425889584235847,
+          "pp": 170.19477329191926,
+          "tg": 37.315088311885965,
+          "token_hash": "eee77605ab7f8137a47cff93e74d941426d0f3e069f6af22c4525f9efccc2a17"
+        },
+        {
+          "prompt": 64,
+          "output": 128,
+          "seconds": 3.6048253336921334,
+          "pp": 183.46362117055523,
+          "tg": 39.126824827356735,
+          "token_hash": "49fa6375b4a82e27d5270e9168e6863cb33263473e2354c4cbbd90f80392bfac"
+        }
+      ]
+    },
+    "q6-head": {
+      "engine": "mojo",
+      "device": "cpu",
+      "quant": "Q4_K_M",
+      "ready_s": 1.7568232920020819,
+      "idle_physical": 169494184,
+      "peak_physical": 311592736,
+      "physical": 311592736,
+      "rss": 1174208512,
+      "input_hash": "02f9124e7b5a58555af1861a7b908b485888ad95f444b8b68288b4cf72c29507",
+      "runs": [
+        {
+          "prompt": 512,
+          "output": 128,
+          "seconds": 6.04218670912087,
+          "pp": 194.9388246178799,
+          "tg": 37.24967193891288,
+          "token_hash": "eee77605ab7f8137a47cff93e74d941426d0f3e069f6af22c4525f9efccc2a17"
+        },
+        {
+          "prompt": 64,
+          "output": 128,
+          "seconds": 4.353482250124216,
+          "pp": 184.2262067536176,
+          "tg": 31.814272784593076,
+          "token_hash": "49fa6375b4a82e27d5270e9168e6863cb33263473e2354c4cbbd90f80392bfac"
+        }
+      ]
+    },
+    "mapped-repack": {
+      "engine": "mojo",
+      "device": "cpu",
+      "quant": "Q4_K_M",
+      "ready_s": 2.168574457988143,
+      "idle_physical": 167315016,
+      "peak_physical": 310003392,
+      "physical": 310003392,
+      "rss": 1109131264,
+      "input_hash": "02f9124e7b5a58555af1861a7b908b485888ad95f444b8b68288b4cf72c29507",
+      "runs": [
+        {
+          "prompt": 512,
+          "output": 128,
+          "seconds": 5.949718750081956,
+          "pp": 214.53257040187987,
+          "tg": 35.72118685471575,
+          "token_hash": "eee77605ab7f8137a47cff93e74d941426d0f3e069f6af22c4525f9efccc2a17"
+        },
+        {
+          "prompt": 64,
+          "output": 128,
+          "seconds": 4.957144041545689,
+          "pp": 180.0848649926278,
+          "tg": 27.65569229275053,
+          "token_hash": "49fa6375b4a82e27d5270e9168e6863cb33263473e2354c4cbbd90f80392bfac"
+        }
+      ]
+    }
+  },
+  {
+    "mapped-repack": {
+      "engine": "mojo",
+      "device": "cpu",
+      "quant": "Q4_K_M",
+      "ready_s": 6.086444082669914,
+      "idle_physical": 141051536,
+      "peak_physical": 240862936,
+      "physical": 240862936,
+      "rss": 960479232,
+      "input_hash": "02f9124e7b5a58555af1861a7b908b485888ad95f444b8b68288b4cf72c29507",
+      "runs": [
+        {
+          "prompt": 64,
+          "output": 128,
+          "seconds": 17.020429083146155,
+          "pp": 46.28996758978988,
+          "tg": 8.122843488987694,
+          "token_hash": "49fa6375b4a82e27d5270e9168e6863cb33263473e2354c4cbbd90f80392bfac"
+        },
+        {
+          "prompt": 512,
+          "output": 128,
+          "seconds": 10.173233999870718,
+          "pp": 120.70703200976028,
+          "tg": 21.4486303613976,
+          "token_hash": "eee77605ab7f8137a47cff93e74d941426d0f3e069f6af22c4525f9efccc2a17"
+        }
+      ]
+    },
+    "llama.cpp": {
+      "engine": "stock",
+      "device": "cpu",
+      "quant": "Q4_K_M",
+      "ready_s": 1.3635459579527378,
+      "idle_physical": 667092624,
+      "peak_physical": 785237720,
+      "physical": 785237720,
+      "rss": 949878784,
+      "input_hash": "02f9124e7b5a58555af1861a7b908b485888ad95f444b8b68288b4cf72c29507",
+      "runs": [
+        {
+          "prompt": 64,
+          "output": 128,
+          "seconds": 10.439221083186567,
+          "pp": 121.94587508550502,
+          "tg": 12.813367550741946,
+          "token_hash": "49fa6375b4a82e27d5270e9168e6863cb33263473e2354c4cbbd90f80392bfac"
+        },
+        {
+          "prompt": 512,
+          "output": 128,
+          "seconds": 8.645261832512915,
+          "pp": 166.22610256280393,
+          "tg": 22.883315810479296,
+          "token_hash": "eee77605ab7f8137a47cff93e74d941426d0f3e069f6af22c4525f9efccc2a17"
+        }
+      ]
+    },
+    "q6-head": {
+      "engine": "mojo",
+      "device": "cpu",
+      "quant": "Q4_K_M",
+      "ready_s": 2.9202334163710475,
+      "idle_physical": 162924224,
+      "peak_physical": 260769544,
+      "physical": 260769544,
+      "rss": 907378688,
+      "input_hash": "02f9124e7b5a58555af1861a7b908b485888ad95f444b8b68288b4cf72c29507",
+      "runs": [
+        {
+          "prompt": 64,
+          "output": 128,
+          "seconds": 12.266016207635403,
+          "pp": 108.25165126053973,
+          "tg": 10.880874472748806,
+          "token_hash": "49fa6375b4a82e27d5270e9168e6863cb33263473e2354c4cbbd90f80392bfac"
+        },
+        {
+          "prompt": 512,
+          "output": 128,
+          "seconds": 6.851843084208667,
+          "pp": 190.14718208932388,
+          "tg": 30.60281521803301,
+          "token_hash": "eee77605ab7f8137a47cff93e74d941426d0f3e069f6af22c4525f9efccc2a17"
+        }
+      ]
+    }
+  },
+  {
+    "mapped-repack": {
+      "engine": "mojo",
+      "device": "cpu",
+      "quant": "Q4_K_M",
+      "ready_s": 2.6261860420927405,
+      "idle_physical": 168429128,
+      "peak_physical": 312919744,
+      "physical": 312919744,
+      "rss": 971636736,
+      "input_hash": "02f9124e7b5a58555af1861a7b908b485888ad95f444b8b68288b4cf72c29507",
+      "runs": [
+        {
+          "prompt": 512,
+          "output": 128,
+          "seconds": 6.747400416992605,
+          "pp": 267.7597400220274,
+          "tg": 26.292705720236913,
+          "token_hash": "eee77605ab7f8137a47cff93e74d941426d0f3e069f6af22c4525f9efccc2a17"
+        },
+        {
+          "prompt": 64,
+          "output": 128,
+          "seconds": 1.3170347912237048,
+          "pp": 535.4080394863429,
+          "tg": 106.27019238251914,
+          "token_hash": "49fa6375b4a82e27d5270e9168e6863cb33263473e2354c4cbbd90f80392bfac"
+        }
+      ]
+    },
+    "q6-head": {
+      "engine": "mojo",
+      "device": "cpu",
+      "quant": "Q4_K_M",
+      "ready_s": 0.8817097498103976,
+      "idle_physical": 208209576,
+      "peak_physical": 311265032,
+      "physical": 310806280,
+      "rss": 1173372928,
+      "input_hash": "02f9124e7b5a58555af1861a7b908b485888ad95f444b8b68288b4cf72c29507",
+      "runs": [
+        {
+          "prompt": 512,
+          "output": 128,
+          "seconds": 2.520937666296959,
+          "pp": 540.5211383881913,
+          "tg": 58.29086591310806,
+          "token_hash": "eee77605ab7f8137a47cff93e74d941426d0f3e069f6af22c4525f9efccc2a17"
+        },
+        {
+          "prompt": 64,
+          "output": 128,
+          "seconds": 1.5014873323962092,
+          "pp": 413.663833500307,
+          "tg": 94.52492294730199,
+          "token_hash": "49fa6375b4a82e27d5270e9168e6863cb33263473e2354c4cbbd90f80392bfac"
+        }
+      ]
+    },
+    "llama.cpp": {
+      "engine": "stock",
+      "device": "cpu",
+      "quant": "Q4_K_M",
+      "ready_s": 0.6484079174697399,
+      "idle_physical": 709723744,
+      "peak_physical": 811632344,
+      "physical": 811632344,
+      "rss": 1118044160,
+      "input_hash": "02f9124e7b5a58555af1861a7b908b485888ad95f444b8b68288b4cf72c29507",
+      "runs": [
+        {
+          "prompt": 512,
+          "output": 128,
+          "seconds": 7.617580791935325,
+          "pp": 192.56517879977733,
+          "tg": 25.63612925938232,
+          "token_hash": "eee77605ab7f8137a47cff93e74d941426d0f3e069f6af22c4525f9efccc2a17"
+        },
+        {
+          "prompt": 64,
+          "output": 128,
+          "seconds": 4.660807750187814,
+          "pp": 178.23227006644723,
+          "tg": 29.582821651457525,
+          "token_hash": "49fa6375b4a82e27d5270e9168e6863cb33263473e2354c4cbbd90f80392bfac"
+        }
+      ]
+    }
+  },
+  {
+    "q6-head": {
+      "engine": "mojo",
+      "device": "cpu",
+      "quant": "Q4_K_M",
+      "ready_s": 1.8362638745456934,
+      "idle_physical": 165594768,
+      "peak_physical": 255346392,
+      "physical": 255346392,
+      "rss": 1128235008,
+      "input_hash": "02f9124e7b5a58555af1861a7b908b485888ad95f444b8b68288b4cf72c29507",
+      "runs": [
+        {
+          "prompt": 64,
+          "output": 128,
+          "seconds": 5.264169957488775,
+          "pp": 204.66901183242726,
+          "tg": 25.663300328712527,
+          "token_hash": "49fa6375b4a82e27d5270e9168e6863cb33263473e2354c4cbbd90f80392bfac"
+        },
+        {
+          "prompt": 512,
+          "output": 128,
+          "seconds": 7.447549374774098,
+          "pp": 138.41702291477594,
+          "tg": 33.99662442965309,
+          "token_hash": "eee77605ab7f8137a47cff93e74d941426d0f3e069f6af22c4525f9efccc2a17"
+        }
+      ]
+    },
+    "llama.cpp": {
+      "engine": "stock",
+      "device": "cpu",
+      "quant": "Q4_K_M",
+      "ready_s": 1.9353494998067617,
+      "idle_physical": 669304464,
+      "peak_physical": 765282032,
+      "physical": 765282032,
+      "rss": 1068531712,
+      "input_hash": "02f9124e7b5a58555af1861a7b908b485888ad95f444b8b68288b4cf72c29507",
+      "runs": [
+        {
+          "prompt": 64,
+          "output": 128,
+          "seconds": 4.2903837924823165,
+          "pp": 140.5348669200686,
+          "tg": 33.13348882592656,
+          "token_hash": "49fa6375b4a82e27d5270e9168e6863cb33263473e2354c4cbbd90f80392bfac"
+        },
+        {
+          "prompt": 512,
+          "output": 128,
+          "seconds": 7.4750025421381,
+          "pp": 168.5319289005925,
+          "tg": 28.69397022198514,
+          "token_hash": "eee77605ab7f8137a47cff93e74d941426d0f3e069f6af22c4525f9efccc2a17"
+        }
+      ]
+    },
+    "mapped-repack": {
+      "engine": "mojo",
+      "device": "cpu",
+      "quant": "Q4_K_M",
+      "ready_s": 1.5432052500545979,
+      "idle_physical": 163038816,
+      "peak_physical": 260982440,
+      "physical": 260900520,
+      "rss": 965181440,
+      "input_hash": "02f9124e7b5a58555af1861a7b908b485888ad95f444b8b68288b4cf72c29507",
+      "runs": [
+        {
+          "prompt": 64,
+          "output": 128,
+          "seconds": 1.6123117497190833,
+          "pp": 288.3753204796042,
+          "tg": 91.42853851841132,
+          "token_hash": "49fa6375b4a82e27d5270e9168e6863cb33263473e2354c4cbbd90f80392bfac"
+        },
+        {
+          "prompt": 512,
+          "output": 128,
+          "seconds": 7.569800082594156,
+          "pp": 434.7257576709568,
+          "tg": 19.87837564557764,
+          "token_hash": "eee77605ab7f8137a47cff93e74d941426d0f3e069f6af22c4525f9efccc2a17"
+        }
+      ]
+    }
+  },
+  {
+    "q6-head": {
+      "engine": "mojo",
+      "device": "cpu",
+      "quant": "Q4_K_M",
+      "ready_s": 6.349746124818921,
+      "idle_physical": 142034600,
+      "peak_physical": 288327456,
+      "physical": 288327456,
+      "rss": 1041252352,
+      "input_hash": "02f9124e7b5a58555af1861a7b908b485888ad95f444b8b68288b4cf72c29507",
+      "runs": [
+        {
+          "prompt": 512,
+          "output": 128,
+          "seconds": 6.986882249824703,
+          "pp": 165.6612131124733,
+          "tg": 32.70874229992423,
+          "token_hash": "eee77605ab7f8137a47cff93e74d941426d0f3e069f6af22c4525f9efccc2a17"
+        },
+        {
+          "prompt": 64,
+          "output": 128,
+          "seconds": 4.924301167018712,
+          "pp": 117.59885194120794,
+          "tg": 29.06148563687559,
+          "token_hash": "49fa6375b4a82e27d5270e9168e6863cb33263473e2354c4cbbd90f80392bfac"
+        }
+      ]
+    },
+    "mapped-repack": {
+      "engine": "mojo",
+      "device": "cpu",
+      "quant": "Q4_K_M",
+      "ready_s": 2.9067798340693116,
+      "idle_physical": 142132856,
+      "peak_physical": 286754520,
+      "physical": 286754520,
+      "rss": 1096810496,
+      "input_hash": "02f9124e7b5a58555af1861a7b908b485888ad95f444b8b68288b4cf72c29507",
+      "runs": [
+        {
+          "prompt": 512,
+          "output": 128,
+          "seconds": 6.092631374485791,
+          "pp": 211.56098121321958,
+          "tg": 34.62803087293448,
+          "token_hash": "eee77605ab7f8137a47cff93e74d941426d0f3e069f6af22c4525f9efccc2a17"
+        },
+        {
+          "prompt": 64,
+          "output": 128,
+          "seconds": 3.7794871665537357,
+          "pp": 171.19028067181486,
+          "tg": 37.38042678440029,
+          "token_hash": "49fa6375b4a82e27d5270e9168e6863cb33263473e2354c4cbbd90f80392bfac"
+        }
+      ]
+    },
+    "llama.cpp": {
+      "engine": "stock",
+      "device": "cpu",
+      "quant": "Q4_K_M",
+      "ready_s": 1.303278500214219,
+      "idle_physical": 668862120,
+      "peak_physical": 813401864,
+      "physical": 813401864,
+      "rss": 1117814784,
+      "input_hash": "02f9124e7b5a58555af1861a7b908b485888ad95f444b8b68288b4cf72c29507",
+      "runs": [
+        {
+          "prompt": 512,
+          "output": 128,
+          "seconds": 6.3630273742601275,
+          "pp": 184.68226534440896,
+          "tg": 6.404273980488748,
+          "token_hash": "eee77605ab7f8137a47cff93e74d941426d0f3e069f6af22c4525f9efccc2a17"
+        },
+        {
+          "prompt": 64,
+          "output": 128,
+          "seconds": 3.977873125113547,
+          "pp": 155.28251712960267,
+          "tg": 35.69805293824489,
+          "token_hash": "49fa6375b4a82e27d5270e9168e6863cb33263473e2354c4cbbd90f80392bfac"
+        }
+      ]
+    }
+  }
+]

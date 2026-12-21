@@ -1,0 +1,11 @@
+--- experiments/build_trellis.sh
++++ experiments/build_trellis.sh
+@@ -15,7 +15,7 @@
+     if [[ $unit == qtip ]]; then ops=({q,h,d,f,b,l,u,p,s,t,v,a,c,i,r,o}{26,46,47,48}); fi
+     if [[ $unit == trellis_prefill ]]; then ops=({e,g,j,m,n}{26,46,47,48}); fi
+     if [[ $unit == trellis_scan ]]; then ops=(scan); fi
+-    if [[ $unit == trellis_rows ]]; then ops=({w,x,y}{26,46,47,48} fastx26 fastx46 fastx47 fastx48 fastw46 fastw47 fastw48); fi
++    if [[ $unit == trellis_rows ]]; then ops=({w,x,y}{26,46,47,48}); fi
+     for op in "${ops[@]}"; do
+         kernel=("$air"/${prefix}k_${unit}_${op}_*.air)
+         [[ ${#kernel[@]} == 1 && -s ${kernel[0]} ]] || { echo "Expected one kernel for $op" >&2; exit 1; }

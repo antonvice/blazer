@@ -1,0 +1,185 @@
+{
+  "task": "guitar",
+  "layer": 3,
+  "ids": [
+    248045,
+    846,
+    198,
+    4199,
+    310,
+    1151,
+    6618,
+    16488,
+    321,
+    3512,
+    264,
+    7110,
+    506,
+    424,
+    30,
+    248046,
+    198,
+    248045,
+    74455,
+    198,
+    248068,
+    271,
+    248069,
+    271
+  ],
+  "traceReplyMatchesRelease": true,
+  "labReplyMatchesRelease": true,
+  "matchedScales": 24,
+  "matchedSums": 96,
+  "state": null,
+  "trace": [
+    {
+      "name": "residual",
+      "id": 100,
+      "n": 61440,
+      "count": 0,
+      "first": null,
+      "ours": "1504245990a2d5956a990c4e28c99c94c3a72b7c25d4fa06af49f3e696757140",
+      "uzu": "1504245990a2d5956a990c4e28c99c94c3a72b7c25d4fa06af49f3e696757140"
+    },
+    {
+      "name": "pre",
+      "id": 101,
+      "n": 61440,
+      "count": 0,
+      "first": null,
+      "ours": "a4d09404b928da3f93341df9d66026fd6933dcd4f4e30cec3d2fa60febf03590",
+      "uzu": "a4d09404b928da3f93341df9d66026fd6933dcd4f4e30cec3d2fa60febf03590"
+    },
+    {
+      "name": "in.q",
+      "id": 102,
+      "n": 61440,
+      "count": 0,
+      "first": null,
+      "ours": "ef0120e0b87f37ac5a36a73f4673e9a652c417fe224bb3b06806c48f82bb8d9d",
+      "uzu": "ef0120e0b87f37ac5a36a73f4673e9a652c417fe224bb3b06806c48f82bb8d9d"
+    },
+    {
+      "name": "in",
+      "id": 105,
+      "n": 245760,
+      "count": 0,
+      "first": null,
+      "ours": "3dca61fd43da68063ccdbafba1d6afe52f69db48e8dc34ea9f845d863cd0e565",
+      "uzu": "3dca61fd43da68063ccdbafba1d6afe52f69db48e8dc34ea9f845d863cd0e565"
+    },
+    {
+      "name": "attention",
+      "id": 112,
+      "n": 98304,
+      "count": 13,
+      "first": {
+        "token": 1,
+        "channel": 681,
+        "ourBits": 13127,
+        "uzuBits": 13125
+      },
+      "ours": "1305ffa334647c080f0ca0417a42e7940b2b58a9c709564aabf8080a3b50952c",
+      "uzu": "de077f8b20c4d3e5587b4922a7d4929963ebf9fd5bdda278d023633f2bcd6467"
+    },
+    {
+      "name": "out.q",
+      "id": 113,
+      "n": 98304,
+      "count": 2,
+      "first": {
+        "token": 4,
+        "channel": 95,
+        "ourBits": 30,
+        "uzuBits": 29
+      },
+      "ours": "7cd17f2742a04d69557eec68a9867ee0fe79d2a036d6e47638ad1478523cfb26",
+      "uzu": "954d0a502818903df715e6c830c50ff37b04abe1f73db363914a7894db3dfb80"
+    },
+    {
+      "name": "out",
+      "id": 117,
+      "n": 61440,
+      "count": 736,
+      "first": {
+        "token": 4,
+        "channel": 11,
+        "ourBits": 48067,
+        "uzuBits": 48066
+      },
+      "ours": "8bc2afe7f260d538281ebe80f85fdcac29165850450b5087bda4567b95e78b8b",
+      "uzu": "0750f9eafaf7a002915e6bb7005a7e24949ebc79acbfd03ec87c68b09a550398"
+    },
+    {
+      "name": "post",
+      "id": 119,
+      "n": 61440,
+      "count": 158,
+      "first": {
+        "token": 4,
+        "channel": 66,
+        "ourBits": 15379,
+        "uzuBits": 15378
+      },
+      "ours": "f661bb35282ee2caf8c199c9ebc712a1391d32748b185a58f274293d5ba57d36",
+      "uzu": "3cc794bdd54fcbdabc5a85e93621f70c339151a65b3525f7819ee1a9f18464c2"
+    },
+    {
+      "name": "up.q",
+      "id": 120,
+      "n": 61440,
+      "count": 61,
+      "first": {
+        "token": 4,
+        "channel": 88,
+        "ourBits": -25,
+        "uzuBits": -24
+      },
+      "ours": "313c7c65d3e91147e3369aed073a04a4de12e27bce08cb0210043baf109bd833",
+      "uzu": "fa5d972f143055074620cf44412655a23eef5efe2861d0cffa186dee80e6c626"
+    },
+    {
+      "name": "up",
+      "id": 123,
+      "n": 442368,
+      "count": 12515,
+      "first": {
+        "token": 4,
+        "channel": 1,
+        "ourBits": 48848,
+        "uzuBits": 48849
+      },
+      "ours": "ed81c59d8985c3bc92372df954bd3cedbfbe32a8b33e63a621fcbf045f205f7b",
+      "uzu": "ee919a2a09888df156740c7e6982b7972336d34a4da28a9780ca9e9f238c3928"
+    },
+    {
+      "name": "down.q",
+      "id": 125,
+      "n": 221184,
+      "count": 1996,
+      "first": {
+        "token": 4,
+        "channel": 2,
+        "ourBits": 34,
+        "uzuBits": 33
+      },
+      "ours": "41555fdf1d2d33eadbb822afbe683685dcfa548b695917c0d17e21058111de83",
+      "uzu": "714f381bc00ceb49b6a311cf218206e401cfd2fc50a6e023535118ff21befab7"
+    },
+    {
+      "name": "down",
+      "id": 129,
+      "n": 61440,
+      "count": 2218,
+      "first": {
+        "token": 4,
+        "channel": 0,
+        "ourBits": 48902,
+        "uzuBits": 48903
+      },
+      "ours": "46edbbe83ba8872959ad53cf140437a43011e2a519cde8ac42534d9907a8ae38",
+      "uzu": "ca50b35356c8d07790474b84d1a2c8754a6ba0b37c5c13f5cd842f374ac36311"
+    }
+  ]
+}

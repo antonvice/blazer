@@ -1,0 +1,162 @@
+[
+  {
+    "engine": "stock",
+    "trial": 0,
+    "prompt": 1024,
+    "generated": 128,
+    "pp": 647.5168613643635,
+    "tg": 50.48208402762761,
+    "token_sha256": "64168e4ecaa6d4ccac7c15a20a0b0de6d77c9f9e8537c0558bc1aedd223e2ead",
+    "pair": 0
+  },
+  {
+    "engine": "stock",
+    "trial": 1,
+    "prompt": 1024,
+    "generated": 128,
+    "pp": 612.1048516482597,
+    "tg": 44.84401521306733,
+    "token_sha256": "64168e4ecaa6d4ccac7c15a20a0b0de6d77c9f9e8537c0558bc1aedd223e2ead",
+    "pair": 0
+  },
+  {
+    "engine": "mojo",
+    "trial": 0,
+    "prompt": 1024,
+    "generated": 128,
+    "pp": 346.141937123858,
+    "tg": 37.29939460439294,
+    "token_sha256": "64168e4ecaa6d4ccac7c15a20a0b0de6d77c9f9e8537c0558bc1aedd223e2ead",
+    "pair": 0
+  },
+  {
+    "engine": "mojo",
+    "trial": 1,
+    "prompt": 1024,
+    "generated": 128,
+    "pp": 444.7278040001181,
+    "tg": 41.60430116403593,
+    "token_sha256": "64168e4ecaa6d4ccac7c15a20a0b0de6d77c9f9e8537c0558bc1aedd223e2ead",
+    "pair": 0
+  },
+  {
+    "engine": "mojo",
+    "trial": 0,
+    "prompt": 1024,
+    "generated": 128,
+    "pp": 385.03463619679025,
+    "tg": 36.79507374804762,
+    "token_sha256": "64168e4ecaa6d4ccac7c15a20a0b0de6d77c9f9e8537c0558bc1aedd223e2ead",
+    "pair": 1
+  },
+  {
+    "engine": "mojo",
+    "trial": 1,
+    "prompt": 1024,
+    "generated": 128,
+    "pp": 350.0265938173818,
+    "tg": 39.05583292714242,
+    "token_sha256": "64168e4ecaa6d4ccac7c15a20a0b0de6d77c9f9e8537c0558bc1aedd223e2ead",
+    "pair": 1
+  },
+  {
+    "engine": "stock",
+    "trial": 0,
+    "prompt": 1024,
+    "generated": 128,
+    "pp": 392.3976030024548,
+    "tg": 38.21741919874623,
+    "token_sha256": "64168e4ecaa6d4ccac7c15a20a0b0de6d77c9f9e8537c0558bc1aedd223e2ead",
+    "pair": 1
+  },
+  {
+    "engine": "stock",
+    "trial": 1,
+    "prompt": 1024,
+    "generated": 128,
+    "pp": 394.8318667874297,
+    "tg": 38.19423664006203,
+    "token_sha256": "64168e4ecaa6d4ccac7c15a20a0b0de6d77c9f9e8537c0558bc1aedd223e2ead",
+    "pair": 1
+  },
+  {
+    "engine": "stock",
+    "trial": 0,
+    "prompt": 1024,
+    "generated": 128,
+    "pp": 355.5732107531728,
+    "tg": 32.03659133695254,
+    "token_sha256": "64168e4ecaa6d4ccac7c15a20a0b0de6d77c9f9e8537c0558bc1aedd223e2ead",
+    "pair": 2
+  },
+  {
+    "engine": "stock",
+    "trial": 1,
+    "prompt": 1024,
+    "generated": 128,
+    "pp": 360.75302967369817,
+    "tg": 35.95292375120916,
+    "token_sha256": "64168e4ecaa6d4ccac7c15a20a0b0de6d77c9f9e8537c0558bc1aedd223e2ead",
+    "pair": 2
+  },
+  {
+    "engine": "mojo",
+    "trial": 0,
+    "prompt": 1024,
+    "generated": 128,
+    "pp": 375.1995995916773,
+    "tg": 31.220853366714245,
+    "token_sha256": "64168e4ecaa6d4ccac7c15a20a0b0de6d77c9f9e8537c0558bc1aedd223e2ead",
+    "pair": 2
+  },
+  {
+    "engine": "mojo",
+    "trial": 1,
+    "prompt": 1024,
+    "generated": 128,
+    "pp": 547.2763382082258,
+    "tg": 38.403084826064266,
+    "token_sha256": "64168e4ecaa6d4ccac7c15a20a0b0de6d77c9f9e8537c0558bc1aedd223e2ead",
+    "pair": 2
+  },
+  {
+    "engine": "mojo",
+    "trial": 0,
+    "prompt": 1024,
+    "generated": 128,
+    "pp": 462.7466362748173,
+    "tg": 37.97332478584689,
+    "token_sha256": "64168e4ecaa6d4ccac7c15a20a0b0de6d77c9f9e8537c0558bc1aedd223e2ead",
+    "pair": 3
+  },
+  {
+    "engine": "mojo",
+    "trial": 1,
+    "prompt": 1024,
+    "generated": 128,
+    "pp": 492.08790881380384,
+    "tg": 34.761273532629474,
+    "token_sha256": "64168e4ecaa6d4ccac7c15a20a0b0de6d77c9f9e8537c0558bc1aedd223e2ead",
+    "pair": 3
+  },
+  {
+    "engine": "stock",
+    "trial": 0,
+    "prompt": 1024,
+    "generated": 128,
+    "pp": 325.26812385092046,
+    "tg": 5.871452273206719,
+    "token_sha256": "64168e4ecaa6d4ccac7c15a20a0b0de6d77c9f9e8537c0558bc1aedd223e2ead",
+    "pair": 3
+  },
+  {
+    "engine": "stock",
+    "trial": 1,
+    "prompt": 1024,
+    "generated": 128,
+    "pp": 404.61242357705044,
+    "tg": 45.33295448785541,
+    "token_sha256": "64168e4ecaa6d4ccac7c15a20a0b0de6d77c9f9e8537c0558bc1aedd223e2ead",
+    "pair": 3
+  }
+]

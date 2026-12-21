@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="762"><rect width="100%" height="100%" fill="white"/><g font-family="Helvetica Neue,Arial,sans-serif">
+<text x="42" y="38" font-size="14" fill="#00796f" font-weight="700" text-anchor="start">QWEN3.5-4B    /    APPLE M4    /    Q4_K_M</text>
+<text x="42" y="78" font-size="30" fill="#142e44" font-weight="700" text-anchor="start">Time to first text and generation on new chats</text>
+<text x="42" y="109" font-size="17" fill="#50697c" font-weight="400" text-anchor="start">Median total time for 32 tokens. Dark segment shows median time to first text. Each bar covers three requests.</text>
+<circle cx="245" cy="150" r="4.3" fill="#50697c" stroke="white" stroke-width="1.1"/>
+<text x="259" y="155" font-size="16" fill="#50697c" font-weight="700" text-anchor="start">Stock llama.cpp</text>
+<circle cx="467" cy="150" r="4.3" fill="#6550ab" stroke="white" stroke-width="1.1"/>
+<text x="481" y="155" font-size="16" fill="#6550ab" font-weight="700" text-anchor="start">Native build</text>
+<circle cx="689" cy="150" r="4.3" fill="#00796f" stroke="white" stroke-width="1.1"/>
+<text x="703" y="155" font-size="16" fill="#00796f" font-weight="700" text-anchor="start">Asynchronous feedback</text>
+<text x="1074" y="155" font-size="16" fill="#50697c" font-weight="700" text-anchor="end">Total</text>
+<text x="43" y="237" font-size="18" fill="#142e44" font-weight="700" text-anchor="start">Coffee</text>
+<path d="M242 204 L762.032065459963 204" stroke="#50697c" stroke-width="18"/>
+<path d="M242 204 L329.48826482835346 204" stroke="#142e44" stroke-width="18"/>
+<text x="1074" y="209" font-size="17" fill="#50697c" font-weight="700" text-anchor="end">3.53 s</text>
+<path d="M242 233 L720.6021993235847 233" stroke="#6550ab" stroke-width="18"/>
+<path d="M242 233 L325.7053483987153 233" stroke="#142e44" stroke-width="18"/>
+<text x="1074" y="238" font-size="17" fill="#6550ab" font-weight="700" text-anchor="end">3.25 s</text>
+<path d="M242 262 L714.9616555435855 262" stroke="#00796f" stroke-width="18"/>
+<path d="M242 262 L330.0921539011415 262" stroke="#142e44" stroke-width="18"/>
+<text x="1074" y="267" font-size="17" fill="#00796f" font-weight="700" text-anchor="end">3.21 s</text>
+<text x="43" y="356" font-size="18" fill="#142e44" font-weight="700" text-anchor="start">Overnight guest</text>
+<path d="M242 323 L762.3456915716055 323" stroke="#50697c" stroke-width="18"/>
+<path d="M242 323 L360.10182541641115 323" stroke="#142e44" stroke-width="18"/>
+<text x="1074" y="328" font-size="17" fill="#50697c" font-weight="700" text-anchor="end">3.54 s</text>
+<path d="M242 352 L766.863987773685 352" stroke="#6550ab" stroke-width="18"/>
+<path d="M242 352 L360.4151449721536 352" stroke="#142e44" stroke-width="18"/>
+<text x="1074" y="357" font-size="17" fill="#6550ab" font-weight="700" text-anchor="end">3.57 s</text>
+<path d="M242 381 L806.4981053757473 381" stroke="#00796f" stroke-width="18"/>
+<path d="M242 381 L359.302739266159 381" stroke="#142e44" stroke-width="18"/>
+<text x="1074" y="386" font-size="17" fill="#00796f" font-weight="700" text-anchor="end">3.84 s</text>
+<text x="43" y="475" font-size="18" fill="#142e44" font-weight="700" text-anchor="start">Floating clouds</text>
+<path d="M242 442 L808.960872747116 442" stroke="#50697c" stroke-width="18"/>
+<path d="M242 442 L330.7171804667828 442" stroke="#142e44" stroke-width="18"/>
+<text x="1074" y="447" font-size="17" fill="#50697c" font-weight="700" text-anchor="end">3.85 s</text>
+<path d="M242 471 L791.1922140643928 471" stroke="#6550ab" stroke-width="18"/>
+<path d="M242 471 L329.5173923482549 471" stroke="#142e44" stroke-width="18"/>
+<text x="1074" y="476" font-size="17" fill="#6550ab" font-weight="700" text-anchor="end">3.73 s</text>
+<path d="M242 500 L746.8293283691484 500" stroke="#00796f" stroke-width="18"/>
+<path d="M242 500 L329.09766242733735 500" stroke="#142e44" stroke-width="18"/>
+<text x="1074" y="505" font-size="17" fill="#00796f" font-weight="700" text-anchor="end">3.43 s</text>
+<text x="43" y="594" font-size="18" fill="#142e44" font-weight="700" text-anchor="start">Apology text</text>
+<path d="M242 561 L749.2771336639366 561" stroke="#50697c" stroke-width="18"/>
+<path d="M242 561 L329.0624335178644 561" stroke="#142e44" stroke-width="18"/>
+<text x="1074" y="566" font-size="17" fill="#50697c" font-weight="700" text-anchor="end">3.45 s</text>
+<path d="M242 590 L704.8185073088258 590" stroke="#6550ab" stroke-width="18"/>
+<path d="M242 590 L325.9539068065411 590" stroke="#142e44" stroke-width="18"/>
+<text x="1074" y="595" font-size="17" fill="#6550ab" font-weight="700" text-anchor="end">3.14 s</text>
+<path d="M242 619 L725.7147389046409 619" stroke="#00796f" stroke-width="18"/>
+<path d="M242 619 L332.88396377569336 619" stroke="#142e44" stroke-width="18"/>
+<text x="1074" y="624" font-size="17" fill="#00796f" font-weight="700" text-anchor="end">3.29 s</text>
+<path d="M42 657 L1078 657" stroke="#dae4eb" stroke-width="1"/>
+<text x="42" y="693" font-size="17" fill="#00796f" font-weight="700" text-anchor="start">The server submitted the next pass before the previous token was ready in 180 of 180 measured pairs.</text>
+<text x="42" y="727" font-size="16" fill="#50697c" font-weight="400" text-anchor="start">This counts overlapping submission and execution. The generated tokens still depend on one another.</text>
+</g></svg>

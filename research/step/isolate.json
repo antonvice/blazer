@@ -1,0 +1,839 @@
+{
+  "overall": {
+    "pairs": 96,
+    "ms": [
+      17.472226,
+      15.222561999999998
+    ],
+    "saved": 14.021789062472873,
+    "wins": 83
+  },
+  "byOrder": [
+    {
+      "pairs": 48,
+      "ms": [
+        17.412268500000003,
+        15.16775
+      ],
+      "saved": 14.189443940502933,
+      "wins": 42
+    },
+    {
+      "pairs": 48,
+      "ms": [
+        17.5357045,
+        15.4712085
+      ],
+      "saved": 13.6536104269411,
+      "wins": 41
+    }
+  ],
+  "byTask": {
+    "explain": {
+      "pairs": 24,
+      "ms": [
+        17.8775625,
+        15.024979
+      ],
+      "saved": 13.684500717040432,
+      "wins": 18
+    },
+    "edit": {
+      "pairs": 24,
+      "ms": [
+        17.8181855,
+        15.065542500000001
+      ],
+      "saved": 15.904845550973047,
+      "wins": 23
+    },
+    "extract": {
+      "pairs": 24,
+      "ms": [
+        17.256124,
+        15.465333
+      ],
+      "saved": 11.043179894010807,
+      "wins": 23
+    },
+    "config": {
+      "pairs": 24,
+      "ms": [
+        17.6283095,
+        15.705834
+      ],
+      "saved": 13.118558346823416,
+      "wins": 19
+    }
+  },
+  "pairs": [
+    {
+      "task": "explain",
+      "i": 3,
+      "stockFirst": false,
+      "control": 21.147208,
+      "mojo": 16.702292999999997,
+      "saved": 21.018921268471946
+    },
+    {
+      "task": "explain",
+      "i": 4,
+      "stockFirst": true,
+      "control": 18.363458,
+      "mojo": 38.953122,
+      "saved": -112.12302170974549
+    },
+    {
+      "task": "explain",
+      "i": 5,
+      "stockFirst": false,
+      "control": 14.402042999999999,
+      "mojo": 30.100166000000005,
+      "saved": -108.99927878287828
+    },
+    {
+      "task": "explain",
+      "i": 6,
+      "stockFirst": true,
+      "control": 14.424831999999999,
+      "mojo": 13.073916000000002,
+      "saved": 9.365211324471556
+    },
+    {
+      "task": "explain",
+      "i": 7,
+      "stockFirst": false,
+      "control": 17.086706999999997,
+      "mojo": 16.260997999999997,
+      "saved": 4.832464207409892
+    },
+    {
+      "task": "explain",
+      "i": 8,
+      "stockFirst": true,
+      "control": 15.564169,
+      "mojo": 60.089918,
+      "saved": -286.07855003373453
+    },
+    {
+      "task": "explain",
+      "i": 9,
+      "stockFirst": false,
+      "control": 18.443332000000005,
+      "mojo": 14.257954999999999,
+      "saved": 22.69317171105527
+    },
+    {
+      "task": "explain",
+      "i": 10,
+      "stockFirst": true,
+      "control": 19.724832,
+      "mojo": 14.360999,
+      "saved": 27.19330131683758
+    },
+    {
+      "task": "explain",
+      "i": 11,
+      "stockFirst": false,
+      "control": 15.540498999999999,
+      "mojo": 13.311876000000002,
+      "saved": 14.340742855168276
+    },
+    {
+      "task": "explain",
+      "i": 12,
+      "stockFirst": true,
+      "control": 17.232374999999998,
+      "mojo": 17.426123,
+      "saved": -1.1243255790336582
+    },
+    {
+      "task": "explain",
+      "i": 13,
+      "stockFirst": false,
+      "control": 16.552585,
+      "mojo": 16.778334,
+      "saved": -1.3638292750044911
+    },
+    {
+      "task": "explain",
+      "i": 14,
+      "stockFirst": true,
+      "control": 16.958417,
+      "mojo": 14.757706000000002,
+      "saved": 12.977101577346506
+    },
+    {
+      "task": "explain",
+      "i": 15,
+      "stockFirst": false,
+      "control": 17.157461,
+      "mojo": 15.025834,
+      "saved": 12.42390701048367
+    },
+    {
+      "task": "explain",
+      "i": 16,
+      "stockFirst": true,
+      "control": 17.476041000000002,
+      "mojo": 15.024124,
+      "saved": 14.030162781147059
+    },
+    {
+      "task": "explain",
+      "i": 17,
+      "stockFirst": false,
+      "control": 17.288413,
+      "mojo": 14.990125000000004,
+      "saved": 13.293805510083512
+    },
+    {
+      "task": "explain",
+      "i": 18,
+      "stockFirst": true,
+      "control": 19.354288999999998,
+      "mojo": 13.919457000000001,
+      "saved": 28.080762873800204
+    },
+    {
+      "task": "explain",
+      "i": 19,
+      "stockFirst": false,
+      "control": 30.656290999999996,
+      "mojo": 14.893374,
+      "saved": 51.4182129860393
+    },
+    {
+      "task": "explain",
+      "i": 20,
+      "stockFirst": true,
+      "control": 22.171583,
+      "mojo": 17.761584,
+      "saved": 19.890320867030553
+    },
+    {
+      "task": "explain",
+      "i": 21,
+      "stockFirst": false,
+      "control": 23.037708000000002,
+      "mojo": 17.327918,
+      "saved": 24.784540198182913
+    },
+    {
+      "task": "explain",
+      "i": 22,
+      "stockFirst": true,
+      "control": 21.865125,
+      "mojo": 17.338874,
+      "saved": 20.700778065526716
+    },
+    {
+      "task": "explain",
+      "i": 23,
+      "stockFirst": false,
+      "control": 19.250208,
+      "mojo": 21.281212,
+      "saved": -10.550556129055844
+    },
+    {
+      "task": "explain",
+      "i": 24,
+      "stockFirst": true,
+      "control": 16.09958,
+      "mojo": 13.952083,
+      "saved": 13.338838652933804
+    },
+    {
+      "task": "explain",
+      "i": 25,
+      "stockFirst": false,
+      "control": 18.279083999999997,
+      "mojo": 13.593334000000002,
+      "saved": 25.634490218437623
+    },
+    {
+      "task": "explain",
+      "i": 26,
+      "stockFirst": true,
+      "control": 20.032581999999994,
+      "mojo": 14.751416000000003,
+      "saved": 26.362882228561414
+    },
+    {
+      "task": "edit",
+      "i": 3,
+      "stockFirst": false,
+      "control": 25.040500999999995,
+      "mojo": 26.231789,
+      "saved": -4.757444749208517
+    },
+    {
+      "task": "edit",
+      "i": 4,
+      "stockFirst": true,
+      "control": 28.525417999999995,
+      "mojo": 15.181375000000001,
+      "saved": 46.77948277567745
+    },
+    {
+      "task": "edit",
+      "i": 5,
+      "stockFirst": false,
+      "control": 17.873706000000002,
+      "mojo": 14.761915999999998,
+      "saved": 17.409875713520208
+    },
+    {
+      "task": "edit",
+      "i": 6,
+      "stockFirst": true,
+      "control": 18.296789,
+      "mojo": 15.399709,
+      "saved": 15.833816523762723
+    },
+    {
+      "task": "edit",
+      "i": 7,
+      "stockFirst": false,
+      "control": 17.911296,
+      "mojo": 14.066914000000002,
+      "saved": 21.46344965769087
+    },
+    {
+      "task": "edit",
+      "i": 8,
+      "stockFirst": true,
+      "control": 16.696918999999998,
+      "mojo": 14.662379000000001,
+      "saved": 12.185122297113594
+    },
+    {
+      "task": "edit",
+      "i": 9,
+      "stockFirst": false,
+      "control": 16.817289000000002,
+      "mojo": 16.016712,
+      "saved": 4.7604402826163295
+    },
+    {
+      "task": "edit",
+      "i": 10,
+      "stockFirst": true,
+      "control": 17.274876999999996,
+      "mojo": 14.377875,
+      "saved": 16.77002967951666
+    },
+    {
+      "task": "edit",
+      "i": 11,
+      "stockFirst": false,
+      "control": 16.739292,
+      "mojo": 14.999251999999998,
+      "saved": 10.39494382438636
+    },
+    {
+      "task": "edit",
+      "i": 12,
+      "stockFirst": true,
+      "control": 18.699835000000004,
+      "mojo": 15.144411999999999,
+      "saved": 19.013124982118846
+    },
+    {
+      "task": "edit",
+      "i": 13,
+      "stockFirst": false,
+      "control": 16.581460999999994,
+      "mojo": 14.257832,
+      "saved": 14.013415343798686
+    },
+    {
+      "task": "edit",
+      "i": 14,
+      "stockFirst": true,
+      "control": 16.360082000000002,
+      "mojo": 15.219498,
+      "saved": 6.9717498970971015
+    },
+    {
+      "task": "edit",
+      "i": 15,
+      "stockFirst": false,
+      "control": 17.762665,
+      "mojo": 15.225625999999997,
+      "saved": 14.282986252344465
+    },
+    {
+      "task": "edit",
+      "i": 16,
+      "stockFirst": true,
+      "control": 18.003669,
+      "mojo": 14.605377,
+      "saved": 18.87555253320864
+    },
+    {
+      "task": "edit",
+      "i": 17,
+      "stockFirst": false,
+      "control": 27.988373,
+      "mojo": 19.216164,
+      "saved": 31.34233276082179
+    },
+    {
+      "task": "edit",
+      "i": 18,
+      "stockFirst": true,
+      "control": 21.243879,
+      "mojo": 17.977957999999994,
+      "saved": 15.373468282322666
+    },
+    {
+      "task": "edit",
+      "i": 19,
+      "stockFirst": false,
+      "control": 21.169918,
+      "mojo": 17.634162999999997,
+      "saved": 16.701788830736152
+    },
+    {
+      "task": "edit",
+      "i": 20,
+      "stockFirst": true,
+      "control": 30.159375999999998,
+      "mojo": 19.640874999999998,
+      "saved": 34.876388026065264
+    },
+    {
+      "task": "edit",
+      "i": 21,
+      "stockFirst": false,
+      "control": 15.892166000000003,
+      "mojo": 14.639579,
+      "saved": 7.881789052543264
+    },
+    {
+      "task": "edit",
+      "i": 22,
+      "stockFirst": true,
+      "control": 15.185668,
+      "mojo": 13.741751,
+      "saved": 9.50841938596313
+    },
+    {
+      "task": "edit",
+      "i": 23,
+      "stockFirst": false,
+      "control": 18.565330999999993,
+      "mojo": 15.131833000000004,
+      "saved": 18.49413834851633
+    },
+    {
+      "task": "edit",
+      "i": 24,
+      "stockFirst": true,
+      "control": 17.180623,
+      "mojo": 14.202501000000002,
+      "saved": 17.33419096618324
+    },
+    {
+      "task": "edit",
+      "i": 25,
+      "stockFirst": false,
+      "control": 17.381664999999998,
+      "mojo": 14.604792000000002,
+      "saved": 15.975874578183369
+    },
+    {
+      "task": "edit",
+      "i": 26,
+      "stockFirst": true,
+      "control": 17.061914,
+      "mojo": 14.456374999999998,
+      "saved": 15.271082716745632
+    },
+    {
+      "task": "extract",
+      "i": 3,
+      "stockFirst": false,
+      "control": 17.163752,
+      "mojo": 13.424377,
+      "saved": 21.786466036097462
+    },
+    {
+      "task": "extract",
+      "i": 4,
+      "stockFirst": true,
+      "control": 23.902668000000002,
+      "mojo": 20.292203999999998,
+      "saved": 15.104857750607604
+    },
+    {
+      "task": "extract",
+      "i": 5,
+      "stockFirst": false,
+      "control": 18.590417000000002,
+      "mojo": 16.946625,
+      "saved": 8.84214700509408
+    },
+    {
+      "task": "extract",
+      "i": 6,
+      "stockFirst": true,
+      "control": 18.921457,
+      "mojo": 16.740125,
+      "saved": 11.528351120106661
+    },
+    {
+      "task": "extract",
+      "i": 7,
+      "stockFirst": false,
+      "control": 23.110668,
+      "mojo": 16.350375,
+      "saved": 29.251828636022125
+    },
+    {
+      "task": "extract",
+      "i": 8,
+      "stockFirst": true,
+      "control": 21.149127000000007,
+      "mojo": 15.488086,
+      "saved": 26.767256161448206
+    },
+    {
+      "task": "extract",
+      "i": 9,
+      "stockFirst": false,
+      "control": 14.999415000000003,
+      "mojo": 13.038289999999998,
+      "saved": 13.074676579053278
+    },
+    {
+      "task": "extract",
+      "i": 10,
+      "stockFirst": true,
+      "control": 16.060753000000002,
+      "mojo": 15.731415999999996,
+      "saved": 2.0505701071425797
+    },
+    {
+      "task": "extract",
+      "i": 11,
+      "stockFirst": false,
+      "control": 17.392418,
+      "mojo": 15.556125,
+      "saved": 10.558008667914953
+    },
+    {
+      "task": "extract",
+      "i": 12,
+      "stockFirst": true,
+      "control": 16.576335999999998,
+      "mojo": 15.418832999999996,
+      "saved": 6.982864005652411
+    },
+    {
+      "task": "extract",
+      "i": 13,
+      "stockFirst": false,
+      "control": 16.583792,
+      "mojo": 15.449749999999998,
+      "saved": 6.838255086653289
+    },
+    {
+      "task": "extract",
+      "i": 14,
+      "stockFirst": true,
+      "control": 17.348496,
+      "mojo": 14.859208,
+      "saved": 14.348725099858806
+    },
+    {
+      "task": "extract",
+      "i": 15,
+      "stockFirst": false,
+      "control": 17.069874,
+      "mojo": 14.874706,
+      "saved": 12.859895743811578
+    },
+    {
+      "task": "extract",
+      "i": 16,
+      "stockFirst": true,
+      "control": 15.275998999999999,
+      "mojo": 19.029624999999996,
+      "saved": -24.572049264994035
+    },
+    {
+      "task": "extract",
+      "i": 17,
+      "stockFirst": false,
+      "control": 23.055796000000004,
+      "mojo": 21.969125,
+      "saved": 4.713222653427385
+    },
+    {
+      "task": "extract",
+      "i": 18,
+      "stockFirst": true,
+      "control": 22.412540000000007,
+      "mojo": 12.312751,
+      "saved": 45.0631164517721
+    },
+    {
+      "task": "extract",
+      "i": 19,
+      "stockFirst": false,
+      "control": 15.136041000000004,
+      "mojo": 11.483626000000001,
+      "saved": 24.130583420063424
+    },
+    {
+      "task": "extract",
+      "i": 20,
+      "stockFirst": true,
+      "control": 17.055086,
+      "mojo": 16.968417,
+      "saved": 0.50817099368482
+    },
+    {
+      "task": "extract",
+      "i": 21,
+      "stockFirst": false,
+      "control": 16.743085999999998,
+      "mojo": 15.043545000000002,
+      "saved": 10.150703400794791
+    },
+    {
+      "task": "extract",
+      "i": 22,
+      "stockFirst": true,
+      "control": 16.606624999999998,
+      "mojo": 15.480916,
+      "saved": 6.778674173710774
+    },
+    {
+      "task": "extract",
+      "i": 23,
+      "stockFirst": false,
+      "control": 17.468411,
+      "mojo": 15.791374000000001,
+      "saved": 9.600398112913645
+    },
+    {
+      "task": "extract",
+      "i": 24,
+      "stockFirst": true,
+      "control": 16.971959000000002,
+      "mojo": 15.355663999999999,
+      "saved": 9.523326093351992
+    },
+    {
+      "task": "extract",
+      "i": 25,
+      "stockFirst": false,
+      "control": 17.602998,
+      "mojo": 14.642209000000001,
+      "saved": 16.819799672760283
+    },
+    {
+      "task": "extract",
+      "i": 26,
+      "stockFirst": true,
+      "control": 18.885750000000005,
+      "mojo": 14.322874999999998,
+      "saved": 24.1604119508095
+    },
+    {
+      "task": "config",
+      "i": 3,
+      "stockFirst": false,
+      "control": 19.449707000000004,
+      "mojo": 17.887834,
+      "saved": 8.030316343582978
+    },
+    {
+      "task": "config",
+      "i": 4,
+      "stockFirst": true,
+      "control": 16.498579999999997,
+      "mojo": 13.552833000000003,
+      "saved": 17.854548694493676
+    },
+    {
+      "task": "config",
+      "i": 5,
+      "stockFirst": false,
+      "control": 19.121207000000002,
+      "mojo": 15.492666999999999,
+      "saved": 18.976521722713436
+    },
+    {
+      "task": "config",
+      "i": 6,
+      "stockFirst": true,
+      "control": 16.278499,
+      "mojo": 13.812913000000004,
+      "saved": 15.146273621419247
+    },
+    {
+      "task": "config",
+      "i": 7,
+      "stockFirst": false,
+      "control": 16.909084,
+      "mojo": 14.281334000000001,
+      "saved": 15.54046333911404
+    },
+    {
+      "task": "config",
+      "i": 8,
+      "stockFirst": true,
+      "control": 16.708039999999997,
+      "mojo": 16.561792,
+      "saved": 0.8753151177516738
+    },
+    {
+      "task": "config",
+      "i": 9,
+      "stockFirst": false,
+      "control": 25.187459,
+      "mojo": 22.327627000000003,
+      "saved": 11.354190194413805
+    },
+    {
+      "task": "config",
+      "i": 10,
+      "stockFirst": true,
+      "control": 19.163292999999996,
+      "mojo": 15.710793999999998,
+      "saved": 18.016209427054097
+    },
+    {
+      "task": "config",
+      "i": 11,
+      "stockFirst": false,
+      "control": 18.98229,
+      "mojo": 15.700874,
+      "saved": 17.286723572340314
+    },
+    {
+      "task": "config",
+      "i": 12,
+      "stockFirst": true,
+      "control": 19.430166,
+      "mojo": 16.952751,
+      "saved": 12.750354268718034
+    },
+    {
+      "task": "config",
+      "i": 13,
+      "stockFirst": false,
+      "control": 15.856791,
+      "mojo": 16.587585999999998,
+      "saved": -4.60871938086338
+    },
+    {
+      "task": "config",
+      "i": 14,
+      "stockFirst": true,
+      "control": 13.524497000000002,
+      "mojo": 14.254416000000004,
+      "saved": -5.397014025734204
+    },
+    {
+      "task": "config",
+      "i": 15,
+      "stockFirst": false,
+      "control": 22.57837799999999,
+      "mojo": 30.546335,
+      "saved": -35.29020995219414
+    },
+    {
+      "task": "config",
+      "i": 16,
+      "stockFirst": true,
+      "control": 19.626127000000004,
+      "mojo": 16.491421,
+      "saved": 15.972106977601863
+    },
+    {
+      "task": "config",
+      "i": 17,
+      "stockFirst": false,
+      "control": 20.179624999999998,
+      "mojo": 16.830583999999998,
+      "saved": 16.59615082044389
+    },
+    {
+      "task": "config",
+      "i": 18,
+      "stockFirst": true,
+      "control": 19.941627,
+      "mojo": 20.101246999999997,
+      "saved": -0.8004361930949555
+    },
+    {
+      "task": "config",
+      "i": 19,
+      "stockFirst": false,
+      "control": 15.072916,
+      "mojo": 17.136085000000005,
+      "saved": -13.687922098152772
+    },
+    {
+      "task": "config",
+      "i": 20,
+      "stockFirst": true,
+      "control": 15.095251000000001,
+      "mojo": 13.373542,
+      "saved": 11.4056334671083
+    },
+    {
+      "task": "config",
+      "i": 21,
+      "stockFirst": false,
+      "control": 17.74008,
+      "mojo": 17.091959999999997,
+      "saved": 3.6534220815238827
+    },
+    {
+      "task": "config",
+      "i": 22,
+      "stockFirst": true,
+      "control": 15.763834000000005,
+      "mojo": 15.052080999999998,
+      "saved": 4.515100831434838
+    },
+    {
+      "task": "config",
+      "i": 23,
+      "stockFirst": false,
+      "control": 16.9795,
+      "mojo": 13.952628,
+      "saved": 17.826626225742814
+    },
+    {
+      "task": "config",
+      "i": 24,
+      "stockFirst": true,
+      "control": 19.653582,
+      "mojo": 14.228164,
+      "saved": 27.605237559239836
+    },
+    {
+      "task": "config",
+      "i": 25,
+      "stockFirst": false,
+      "control": 17.322626000000003,
+      "mojo": 13.533915,
+      "saved": 21.871458749960905
+    },
+    {
+      "task": "config",
+      "i": 26,
+      "stockFirst": true,
+      "control": 17.516538999999998,
+      "mojo": 15.154124999999999,
+      "saved": 13.4867624249288
+    }
+  ]
+}

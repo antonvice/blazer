@@ -1,0 +1,8 @@
+Thu Dec 17 23:48:56 UTC 2026
+hw.memsize: 34359738368
+hw.ncpu: 10
+ProductName:		macOS
+ProductVersion:		26.6.2
+BuildVersion:		25G83
+v26.3.0
+Mojo 1.2.0 (2016d0cd)

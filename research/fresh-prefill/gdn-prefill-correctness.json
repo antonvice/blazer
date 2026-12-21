@@ -1,0 +1,167 @@
+{
+  "candidate_metal_sha256": "7727438eb0f1020ad5d5bb74b519772aef0c9c2515e594c6138ef0cb3f05928e",
+  "patch_sha256": "c8441160ea3a9e8d23daa2a2899a697488369b818641a6553b15c631c15dbc54",
+  "probe_sha256": "7975023de52d01d92ffc2424f6b7533c159a445affb9e1de450e38d3b5f0e8e7",
+  "cases": [
+    {
+      "model": "Qwen3.5-4B-Q4_K_M.gguf",
+      "input": 32,
+      "output": 32,
+      "exact": false,
+      "runs": {
+        "project": {
+          "input_sha256": "867ad8e6c7e11b17c793835e8c5eafdc947b5eaa33b0e2b3f286fdef50769ff1",
+          "ids": [
+            561,
+            14419,
+            1970,
+            2574,
+            506,
+            279,
+            6941,
+            369,
+            225505,
+            905,
+            12,
+            19,
+            16,
+            22,
+            13,
+            198,
+            14162,
+            25,
+            3437,
+            369,
+            279,
+            803,
+            314,
+            279,
+            2313,
+            30,
+            198,
+            15666,
+            25,
+            561,
+            803,
+            314
+          ],
+          "prompt_snapshot": {
+            "logits_sha256": "4692e0dfaff993b3b1fa925a53b6c07b5abaf0b9072b6d48b43486e13aaa33ef",
+            "state_bytes": 52691548,
+            "state_sha256": "07f21ba1929fec483c419ce8a376727568ed1549fe693df60f8bf38ba0017800"
+          },
+          "final_snapshot": {
+            "logits_sha256": "30c2cf7a434df80a4abc39447b4af91ab5bf1d66b8e25d468082bc7038ba33d1",
+            "state_bytes": 52691548,
+            "state_sha256": "5f4ca06ed38888a368027bb08f1e277b2ad39e264f5fa134c9f8b7a0801e1f34"
+          },
+          "library": "/Users/antonvice/Documents/programming/qwen-asm-lab/.cache/build/bin/libggml-metal.1.2.0.dylib",
+          "dispatches": 0,
+          "chunk_sizes": []
+        },
+        "two-row": {
+          "input_sha256": "867ad8e6c7e11b17c793835e8c5eafdc947b5eaa33b0e2b3f286fdef50769ff1",
+          "ids": [
+            561,
+            14419,
+            1970,
+            2574,
+            506,
+            279,
+            6941,
+            369,
+            225505,
+            905,
+            12,
+            19,
+            16,
+            22,
+            13,
+            198,
+            14162,
+            25,
+            3437,
+            369,
+            279,
+            803,
+            314,
+            279,
+            2313,
+            30,
+            198,
+            15666,
+            25,
+            561,
+            803,
+            314
+          ],
+          "prompt_snapshot": {
+            "logits_sha256": "dd7ae18f118d9b89d1416252eb3b0e91605bb1e4cf9359ba6a021fbb981a0ebe",
+            "state_bytes": 52691548,
+            "state_sha256": "76da8f64a58de2b7882bcc27232bf6dba776584c03b30444efa93fd64633aaa9"
+          },
+          "final_snapshot": {
+            "logits_sha256": "170ad4380e40bb073dd4e56fb9ebdb0115d708855d37b5bd8b8f2e3309084080",
+            "state_bytes": 52691548,
+            "state_sha256": "b874e28c159b6a86a98ac5fad78f76b4ef6e68b1a4364469f5ae98b626781344"
+          },
+          "library": "/Users/antonvice/Documents/programming/qwen-asm-lab/.cache/gdn-prefill/metal-build/bin/libggml-metal.1.2.0.dylib",
+          "dispatches": 24,
+          "chunk_sizes": [
+            32
+          ]
+        },
+        "reference": {
+          "input_sha256": "867ad8e6c7e11b17c793835e8c5eafdc947b5eaa33b0e2b3f286fdef50769ff1",
+          "ids": [
+            561,
+            14419,
+            1970,
+            2574,
+            506,
+            279,
+            6941,
+            369,
+            225505,
+            905,
+            12,
+            19,
+            16,
+            22,
+            13,
+            198,
+            14162,
+            25,
+            3437,
+            369,
+            279,
+            803,
+            314,
+            279,
+            2313,
+            30,
+            198,
+            15666,
+            25,
+            561,
+            803,
+            314
+          ],
+          "prompt_snapshot": {
+            "logits_sha256": "4692e0dfaff993b3b1fa925a53b6c07b5abaf0b9072b6d48b43486e13aaa33ef",
+            "state_bytes": 52691548,
+            "state_sha256": "07f21ba1929fec483c419ce8a376727568ed1549fe693df60f8bf38ba0017800"
+          },
+          "final_snapshot": {
+            "logits_sha256": "30c2cf7a434df80a4abc39447b4af91ab5bf1d66b8e25d468082bc7038ba33d1",
+            "state_bytes": 52691548,
+            "state_sha256": "5f4ca06ed38888a368027bb08f1e277b2ad39e264f5fa134c9f8b7a0801e1f34"
+          },
+          "library": "/Users/antonvice/Documents/programming/qwen-asm-lab/.cache/stock-bin/libggml-metal.1.2.0.dylib",
+          "dispatches": 0,
+          "chunk_sizes": []
+        }
+      }
+    }
+  ]
+}

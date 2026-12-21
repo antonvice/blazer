@@ -1,0 +1,18 @@
+--- a/crates/uzu-engine/src/backends/metal/command_buffer.rs
++++ b/crates/uzu-engine/src/backends/metal/command_buffer.rs
+@@ -125,7 +125,14 @@
+         if !attention && name == "AttentionPrepare-qkvg" { return; }
+         let mut index = INDEX.fetch_add(1,std::sync::atomic::Ordering::Relaxed);
+         let mut r = r;
+-        if attention {
++        if let Ok(depth) = std::env::var("LAB_UZU_FORCE") {
++            use std::sync::atomic::{AtomicUsize,Ordering::Relaxed};
++            static STEP: AtomicUsize = AtomicUsize::new(0);
++            if name == "InputEmbeddingLookup-token_ids" { STEP.fetch_add(1,Relaxed); }
++            if STEP.load(Relaxed) > depth.parse::<usize>().unwrap() &&
++               !(name == "InputEmbeddingLookup-token_ids" || name.ends_with("-state") ||
++                 name.ends_with("-state_out") || r.end-r.start == 248320*2) {return;}
++        } else if attention {
+             let mut tokens = 128;
+             if let Ok(prefix) = std::env::var("LAB_UZU_PROMPT") {
+                 // Capture both sides of each 32-key boundary, plus the start and end.

@@ -1,0 +1,2126 @@
+{
+  "totals": {
+    "stock-fresh-q4": {
+      "requests": 50,
+      "total_ms": 1025055.1000420003,
+      "ttft_ms": 702.3365625000165,
+      "tokens": 11008,
+      "pooled": 11.084766150501656
+    },
+    "mtp3-smart-q4": {
+      "requests": 50,
+      "total_ms": 1010511.8723360003,
+      "ttft_ms": 727.7412290000029,
+      "tokens": 11008,
+      "pooled": 11.263492728027046,
+      "stops": 47,
+      "stopAt": 21,
+      "full": 8,
+      "passes": 9811,
+      "after": 8554,
+      "drafts": 3313,
+      "accepted": 1147,
+      "reference_ms": 68.166,
+      "draft_ms": 35881.59799999999,
+      "target_ms": 935352.2070000002
+    },
+    "mtp3-spread-q4": {
+      "requests": 50,
+      "total_ms": 1010455.5630429997,
+      "ttft_ms": 728.5046250000014,
+      "tokens": 11008,
+      "pooled": 11.286679821606372,
+      "stops": 46,
+      "stopAt": 36.5,
+      "full": 13,
+      "passes": 9564,
+      "after": 8149,
+      "drafts": 3780,
+      "accepted": 1394,
+      "reference_ms": 81.7125,
+      "draft_ms": 42313.399999999994,
+      "target_ms": 926872.2479999999
+    }
+  },
+  "comparisons": [
+    {
+      "a": "mtp3-spread-q4",
+      "b": "stock-fresh-q4",
+      "all": {
+        "n": 50,
+        "matches": 50,
+        "both": 11,
+        "first": {
+          "median": -4.551951667573261,
+          "wins": 17
+        },
+        "decode": {
+          "median": 0.33712693441797503,
+          "wins": 26
+        },
+        "saved": {
+          "median": 0.25756272688861603,
+          "wins": 25
+        }
+      },
+      "intervals": {
+        "first": [
+          -7.4466060382902155,
+          -1.6343992827337228
+        ],
+        "decode": [
+          -1.76322445144379,
+          3.101174276358787
+        ],
+        "saved": [
+          -2.449661618727661,
+          3.0872628937501645
+        ]
+      },
+      "exact": {
+        "n": 50,
+        "matches": 50,
+        "both": 11,
+        "first": {
+          "median": -4.551951667573261,
+          "wins": 17
+        },
+        "decode": {
+          "median": 0.33712693441797503,
+          "wins": 26
+        },
+        "saved": {
+          "median": 0.25756272688861603,
+          "wins": 25
+        }
+      },
+      "budget": {
+        "128": {
+          "n": 30,
+          "matches": 30,
+          "both": 5,
+          "first": {
+            "median": -6.968990223948257,
+            "wins": 8
+          },
+          "decode": {
+            "median": -1.135398567558582,
+            "wins": 14
+          },
+          "saved": {
+            "median": -2.020374309978379,
+            "wins": 13
+          }
+        },
+        "256": {
+          "n": 12,
+          "matches": 12,
+          "both": 5,
+          "first": {
+            "median": -0.9070076897413848,
+            "wins": 6
+          },
+          "decode": {
+            "median": 2.5357214203827083,
+            "wins": 9
+          },
+          "saved": {
+            "median": 2.2979569511472784,
+            "wins": 9
+          }
+        },
+        "512": {
+          "n": 8,
+          "matches": 8,
+          "both": 1,
+          "first": {
+            "median": -1.5191113583160165,
+            "wins": 3
+          },
+          "decode": {
+            "median": -1.5916737342104192,
+            "wins": 3
+          },
+          "saved": {
+            "median": -1.5745577274569267,
+            "wins": 3
+          }
+        }
+      },
+      "order": [
+        {
+          "n": 24,
+          "matches": 24,
+          "both": 5,
+          "first": {
+            "median": -5.077672188542204,
+            "wins": 9
+          },
+          "decode": {
+            "median": 0.33712693441797503,
+            "wins": 13
+          },
+          "saved": {
+            "median": 0.8048611068951772,
+            "wins": 13
+          }
+        },
+        {
+          "n": 26,
+          "matches": 26,
+          "both": 6,
+          "first": {
+            "median": -4.135139803498444,
+            "wins": 8
+          },
+          "decode": {
+            "median": 0.3781922917943825,
+            "wins": 13
+          },
+          "saved": {
+            "median": -1.0990395585402601,
+            "wins": 12
+          }
+        }
+      ],
+      "pairs": [
+        {
+          "task": "en_chat",
+          "lang": "en",
+          "cap": 128,
+          "exact": true,
+          "capped": true,
+          "ranFirst": false,
+          "first": -20.518240712614965,
+          "decode": -1.400677772395964,
+          "saved": -2.9029208560294117
+        },
+        {
+          "task": "ja_guide",
+          "lang": "ja",
+          "cap": 128,
+          "exact": true,
+          "capped": true,
+          "ranFirst": false,
+          "first": -64.628700730287,
+          "decode": 1.2834025118432235,
+          "saved": -1.6584395252913886
+        },
+        {
+          "task": "hi_explain",
+          "lang": "hi",
+          "cap": 128,
+          "exact": true,
+          "capped": true,
+          "ranFirst": true,
+          "first": -39.01875824516754,
+          "decode": 13.812376284590888,
+          "saved": 8.394524844119333
+        },
+        {
+          "task": "fr_chat",
+          "lang": "fr",
+          "cap": 128,
+          "exact": true,
+          "capped": true,
+          "ranFirst": true,
+          "first": -10.334370887374412,
+          "decode": -5.451717742075834,
+          "saved": -6.009314970710333
+        },
+        {
+          "task": "ar_guide",
+          "lang": "ar",
+          "cap": 128,
+          "exact": true,
+          "capped": true,
+          "ranFirst": true,
+          "first": -67.74354534981033,
+          "decode": 13.044451132450963,
+          "saved": 7.064515864391863
+        },
+        {
+          "task": "zh_explain",
+          "lang": "zh",
+          "cap": 128,
+          "exact": true,
+          "capped": true,
+          "ranFirst": false,
+          "first": -34.48645009726232,
+          "decode": 8.868899628318715,
+          "saved": 5.860446571591904
+        },
+        {
+          "task": "de_chat",
+          "lang": "de",
+          "cap": 128,
+          "exact": true,
+          "capped": true,
+          "ranFirst": false,
+          "first": -7.4466060382902155,
+          "decode": 13.012091318846352,
+          "saved": 10.61291395172088
+        },
+        {
+          "task": "es_guide",
+          "lang": "es",
+          "cap": 128,
+          "exact": true,
+          "capped": true,
+          "ranFirst": false,
+          "first": 3.3994812649878803,
+          "decode": 5.723260049086831,
+          "saved": 5.301083485340707
+        },
+        {
+          "task": "ko_explain",
+          "lang": "ko",
+          "cap": 128,
+          "exact": true,
+          "capped": true,
+          "ranFirst": true,
+          "first": -6.941307978902911,
+          "decode": -4.71537589060298,
+          "saved": -5.06978915178975
+        },
+        {
+          "task": "ru_chat",
+          "lang": "ru",
+          "cap": 128,
+          "exact": true,
+          "capped": true,
+          "ranFirst": true,
+          "first": -33.44531589413337,
+          "decode": 21.126565702079226,
+          "saved": 14.68195704789369
+        },
+        {
+          "task": "en_explain",
+          "lang": "en",
+          "cap": 128,
+          "exact": true,
+          "capped": true,
+          "ranFirst": true,
+          "first": 0.5862815064995752,
+          "decode": -4.438426826857167,
+          "saved": -4.411757737205257
+        },
+        {
+          "task": "hi_guide",
+          "lang": "hi",
+          "cap": 128,
+          "exact": true,
+          "capped": true,
+          "ranFirst": false,
+          "first": 16.029644817721135,
+          "decode": 24.40904583074137,
+          "saved": 19.29369657636818
+        },
+        {
+          "task": "ja_chat",
+          "lang": "ja",
+          "cap": 128,
+          "exact": true,
+          "capped": true,
+          "ranFirst": false,
+          "first": -3.928415836972987,
+          "decode": -2.2381918473255547,
+          "saved": -2.382309094665369
+        },
+        {
+          "task": "es_explain",
+          "lang": "es",
+          "cap": 128,
+          "exact": true,
+          "capped": true,
+          "ranFirst": false,
+          "first": -1.6343992827337228,
+          "decode": -7.472663461998286,
+          "saved": -7.695277186464189
+        },
+        {
+          "task": "ko_chat",
+          "lang": "ko",
+          "cap": 128,
+          "exact": true,
+          "capped": true,
+          "ranFirst": true,
+          "first": 38.009226386589276,
+          "decode": 4.123406696081,
+          "saved": 6.808043812039455
+        },
+        {
+          "task": "fr_guide",
+          "lang": "fr",
+          "cap": 128,
+          "exact": true,
+          "capped": true,
+          "ranFirst": true,
+          "first": 10.463150541262822,
+          "decode": 0.11026073777098411,
+          "saved": 0.7990385942552525
+        },
+        {
+          "task": "zh_chat",
+          "lang": "zh",
+          "cap": 128,
+          "exact": true,
+          "capped": true,
+          "ranFirst": true,
+          "first": -12.68124456680344,
+          "decode": -9.646186062155849,
+          "saved": -10.767408110082744
+        },
+        {
+          "task": "de_explain",
+          "lang": "de",
+          "cap": 128,
+          "exact": true,
+          "capped": true,
+          "ranFirst": false,
+          "first": -4.341863770023902,
+          "decode": -6.379088432441959,
+          "saved": -6.675057112866711
+        },
+        {
+          "task": "ar_plan",
+          "lang": "ar",
+          "cap": 256,
+          "exact": true,
+          "capped": true,
+          "ranFirst": false,
+          "first": -3.087781427565006,
+          "decode": 12.483918122870353,
+          "saved": 10.686916404005608
+        },
+        {
+          "task": "es_plan",
+          "lang": "es",
+          "cap": 256,
+          "exact": true,
+          "capped": true,
+          "ranFirst": false,
+          "first": 3.3928350848078326,
+          "decode": 2.2957519330832232,
+          "saved": 2.2775731226452045
+        },
+        {
+          "task": "zh_plan",
+          "lang": "zh",
+          "cap": 256,
+          "exact": true,
+          "capped": true,
+          "ranFirst": true,
+          "first": 9.578560546319803,
+          "decode": 2.8432915482705656,
+          "saved": 2.984103787308212
+        },
+        {
+          "task": "ru_plan",
+          "lang": "ru",
+          "cap": 256,
+          "exact": true,
+          "capped": true,
+          "ranFirst": true,
+          "first": -18.69722578719597,
+          "decode": -2.9307309604835963,
+          "saved": -3.4578113666648758
+        },
+        {
+          "task": "en_plan",
+          "lang": "en",
+          "cap": 256,
+          "exact": true,
+          "capped": true,
+          "ranFirst": true,
+          "first": -31.993491744836412,
+          "decode": 2.189356433009948,
+          "saved": 1.0946530884629158
+        },
+        {
+          "task": "fr_plan",
+          "lang": "fr",
+          "cap": 256,
+          "exact": true,
+          "capped": true,
+          "ranFirst": false,
+          "first": 5.286195771832302,
+          "decode": -2.691609573792908,
+          "saved": -2.517014142789953
+        },
+        {
+          "task": "ko_plan",
+          "lang": "ko",
+          "cap": 256,
+          "exact": true,
+          "capped": true,
+          "ranFirst": false,
+          "first": -19.39966279955221,
+          "decode": 8.386106347529099,
+          "saved": 6.92934858225136
+        },
+        {
+          "task": "de_plan",
+          "lang": "de",
+          "cap": 256,
+          "exact": true,
+          "capped": true,
+          "ranFirst": false,
+          "first": 1.339222730990608,
+          "decode": 3.359057004447008,
+          "saved": 3.190422000192117
+        },
+        {
+          "task": "ja_plan",
+          "lang": "ja",
+          "cap": 256,
+          "exact": true,
+          "capped": true,
+          "ranFirst": true,
+          "first": 8.439812164563964,
+          "decode": 0.563993131064966,
+          "saved": 0.8106836195351019
+        },
+        {
+          "task": "hi_plan",
+          "lang": "hi",
+          "cap": 256,
+          "exact": true,
+          "capped": true,
+          "ranFirst": true,
+          "first": 0.6243702010067964,
+          "decode": 50.72403683053732,
+          "saved": 32.11395954721053
+        },
+        {
+          "task": "de_story",
+          "lang": "de",
+          "cap": 256,
+          "exact": true,
+          "capped": true,
+          "ranFirst": true,
+          "first": -11.995464558919156,
+          "decode": 2.7756909076821934,
+          "saved": 2.3183407796493527
+        },
+        {
+          "task": "hi_story",
+          "lang": "hi",
+          "cap": 256,
+          "exact": true,
+          "capped": true,
+          "ranFirst": false,
+          "first": -2.438385580489566,
+          "decode": -5.0482132532997825,
+          "saved": -5.196589731101664
+        },
+        {
+          "task": "ru_guide",
+          "lang": "ru",
+          "cap": 128,
+          "exact": true,
+          "capped": true,
+          "ranFirst": false,
+          "first": 1.8634321219877958,
+          "decode": 10.904139816137493,
+          "saved": 9.391729950785333
+        },
+        {
+          "task": "ar_explain",
+          "lang": "ar",
+          "cap": 128,
+          "exact": true,
+          "capped": true,
+          "ranFirst": false,
+          "first": -6.996672468993603,
+          "decode": -7.128521875065797,
+          "saved": -7.637325400936246
+        },
+        {
+          "task": "es_chat",
+          "lang": "es",
+          "cap": 128,
+          "exact": true,
+          "capped": true,
+          "ranFirst": true,
+          "first": -5.465259428020586,
+          "decode": -7.431623638698637,
+          "saved": -7.874659702776166
+        },
+        {
+          "task": "ko_guide",
+          "lang": "ko",
+          "cap": 128,
+          "exact": true,
+          "capped": true,
+          "ranFirst": true,
+          "first": 8.609880618082833,
+          "decode": -0.8701193627212,
+          "saved": -0.2839131404780204
+        },
+        {
+          "task": "fr_explain",
+          "lang": "fr",
+          "cap": 128,
+          "exact": true,
+          "capped": true,
+          "ranFirst": true,
+          "first": -4.690084949063822,
+          "decode": -2.936471063741164,
+          "saved": -3.117794325340273
+        },
+        {
+          "task": "en_guide",
+          "lang": "en",
+          "cap": 128,
+          "exact": true,
+          "capped": true,
+          "ranFirst": false,
+          "first": -5.522533705311994,
+          "decode": 9.434295014779659,
+          "saved": 7.853100773520172
+        },
+        {
+          "task": "hi_chat",
+          "lang": "hi",
+          "cap": 128,
+          "exact": true,
+          "capped": true,
+          "ranFirst": false,
+          "first": -15.26437419102702,
+          "decode": -1.6929977026432952,
+          "saved": -2.7392264901704877
+        },
+        {
+          "task": "zh_guide",
+          "lang": "zh",
+          "cap": 128,
+          "exact": true,
+          "capped": true,
+          "ranFirst": false,
+          "first": -58.6436891031519,
+          "decode": 10.422044231858397,
+          "saved": 6.5860668298879155
+        },
+        {
+          "task": "ja_explain",
+          "lang": "ja",
+          "cap": 128,
+          "exact": true,
+          "capped": true,
+          "ranFirst": true,
+          "first": -11.73063875252367,
+          "decode": -7.885009208394189,
+          "saved": -8.707780707801582
+        },
+        {
+          "task": "de_guide",
+          "lang": "de",
+          "cap": 128,
+          "exact": true,
+          "capped": true,
+          "ranFirst": true,
+          "first": 3.887827822304857,
+          "decode": -3.0775299569547943,
+          "saved": -2.683469393904825
+        },
+        {
+          "task": "ru_explain",
+          "lang": "ru",
+          "cap": 128,
+          "exact": true,
+          "capped": true,
+          "ranFirst": true,
+          "first": -34.35462923405177,
+          "decode": 16.37405880932805,
+          "saved": 11.090108586149993
+        },
+        {
+          "task": "ar_chat",
+          "lang": "ar",
+          "cap": 128,
+          "exact": true,
+          "capped": true,
+          "ranFirst": false,
+          "first": -9.766503528039472,
+          "decode": -8.283556717608487,
+          "saved": -9.075662211480285
+        },
+        {
+          "task": "fr_story",
+          "lang": "fr",
+          "cap": 512,
+          "exact": true,
+          "capped": true,
+          "ranFirst": false,
+          "first": -1.1982352923039175,
+          "decode": -0.5270179282544585,
+          "saved": -0.5396395917891317
+        },
+        {
+          "task": "ko_story",
+          "lang": "ko",
+          "cap": 512,
+          "exact": true,
+          "capped": true,
+          "ranFirst": false,
+          "first": -25.79377115276418,
+          "decode": -2.792670616712689,
+          "saved": -3.257445072453824
+        },
+        {
+          "task": "en_story",
+          "lang": "en",
+          "cap": 512,
+          "exact": true,
+          "capped": true,
+          "ranFirst": true,
+          "first": -1.8399874243281156,
+          "decode": 8.390371407689678,
+          "saved": 7.594041515735217
+        },
+        {
+          "task": "zh_story",
+          "lang": "zh",
+          "cap": 512,
+          "exact": true,
+          "capped": true,
+          "ranFirst": true,
+          "first": -4.413818386082702,
+          "decode": 6.4975290648729755,
+          "saved": 5.957379853674749
+        },
+        {
+          "task": "ru_story",
+          "lang": "ru",
+          "cap": 512,
+          "exact": true,
+          "capped": true,
+          "ranFirst": true,
+          "first": 10.163097491753037,
+          "decode": -3.5374134041866734,
+          "saved": -3.4459006005296944
+        },
+        {
+          "task": "es_story",
+          "lang": "es",
+          "cap": 512,
+          "exact": true,
+          "capped": true,
+          "ranFirst": false,
+          "first": 4.693740578280236,
+          "decode": -2.65632954016638,
+          "saved": -2.6094758631247217
+        },
+        {
+          "task": "ar_story",
+          "lang": "ar",
+          "cap": 512,
+          "exact": true,
+          "capped": true,
+          "ranFirst": false,
+          "first": -50.63829866249736,
+          "decode": -11.003231705169547,
+          "saved": -12.922545655239182
+        },
+        {
+          "task": "ja_story",
+          "lang": "ja",
+          "cap": 512,
+          "exact": true,
+          "capped": true,
+          "ranFirst": false,
+          "first": 7.181779621083317,
+          "decode": 5.503953753766178,
+          "saved": 5.248699455698869
+        }
+      ]
+    },
+    {
+      "a": "mtp3-spread-q4",
+      "b": "mtp3-smart-q4",
+      "all": {
+        "n": 50,
+        "matches": 50,
+        "both": 12,
+        "first": {
+          "median": -2.659237125253333,
+          "wins": 20
+        },
+        "decode": {
+          "median": 0.5770670495252817,
+          "wins": 26
+        },
+        "saved": {
+          "median": 0.3409133234165085,
+          "wins": 26
+        }
+      },
+      "intervals": {
+        "first": [
+          -4.275882245511942,
+          -0.21090268117066602
+        ],
+        "decode": [
+          -1.3748683936834927,
+          1.2139891137850078
+        ],
+        "saved": [
+          -1.666270139484216,
+          1.1108016402418708
+        ]
+      },
+      "exact": {
+        "n": 50,
+        "matches": 50,
+        "both": 12,
+        "first": {
+          "median": -2.659237125253333,
+          "wins": 20
+        },
+        "decode": {
+          "median": 0.5770670495252817,
+          "wins": 26
+        },
+        "saved": {
+          "median": 0.3409133234165085,
+          "wins": 26
+        }
+      },
+      "budget": {
+        "128": {
+          "n": 30,
+          "matches": 30,
+          "both": 6,
+          "first": {
+            "median": -5.593379345972139,
+            "wins": 11
+          },
+          "decode": {
+            "median": -0.6601686619608138,
+            "wins": 14
+          },
+          "saved": {
+            "median": -1.2862196028349038,
+            "wins": 14
+          }
+        },
+        "256": {
+          "n": 12,
+          "matches": 12,
+          "both": 4,
+          "first": {
+            "median": 0.569318245575523,
+            "wins": 6
+          },
+          "decode": {
+            "median": 0.8400399936754344,
+            "wins": 8
+          },
+          "saved": {
+            "median": 0.9017540587369144,
+            "wins": 8
+          }
+        },
+        "512": {
+          "n": 8,
+          "matches": 8,
+          "both": 2,
+          "first": {
+            "median": -1.1736889456727795,
+            "wins": 3
+          },
+          "decode": {
+            "median": 0.44887171884216426,
+            "wins": 4
+          },
+          "saved": {
+            "median": 0.20131723056765471,
+            "wins": 4
+          }
+        }
+      },
+      "order": [
+        {
+          "n": 25,
+          "matches": 25,
+          "both": 6,
+          "first": {
+            "median": -0.6699810064380474,
+            "wins": 11
+          },
+          "decode": {
+            "median": 0.8074261715208753,
+            "wins": 13
+          },
+          "saved": {
+            "median": 0.5041297396432887,
+            "wins": 14
+          }
+        },
+        {
+          "n": 25,
+          "matches": 25,
+          "both": 6,
+          "first": {
+            "median": -3.6271926988695746,
+            "wins": 9
+          },
+          "decode": {
+            "median": 0.34670792752968804,
+            "wins": 13
+          },
+          "saved": {
+            "median": -0.028349010173789324,
+            "wins": 12
+          }
+        }
+      ],
+      "pairs": [
+        {
+          "task": "en_chat",
+          "lang": "en",
+          "cap": 128,
+          "exact": true,
+          "capped": true,
+          "ranFirst": false,
+          "first": -62.87571828230594,
+          "decode": 1.1311603168597362,
+          "saved": -2.5440901954960182
+        },
+        {
+          "task": "ja_guide",
+          "lang": "ja",
+          "cap": 128,
+          "exact": true,
+          "capped": true,
+          "ranFirst": true,
+          "first": -77.6141254293736,
+          "decode": 3.775922826158773,
+          "saved": 0.36132630806134935
+        },
+        {
+          "task": "hi_explain",
+          "lang": "hi",
+          "cap": 128,
+          "exact": true,
+          "capped": true,
+          "ranFirst": true,
+          "first": -6.394337244499626,
+          "decode": -10.218203528591129,
+          "saved": -10.804676220301545
+        },
+        {
+          "task": "fr_chat",
+          "lang": "fr",
+          "cap": 128,
+          "exact": true,
+          "capped": true,
+          "ranFirst": true,
+          "first": -3.340053009470223,
+          "decode": 5.7738148738116335,
+          "saved": 5.010428533808852
+        },
+        {
+          "task": "ar_guide",
+          "lang": "ar",
+          "cap": 128,
+          "exact": true,
+          "capped": true,
+          "ranFirst": false,
+          "first": -65.47243608048458,
+          "decode": 6.073695971530713,
+          "saved": 1.4042410630852986
+        },
+        {
+          "task": "zh_explain",
+          "lang": "zh",
+          "cap": 128,
+          "exact": true,
+          "capped": true,
+          "ranFirst": false,
+          "first": 9.300872391846726,
+          "decode": 9.663427735936247,
+          "saved": 8.849538532789847
+        },
+        {
+          "task": "de_chat",
+          "lang": "de",
+          "cap": 128,
+          "exact": true,
+          "capped": true,
+          "ranFirst": false,
+          "first": -7.857316698606098,
+          "decode": -10.45430204761989,
+          "saved": -11.449507768166667
+        },
+        {
+          "task": "es_guide",
+          "lang": "es",
+          "cap": 128,
+          "exact": true,
+          "capped": true,
+          "ranFirst": true,
+          "first": 28.82396712107862,
+          "decode": -1.2887092941440526,
+          "saved": 1.077431550823671
+        },
+        {
+          "task": "ko_explain",
+          "lang": "ko",
+          "cap": 128,
+          "exact": true,
+          "capped": true,
+          "ranFirst": true,
+          "first": 5.044396350516678,
+          "decode": 5.180846542144213,
+          "saved": 4.93300723726966
+        },
+        {
+          "task": "ru_chat",
+          "lang": "ru",
+          "cap": 128,
+          "exact": true,
+          "capped": true,
+          "ranFirst": true,
+          "first": -20.308978797891932,
+          "decode": -6.124967319925934,
+          "saved": -7.5700602665468075
+        },
+        {
+          "task": "en_explain",
+          "lang": "en",
+          "cap": 128,
+          "exact": true,
+          "capped": true,
+          "ranFirst": false,
+          "first": -2.5096483798647595,
+          "decode": -8.337982700630686,
+          "saved": -8.8001816194039
+        },
+        {
+          "task": "hi_guide",
+          "lang": "hi",
+          "cap": 128,
+          "exact": true,
+          "capped": true,
+          "ranFirst": false,
+          "first": 10.605892599099464,
+          "decode": 28.15844133147891,
+          "saved": 21.022103619712173
+        },
+        {
+          "task": "ja_chat",
+          "lang": "ja",
+          "cap": 128,
+          "exact": true,
+          "capped": true,
+          "ranFirst": false,
+          "first": -4.79242144744465,
+          "decode": -3.1266346178995708,
+          "saved": -3.3162952509121713
+        },
+        {
+          "task": "es_explain",
+          "lang": "es",
+          "cap": 128,
+          "exact": true,
+          "capped": true,
+          "ranFirst": true,
+          "first": -8.83542825239525,
+          "decode": -12.9472508354881,
+          "saved": -14.518394439830429
+        },
+        {
+          "task": "ko_chat",
+          "lang": "ko",
+          "cap": 128,
+          "exact": true,
+          "capped": true,
+          "ranFirst": true,
+          "first": 4.268972339678145,
+          "decode": -8.067754587309995,
+          "saved": -7.957284596450465
+        },
+        {
+          "task": "fr_guide",
+          "lang": "fr",
+          "cap": 128,
+          "exact": true,
+          "capped": true,
+          "ranFirst": true,
+          "first": -7.533313316714962,
+          "decode": -7.643582024756501,
+          "saved": -8.231273514304993
+        },
+        {
+          "task": "zh_chat",
+          "lang": "zh",
+          "cap": 128,
+          "exact": true,
+          "capped": true,
+          "ranFirst": false,
+          "first": -15.558560531019538,
+          "decode": -7.641978796857673,
+          "saved": -8.59167365359783
+        },
+        {
+          "task": "de_explain",
+          "lang": "de",
+          "cap": 128,
+          "exact": true,
+          "capped": true,
+          "ranFirst": false,
+          "first": 0.028261070559509882,
+          "decode": -0.03162802977757506,
+          "saved": -0.028349010173789324
+        },
+        {
+          "task": "ar_plan",
+          "lang": "ar",
+          "cap": 256,
+          "exact": true,
+          "capped": true,
+          "ranFirst": false,
+          "first": 1.588702924051888,
+          "decode": 1.1185699405360516,
+          "saved": 1.122427084247346
+        },
+        {
+          "task": "es_plan",
+          "lang": "es",
+          "cap": 256,
+          "exact": true,
+          "capped": true,
+          "ranFirst": true,
+          "first": 7.533199919322531,
+          "decode": 5.271446957383308,
+          "saved": 5.081884806532367
+        },
+        {
+          "task": "zh_plan",
+          "lang": "zh",
+          "cap": 256,
+          "exact": true,
+          "capped": true,
+          "ranFirst": true,
+          "first": 3.8227275221750845,
+          "decode": -6.39769082667474,
+          "saved": -6.48083247671265
+        },
+        {
+          "task": "ru_plan",
+          "lang": "ru",
+          "cap": 256,
+          "exact": true,
+          "capped": true,
+          "ranFirst": true,
+          "first": -10.623234493962673,
+          "decode": -1.3748683936834927,
+          "saved": -1.666270139484216
+        },
+        {
+          "task": "en_plan",
+          "lang": "en",
+          "cap": 256,
+          "exact": true,
+          "capped": true,
+          "ranFirst": false,
+          "first": -17.45644978356582,
+          "decode": 1.9133561531756493,
+          "saved": 1.2113216141080851
+        },
+        {
+          "task": "fr_plan",
+          "lang": "fr",
+          "cap": 256,
+          "exact": true,
+          "capped": true,
+          "ranFirst": false,
+          "first": 9.916446042205806,
+          "decode": -5.4507281333976865,
+          "saved": -5.241471608429071
+        },
+        {
+          "task": "ko_plan",
+          "lang": "ko",
+          "cap": 256,
+          "exact": true,
+          "capped": true,
+          "ranFirst": false,
+          "first": -18.064302305717295,
+          "decode": 3.5602024056637482,
+          "saved": 2.761429872356491
+        },
+        {
+          "task": "de_plan",
+          "lang": "de",
+          "cap": 256,
+          "exact": true,
+          "capped": true,
+          "ranFirst": true,
+          "first": -0.4500664329008419,
+          "decode": 0.8074261715208753,
+          "saved": 0.7617551719150462
+        },
+        {
+          "task": "ja_plan",
+          "lang": "ja",
+          "cap": 256,
+          "exact": true,
+          "capped": true,
+          "ranFirst": true,
+          "first": 6.563064260702078,
+          "decode": 0.8726538158299935,
+          "saved": 1.0417529455587826
+        },
+        {
+          "task": "hi_plan",
+          "lang": "hi",
+          "cap": 256,
+          "exact": true,
+          "capped": true,
+          "ranFirst": true,
+          "first": 5.262241619291297,
+          "decode": 50.16367326740565,
+          "saved": 32.02814295657346
+        },
+        {
+          "task": "de_story",
+          "lang": "de",
+          "cap": 256,
+          "exact": true,
+          "capped": true,
+          "ranFirst": false,
+          "first": -0.49973428181582236,
+          "decode": 0.34670792752968804,
+          "saved": 0.3205003387716676
+        },
+        {
+          "task": "hi_story",
+          "lang": "hi",
+          "cap": 256,
+          "exact": true,
+          "capped": true,
+          "ranFirst": false,
+          "first": -2.8088258706419067,
+          "decode": -2.0540648202421297,
+          "saved": -2.1258474869219945
+        },
+        {
+          "task": "ru_guide",
+          "lang": "ru",
+          "cap": 128,
+          "exact": true,
+          "capped": true,
+          "ranFirst": false,
+          "first": -3.759343043579233,
+          "decode": -3.1014726912999113,
+          "saved": -3.2340039227767514
+        },
+        {
+          "task": "ar_explain",
+          "lang": "ar",
+          "cap": 128,
+          "exact": true,
+          "capped": true,
+          "ranFirst": true,
+          "first": 3.6978039016005493,
+          "decode": -6.374247013777268,
+          "saved": -6.157857687617652
+        },
+        {
+          "task": "es_chat",
+          "lang": "es",
+          "cap": 128,
+          "exact": true,
+          "capped": true,
+          "ranFirst": true,
+          "first": -7.891078333453994,
+          "decode": -4.464081931504083,
+          "saved": -4.855932097708604
+        },
+        {
+          "task": "ko_guide",
+          "lang": "ko",
+          "cap": 128,
+          "exact": true,
+          "capped": true,
+          "ranFirst": true,
+          "first": 7.553693488370127,
+          "decode": 4.712460507359473,
+          "saved": 4.679957624218833
+        },
+        {
+          "task": "fr_explain",
+          "lang": "fr",
+          "cap": 128,
+          "exact": true,
+          "capped": true,
+          "ranFirst": false,
+          "first": 7.582224573300977,
+          "decode": 1.2139891137850078,
+          "saved": 1.5827983105870191
+        },
+        {
+          "task": "en_guide",
+          "lang": "en",
+          "cap": 128,
+          "exact": true,
+          "capped": true,
+          "ranFirst": false,
+          "first": 16.77194913238791,
+          "decode": 6.642568935890347,
+          "saved": 6.961565495892796
+        },
+        {
+          "task": "hi_chat",
+          "lang": "hi",
+          "cap": 128,
+          "exact": true,
+          "capped": true,
+          "ranFirst": false,
+          "first": -13.188988209125307,
+          "decode": -13.820312243998355,
+          "saved": -15.791166049528172
+        },
+        {
+          "task": "zh_guide",
+          "lang": "zh",
+          "cap": 128,
+          "exact": true,
+          "capped": true,
+          "ranFirst": true,
+          "first": -34.15771694985068,
+          "decode": 4.3343853304927515,
+          "saved": 2.1664791610884415
+        },
+        {
+          "task": "ja_explain",
+          "lang": "ja",
+          "cap": 128,
+          "exact": true,
+          "capped": true,
+          "ranFirst": true,
+          "first": -17.950604162806314,
+          "decode": 1.9632414091084627,
+          "saved": 1.1270907007567943
+        },
+        {
+          "task": "de_guide",
+          "lang": "de",
+          "cap": 128,
+          "exact": true,
+          "capped": true,
+          "ranFirst": true,
+          "first": 0.8880071185281002,
+          "decode": -3.7070823161851507,
+          "saved": -3.5272747472712584
+        },
+        {
+          "task": "ru_explain",
+          "lang": "ru",
+          "cap": 128,
+          "exact": true,
+          "capped": true,
+          "ranFirst": false,
+          "first": -19.43131723665603,
+          "decode": 24.132901458166312,
+          "saved": 16.92669412706117
+        },
+        {
+          "task": "ar_chat",
+          "lang": "ar",
+          "cap": 128,
+          "exact": true,
+          "capped": true,
+          "ranFirst": false,
+          "first": -11.521833991158449,
+          "decode": 1.8444251120104616,
+          "saved": 1.0991761962363955
+        },
+        {
+          "task": "fr_story",
+          "lang": "fr",
+          "cap": 512,
+          "exact": true,
+          "capped": true,
+          "ranFirst": false,
+          "first": 19.078586865470804,
+          "decode": 4.156902230530046,
+          "saved": 4.255231549753713
+        },
+        {
+          "task": "ko_story",
+          "lang": "ko",
+          "cap": 512,
+          "exact": true,
+          "capped": true,
+          "ranFirst": true,
+          "first": -25.985014125188055,
+          "decode": 0.9476091687473209,
+          "saved": 0.5041297396432887
+        },
+        {
+          "task": "en_story",
+          "lang": "en",
+          "cap": 512,
+          "exact": true,
+          "capped": true,
+          "ranFirst": true,
+          "first": -1.6773968849075116,
+          "decode": 3.5154312304835234,
+          "saved": 3.314556312905592
+        },
+        {
+          "task": "zh_story",
+          "lang": "zh",
+          "cap": 512,
+          "exact": true,
+          "capped": true,
+          "ranFirst": true,
+          "first": 6.915854982770242,
+          "decode": 2.838620017167348,
+          "saved": 2.8261042482283893
+        },
+        {
+          "task": "ru_story",
+          "lang": "ru",
+          "cap": 512,
+          "exact": true,
+          "capped": true,
+          "ranFirst": false,
+          "first": 19.728101232066397,
+          "decode": -13.093435657749108,
+          "saved": -14.377377476925268
+        },
+        {
+          "task": "es_story",
+          "lang": "es",
+          "cap": 512,
+          "exact": true,
+          "capped": true,
+          "ranFirst": false,
+          "first": -3.6271926988695746,
+          "decode": -0.04986573106299241,
+          "saved": -0.10149527850797924
+        },
+        {
+          "task": "ar_story",
+          "lang": "ar",
+          "cap": 512,
+          "exact": true,
+          "capped": true,
+          "ranFirst": false,
+          "first": -34.04973123099864,
+          "decode": -2.4041904979430484,
+          "saved": -2.935901752442782
+        },
+        {
+          "task": "ja_story",
+          "lang": "ja",
+          "cap": 512,
+          "exact": true,
+          "capped": true,
+          "ranFirst": true,
+          "first": -0.6699810064380474,
+          "decode": -1.1742330450619232,
+          "saved": -1.1799081624291219
+        }
+      ]
+    },
+    {
+      "a": "mtp3-smart-q4",
+      "b": "stock-fresh-q4",
+      "all": {
+        "n": 50,
+        "matches": 50,
+        "both": 11,
+        "first": {
+          "median": -1.2517725702335336,
+          "wins": 23
+        },
+        "decode": {
+          "median": 0.5134786870435337,
+          "wins": 27
+        },
+        "saved": {
+          "median": 0.4706546032292813,
+          "wins": 26
+        }
+      },
+      "intervals": {
+        "first": [
+          -6.097061639032142,
+          1.1992358252619795
+        ],
+        "decode": [
+          -1.1915896898543388,
+          2.5745139629590463
+        ],
+        "saved": [
+          -1.5779136875886501,
+          2.004264114153431
+        ]
+      },
+      "exact": {
+        "n": 50,
+        "matches": 50,
+        "both": 11,
+        "first": {
+          "median": -1.2517725702335336,
+          "wins": 23
+        },
+        "decode": {
+          "median": 0.5134786870435337,
+          "wins": 27
+        },
+        "saved": {
+          "median": 0.4706546032292813,
+          "wins": 26
+        }
+      },
+      "budget": {
+        "128": {
+          "n": 30,
+          "matches": 30,
+          "both": 8,
+          "first": {
+            "median": 0.6026415920325434,
+            "wins": 16
+          },
+          "decode": {
+            "median": -0.03536313156962123,
+            "wins": 15
+          },
+          "saved": {
+            "median": 0.23256395683022846,
+            "wins": 15
+          }
+        },
+        "256": {
+          "n": 12,
+          "matches": 12,
+          "both": 2,
+          "first": {
+            "median": -4.614828197193377,
+            "wins": 4
+          },
+          "decode": {
+            "median": 1.396879562328679,
+            "wins": 8
+          },
+          "saved": {
+            "median": 1.0652586173693357,
+            "wins": 7
+          }
+        },
+        "512": {
+          "n": 8,
+          "matches": 8,
+          "both": 1,
+          "first": {
+            "median": -6.037832213051842,
+            "wins": 3
+          },
+          "decode": {
+            "median": 0.4750746079001389,
+            "wins": 4
+          },
+          "saved": {
+            "median": 0.35845233805319454,
+            "wins": 4
+          }
+        }
+      },
+      "order": [
+        {
+          "n": 24,
+          "matches": 24,
+          "both": 3,
+          "first": {
+            "median": -5.017717151216283,
+            "wins": 9
+          },
+          "decode": {
+            "median": -0.226848278446512,
+            "wins": 12
+          },
+          "saved": {
+            "median": -0.9401388286131906,
+            "wins": 11
+          }
+        },
+        {
+          "n": 26,
+          "matches": 26,
+          "both": 8,
+          "first": {
+            "median": 0.26629445899073456,
+            "wins": 14
+          },
+          "decode": {
+            "median": 3.5955959383184077,
+            "wins": 15
+          },
+          "saved": {
+            "median": 3.358481936668772,
+            "wins": 15
+          }
+        }
+      ],
+      "pairs": [
+        {
+          "task": "en_chat",
+          "lang": "en",
+          "cap": 128,
+          "exact": true,
+          "capped": true,
+          "ranFirst": false,
+          "first": 26.00601121910294,
+          "decode": -2.5035192727177913,
+          "saved": -0.34992817221286554
+        },
+        {
+          "task": "ja_guide",
+          "lang": "ja",
+          "cap": 128,
+          "exact": true,
+          "capped": true,
+          "ranFirst": false,
+          "first": 7.311031522799761,
+          "decode": -2.4018291010438952,
+          "saved": -2.027090243691343
+        },
+        {
+          "task": "hi_explain",
+          "lang": "hi",
+          "cap": 128,
+          "exact": true,
+          "capped": true,
+          "ranFirst": false,
+          "first": -30.663681776310447,
+          "decode": 26.76553684335621,
+          "saved": 17.3270675203717
+        },
+        {
+          "task": "fr_chat",
+          "lang": "fr",
+          "cap": 128,
+          "exact": true,
+          "capped": true,
+          "ranFirst": true,
+          "first": -6.76825458688628,
+          "decode": -10.612770872715094,
+          "saved": -11.601003493779704
+        },
+        {
+          "task": "ar_guide",
+          "lang": "ar",
+          "cap": 128,
+          "exact": true,
+          "capped": true,
+          "ranFirst": true,
+          "first": -1.3725000508369112,
+          "decode": 6.571615231349304,
+          "saved": 5.740890746556571
+        },
+        {
+          "task": "zh_explain",
+          "lang": "zh",
+          "cap": 128,
+          "exact": true,
+          "capped": true,
+          "ranFirst": true,
+          "first": -48.277556404161984,
+          "decode": -0.7245151132159844,
+          "saved": -3.279294381052833
+        },
+        {
+          "task": "de_chat",
+          "lang": "de",
+          "cap": 128,
+          "exact": true,
+          "capped": true,
+          "ranFirst": false,
+          "first": 0.38079072694118254,
+          "decode": 26.206053337085542,
+          "saved": 19.795889781569088
+        },
+        {
+          "task": "es_guide",
+          "lang": "es",
+          "cap": 128,
+          "exact": true,
+          "capped": true,
+          "ranFirst": false,
+          "first": -35.72057169769594,
+          "decode": 7.103512975152393,
+          "saved": 4.2696545396382675
+        },
+        {
+          "task": "ko_explain",
+          "lang": "ko",
+          "cap": 128,
+          "exact": true,
+          "capped": true,
+          "ranFirst": false,
+          "first": -12.622429713219763,
+          "decode": -9.408768571549707,
+          "saved": -10.521839492729645
+        },
+        {
+          "task": "ru_chat",
+          "lang": "ru",
+          "cap": 128,
+          "exact": true,
+          "capped": true,
+          "ranFirst": true,
+          "first": -10.918833513090732,
+          "decode": 29.029585656580625,
+          "saved": 20.686069394497352
+        },
+        {
+          "task": "en_explain",
+          "lang": "en",
+          "cap": 128,
+          "exact": true,
+          "capped": true,
+          "ranFirst": true,
+          "first": 3.020135114396172,
+          "decode": 4.25427673169958,
+          "saved": 4.03347109984602
+        },
+        {
+          "task": "hi_guide",
+          "lang": "hi",
+          "cap": 128,
+          "exact": true,
+          "capped": true,
+          "ranFirst": true,
+          "first": 6.0672368417954985,
+          "decode": -2.9255938678591,
+          "saved": -2.1884693345357142
+        },
+        {
+          "task": "ja_chat",
+          "lang": "ja",
+          "cap": 128,
+          "exact": true,
+          "capped": true,
+          "ranFirst": false,
+          "first": 0.8244924571239043,
+          "decode": 0.9171176897485811,
+          "saved": 0.9040066273945824
+        },
+        {
+          "task": "es_explain",
+          "lang": "es",
+          "cap": 128,
+          "exact": true,
+          "capped": true,
+          "ranFirst": false,
+          "first": 6.6164383099241775,
+          "decode": 6.288816178733159,
+          "saved": 5.95809720066518
+        },
+        {
+          "task": "ko_chat",
+          "lang": "ko",
+          "cap": 128,
+          "exact": true,
+          "capped": true,
+          "ranFirst": false,
+          "first": 35.24484680832026,
+          "decode": 13.261028520149875,
+          "saved": 13.677009813356689
+        },
+        {
+          "task": "fr_guide",
+          "lang": "fr",
+          "cap": 128,
+          "exact": true,
+          "capped": true,
+          "ranFirst": true,
+          "first": 16.73571036072634,
+          "decode": 8.395564631584062,
+          "saved": 8.343533079989774
+        },
+        {
+          "task": "zh_chat",
+          "lang": "zh",
+          "cap": 128,
+          "exact": true,
+          "capped": true,
+          "ranFirst": true,
+          "first": 2.4899202196653647,
+          "decode": -2.1700413664016205,
+          "saved": -2.003592341182059
+        },
+        {
+          "task": "de_explain",
+          "lang": "de",
+          "cap": 128,
+          "exact": true,
+          "capped": true,
+          "ranFirst": true,
+          "first": -4.371360233783483,
+          "decode": -6.349468614488485,
+          "saved": -6.644824360758839
+        },
+        {
+          "task": "ar_plan",
+          "lang": "ar",
+          "cap": 256,
+          "exact": true,
+          "capped": true,
+          "ranFirst": false,
+          "first": -4.751979183861232,
+          "decode": 11.239625114375972,
+          "saved": 9.673062391921327
+        },
+        {
+          "task": "es_plan",
+          "lang": "es",
+          "cap": 256,
+          "exact": true,
+          "capped": true,
+          "ranFirst": false,
+          "first": -4.477677210525521,
+          "decode": -2.826687682467899,
+          "saved": -2.9544536131709487
+        },
+        {
+          "task": "zh_plan",
+          "lang": "zh",
+          "cap": 256,
+          "exact": true,
+          "capped": true,
+          "ranFirst": false,
+          "first": 5.984608292433958,
+          "decode": 9.872600854145164,
+          "saved": 8.8888638864566
+        },
+        {
+          "task": "ru_plan",
+          "lang": "ru",
+          "cap": 256,
+          "exact": true,
+          "capped": true,
+          "ranFirst": true,
+          "first": -7.2986396846622,
+          "decode": -1.5775518282811096,
+          "saved": -1.7621785718337835
+        },
+        {
+          "task": "en_plan",
+          "lang": "en",
+          "cap": 256,
+          "exact": true,
+          "capped": true,
+          "ranFirst": true,
+          "first": -12.376537847055369,
+          "decode": 0.27081855632296037,
+          "saved": -0.11809908539259784
+        },
+        {
+          "task": "fr_plan",
+          "lang": "fr",
+          "cap": 256,
+          "exact": true,
+          "capped": true,
+          "ranFirst": true,
+          "first": -5.139950709030483,
+          "decode": 2.918180653466651,
+          "saved": 2.588767929600966
+        },
+        {
+          "task": "ko_plan",
+          "lang": "ko",
+          "cap": 256,
+          "exact": true,
+          "capped": true,
+          "ranFirst": false,
+          "first": -1.131045089630156,
+          "decode": 4.659998560992973,
+          "saved": 4.286281363890598
+        },
+        {
+          "task": "de_plan",
+          "lang": "de",
+          "cap": 256,
+          "exact": true,
+          "capped": true,
+          "ranFirst": false,
+          "first": 1.781272255391364,
+          "decode": 2.5311933156438426,
+          "saved": 2.447309333699277
+        },
+        {
+          "task": "ja_plan",
+          "lang": "ja",
+          "cap": 256,
+          "exact": true,
+          "capped": true,
+          "ranFirst": false,
+          "first": 2.008571759136313,
+          "decode": -0.30599044744927806,
+          "saved": -0.23350183830210813
+        },
+        {
+          "task": "hi_plan",
+          "lang": "hi",
+          "cap": 256,
+          "exact": true,
+          "capped": true,
+          "ranFirst": true,
+          "first": -4.8954835934020835,
+          "decode": 0.3731685240103255,
+          "saved": 0.12625312058524019
+        },
+        {
+          "task": "de_story",
+          "lang": "de",
+          "cap": 256,
+          "exact": true,
+          "capped": true,
+          "ranFirst": true,
+          "first": -11.438567832296599,
+          "decode": 2.4205906006470324,
+          "saved": 2.004264114153431
+        },
+        {
+          "task": "hi_story",
+          "lang": "hi",
+          "cap": 256,
+          "exact": true,
+          "capped": true,
+          "ranFirst": true,
+          "first": 0.36031954164952307,
+          "decode": -3.0569399613802894,
+          "saved": -3.0068217985392165
+        },
+        {
+          "task": "ru_guide",
+          "lang": "ru",
+          "cap": 128,
+          "exact": true,
+          "capped": true,
+          "ranFirst": false,
+          "first": 5.41905432381683,
+          "decode": 14.453896149337986,
+          "saved": 12.23020845244619
+        },
+        {
+          "task": "ar_explain",
+          "lang": "ar",
+          "cap": 128,
+          "exact": true,
+          "capped": true,
+          "ranFirst": false,
+          "first": -11.105122005386846,
+          "decode": -0.8056275514275679,
+          "saved": -1.3936488033435168
+        },
+        {
+          "task": "es_chat",
+          "lang": "es",
+          "cap": 128,
+          "exact": true,
+          "capped": true,
+          "ranFirst": false,
+          "first": 2.2483962000417246,
+          "decode": -3.106205254726213,
+          "saved": -2.878928778444889
+        },
+        {
+          "task": "ko_guide",
+          "lang": "ko",
+          "cap": 128,
+          "exact": true,
+          "capped": true,
+          "ranFirst": true,
+          "first": 1.142487103667933,
+          "decode": -5.331342462044731,
+          "saved": -5.207583464060717
+        },
+        {
+          "task": "fr_explain",
+          "lang": "fr",
+          "cap": 128,
+          "exact": true,
+          "capped": true,
+          "ranFirst": true,
+          "first": -13.279165686149375,
+          "decode": -4.10067838830086,
+          "saved": -4.776190092014132
+        },
+        {
+          "task": "en_guide",
+          "lang": "en",
+          "cap": 128,
+          "exact": true,
+          "capped": true,
+          "ranFirst": true,
+          "first": -26.787222102753482,
+          "decode": 2.61783461027425,
+          "saved": 0.9582440658844282
+        },
+        {
+          "task": "hi_chat",
+          "lang": "hi",
+          "cap": 128,
+          "exact": true,
+          "capped": true,
+          "ranFirst": false,
+          "first": -1.8335582062693812,
+          "decode": 14.072126341059409,
+          "saved": 11.271964869733587
+        },
+        {
+          "task": "zh_guide",
+          "lang": "zh",
+          "cap": 128,
+          "exact": true,
+          "capped": true,
+          "ranFirst": false,
+          "first": -18.251631519977572,
+          "decode": 5.834758006272023,
+          "saved": 4.5174574429111765
+        },
+        {
+          "task": "ja_explain",
+          "lang": "ja",
+          "cap": 128,
+          "exact": true,
+          "capped": true,
+          "ranFirst": false,
+          "first": 5.273364604133157,
+          "decode": -9.658628424716708,
+          "saved": -9.946982928147396
+        },
+        {
+          "task": "de_guide",
+          "lang": "de",
+          "cap": 128,
+          "exact": true,
+          "capped": true,
+          "ranFirst": true,
+          "first": 3.026697997450478,
+          "decode": 0.6537888500767419,
+          "saved": 0.8150560858733225
+        },
+        {
+          "task": "ru_explain",
+          "lang": "ru",
+          "cap": 128,
+          "exact": true,
+          "capped": true,
+          "ranFirst": true,
+          "first": -12.495308887722324,
+          "decode": -6.250432043154197,
+          "saved": -7.025825539961383
+        },
+        {
+          "task": "ar_chat",
+          "lang": "ar",
+          "cap": 128,
+          "exact": true,
+          "capped": true,
+          "ranFirst": true,
+          "first": 1.5739791934000547,
+          "decode": -9.944561833875554,
+          "saved": -10.287920784062754
+        },
+        {
+          "task": "fr_story",
+          "lang": "fr",
+          "cap": 512,
+          "exact": true,
+          "capped": true,
+          "ranFirst": false,
+          "first": -25.057424694332987,
+          "decode": -4.496984893442402,
+          "saved": -5.007971943693712
+        },
+        {
+          "task": "ko_story",
+          "lang": "ko",
+          "cap": 512,
+          "exact": true,
+          "capped": true,
+          "ranFirst": false,
+          "first": 0.15179819104028658,
+          "decode": -3.7051692618174314,
+          "saved": -3.7806341130078858
+        },
+        {
+          "task": "en_story",
+          "lang": "en",
+          "cap": 512,
+          "exact": true,
+          "capped": true,
+          "ranFirst": false,
+          "first": -0.15990824352498656,
+          "decode": 4.7093849866227,
+          "saved": 4.426193891894858
+        },
+        {
+          "task": "zh_story",
+          "lang": "zh",
+          "cap": 512,
+          "exact": true,
+          "capped": true,
+          "ranFirst": true,
+          "first": -12.171431951978317,
+          "decode": 3.557913405581292,
+          "saved": 3.2223423597682377
+        },
+        {
+          "task": "ru_story",
+          "lang": "ru",
+          "cap": 512,
+          "exact": true,
+          "capped": true,
+          "ranFirst": true,
+          "first": -11.915756182578697,
+          "decode": 10.995742756472815,
+          "saved": 9.557376744890778
+        },
+        {
+          "task": "es_story",
+          "lang": "es",
+          "cap": 512,
+          "exact": true,
+          "capped": true,
+          "ranFirst": true,
+          "first": 8.029681264578537,
+          "decode": -2.6077641897810144,
+          "saved": -2.5054376836618486
+        },
+        {
+          "task": "ar_story",
+          "lang": "ar",
+          "cap": 512,
+          "exact": true,
+          "capped": true,
+          "ranFirst": false,
+          "first": -12.374935241692352,
+          "decode": -8.810871338738435,
+          "saved": -9.701808341674534
+        },
+        {
+          "task": "ja_story",
+          "lang": "ja",
+          "cap": 512,
+          "exact": true,
+          "capped": true,
+          "ranFirst": false,
+          "first": 7.799505422593878,
+          "decode": 6.7575360198046,
+          "saved": 6.353640495312385
+        }
+      ]
+    }
+  ]
+}

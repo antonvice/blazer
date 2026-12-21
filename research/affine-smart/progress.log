@@ -1,0 +1,151 @@
+0 mlx Ready [
+  [ 128, 128, 10.8, undefined ],
+  [ 256, 256, 10.4, undefined ],
+  [ 512, 512, 11.5, undefined ]
+]
+0 adaptive Ready in 11.61 s, 2.81 GB allocated on Apple M4 [
+  [ 128, 128, 12.7, 26 ],
+  [ 256, 256, 15.6, 0 ],
+  [ 512, 512, 11.3, 30 ]
+]
+Completed [ 1, 1, 1 ]
+1 adaptive Ready in 7.30 s, 2.81 GB allocated on Apple M4 [ [ 256, 256, 5.3, 60 ], [ 512, 512, 3.8, 74 ], [ 128, 128, 4.2, 71 ] ]
+1 mlx Ready [
+  [ 256, 256, 3.2, undefined ],
+  [ 512, 512, 4, undefined ],
+  [ 128, 128, 3.8, undefined ]
+]
+Completed [ 2, 2, 2 ]
+Completed [ 1, 1, 1 ]
+Completed [ 2, 2, 2 ]
+2 mlx Ready [
+  [ 512, 446, 17.3, undefined ],
+  [ 128, 128, 16, undefined ],
+  [ 256, 256, 17.7, undefined ]
+]
+2 adaptive Ready in 3.53 s, 2.81 GB allocated on Apple M4 [
+  [ 512, 442, 17.4, 32 ],
+  [ 128, 128, 17.9, 28 ],
+  [ 256, 256, 18.1, 28 ]
+]
+Completed [ 3, 3, 3 ]
+3 adaptive Ready in 1.17 s, 2.81 GB allocated on Apple M4 [
+  [ 128, 128, 20.3, 30 ],
+  [ 256, 256, 18.2, 30 ],
+  [ 512, 512, 17, 31 ]
+]
+3 mlx Ready [
+  [ 128, 128, 15.9, undefined ],
+  [ 256, 256, 16.7, undefined ],
+  [ 512, 512, 17.2, undefined ]
+]
+Completed [ 4, 4, 4 ]
+4 mlx Ready [
+  [ 256, 92, 16.5, undefined ],
+  [ 512, 418, 18, undefined ],
+  [ 128, 128, 16.9, undefined ]
+]
+4 adaptive Ready in 1.89 s, 2.81 GB allocated on Apple M4 [
+  [ 256, 92, 21.1, 33 ],
+  [ 512, 512, 18.2, 13 ],
+  [ 128, 128, 19.6, 34 ]
+]
+Completed [ 5, 4, 5 ]
+5 adaptive Ready in 1.09 s, 2.81 GB allocated on Apple M4 [
+  [ 512, 512, 17.8, 31 ],
+  [ 128, 128, 20.3, 30 ],
+  [ 256, 256, 19, 32 ]
+]
+5 mlx Ready [
+  [ 512, 512, 18.3, undefined ],
+  [ 128, 128, 18, undefined ],
+  [ 256, 256, 17.6, undefined ]
+]
+Completed [ 6, 5, 6 ]
+6 mlx Ready [
+  [ 128, 128, 19.2, undefined ],
+  [ 256, 60, 19, undefined ],
+  [ 512, 512, 18.4, undefined ]
+]
+6 adaptive Ready in 1.08 s, 2.81 GB allocated on Apple M4 [
+  [ 128, 128, 18.6, 30 ],
+  [ 256, 60, 22.2, 33 ],
+  [ 512, 512, 18.7, 31 ]
+]
+Completed [ 7, 5, 7 ]
+7 adaptive Ready in 1.09 s, 2.81 GB allocated on Apple M4 [
+  [ 256, 256, 18.6, 35 ],
+  [ 512, 512, 18.6, 32 ],
+  [ 128, 128, 20.5, 34 ]
+]
+7 mlx Ready [
+  [ 256, 256, 18.4, undefined ],
+  [ 512, 512, 17.6, undefined ],
+  [ 128, 128, 18.7, undefined ]
+]
+Completed [ 8, 6, 8 ]
+8 mlx Ready [
+  [ 512, 512, 17.6, undefined ],
+  [ 128, 128, 17.3, undefined ],
+  [ 256, 256, 18.9, undefined ]
+]
+8 adaptive Ready in 1.09 s, 2.81 GB allocated on Apple M4 [
+  [ 512, 512, 17.6, 30 ],
+  [ 128, 128, 17.2, 28 ],
+  [ 256, 256, 19.1, 29 ]
+]
+Completed [ 9, 7, 9 ]
+9 adaptive Ready in 1.10 s, 2.81 GB allocated on Apple M4 [
+  [ 128, 128, 17.4, 29 ],
+  [ 256, 256, 17.6, 30 ],
+  [ 512, 512, 16.9, 32 ]
+]
+9 mlx Ready [
+  [ 128, 128, 16.3, undefined ],
+  [ 256, 256, 18.9, undefined ],
+  [ 512, 512, 17.2, undefined ]
+]
+Completed [ 10, 8, 10 ]
+10 mlx Ready [ [ 256, 256, 17.5, undefined ] ]
+10 adaptive Ready in 1.16 s, 2.81 GB allocated on Apple M4 [ [ 256, 256, 17.6, 29 ] ]
+Completed [ 10, 9, 10 ]
+11 adaptive Ready in 1.11 s, 2.81 GB allocated on Apple M4 [ [ 256, 256, 18.3, 56 ] ]
+11 mlx Ready [ [ 256, 256, 18.8, undefined ] ]
+Completed [ 10, 10, 10 ]
+Completed [ 1, 1, 1 ]
+Completed [ 2, 2, 2 ]
+Completed [ 3, 3, 3 ]
+Completed [ 4, 4, 4 ]
+Completed [ 5, 4, 5 ]
+Completed [ 6, 5, 6 ]
+Completed [ 7, 5, 7 ]
+Completed [ 8, 6, 8 ]
+Completed [ 9, 7, 9 ]
+Completed [ 10, 8, 10 ]
+Completed [ 10, 9, 10 ]
+Completed [ 10, 10, 10 ]
+12 mlx Ready [
+  [ 128, 128, 17.5, undefined ],
+  [ 256, 49, 18.8, undefined ],
+  [ 512, 512, 17.5, undefined ]
+]
+12 adaptive Ready in 1.14 s, 2.81 GB allocated on Apple M4 [
+  [ 128, 128, 18.2, 34 ],
+  [ 256, 49, 18.4, 29 ],
+  [ 512, 512, 16.4, 55 ]
+]
+Completed [ 11, 10, 11 ]
+13 adaptive Ready in 1.08 s, 2.81 GB allocated on Apple M4 [
+  [ 256, 256, 18, 29 ],
+  [ 512, 512, 17.2, 135 ],
+  [ 128, 128, 19.8, 33 ]
+]
+13 mlx Ready [
+  [ 256, 256, 17.3, undefined ],
+  [ 512, 512, 18.5, undefined ],
+  [ 128, 128, 19.4, undefined ]
+]
+Completed [ 12, 11, 12 ]
+14 mlx Ready [ [ 256, 256, 18, undefined ] ]
+14 adaptive Ready in 1.40 s, 2.81 GB allocated on Apple M4 [ [ 256, 256, 19.4, 34 ] ]
+Completed [ 12, 12, 12 ]

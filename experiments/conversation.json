@@ -1,0 +1,16 @@
+{
+  "dinner": [
+    {"role":"user","content":"I have a can of chickpeas, two eggs, rice and a lemon. What can I cook in 20 minutes? Give me a single recipe with short steps."}
+  ],
+  "followup": [
+    {"role":"user","content":"My sister is visiting Saturday. She likes bookstores and quiet places. Can we plan a low-key afternoon?"},
+    {"role":"assistant","content":"Start at a used bookstore, stop for coffee nearby, then walk through the park and have a picnic."},
+    {"role":"user","content":"It's going to rain, and she needs to leave by 4. Could you adjust the plan? We can meet at 1. Keep it casual."}
+  ],
+  "explain": [
+    {"role":"user","content":"I keep hearing that a database index speeds up reads but makes writes slower. Could you explain why with a simple example, like finding a friend's phone number?"}
+  ],
+  "writing": [
+    {"role":"user","content":"Write the opening of a funny story about a dog who becomes the night manager of a small hotel. Start in the middle of the action and give the dog a name."}
+  ]
+}

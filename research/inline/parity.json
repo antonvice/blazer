@@ -1,0 +1,110 @@
+{
+  "text": "**Quick Lemon Chickpea & Egg Rice**\n\n1",
+  "snapshots": [
+    "LAB_SNAPSHOT accepted=1 pos=50 sampled=49488 bytes=55456928",
+    "LAB_SNAPSHOT accepted=0 pos=51 sampled=60031 bytes=55456928"
+  ],
+  "dispatchesPerLayer": [
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    8
+  ],
+  "sha256": {
+    "control/accepted.state": "1e4078868145cf89473d4c7b159a1a749b008dc4452415435e1fc3a3b4596bea",
+    "mojo/accepted.state": "a3be230b1bb86a29a2823988e6aa4f95e8ccc32edc5f341483f31bf011a4071e",
+    "control/accepted.first.f32": "ab7b01c2d7167af4b632fa6c68fd0660375f2078a78e445b1740f14d6016b4a6",
+    "mojo/accepted.first.f32": "5b717003f123423737c0ae5a213a397edbb16ffa6067f7a37a913e0b0741ed29",
+    "control/accepted.second.f32": "bbe110c7c99a386e2bca890aee693f602102e866ade888a1fd2ee085f5268fb7",
+    "mojo/accepted.second.f32": "f00c28913efac359e2daf3f7377447a47e951228349751d1aa517538ca90ace8",
+    "control/rejected.state": "6fbff57199c56600b2bbb9b4ef7ef2828a1e00c75ac5d046f5918520e485f554",
+    "mojo/rejected.state": "0f58c47c3f99ded92cd168778e52f6cc35efb1cac3c23f2ca2fd153d96cac98d",
+    "control/rejected.first.f32": "e1c1bca4112bf1cc204304399d36847c89f4d2ee550200c3ddc20f5f195bcf76",
+    "mojo/rejected.first.f32": "848f5a125533178bf9a6a93679c87a5d98fa454f89c37fa6bc0c56b6f51e5984",
+    "control/rejected.second.f32": "e8820742d89c4df2415bfed25743c3a77bcc151af5101afa91783e56991c7c51",
+    "mojo/rejected.second.f32": "b2c40eb43f2bbfea1128d4e482b9d2ea3098bdb9e8245f39d4d49ae829a0fefb"
+  },
+  "accepted": {
+    "pos": 49,
+    "pending": 2,
+    "first": {
+      "count": 248320,
+      "peak": 0.0002200603485107422,
+      "relative_l2": 0.000020133560308881352,
+      "greedy": [
+        23554,
+        23554
+      ]
+    },
+    "second": {
+      "count": 248320,
+      "peak": 0.00023436546325683594,
+      "relative_l2": 0.000014151349672452869,
+      "greedy": [
+        49488,
+        49488
+      ]
+    },
+    "recurrent": {
+      "count": 13863936,
+      "peak": 0.00020170211791992188,
+      "relative_l2": 0.0000060982462463078174
+    }
+  },
+  "rejected": {
+    "pos": 50,
+    "pending": 1,
+    "first": {
+      "count": 248320,
+      "peak": 0.0003097057342529297,
+      "relative_l2": 0.00002275319387626713,
+      "greedy": [
+        60031,
+        60031
+      ]
+    },
+    "second": {
+      "count": 248320,
+      "peak": 0.0005121231079101562,
+      "relative_l2": 0.00004217190117598386,
+      "greedy": [
+        531,
+        531
+      ]
+    },
+    "recurrent": {
+      "count": 13863936,
+      "peak": 0.0006933212280273438,
+      "relative_l2": 0.000009218128777329519
+    }
+  }
+}

@@ -1,0 +1,437 @@
+--- a/src/models/qwen35moe.cpp
++++ b/src/models/qwen35moe.cpp
+@@ -1,4 +1,5 @@
+ #include "models.h"
++#include "graph_bridge.h"
+ #include "llama-memory-recurrent.h"
+ 
+ void llama_model_qwen35moe::load_arch_hparams(llama_model_loader & ml) {
+@@ -183,6 +184,12 @@
+     // MTP/NextN layers are loaded as extra decoder blocks but not executed in the main pass.
+     for (int il = 0; il < n_layer; ++il) {
+         res->t_layer_inp[il] = inpL;
++        if (lab_mojo_graph()) {
++            if (il == 0 && std::getenv("LAB_TRACE"))
++                std::fprintf(stderr, "lab graph: qwen35moe top-%d of %d\n", int(n_expert_used), int(n_expert));
++#include "graph_bridge.inc"
++            continue;
++        }
+ 
+         ggml_tensor * inpSA = inpL;
+ 
+@@ -274,6 +281,7 @@
+         ggml_tensor * gate,
+         int           layer) {
+     ggml_tensor * normalized = build_norm(input, weights, nullptr, LLM_NORM_RMS, layer);
++    if (lab_mojo_graph()) return lab_silu_gate(ctx0, normalized, gate);
+     ggml_tensor * gated_silu = ggml_silu(ctx0, gate);
+ 
+     return ggml_mul(ctx0, normalized, gated_silu);
+--- a/src/models/qwen35.cpp
++++ b/src/models/qwen35.cpp
+@@ -1,4 +1,5 @@
+ #include "models.h"
++#include "graph_bridge.h"
+ #include "llama-memory-recurrent.h"
+ 
+ void llama_model_qwen35::load_arch_hparams(llama_model_loader & ml) {
+@@ -173,6 +174,10 @@
+     // MTP/NextN layers are loaded as extra decoder blocks but not executed in the main pass.
+     for (int il = 0; il < n_layer; ++il) {
+         res->t_layer_inp[il] = inpL;
++        if (lab_mojo_graph()) {
++#include "graph_bridge.inc"
++            continue;
++        }
+ 
+         ggml_tensor * inpSA = inpL;
+ 
+@@ -289,6 +294,7 @@
+         ggml_tensor * gate,
+         int           layer) {
+     ggml_tensor * normalized = build_norm(input, weights, nullptr, LLM_NORM_RMS, layer);
++    if (lab_mojo_graph()) return lab_silu_gate(ctx0, normalized, gate);
+     ggml_tensor * gated_silu = ggml_silu(ctx0, gate);
+ 
+     return ggml_mul(ctx0, normalized, gated_silu);
+@@ -578,16 +584,21 @@
+ 
+     auto * inp_attn = build_attn_inp_kv();
+ 
+-    ggml_tensor * h_norm = build_norm(h_embd, layer.nextn.hnorm, nullptr, LLM_NORM_RMS, il);
+-    cb(h_norm, "mtp_hnorm", il);
+-
+-    ggml_tensor * e_norm = build_norm(tok_embd, layer.nextn.enorm, nullptr, LLM_NORM_RMS, il);
+-    cb(e_norm, "mtp_enorm", il);
+-
+-    ggml_tensor * concat = ggml_concat(ctx0, e_norm, h_norm, /*dim=*/ 0);
+-    cb(concat, "mtp_concat", il);
+-
+-    ggml_tensor * cur = build_lora_mm(layer.nextn.eh_proj, concat);
++    ggml_tensor *cur;
++    if (lab_mojo_graph()) {
++#include "mtp_bridge.inc"
++    } else {
++        ggml_tensor * h_norm = build_norm(h_embd, layer.nextn.hnorm, nullptr, LLM_NORM_RMS, il);
++        cb(h_norm, "mtp_hnorm", il);
++
++        ggml_tensor * e_norm = build_norm(tok_embd, layer.nextn.enorm, nullptr, LLM_NORM_RMS, il);
++        cb(e_norm, "mtp_enorm", il);
++
++        ggml_tensor * concat = ggml_concat(ctx0, e_norm, h_norm, /*dim=*/ 0);
++        cb(concat, "mtp_concat", il);
++
++        cur = build_lora_mm(layer.nextn.eh_proj, concat);
++    }
+     cb(cur, "mtp_eh_proj", il);
+ 
+     ggml_tensor * inpSA = cur;
+--- a/src/CMakeLists.txt
++++ b/src/CMakeLists.txt
+@@ -77,3 +77,6 @@
+     target_compile_definitions(llama PRIVATE LLAMA_BUILD)
+     target_compile_definitions(llama PUBLIC  LLAMA_SHARED)
+ endif()
++
++target_sources(llama PRIVATE "${LAB_OBJECT_DIR}/graph.o" "${LAB_ENGINE_DIR}/graph_bridge.cpp")
++target_include_directories(llama PRIVATE "${LAB_ENGINE_DIR}")
+--- a/ggml/src/ggml-cpu/ops.cpp
++++ b/ggml/src/ggml-cpu/ops.cpp
+@@ -4226,6 +4226,8 @@
+     }
+ }
+ 
++#include "dispatch.h"
++
+ // ggml_compute_forward_group_rms_norm
+ 
+ // fusion kinds that can be combined with the rms_norm computation in a single pass.
+@@ -4268,6 +4270,16 @@
+         for (int64_t i02 = 0; i02 < ne02; i02++) {
+             for (int64_t i01 = ith; i01 < ne01; i01 += nth) {
+                 const float * x = (float *) ((char *) src0->data + i01*nb01 + i02*nb02 + i03*nb03);
++
++                if (ne00 > 0 && ne00 % 4 == 0 && nb0 == sizeof(float)
++                    && (!src1 || (src1->type == GGML_TYPE_F32 && ne10 == ne00 && nb10 == sizeof(float)))
++                    && lab_use_kernel(LAB_RMS)) {
++                    float *y = (float *)((char *)dst->data + i01*nb1 + i02*nb2 + i03*nb3);
++                    const float *w = src1 ? (const float *)((const char *)src1->data
++                            + (i01%ne11)*nb11 + (i02%ne12)*nb12 + (i03%ne13)*nb13) : x;
++                    lab_weighted_rms(x, w, y, ne00, eps, src1 != nullptr);
++                    continue;
++                }
+ 
+                 ggml_float sum = 0.0;
+                 // worth switching to explicit SIMD?
+@@ -11473,6 +11485,40 @@
+         // copy input state into the working buffer and operate in-place
+         // state layout [S_v, S_v, H, n_seqs]: seq iv3 starts at iv3 * state_seq_stride.
+         const float * s_in = state_in_base + iv3 * state_seq_stride + iv1 * S_v * S_v;
++        // Fused row update reads the previous state directly. K>1 and replay
++        // retain the reference implementation's snapshot and rollback semantics.
++        if (!kda && K == 1 && !src_pk && S_v % 16 == 0 && lab_use_kernel(LAB_DELTA)) {
++#if defined(__aarch64__)
++            if (S_v == 128 && lab_use_kernel(LAB_DELTA_TILE)) {
++                constexpr int tile = 4;
++                for (int64_t t = 0; t < n_tokens; t += tile) {
++                    const intptr_t count = std::min<int64_t>(tile, n_tokens - t);
++                    float decay[tile], beta[tile];
++                    for (intptr_t j = 0; j < count; ++j) {
++                        decay[j] = expf(*(const float *)((const char *)src_g->data + iv3*nbg3 + (t+j)*nbg2 + iv1*nbg1));
++                        beta[j] = *(const float *)((const char *)src_beta->data + iv3*nbb3 + (t+j)*nbb2 + iv1*nbb1);
++                    }
++                    const float *k = (const float *)((const char *)src_k->data + ik3*nbk3 + t*nbk2 + ik1*nbk1);
++                    const float *q = (const float *)((const char *)src_q->data + iq3*nbq3 + t*nbq2 + iq1*nbq1);
++                    const float *v = (const float *)((const char *)src_v->data + iv3*nbv3 + t*nbv2 + iv1*nbv1);
++                    float *out = attn_out_base + ((iv3*n_tokens + t)*H + iv1)*S_v;
++                    lab_delta_tile_128(t == 0 ? s_in : s_out, s_out, k, q, v, out, decay, beta, scale,
++                                       count, nbk2/sizeof(float), nbq2/sizeof(float), nbv2/sizeof(float), H*S_v);
++                }
++                continue;
++            }
++#endif
++            for (int64_t t = 0; t < n_tokens; ++t) {
++                const float *q = (const float *)((const char *)src_q->data + iq3*nbq3 + t*nbq2 + iq1*nbq1);
++                const float *k = (const float *)((const char *)src_k->data + ik3*nbk3 + t*nbk2 + ik1*nbk1);
++                const float *v = (const float *)((const char *)src_v->data + iv3*nbv3 + t*nbv2 + iv1*nbv1);
++                const float beta = *(const float *)((const char *)src_beta->data + iv3*nbb3 + t*nbb2 + iv1*nbb1);
++                const float gate = *(const float *)((const char *)src_g->data + iv3*nbg3 + t*nbg2 + iv1*nbg1);
++                float *out = attn_out_base + ((iv3*n_tokens + t)*H + iv1)*S_v;
++                lab_delta_head(t == 0 ? s_in : s_out, s_out, k, q, v, out, expf(gate), beta, scale, S_v);
++            }
++            continue;
++        }
+         memcpy(s_out, s_in, S_v * S_v * sizeof(float));
+ 
+         if (src_pk) {
+--- a/ggml/src/ggml-cpu/ggml-cpu.c
++++ b/ggml/src/ggml-cpu/ggml-cpu.c
+@@ -1209,6 +1209,8 @@
+     }
+ }
+ 
++#include "dispatch.h"
++
+ // ggml_compute_forward_mul_mat
+ 
+ static void ggml_compute_forward_mul_mat_one_chunk(
+@@ -1248,6 +1250,20 @@
+     assert(ne12 % ne02 == 0);
+     assert(ne13 % ne03 == 0);
+ 
++#if defined(__aarch64__) && defined(__ARM_FEATURE_DOTPROD)
++    if (type == GGML_TYPE_Q4_0 && vec_dot_type == GGML_TYPE_Q8_0 &&
++        num_rows_per_vec_dot == 1 && ne11 == 1 && ne12 == 1 && ne13 == 1 &&
++        ne00 % 32 == 0 && nb0 == sizeof(float) && lab_use_kernel(LAB_Q4)) {
++        const char *rows = (const char *)src0->data;
++        float *out = (float *)dst->data;
++        int64_t r = ir0_start;
++        for (; r + 1 < ir0_end; r += 2) {
++            q4_dot2_mojo(ne00/32, rows + r*nb01, rows + (r+1)*nb01, wdata, out+r);
++        }
++        if (r < ir0_end) vec_dot(ne00, out+r, 0, rows+r*nb01, 0, wdata, 0, 1);
++        return;
++    }
++#endif
+     // block-tiling attempt
+     const int64_t blck_0 = 16;
+     const int64_t blck_1 = 16;
+--- a/ggml/src/ggml-cpu/CMakeLists.txt
++++ b/ggml/src/ggml-cpu/CMakeLists.txt
+@@ -715,7 +715,12 @@
+     endif()
+ 
+     message(STATUS "Adding CPU backend variant ${GGML_CPU_NAME}: ${ARCH_FLAGS} ${ARCH_DEFINITIONS}")
+-    target_sources(${GGML_CPU_NAME} PRIVATE ${GGML_CPU_SOURCES})
++    target_sources(${GGML_CPU_NAME} PRIVATE ${GGML_CPU_SOURCES}
++        "${LAB_ENGINE_DIR}/dispatch.cpp" "${LAB_OBJECT_DIR}/cpu.o")
++    target_include_directories(${GGML_CPU_NAME} PRIVATE "${LAB_ENGINE_DIR}")
++    if (CMAKE_SYSTEM_PROCESSOR MATCHES "^(arm64|aarch64)$")
++        target_sources(${GGML_CPU_NAME} PRIVATE "${LAB_OBJECT_DIR}/arm.o" "${LAB_OBJECT_DIR}/packed.o")
++    endif()
+     target_compile_options(${GGML_CPU_NAME} PRIVATE ${ARCH_FLAGS})
+     target_compile_definitions(${GGML_CPU_NAME} PRIVATE ${ARCH_DEFINITIONS})
+ 
+--- a/ggml/src/ggml-cpu/arch/arm/repack.cpp
++++ b/ggml/src/ggml-cpu/arch/arm/repack.cpp
+@@ -1,3 +1,4 @@
++#include "dispatch.h"
+ #define GGML_COMMON_IMPL_CPP
+ #define GGML_COMMON_DECL_CPP
+ #include "ggml-common.h"
+@@ -393,6 +394,12 @@
+ }
+ 
+ void ggml_gemv_q4_0_4x8_q8_0(int n, float * GGML_RESTRICT s, size_t bs, const void * GGML_RESTRICT vx, const void * GGML_RESTRICT vy, int nr, int nc) {
++#if defined(__aarch64__) && defined(__ARM_FEATURE_DOTPROD)
++    if (nr == 1 && n % 32 == 0 && nc % 4 == 0 && lab_use_kernel(LAB_PACKED)) {
++        lab_packed_q4(n, s, vx, vy, nc);
++        return;
++    }
++#endif
+     const int qk = QK8_0;
+     const int nb = n / qk;
+     const int ncols_interleaved = 4;
+@@ -929,6 +936,12 @@
+                              const void * GGML_RESTRICT vy,
+                              int                        nr,
+                              int                        nc) {
++#if defined(__aarch64__) && defined(__ARM_FEATURE_DOTPROD)
++    if (nr == 1 && n % 256 == 0 && nc % 8 == 0 && lab_use_kernel(LAB_Q4K)) {
++        lab_packed_k(4, n, s, vx, vy, nc);
++        return;
++    }
++#endif
+     constexpr int qk = QK_K;
+     const int     nb = n / qk;
+ 
+@@ -1242,6 +1255,12 @@
+                              const void * GGML_RESTRICT vy,
+                              int                        nr,
+                              int                        nc) {
++#if defined(__aarch64__) && defined(__ARM_FEATURE_DOTPROD)
++    if (nr == 1 && n % 256 == 0 && nc % 8 == 0 && lab_use_kernel(LAB_Q5K)) {
++        lab_packed_k(5, n, s, vx, vy, nc);
++        return;
++    }
++#endif
+     constexpr int qk = QK_K;
+     const int     nb = n / qk;
+ 
+@@ -1848,6 +1867,12 @@
+                              const void * GGML_RESTRICT vy,
+                              int                        nr,
+                              int                        nc) {
++#if defined(__aarch64__) && defined(__ARM_FEATURE_DOTPROD)
++    if (nr == 1 && n % 256 == 0 && nc % 8 == 0 && lab_use_kernel(LAB_Q6K)) {
++        lab_packed_k(6, n, s, vx, vy, nc);
++        return;
++    }
++#endif
+     constexpr int qk = QK_K;
+     const int     nb = n / qk;
+ 
+@@ -2549,6 +2574,12 @@
+                              const void * GGML_RESTRICT vy,
+                              int                        nr,
+                              int                        nc) {
++#if defined(__aarch64__) && defined(__ARM_FEATURE_DOTPROD)
++    if (nr == 1 && n % 32 == 0 && nc % 4 == 0 && lab_use_kernel(LAB_Q8)) {
++        lab_packed_q8(n, s, vx, vy, nc);
++        return;
++    }
++#endif
+     const int qk                = QK8_0;
+     const int nb                = n / qk;
+     const int ncols_interleaved = 4;
+--- a/src/llama-graph.cpp
++++ b/src/llama-graph.cpp
+@@ -1,4 +1,5 @@
+ #include "llama-graph.h"
++#include "graph_bridge.h"
+ 
+ #include "llama-impl.h"
+ #include "llama-model.h"
+@@ -2410,6 +2411,12 @@
+                  int   il) const {
+     const llm_arch arch = model.arch;
+ 
++    if (type_op == LLM_FFN_SILU && type_gate == LLM_FFN_PAR && up && gate && down &&
++        !up_b && !gate_b && !down_b && !act_scales &&
++        (il < 0 || hparams.swiglu_clamp_shexp[il] <= 1e-6f) && lab_mojo_graph()) {
++#include "ffn_bridge.inc"
++    }
++
+     ggml_tensor * tmp = up ? build_lora_mm(up, cur) : cur;
+     cb(tmp, "ffn_up", il);
+ 
+--- a/src/llama-vocab.cpp
++++ b/src/llama-vocab.cpp
+@@ -1,4 +1,5 @@
+ #include "llama-vocab.h"
++#include "bpe_ranks.h"
+ 
+ #include "ggml.h"
+ #include "gguf.h"
+@@ -2189,15 +2190,7 @@
+ 
+     std::vector<llama_token> cache_special_tokens;
+     std::vector<std::string> cache_token_to_piece; // llama_token_to_piece(special = true);
+-    using bpe_rank_key = std::pair<std::string_view, std::string_view>;
+-    struct pair_hash {
+-        size_t operator()(const bpe_rank_key & p) const {
+-            return std::hash<std::string_view>{}(p.first) ^
+-                   (std::hash<std::string_view>{}(p.second) << 1);
+-        }
+-    };
+-    std::deque<std::string> bpe_rank_strs; // stable backing storage for bpe_ranks keys
+-    std::unordered_map<bpe_rank_key, int, pair_hash> bpe_ranks;
++    lab_bpe_ranks bpe_ranks;
+ 
+     // set of all tokens that cause "end of generation"
+     std::set<llama_token> special_eog_ids;
+@@ -2297,17 +2290,9 @@
+         throw std::runtime_error(format("invalid gguf type for %s", kv(LLM_KV_TOKENIZER_MERGES).c_str()));
+     }
+ 
+-    const int n_merges = gguf_get_arr_n(ctx, merges_keyidx);
+-    bpe_ranks.reserve(n_merges);
+-    for (int i = 0; i < n_merges; i++) {
+-        const char * word = gguf_get_arr_str(ctx, merges_keyidx, i);
+-
+-        const char * sep = *word ? strchr(word + 1, ' ') : nullptr;
+-
+-        auto & left  = bpe_rank_strs.emplace_back(word, sep ? sep - word : 0);
+-        auto & right = bpe_rank_strs.emplace_back(sep ? sep + 1 : "");
+-        bpe_ranks.emplace(bpe_rank_key(left, right), i);
+-    }
++    bpe_ranks.load(gguf_get_arr_n(ctx, merges_keyidx), [&](size_t i) {
++        return gguf_get_arr_str(ctx, merges_keyidx, i);
++    });
+     return true;
+ }
+ 
+@@ -4664,26 +4649,11 @@
+     GGML_ASSERT(token_left.find(' ')  == std::string_view::npos);
+     GGML_ASSERT(token_right.find(' ') == std::string_view::npos);
+ 
+-    auto it = pimpl->bpe_ranks.find(std::make_pair(token_left, token_right));
+-    if (it == pimpl->bpe_ranks.end()) {
+-        return -1;
+-    }
+-
+-    return it->second;
++    return pimpl->bpe_ranks.find(token_left, token_right);
+ }
+ 
+ std::vector<std::string> llama_vocab::get_bpe_merges() const {
+-    int max_rank = -1;
+-    for (const auto & pair : pimpl->bpe_ranks) {
+-        max_rank = std::max(max_rank, pair.second);
+-    }
+-    std::vector<std::string> result(max_rank + 1);
+-
+-    for (const auto & pair : pimpl->bpe_ranks) {
+-        result[pair.second] = std::string(pair.first.first) + " " + std::string(pair.first.second);
+-    }
+-
+-    return result;
++    return pimpl->bpe_ranks.merges();
+ }
+ 
+ std::vector<char> llama_vocab::get_precompiled_charsmap() const {
+--- a/ggml/src/ggml-cpu/repack.cpp
++++ b/ggml/src/ggml-cpu/repack.cpp
+@@ -5170,13 +5170,29 @@
+     return GGML_STATUS_SUCCESS;
+ }
+ 
++#if defined(__APPLE__) && defined(__aarch64__)
++#include "repack_cache.inc"
++#endif
++
+ static void ggml_backend_cpu_repack_buffer_set_tensor(ggml_backend_buffer_t buffer, struct ggml_tensor * tensor,
+                                                        const void * data, size_t offset, size_t size) {
+     GGML_ASSERT(offset == 0);
+     GGML_ASSERT(size == ggml_nbytes(tensor));
+ 
+     auto tensor_traits = (ggml::cpu::repack::tensor_traits_base *) tensor->extra;
++#if defined(__APPLE__) && defined(__aarch64__)
++    std::string path;
++    if (size && cache_dir() && buffer->iface.free_buffer == free_mapped_arena &&
++            buffer->usage == GGML_BACKEND_BUFFER_USAGE_WEIGHTS &&
++            reinterpret_cast<uintptr_t>(tensor->data) % size_t(sysconf(_SC_PAGESIZE)) == 0) {
++        path = cache_path(tensor, typeid(*tensor_traits).name(), data, size);
++        if (load_packed(path, tensor, size)) return;
++    }
++#endif
+     auto OK            = tensor_traits->repack(tensor, data, size);
++#if defined(__APPLE__) && defined(__aarch64__)
++    if (OK == 0 && !path.empty()) save_packed(path, tensor, size);
++#endif
+ 
+     GGML_ASSERT(OK == 0);
+     GGML_UNUSED(buffer);
+@@ -5189,7 +5205,11 @@
+ }
+ 
+ static ggml_backend_buffer_t ggml_backend_cpu_repack_buffer_type_alloc_buffer(ggml_backend_buffer_type_t buft, size_t size) {
+-    ggml_backend_buffer_t buffer = ggml_backend_buft_alloc_buffer(ggml_backend_cpu_buffer_type(), size);
++    ggml_backend_buffer_t buffer = nullptr;
++#if defined(__APPLE__) && defined(__aarch64__)
++    if (cache_dir() && size) buffer = mapped_arena(size);
++#endif
++    if (!buffer) buffer = ggml_backend_buft_alloc_buffer(ggml_backend_cpu_buffer_type(), size);
+ 
+     if (buffer == nullptr) {
+         return nullptr;
+@@ -5204,6 +5224,9 @@
+ }
+ 
+ static size_t ggml_backend_cpu_repack_buffer_type_get_alignment(ggml_backend_buffer_type_t buft) {
++#if defined(__APPLE__) && defined(__aarch64__)
++    if (cache_dir()) return size_t(sysconf(_SC_PAGESIZE));
++#endif
+     return TENSOR_ALIGNMENT;
+ 
+     GGML_UNUSED(buft);

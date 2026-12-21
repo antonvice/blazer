@@ -1,0 +1,10 @@
+Sat Dec 12 18:59:35 UTC 2026
+Darwin arm64
+Apple clang version 21.0.0 (clang-2100.1.1.101)
+Target: arm64-apple-darwin25.6.0
+Thread model: posix
+InstalledDir: /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin
+Apple M4
+vm.swapusage: total = 12288.00M  used = 11440.88M  free = 847.12M  (encrypted)
+ggml library: /Users/antonvice/.unsloth/llama.cpp/build/bin/libggml-cpu.dylib
+727e184028c5c819e2bb6e609d21059b15d984d5ff5e790b556da386f532181d  /Users/antonvice/.unsloth/llama.cpp/build/bin/libggml-cpu.dylib

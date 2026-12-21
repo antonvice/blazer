@@ -1,0 +1,52 @@
+--- experiments/trellis_isolated.mjs
++++ experiments/trellis_isolated.mjs
+@@ -15,9 +15,8 @@
+ const record=(k,r)=>appendFileSync(dir+'/'+k+'.jsonl',JSON.stringify(r)+'\n')
+ const {list,sha256}=JSON.parse(read(dir+'/sources.json'))
+ const config=JSON.parse(read(dir+'/config.json'))
+-const {suite}=config,layered=['early','pulse','lanes'].includes(suite)
+-const prefill=layered||suite==='prompt',decode=suite==='decode',ffn=suite==='ffn'||decode||prefill
+-const d=base+'/'+(layered||ffn?suite:'packed')
++const pulse=config.suite==='pulse',lanes=config.suite==='lanes',prefill=pulse||lanes||config.suite==='prompt',decode=config.suite==='decode',ffn=config.suite==='ffn'||decode||prefill
++const d=base+(pulse?'/pulse':lanes?'/lanes':prefill?'/prompt':decode?'/decode':ffn?'/ffn':'/packed')
+ const data=read(d+'/'+sha256+'.json')
+ assert.equal(sha(data),sha256)
+ const prompts=JSON.parse(data)
+@@ -28,10 +27,9 @@
+   const stock=arm==='uzu',lab=arm==='lab'
+   const options=prefill?{
+     LAB_PACKED_PREFILL:'1',LAB_FFN:'7',LAB_ROW_REUSE:'15',
+-    ...(lab||layered)&&{LAB_LAYERED:'1'},
+-    ...suite==='early'&&lab&&{LAB_SUBMIT_AFTER:'1'},
+-    ...suite==='pulse'&&lab&&{LAB_FAST_DECODE:'1'},
+-    ...suite==='lanes'&&(lab?{LAB_STATE:d+'/packed.metallib',LAB_SCAN:'1'}:{LAB_STATE:d+'/old/packed.metallib'})
++    ...(lab||lanes||pulse)&&{LAB_LAYERED:'1'},
++    ...pulse&&lab&&{LAB_FAST_DECODE:'1'},
++    ...lanes&&(lab?{LAB_STATE:d+'/packed.metallib',LAB_SCAN:'1'}:{LAB_STATE:d+'/old/packed.metallib'})
+   }:
+     decode?{LAB_PACKED_PREFILL:'1',LAB_FFN:'7',...lab&&{LAB_ROW_REUSE:String(config.lab.reuse)}}:
+     ffn?{LAB_PACKED_PREFILL:'1',...lab&&{LAB_FFN:String(config.lab.plan)},LAB_STATE:d+(lab?'/fused.metallib':'/old/air/packed.metallib')}:
+@@ -61,7 +59,7 @@
+         const r=JSON.parse(result.value)
+         assert(!r.error,r.error)
+         res.end(JSON.stringify({choices:[{message:{content:r.text}}],usage:{prompt_tokens:r.prompt_tokens,completion_tokens:r.tokens.length},
+-          ids:sha(JSON.stringify(r.ids)),tokens:sha(JSON.stringify(r.tokens)),ttft:r.ttft_ms,gpu:r.gpu_ms,worker:ffn?r.ms:undefined,submission:r.submission}))
++          ids:sha(JSON.stringify(r.ids)),tokens:sha(JSON.stringify(r.tokens)),ttft:r.ttft_ms,gpu:r.gpu_ms,worker:ffn?r.ms:undefined}))
+       }catch(e){res.writeHead(500);res.end(String(e))}
+     })
+   }
+@@ -85,13 +83,9 @@
+       ttft=1000*Number(line.match(/ttft ([0-9.]+)s/)[1])
+     }
+     const n=r.usage.completion_tokens,input=r.usage.prompt_tokens
+-    if(suite==='early'&&lab){
+-      const {after,steps,gap_ms,fast_projections}=r.submission
+-      assert(after===1&&steps===n-(n===cap?1:0)&&Number.isFinite(gap_ms)&&fast_projections===false)
+-    }
+     assert(n>=1&&n<=cap&&input>0&&ttft>0&&(n===1||ttft<ms))
+     return {index,arm,block,cap,input,n,ms,ttft,tps:n>1?1000*(n-1)/(ms-ttft):null,gpu:r.gpu,worker:r.worker,ids:r.ids,tokens:r.tokens,
+-      sha:sha(answer),trim:sha(answer.trimEnd()),submission:r.submission,load:loadavg()[0],end:now()}
++      sha:sha(answer),trim:sha(answer.trimEnd()),load:loadavg()[0],end:now()}
+   }
+   try{
+     if(server){server.listen(0,'127.0.0.1');await once(server,'listening')}

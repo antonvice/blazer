@@ -1,0 +1,61 @@
+--- experiments/trellis_isolated_stats.mjs
++++ experiments/trellis_isolated_stats.mjs
+@@ -7,7 +7,7 @@
+ const read=f=>readFileSync(dir+'/'+f,'utf8')
+ const rows=f=>read(f+'.jsonl').trim().split('\n').map(JSON.parse)
+ const arms=['prior','lab','uzu'],{list}=JSON.parse(read('sources.json'))
+-const {suite}=JSON.parse(read('config.json')),lanes=suite==='lanes',layered=lanes||suite==='pulse',decode=layered||suite==='decode',ffn=decode||suite==='ffn'
++const {suite}=JSON.parse(read('config.json')),lanes=suite==='lanes',decode=lanes||suite==='decode',ffn=decode||suite==='ffn'
+ const sessions=rows('sessions'),all=rows('chats'),one=rows('one')
+ const med=(g,f)=>median(g.map(f)),range=a=>[Math.min(...a),Math.max(...a)]
+ const summary={}
+@@ -49,7 +49,7 @@
+     const select=a=>Object.fromEntries(a.filter(r=>r.index===t.index).map(r=>[r.arm,r]))
+     const c=select(all),p=select(one)
+     assert(c.lab.ids&&c.lab.ids===c.prior.ids)
+-    if(layered)for(const group of [c,p]){
++    if(lanes)for(const group of [c,p]){
+       assert.equal(group.lab.tokens?.length,64)
+       assert.equal(group.lab.tokens,group.prior.tokens)
+       assert.equal(group.lab.sha,group.prior.sha)
+@@ -171,7 +171,7 @@
+   const {vs_uzu:u,vs_prior:p}=summary.primary
+   summary.priorVsUzu=change(primary.map(t=>({...t,lab:t.prior})),'uzu','ms',true)
+   const caps=Object.values(summary.byCap)
+-  if(layered){
++  if(lanes){
+     const baseline=primary.map(t=>({...t,lab:t.prior}))
+     const native=internal.map(t=>({...t,lab:{...t.prior,ms:t.prior.worker,
+       tps:1000*(t.prior.n-1)/(t.prior.worker-t.prior.ttft)}}))
+@@ -183,7 +183,7 @@
+       freePrefill:baseline.filter(t=>t.lab.ms-t.lab.ttft<=0.9*t.uzu.ms).length
+     }
+   }
+-  if(!layered)summary.byTile=groups(t=>{
++  if(!lanes)summary.byTile=groups(t=>{
+     const n=(t.lab.input-1)%64+1
+     return n>=17&&n<=24?'24':n>=33&&n<=48?'48':'unchanged'
+   })
+@@ -194,13 +194,6 @@
+   }]))
+   summary.consistent10=u.ms.ten>15&&u.ms.ci95[0]>10&&u.ms.block95[0]>10&&caps.every(g=>g.vs_uzu.ms.paired>=10)
+   summary.promote=!!(p.gate&&u.gate&&!summary.labTokenChanges.length)
+-  if(suite==='pulse'){
+-    assert.equal(sessions.length,36)
+-    assert.equal(new Set(list.map(r=>r.id)).size,30)
+-    assert.equal(new Set(list.map(r=>r.hash)).size,30)
+-    assert.deepEqual(caps.map(t=>t.n),[10,10,10])
+-    summary.promote=summary.promote&&p.ms.block95[0]>0&&u.ms.block95[0]>0
+-  }
+ }
+ if(decode){
+   const savings=(g,k)=>g.map(t=>100*(1-t[k].ms/t.uzu.ms))
+@@ -220,7 +213,7 @@
+   }
+ }
+ summary.stages={}
+-for(const name of layered?[]:decode?['stages-prior','stages-lab']:ffn?['stages-0','stages-7']:['expanded-stages','lean-stages','wide-compare','reg-compare','rot-stages']){
++for(const name of lanes?[]:decode?['stages-prior','stages-lab']:ffn?['stages-0','stages-7']:['expanded-stages','lean-stages','wide-compare','reg-compare','rot-stages']){
+   const group=rows(name)
+   summary.stages[name]={}
+   for(const n of [1,24,32]){

@@ -1,0 +1,16 @@
+{
+  "garden": [
+    {"role":"user","content":"I have a tiny kitchen windowsill that gets morning sun. I'd love to grow two herbs I can cook with. What should I start with, and how do I keep them alive?"}
+  ],
+  "train": [
+    {"role":"user","content":"My train arrives at 10 and I have a meeting across town at noon. I was going to walk there and have breakfast on the way. What do you think?"},
+    {"role":"assistant","content":"Allow an hour for the walk, stop at a café near the station for breakfast, then arrive with half an hour to spare."},
+    {"role":"user","content":"Update: the train is running 35 minutes late, and I have a heavy suitcase. Can you help me make a more realistic plan?"}
+  ],
+  "baking": [
+    {"role":"user","content":"I made a loaf of bread yesterday and it came out dense even though I followed the recipe. What are the first three things you'd check, and why?"}
+  ],
+  "scene": [
+    {"role":"user","content":"Start a short mystery story set in a laundromat at midnight. The only clue is an old bus ticket. Write in first person and keep the language simple."}
+  ]
+}

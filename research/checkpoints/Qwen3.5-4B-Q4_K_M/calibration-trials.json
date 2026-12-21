@@ -1,0 +1,26 @@
+[
+  {
+    "device": "cpu",
+    "packed": false,
+    "attention": "on",
+    "mtp": false,
+    "seconds": 7.0202165,
+    "parity": true
+  },
+  {
+    "device": "cpu",
+    "packed": true,
+    "attention": "on",
+    "mtp": false,
+    "seconds": 7.486551749999999,
+    "parity": true
+  },
+  {
+    "device": "MTL0",
+    "packed": false,
+    "attention": "on",
+    "mtp": false,
+    "seconds": 3.90011275,
+    "parity": true
+  }
+]

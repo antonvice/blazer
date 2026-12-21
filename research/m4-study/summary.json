@@ -1,0 +1,1665 @@
+{
+  "schedule": {
+    "stock-bf16": {
+      "n": 4,
+      "first_ms": 974.7386874999997,
+      "ms": 8049.8325625,
+      "tps": 4.426685303468812,
+      "tokens": [
+        32
+      ],
+      "drafts": 0,
+      "accepted": 0,
+      "matches": 4
+    },
+    "native-bf16": {
+      "n": 4,
+      "first_ms": 816.3238335000005,
+      "ms": 7946.561583499998,
+      "tps": 4.354835410040906,
+      "tokens": [
+        32
+      ],
+      "drafts": 0,
+      "accepted": 0,
+      "matches": 4
+    },
+    "max-bf16": {
+      "n": 4,
+      "first_ms": 1259.9935415,
+      "ms": 9266.536708,
+      "tps": 3.872202609958754,
+      "tokens": [
+        32
+      ],
+      "drafts": 0,
+      "accepted": 0,
+      "matches": 2
+    },
+    "max-serial-bf16": {
+      "n": 4,
+      "first_ms": 1441.263063000003,
+      "ms": 13372.282708500006,
+      "tps": 2.656730484993166,
+      "tokens": [
+        32
+      ],
+      "drafts": 0,
+      "accepted": 0,
+      "matches": 2
+    },
+    "native-bf16-repeat": {
+      "n": 4,
+      "first_ms": 1229.6351670000001,
+      "ms": 9691.778771000001,
+      "tps": 3.7354882874310316,
+      "tokens": [
+        32
+      ],
+      "drafts": 0,
+      "accepted": 0,
+      "matches": 4
+    },
+    "max-serial-bf16-repeat": {
+      "n": 4,
+      "first_ms": 914.7771670000002,
+      "ms": 9105.6391875,
+      "tps": 3.8913540353839413,
+      "tokens": [
+        32
+      ],
+      "drafts": 0,
+      "accepted": 0,
+      "matches": 2
+    },
+    "max-bf16-repeat": {
+      "n": 4,
+      "first_ms": 1162.4949789999987,
+      "ms": 8301.924916999997,
+      "tps": 4.382208362784349,
+      "tokens": [
+        32
+      ],
+      "drafts": 0,
+      "accepted": 0,
+      "matches": 2
+    }
+  },
+  "overlap": {
+    "median_pct": -26.70030712383149,
+    "wins": 4,
+    "n": 4,
+    "matches": 4
+  },
+  "overlap_reverse": {
+    "median_pct": -3.189430266882076,
+    "wins": 3,
+    "n": 4
+  },
+  "overlap_both": {
+    "median_pct": -11.224085478571787,
+    "wins": 7,
+    "n": 8,
+    "on": {
+      "n": 8,
+      "first_ms": 1209.0327704999982,
+      "ms": 9133.610166500002,
+      "tps": 4.046754038967463,
+      "tokens": [
+        32
+      ],
+      "drafts": 0,
+      "accepted": 0
+    },
+    "off": {
+      "n": 8,
+      "first_ms": 1035.2603545000038,
+      "ms": 10384.378166999999,
+      "tps": 3.310476624556045,
+      "tokens": [
+        32
+      ],
+      "drafts": 0,
+      "accepted": 0
+    },
+    "matches": 8
+  },
+  "profile": {
+    "ref": "native-q4",
+    "arms": {
+      "native-q4": {
+        "n": 12,
+        "first_ms": 859.656145500001,
+        "ms": 4604.188145499997,
+        "tps": 8.554024405792848,
+        "tokens": [
+          32
+        ],
+        "drafts": 0,
+        "accepted": 0,
+        "matches": 12,
+        "time": {
+          "median_pct": 0,
+          "wins": 0,
+          "n": 12
+        },
+        "first_pct": 0,
+        "tps_pct": 0,
+        "pairs": [
+          {
+            "round": 1,
+            "task": "dinner",
+            "match": true,
+            "total": 1,
+            "first": 1,
+            "decode": 1
+          },
+          {
+            "round": 1,
+            "task": "followup",
+            "match": true,
+            "total": 1,
+            "first": 1,
+            "decode": 1
+          },
+          {
+            "round": 1,
+            "task": "explain",
+            "match": true,
+            "total": 1,
+            "first": 1,
+            "decode": 1
+          },
+          {
+            "round": 1,
+            "task": "writing",
+            "match": true,
+            "total": 1,
+            "first": 1,
+            "decode": 1
+          },
+          {
+            "round": 2,
+            "task": "followup",
+            "match": true,
+            "total": 1,
+            "first": 1,
+            "decode": 1
+          },
+          {
+            "round": 2,
+            "task": "explain",
+            "match": true,
+            "total": 1,
+            "first": 1,
+            "decode": 1
+          },
+          {
+            "round": 2,
+            "task": "writing",
+            "match": true,
+            "total": 1,
+            "first": 1,
+            "decode": 1
+          },
+          {
+            "round": 2,
+            "task": "dinner",
+            "match": true,
+            "total": 1,
+            "first": 1,
+            "decode": 1
+          },
+          {
+            "round": 3,
+            "task": "explain",
+            "match": true,
+            "total": 1,
+            "first": 1,
+            "decode": 1
+          },
+          {
+            "round": 3,
+            "task": "writing",
+            "match": true,
+            "total": 1,
+            "first": 1,
+            "decode": 1
+          },
+          {
+            "round": 3,
+            "task": "dinner",
+            "match": true,
+            "total": 1,
+            "first": 1,
+            "decode": 1
+          },
+          {
+            "round": 3,
+            "task": "followup",
+            "match": true,
+            "total": 1,
+            "first": 1,
+            "decode": 1
+          }
+        ],
+        "stage": {
+          "steps": 372,
+          "ms_per_output": 117.69233064516129,
+          "draft": 0,
+          "target": 99.35404749402757,
+          "trim": 0,
+          "rest": 0.6459525059724314,
+          "verify_steps": 0,
+          "rejected_steps": 0,
+          "verify_ms": null,
+          "rejected_trim_us": null,
+          "target_ms": 116.5645
+        }
+      },
+      "mtp1-small-q4": {
+        "n": 12,
+        "first_ms": 972.6441039999918,
+        "ms": 5080.665812499999,
+        "tps": 7.751591841201745,
+        "tokens": [
+          32
+        ],
+        "drafts": 213,
+        "accepted": 153,
+        "matches": 12,
+        "time": {
+          "median_pct": 10.590217713902339,
+          "wins": 2,
+          "n": 12
+        },
+        "first_pct": 7.924935252268206,
+        "tps_pct": -9.259220435757797,
+        "pairs": [
+          {
+            "round": 1,
+            "task": "dinner",
+            "match": true,
+            "total": 1.017020696336427,
+            "first": 0.9262407064843464,
+            "decode": 0.9635394188184057
+          },
+          {
+            "round": 1,
+            "task": "followup",
+            "match": true,
+            "total": 1.1392632384561459,
+            "first": 1.721101034996414,
+            "decode": 1.0072936097712708
+          },
+          {
+            "round": 1,
+            "task": "explain",
+            "match": true,
+            "total": 1.1557597648897722,
+            "first": 1.1817758697648724,
+            "decode": 0.8705772646917093
+          },
+          {
+            "round": 1,
+            "task": "writing",
+            "match": true,
+            "total": 0.9825047353013454,
+            "first": 0.9402539156844497,
+            "decode": 1.0091061968554054
+          },
+          {
+            "round": 2,
+            "task": "followup",
+            "match": true,
+            "total": 1.2139148227515402,
+            "first": 1.3011076345053663,
+            "decode": 0.8418860494603354
+          },
+          {
+            "round": 2,
+            "task": "explain",
+            "match": true,
+            "total": 1.0728395572096912,
+            "first": 0.9618908475642703,
+            "decode": 0.9072668039334288
+          },
+          {
+            "round": 2,
+            "task": "writing",
+            "match": true,
+            "total": 1.0660058356329818,
+            "first": 1.088894211673667,
+            "decode": 0.942854236022564
+          },
+          {
+            "round": 2,
+            "task": "dinner",
+            "match": true,
+            "total": 1.394823596297554,
+            "first": 1.5352425520263868,
+            "decode": 0.7304282367184944
+          },
+          {
+            "round": 3,
+            "task": "explain",
+            "match": true,
+            "total": 0.7647457454336425,
+            "first": 0.9622587282427999,
+            "decode": 1.3770195232630467
+          },
+          {
+            "round": 3,
+            "task": "writing",
+            "match": true,
+            "total": 1.1389647970683558,
+            "first": 1.069604493371697,
+            "decode": 0.8674158108987844
+          },
+          {
+            "round": 3,
+            "task": "dinner",
+            "match": true,
+            "total": 1.3355669331737825,
+            "first": 1.6213837115367837,
+            "decode": 0.7801192867312213
+          },
+          {
+            "round": 3,
+            "task": "followup",
+            "match": true,
+            "total": 1.047203682669627,
+            "first": 0.8980672813135653,
+            "decode": 0.9075487873514152
+          }
+        ],
+        "stage": {
+          "steps": 219,
+          "ms_per_output": 128.3523682795699,
+          "draft": 14.561283861520247,
+          "target": 84.59361107331357,
+          "trim": 0.0052045066377984445,
+          "rest": 0.8399005585283817,
+          "verify_steps": 213,
+          "rejected_steps": 60,
+          "verify_ms": 186.558,
+          "rejected_trim_us": 16.5,
+          "target_ms": 184.578,
+          "required_saving_ms_per_step": 18.107461187214625,
+          "break_even_accepts": 187
+        }
+      },
+      "mtp1-ext-q4": {
+        "n": 12,
+        "first_ms": 918.9563335000057,
+        "ms": 4626.309374999997,
+        "tps": 7.988228607136771,
+        "tokens": [
+          32
+        ],
+        "drafts": 213,
+        "accepted": 153,
+        "matches": 12,
+        "time": {
+          "median_pct": 6.44129365155246,
+          "wins": 4,
+          "n": 12
+        },
+        "first_pct": 7.260384166071043,
+        "tps_pct": -4.962423601675536,
+        "pairs": [
+          {
+            "round": 1,
+            "task": "dinner",
+            "match": true,
+            "total": 0.8385859949792206,
+            "first": 0.7580096785788469,
+            "decode": 1.1667720519409148
+          },
+          {
+            "round": 1,
+            "task": "followup",
+            "match": true,
+            "total": 1.2384142114860446,
+            "first": 1.5077376450015592,
+            "decode": 0.8542628951410832
+          },
+          {
+            "round": 1,
+            "task": "explain",
+            "match": true,
+            "total": 1.0606825755028433,
+            "first": 0.8964435078112373,
+            "decode": 0.9045815625445095
+          },
+          {
+            "round": 1,
+            "task": "writing",
+            "match": true,
+            "total": 1.222441180805643,
+            "first": 1.6686915088196173,
+            "decode": 0.8826370832688457
+          },
+          {
+            "round": 2,
+            "task": "followup",
+            "match": true,
+            "total": 1.0681432975282057,
+            "first": 1.11855496883733,
+            "decode": 0.9496225324721637
+          },
+          {
+            "round": 2,
+            "task": "explain",
+            "match": true,
+            "total": 1.0326139579776459,
+            "first": 1.1067463219434548,
+            "decode": 0.9871780388260594
+          },
+          {
+            "round": 2,
+            "task": "writing",
+            "match": true,
+            "total": 1.0719820832589604,
+            "first": 1.0890204996495338,
+            "decode": 0.9363604038291707
+          },
+          {
+            "round": 2,
+            "task": "dinner",
+            "match": true,
+            "total": 0.9623579431390766,
+            "first": 1.0050354208794037,
+            "decode": 1.0476386550035544
+          },
+          {
+            "round": 3,
+            "task": "explain",
+            "match": true,
+            "total": 0.9812388565332039,
+            "first": 0.8434704723663617,
+            "decode": 0.9919445683360165
+          },
+          {
+            "round": 3,
+            "task": "writing",
+            "match": true,
+            "total": 0.9373777994342993,
+            "first": 1.0561871836718872,
+            "decode": 1.0945780711155482
+          },
+          {
+            "round": 3,
+            "task": "dinner",
+            "match": true,
+            "total": 1.1052069100449506,
+            "first": 1.3916256530548579,
+            "decode": 0.9511289954943255
+          },
+          {
+            "round": 3,
+            "task": "followup",
+            "match": true,
+            "total": 1.1920106950172178,
+            "first": 0.8796510175437117,
+            "decode": 0.7654007608947824
+          }
+        ],
+        "stage": {
+          "steps": 219,
+          "ms_per_output": 124.23591129032258,
+          "draft": 13.576243549305335,
+          "target": 85.50863137398652,
+          "trim": 0.0050112776466572796,
+          "rest": 0.9101137990614934,
+          "verify_steps": 213,
+          "rejected_steps": 60,
+          "verify_ms": 181.061,
+          "rejected_trim_us": 12.5,
+          "target_ms": 180.288,
+          "required_saving_ms_per_step": 11.115123287671222,
+          "break_even_accepts": 174
+        },
+        "vs_mtp": {
+          "median_pct": -5.987915733975702,
+          "wins": 7,
+          "n": 12
+        }
+      }
+    }
+  },
+  "groups": {
+    "ref": "native-q4",
+    "arms": {
+      "native-q4": {
+        "n": 12,
+        "first_ms": 801.7063130000024,
+        "ms": 4241.8562705,
+        "tps": 9.019988420289849,
+        "tokens": [
+          32
+        ],
+        "drafts": 0,
+        "accepted": 0,
+        "matches": 12,
+        "time": {
+          "median_pct": 0,
+          "wins": 0,
+          "n": 12
+        },
+        "first_pct": 0,
+        "tps_pct": 0,
+        "pairs": [
+          {
+            "round": 1,
+            "task": "dinner",
+            "match": true,
+            "total": 1,
+            "first": 1,
+            "decode": 1
+          },
+          {
+            "round": 1,
+            "task": "followup",
+            "match": true,
+            "total": 1,
+            "first": 1,
+            "decode": 1
+          },
+          {
+            "round": 1,
+            "task": "explain",
+            "match": true,
+            "total": 1,
+            "first": 1,
+            "decode": 1
+          },
+          {
+            "round": 1,
+            "task": "writing",
+            "match": true,
+            "total": 1,
+            "first": 1,
+            "decode": 1
+          },
+          {
+            "round": 2,
+            "task": "followup",
+            "match": true,
+            "total": 1,
+            "first": 1,
+            "decode": 1
+          },
+          {
+            "round": 2,
+            "task": "explain",
+            "match": true,
+            "total": 1,
+            "first": 1,
+            "decode": 1
+          },
+          {
+            "round": 2,
+            "task": "writing",
+            "match": true,
+            "total": 1,
+            "first": 1,
+            "decode": 1
+          },
+          {
+            "round": 2,
+            "task": "dinner",
+            "match": true,
+            "total": 1,
+            "first": 1,
+            "decode": 1
+          },
+          {
+            "round": 3,
+            "task": "explain",
+            "match": true,
+            "total": 1,
+            "first": 1,
+            "decode": 1
+          },
+          {
+            "round": 3,
+            "task": "writing",
+            "match": true,
+            "total": 1,
+            "first": 1,
+            "decode": 1
+          },
+          {
+            "round": 3,
+            "task": "dinner",
+            "match": true,
+            "total": 1,
+            "first": 1,
+            "decode": 1
+          },
+          {
+            "round": 3,
+            "task": "followup",
+            "match": true,
+            "total": 1,
+            "first": 1,
+            "decode": 1
+          }
+        ]
+      },
+      "groups4-q4": {
+        "n": 12,
+        "first_ms": 717.7268119999935,
+        "ms": 4375.878271000009,
+        "tps": 8.823507591311248,
+        "tokens": [
+          32
+        ],
+        "drafts": 0,
+        "accepted": 0,
+        "matches": 12,
+        "time": {
+          "median_pct": -1.1494125542206524,
+          "wins": 6,
+          "n": 12
+        },
+        "first_pct": -3.08902996790541,
+        "tps_pct": -1.5080554044240468,
+        "pairs": [
+          {
+            "round": 1,
+            "task": "dinner",
+            "match": true,
+            "total": 1.0581563140552592,
+            "first": 1.7940860398245735,
+            "decode": 1.0499833244912187
+          },
+          {
+            "round": 1,
+            "task": "followup",
+            "match": true,
+            "total": 1.0006051998963794,
+            "first": 1.6213491208317863,
+            "decode": 1.1594168942316976
+          },
+          {
+            "round": 1,
+            "task": "explain",
+            "match": true,
+            "total": 1.1470435163500703,
+            "first": 0.9909020543949643,
+            "decode": 0.8468979732608047
+          },
+          {
+            "round": 1,
+            "task": "writing",
+            "match": true,
+            "total": 0.8765382057171005,
+            "first": 0.9473173462469274,
+            "decode": 1.1577184619012693
+          },
+          {
+            "round": 2,
+            "task": "followup",
+            "match": true,
+            "total": 0.9764065490192074,
+            "first": 0.5585580274835561,
+            "decode": 0.8556479429303278
+          },
+          {
+            "round": 2,
+            "task": "explain",
+            "match": true,
+            "total": 1.0611229246471414,
+            "first": 0.7904564035107426,
+            "decode": 0.8846939343794751
+          },
+          {
+            "round": 2,
+            "task": "writing",
+            "match": true,
+            "total": 1.1185041404421778,
+            "first": 0.8193297838248598,
+            "decode": 0.8369729449011939
+          },
+          {
+            "round": 2,
+            "task": "dinner",
+            "match": true,
+            "total": 0.8943419902991077,
+            "first": 1.0224693154815632,
+            "decode": 1.1515237814449035
+          },
+          {
+            "round": 3,
+            "task": "explain",
+            "match": true,
+            "total": 0.9572903300064461,
+            "first": 0.6888876565713662,
+            "decode": 0.9753320168668255
+          },
+          {
+            "round": 3,
+            "task": "writing",
+            "match": true,
+            "total": 1.1075905440481824,
+            "first": 1.4531485666373305,
+            "decode": 0.9565853436808427
+          },
+          {
+            "round": 3,
+            "task": "dinner",
+            "match": true,
+            "total": 0.9550233019529014,
+            "first": 0.7653343243680755,
+            "decode": 0.9945068750446936
+          },
+          {
+            "round": 3,
+            "task": "followup",
+            "match": true,
+            "total": 0.9032038780325128,
+            "first": 1.052548219057409,
+            "decode": 1.1696473735453046
+          }
+        ]
+      },
+      "groups8-q4": {
+        "n": 12,
+        "first_ms": 808.2198540000009,
+        "ms": 4378.518395500003,
+        "tps": 8.649701175851524,
+        "tokens": [
+          32
+        ],
+        "drafts": 0,
+        "accepted": 0,
+        "matches": 12,
+        "time": {
+          "median_pct": 3.621195621143314,
+          "wins": 4,
+          "n": 12
+        },
+        "first_pct": 5.823803186093324,
+        "tps_pct": -3.45050012209005,
+        "pairs": [
+          {
+            "round": 1,
+            "task": "dinner",
+            "match": true,
+            "total": 0.7903861861468269,
+            "first": 1.1629412435658113,
+            "decode": 1.3571349238454675
+          },
+          {
+            "round": 1,
+            "task": "followup",
+            "match": true,
+            "total": 0.7873052353628525,
+            "first": 1.066163637241947,
+            "decode": 1.3788063427469208
+          },
+          {
+            "round": 1,
+            "task": "explain",
+            "match": true,
+            "total": 1.1395991673943913,
+            "first": 1.3123323084912328,
+            "decode": 0.9072120952609187
+          },
+          {
+            "round": 1,
+            "task": "writing",
+            "match": true,
+            "total": 0.8478168806841723,
+            "first": 0.9499860331228499,
+            "decode": 1.2057155950258291
+          },
+          {
+            "round": 2,
+            "task": "followup",
+            "match": true,
+            "total": 1.1049711714884078,
+            "first": 1.0719796745965073,
+            "decode": 0.8927342198793502
+          },
+          {
+            "round": 2,
+            "task": "explain",
+            "match": true,
+            "total": 1.0764255147442907,
+            "first": 0.8326627689669106,
+            "decode": 0.8781500858580951
+          },
+          {
+            "round": 2,
+            "task": "writing",
+            "match": true,
+            "total": 1.5313105542983245,
+            "first": 1.8882708953282998,
+            "decode": 0.6942998914197117
+          },
+          {
+            "round": 2,
+            "task": "dinner",
+            "match": true,
+            "total": 1.026907858603779,
+            "first": 0.8928281090694,
+            "decode": 0.9487307617752606
+          },
+          {
+            "round": 3,
+            "task": "explain",
+            "match": true,
+            "total": 1.0383909091246883,
+            "first": 1.0595109690122715,
+            "decode": 0.9680167222828966
+          },
+          {
+            "round": 3,
+            "task": "writing",
+            "match": true,
+            "total": 1.0349143676288783,
+            "first": 1.015271245210682,
+            "decode": 0.9629732752753024
+          },
+          {
+            "round": 3,
+            "task": "dinner",
+            "match": true,
+            "total": 1.037509544793988,
+            "first": 1.0569650947095952,
+            "decode": 0.9686825241586671
+          },
+          {
+            "round": 3,
+            "task": "followup",
+            "match": true,
+            "total": 0.8772355202602589,
+            "first": 0.730805907587431,
+            "decode": 1.0816198198821432
+          }
+        ]
+      }
+    }
+  },
+  "joined": {
+    "ref": "stock-q4",
+    "arms": {
+      "stock-q4": {
+        "n": 12,
+        "first_ms": 1018.4825000000128,
+        "ms": 5557.275249999995,
+        "tps": 7.786630402190679,
+        "tokens": [
+          32
+        ],
+        "drafts": 0,
+        "accepted": 0,
+        "matches": 12,
+        "time": {
+          "median_pct": 0,
+          "wins": 0,
+          "n": 12
+        },
+        "first_pct": 0,
+        "tps_pct": 0,
+        "pairs": [
+          {
+            "round": 1,
+            "task": "dinner",
+            "match": true,
+            "total": 1,
+            "first": 1,
+            "decode": 1
+          },
+          {
+            "round": 1,
+            "task": "followup",
+            "match": true,
+            "total": 1,
+            "first": 1,
+            "decode": 1
+          },
+          {
+            "round": 1,
+            "task": "explain",
+            "match": true,
+            "total": 1,
+            "first": 1,
+            "decode": 1
+          },
+          {
+            "round": 1,
+            "task": "writing",
+            "match": true,
+            "total": 1,
+            "first": 1,
+            "decode": 1
+          },
+          {
+            "round": 2,
+            "task": "followup",
+            "match": true,
+            "total": 1,
+            "first": 1,
+            "decode": 1
+          },
+          {
+            "round": 2,
+            "task": "explain",
+            "match": true,
+            "total": 1,
+            "first": 1,
+            "decode": 1
+          },
+          {
+            "round": 2,
+            "task": "writing",
+            "match": true,
+            "total": 1,
+            "first": 1,
+            "decode": 1
+          },
+          {
+            "round": 2,
+            "task": "dinner",
+            "match": true,
+            "total": 1,
+            "first": 1,
+            "decode": 1
+          },
+          {
+            "round": 3,
+            "task": "explain",
+            "match": true,
+            "total": 1,
+            "first": 1,
+            "decode": 1
+          },
+          {
+            "round": 3,
+            "task": "writing",
+            "match": true,
+            "total": 1,
+            "first": 1,
+            "decode": 1
+          },
+          {
+            "round": 3,
+            "task": "dinner",
+            "match": true,
+            "total": 1,
+            "first": 1,
+            "decode": 1
+          },
+          {
+            "round": 3,
+            "task": "followup",
+            "match": true,
+            "total": 1,
+            "first": 1,
+            "decode": 1
+          }
+        ]
+      },
+      "native-q4": {
+        "n": 12,
+        "first_ms": 1140.953645500002,
+        "ms": 5331.886854500004,
+        "tps": 7.95905835375426,
+        "tokens": [
+          32
+        ],
+        "drafts": 0,
+        "accepted": 0,
+        "matches": 12,
+        "time": {
+          "median_pct": -0.7505199632996895,
+          "wins": 8,
+          "n": 12
+        },
+        "first_pct": -0.8026364617144233,
+        "tps_pct": 2.4243577423050944,
+        "pairs": [
+          {
+            "round": 1,
+            "task": "dinner",
+            "match": true,
+            "total": 1.287669568951588,
+            "first": 1.2307682628917587,
+            "decode": 0.7675074267816383
+          },
+          {
+            "round": 1,
+            "task": "followup",
+            "match": true,
+            "total": 0.931312917405015,
+            "first": 0.8326509623537645,
+            "decode": 1.0162002940227661
+          },
+          {
+            "round": 1,
+            "task": "explain",
+            "match": true,
+            "total": 0.9492422376104533,
+            "first": 1.0039213524247654,
+            "decode": 1.077112991679204
+          },
+          {
+            "round": 1,
+            "task": "writing",
+            "match": true,
+            "total": 0.9891504913846778,
+            "first": 1.067109939883703,
+            "decode": 1.032286860823336
+          },
+          {
+            "round": 2,
+            "task": "followup",
+            "match": true,
+            "total": 0.9085370206068379,
+            "first": 0.8976749596308912,
+            "decode": 1.0959980312200546
+          },
+          {
+            "round": 2,
+            "task": "explain",
+            "match": true,
+            "total": 1.468921124838805,
+            "first": 1.1098109308471542,
+            "decode": 0.6457012254980914
+          },
+          {
+            "round": 2,
+            "task": "writing",
+            "match": true,
+            "total": 0.997563970159946,
+            "first": 0.9800259183409461,
+            "decode": 0.9984656033692187
+          },
+          {
+            "round": 2,
+            "task": "dinner",
+            "match": true,
+            "total": 1.0919225041526928,
+            "first": 1.3597888117989112,
+            "decode": 0.98151281397944
+          },
+          {
+            "round": 3,
+            "task": "explain",
+            "match": true,
+            "total": 0.761694126514597,
+            "first": 0.8130451507389552,
+            "decode": 1.330926413886352
+          },
+          {
+            "round": 3,
+            "task": "writing",
+            "match": true,
+            "total": 0.9958391093493285,
+            "first": 1.6422552822158791,
+            "decode": 1.097495305588581
+          },
+          {
+            "round": 3,
+            "task": "dinner",
+            "match": true,
+            "total": 1.0011934222565904,
+            "first": 0.7391756722839771,
+            "decode": 0.9186511544645317
+          },
+          {
+            "round": 3,
+            "task": "followup",
+            "match": true,
+            "total": 0.7026243965501076,
+            "first": 0.4399790648347618,
+            "decode": 1.1232318357215962
+          }
+        ]
+      },
+      "joined-q4": {
+        "n": 12,
+        "first_ms": 1266.2029164999985,
+        "ms": 5537.050354000004,
+        "tps": 7.461959335309254,
+        "tokens": [
+          32
+        ],
+        "drafts": 0,
+        "accepted": 0,
+        "matches": 12,
+        "time": {
+          "median_pct": 1.6548810737487152,
+          "wins": 5,
+          "n": 12
+        },
+        "first_pct": 14.233244902738097,
+        "tps_pct": -0.6230856966007337,
+        "pairs": [
+          {
+            "round": 1,
+            "task": "dinner",
+            "match": true,
+            "total": 1.3170869269512575,
+            "first": 1.5019731730665216,
+            "decode": 0.7889310837864028
+          },
+          {
+            "round": 1,
+            "task": "followup",
+            "match": true,
+            "total": 1.006616873774752,
+            "first": 1.1398300288895253,
+            "decode": 1.0690606583941995
+          },
+          {
+            "round": 1,
+            "task": "explain",
+            "match": true,
+            "total": 0.9341997207281971,
+            "first": 0.9595896218570102,
+            "decode": 1.081636121764493
+          },
+          {
+            "round": 1,
+            "task": "writing",
+            "match": true,
+            "total": 1.026480747700222,
+            "first": 1.2061885752992683,
+            "decode": 1.021041245972176
+          },
+          {
+            "round": 2,
+            "task": "followup",
+            "match": true,
+            "total": 0.9113141838850675,
+            "first": 1.1448348691652366,
+            "decode": 1.2076690467599984
+          },
+          {
+            "round": 2,
+            "task": "explain",
+            "match": true,
+            "total": 1.0610231131611232,
+            "first": 1.17966668590129,
+            "decode": 0.9664970400958093
+          },
+          {
+            "round": 2,
+            "task": "writing",
+            "match": true,
+            "total": 1.1541782847935853,
+            "first": 1.5211213442591298,
+            "decode": 0.9336571397948377
+          },
+          {
+            "round": 2,
+            "task": "dinner",
+            "match": true,
+            "total": 1.207514344103322,
+            "first": 1.0117164808765882,
+            "decode": 0.7930606356006417
+          },
+          {
+            "round": 3,
+            "task": "explain",
+            "match": true,
+            "total": 0.912247053120856,
+            "first": 0.9560475796749993,
+            "decode": 1.1068934734754348
+          },
+          {
+            "round": 3,
+            "task": "writing",
+            "match": true,
+            "total": 0.9181898310664304,
+            "first": 1.6771195660715559,
+            "decode": 1.221331832586044
+          },
+          {
+            "round": 3,
+            "task": "dinner",
+            "match": true,
+            "total": 1.0636019076380314,
+            "first": 0.7602375276263611,
+            "decode": 0.8585560571468475
+          },
+          {
+            "round": 3,
+            "task": "followup",
+            "match": true,
+            "total": 0.9055389505160036,
+            "first": 0.6677227877285083,
+            "decode": 0.9298330136486076
+          }
+        ],
+        "vs_native": {
+          "median_pct": 5.003690407491002,
+          "wins": 3,
+          "n": 12
+        }
+      }
+    }
+  },
+  "gate_vs_native-q4": {
+    "median_pct": 4.651183467790299,
+    "wins": 5,
+    "n": 12,
+    "byTask": {
+      "garden": {
+        "median_pct": -1.9484552913464515,
+        "wins": 2,
+        "n": 3
+      },
+      "train": {
+        "median_pct": -17.650617602943285,
+        "wins": 2,
+        "n": 3
+      },
+      "baking": {
+        "median_pct": 9.120465147511837,
+        "wins": 0,
+        "n": 3
+      },
+      "scene": {
+        "median_pct": 16.039253694345778,
+        "wins": 1,
+        "n": 3
+      }
+    },
+    "passed": false
+  },
+  "gate_vs_stock-q4": {
+    "median_pct": 9.846404298289357,
+    "wins": 4,
+    "n": 12,
+    "byTask": {
+      "garden": {
+        "median_pct": 9.10378834703347,
+        "wins": 1,
+        "n": 3
+      },
+      "train": {
+        "median_pct": 6.5702926396698835,
+        "wins": 1,
+        "n": 3
+      },
+      "baking": {
+        "median_pct": 14.741840717942733,
+        "wins": 1,
+        "n": 3
+      },
+      "scene": {
+        "median_pct": 11.882837183425622,
+        "wins": 1,
+        "n": 3
+      }
+    },
+    "passed": false
+  },
+  "holdout": {
+    "ref": "stock-q4",
+    "arms": {
+      "stock-q4": {
+        "n": 12,
+        "first_ms": 1069.0791665000033,
+        "ms": 7267.535478999998,
+        "tps": 7.645500871091251,
+        "tokens": [
+          48
+        ],
+        "drafts": 0,
+        "accepted": 0,
+        "matches": 12,
+        "time": {
+          "median_pct": 0,
+          "wins": 0,
+          "n": 12
+        },
+        "first_pct": 0,
+        "tps_pct": 0,
+        "pairs": [
+          {
+            "round": 1,
+            "task": "garden",
+            "match": true,
+            "total": 1,
+            "first": 1,
+            "decode": 1
+          },
+          {
+            "round": 1,
+            "task": "train",
+            "match": true,
+            "total": 1,
+            "first": 1,
+            "decode": 1
+          },
+          {
+            "round": 1,
+            "task": "baking",
+            "match": true,
+            "total": 1,
+            "first": 1,
+            "decode": 1
+          },
+          {
+            "round": 1,
+            "task": "scene",
+            "match": true,
+            "total": 1,
+            "first": 1,
+            "decode": 1
+          },
+          {
+            "round": 2,
+            "task": "train",
+            "match": true,
+            "total": 1,
+            "first": 1,
+            "decode": 1
+          },
+          {
+            "round": 2,
+            "task": "baking",
+            "match": true,
+            "total": 1,
+            "first": 1,
+            "decode": 1
+          },
+          {
+            "round": 2,
+            "task": "scene",
+            "match": true,
+            "total": 1,
+            "first": 1,
+            "decode": 1
+          },
+          {
+            "round": 2,
+            "task": "garden",
+            "match": true,
+            "total": 1,
+            "first": 1,
+            "decode": 1
+          },
+          {
+            "round": 3,
+            "task": "baking",
+            "match": true,
+            "total": 1,
+            "first": 1,
+            "decode": 1
+          },
+          {
+            "round": 3,
+            "task": "scene",
+            "match": true,
+            "total": 1,
+            "first": 1,
+            "decode": 1
+          },
+          {
+            "round": 3,
+            "task": "garden",
+            "match": true,
+            "total": 1,
+            "first": 1,
+            "decode": 1
+          },
+          {
+            "round": 3,
+            "task": "train",
+            "match": true,
+            "total": 1,
+            "first": 1,
+            "decode": 1
+          }
+        ]
+      },
+      "native-q4": {
+        "n": 12,
+        "first_ms": 1124.3643334999942,
+        "ms": 6776.528770500008,
+        "tps": 8.546577821230423,
+        "tokens": [
+          48
+        ],
+        "drafts": 0,
+        "accepted": 0,
+        "matches": 12,
+        "time": {
+          "median_pct": -1.8965874547780648,
+          "wins": 7,
+          "n": 12
+        },
+        "first_pct": 10.875760784230115,
+        "tps_pct": 6.36374765412655,
+        "pairs": [
+          {
+            "round": 1,
+            "task": "garden",
+            "match": true,
+            "total": 0.722290378090286,
+            "first": 1.156390056509189,
+            "decode": 1.4653610913503412
+          },
+          {
+            "round": 1,
+            "task": "train",
+            "match": true,
+            "total": 0.9873345623997369,
+            "first": 1.3087965855334303,
+            "decode": 1.0740651626047768
+          },
+          {
+            "round": 1,
+            "task": "baking",
+            "match": true,
+            "total": 0.8599207775804374,
+            "first": 0.9833246641323313,
+            "decode": 1.1927559067043307
+          },
+          {
+            "round": 1,
+            "task": "scene",
+            "match": true,
+            "total": 0.7447460178562303,
+            "first": 0.7235324477459145,
+            "decode": 1.3378004787113997
+          },
+          {
+            "round": 2,
+            "task": "train",
+            "match": true,
+            "total": 1.6053348749188268,
+            "first": 1.6249273225697958,
+            "decode": 0.6250186592485577
+          },
+          {
+            "round": 2,
+            "task": "baking",
+            "match": true,
+            "total": 1.145335022294496,
+            "first": 1.20146195018479,
+            "decode": 0.8784821873188003
+          },
+          {
+            "round": 2,
+            "task": "scene",
+            "match": true,
+            "total": 0.9747336885047018,
+            "first": 1.1099680450432108,
+            "decode": 1.0532097904777542
+          },
+          {
+            "round": 2,
+            "task": "garden",
+            "match": true,
+            "total": 1.1127187100541875,
+            "first": 1.2947214218605818,
+            "decode": 0.9255581010568252
+          },
+          {
+            "round": 3,
+            "task": "baking",
+            "match": true,
+            "total": 1.0165883646121199,
+            "first": 1.0644125269261437,
+            "decode": 0.9953356231788436
+          },
+          {
+            "round": 3,
+            "task": "scene",
+            "match": true,
+            "total": 0.8589602606842005,
+            "first": 0.9741432287682779,
+            "decode": 1.1878730244870037
+          },
+          {
+            "round": 3,
+            "task": "garden",
+            "match": true,
+            "total": 1.0839011068493811,
+            "first": 1.1075471706413913,
+            "decode": 0.9258021853893389
+          },
+          {
+            "round": 3,
+            "task": "train",
+            "match": true,
+            "total": 0.9612247182477711,
+            "first": 1.105604916907948,
+            "decode": 1.0836460767670424
+          }
+        ]
+      },
+      "joined-q4": {
+        "n": 12,
+        "first_ms": 1081.4748954999923,
+        "ms": 7466.834562499993,
+        "tps": 7.516928283599051,
+        "tokens": [
+          48
+        ],
+        "drafts": 0,
+        "accepted": 0,
+        "matches": 12,
+        "time": {
+          "median_pct": 9.846404298289357,
+          "wins": 4,
+          "n": 12
+        },
+        "first_pct": 3.402867217045147,
+        "tps_pct": -5.09044633811,
+        "pairs": [
+          {
+            "round": 1,
+            "task": "garden",
+            "match": true,
+            "total": 0.47163957165591636,
+            "first": 1.048909458933316,
+            "decode": 2.3887608943420124
+          },
+          {
+            "round": 1,
+            "task": "train",
+            "match": true,
+            "total": 1.1058902024954524,
+            "first": 1.5040255121162622,
+            "decode": 0.9650913744464974
+          },
+          {
+            "round": 1,
+            "task": "baking",
+            "match": true,
+            "total": 0.938349552395874,
+            "first": 1.019147885407587,
+            "decode": 1.0819521524259625
+          },
+          {
+            "round": 1,
+            "task": "scene",
+            "match": true,
+            "total": 0.5097374562359667,
+            "first": 0.4531154153184253,
+            "decode": 1.9339496641702447
+          },
+          {
+            "round": 2,
+            "task": "train",
+            "match": true,
+            "total": 1.0657029263966988,
+            "first": 1.1017816323924605,
+            "decode": 0.9471571473347359
+          },
+          {
+            "round": 2,
+            "task": "baking",
+            "match": true,
+            "total": 1.1474184071794273,
+            "first": 0.8850581705596113,
+            "decode": 0.8473307184807042
+          },
+          {
+            "round": 2,
+            "task": "scene",
+            "match": true,
+            "total": 1.131073697648225,
+            "first": 0.9998568085356879,
+            "decode": 0.865367307834204
+          },
+          {
+            "round": 2,
+            "task": "garden",
+            "match": true,
+            "total": 1.0910378834703347,
+            "first": 1.3139688577553656,
+            "decode": 0.9510339259030641
+          },
+          {
+            "round": 3,
+            "task": "baking",
+            "match": true,
+            "total": 1.521502060716488,
+            "first": 0.6639725831043178,
+            "decode": 0.5763961990884305
+          },
+          {
+            "round": 3,
+            "task": "scene",
+            "match": true,
+            "total": 1.1188283718342562,
+            "first": 1.0939212380823815,
+            "decode": 0.8908445696960723
+          },
+          {
+            "round": 3,
+            "task": "garden",
+            "match": true,
+            "total": 1.3014057436326367,
+            "first": 1.387238003172023,
+            "decode": 0.7765366734388374
+          },
+          {
+            "round": 3,
+            "task": "train",
+            "match": true,
+            "total": 0.7915626189248881,
+            "first": 0.9263682240714015,
+            "decode": 1.3232836747461585
+          }
+        ],
+        "vs_native": {
+          "median_pct": 4.651183467790299,
+          "wins": 5,
+          "n": 12
+        }
+      }
+    }
+  }
+}

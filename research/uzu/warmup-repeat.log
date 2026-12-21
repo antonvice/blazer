@@ -1,0 +1,65 @@
+Ready in 6.44 s, 6.88 GB allocated on Apple M4
+{
+  task: null,
+  round: 0,
+  arm: 'uzu',
+  ms: 1191.3344579999994,
+  ttft: 130,
+  n: 6,
+  input: 24,
+  rate: 4.7110502842073965,
+  gpu: undefined,
+  ids: undefined,
+  sha: '9739d43ee5eabb841aebb9a3b1be14bcb7434f4fac41ca05f676723afca7f48f',
+  trimmed: '9739d43ee5eabb841aebb9a3b1be14bcb7434f4fac41ca05f676723afca7f48f',
+  load: 10.96533203125,
+  end: '2026-12-17T15:44:10.810Z'
+}
+{
+  task: null,
+  round: 0,
+  arm: 'mojo',
+  ms: 1168.5309159999997,
+  ttft: 622.980458,
+  n: 6,
+  input: 24,
+  rate: 9.165055086435292,
+  gpu: 987.0615415275097,
+  ids: '5c788ad4155c5821836f958ec29570d2f6afebcc737f8d717dd689f073d7a02d',
+  sha: '9739d43ee5eabb841aebb9a3b1be14bcb7434f4fac41ca05f676723afca7f48f',
+  trimmed: '9739d43ee5eabb841aebb9a3b1be14bcb7434f4fac41ca05f676723afca7f48f',
+  load: 10.96533203125,
+  end: '2026-12-17T15:44:11.985Z'
+}
+{
+  task: null,
+  round: 0,
+  arm: 'sdot',
+  ms: 1625.2327920000007,
+  ttft: 711.302834,
+  n: 6,
+  input: 24,
+  rate: 5.470878765088031,
+  gpu: 695.9673753008246,
+  ids: '5c788ad4155c5821836f958ec29570d2f6afebcc737f8d717dd689f073d7a02d',
+  sha: '9739d43ee5eabb841aebb9a3b1be14bcb7434f4fac41ca05f676723afca7f48f',
+  trimmed: '9739d43ee5eabb841aebb9a3b1be14bcb7434f4fac41ca05f676723afca7f48f',
+  load: 10.8876953125,
+  end: '2026-12-17T15:44:13.611Z'
+}
+{
+  task: null,
+  round: 0,
+  arm: 'packed',
+  ms: 3016.626250000001,
+  ttft: 567.535375,
+  n: 6,
+  input: 24,
+  rate: 2.041573896272835,
+  gpu: 2778.157500550151,
+  ids: '5c788ad4155c5821836f958ec29570d2f6afebcc737f8d717dd689f073d7a02d',
+  sha: '9739d43ee5eabb841aebb9a3b1be14bcb7434f4fac41ca05f676723afca7f48f',
+  trimmed: '9739d43ee5eabb841aebb9a3b1be14bcb7434f4fac41ca05f676723afca7f48f',
+  load: 10.8876953125,
+  end: '2026-12-17T15:44:16.628Z'
+}

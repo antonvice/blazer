@@ -1,0 +1,66 @@
+--- experiments/trellis.mm
++++ experiments/trellis.mm
+@@ -161,18 +161,8 @@
+     int pos=0,count=0,rows=2,promptSize=0;
+     Buffer partial;
+     const bool scan=layered&&getenv("LAB_SCAN")&&[gpu.name isEqualToString:@"Apple M4"];
+-    const bool m4=layered&&[gpu.name isEqualToString:@"Apple M4"];
+-    const bool fastDecode=m4&&getenv("LAB_FAST_DECODE")&&!strcmp(getenv("LAB_FAST_DECODE"),"1");
+-    // Scheduling is independent of the experimental projection kernels.
+-    int submission()const{
+-        auto s=getenv("LAB_SUBMIT_AFTER");
+-        if(!m4||!s)return fastDecode?2:0;
+-        if(*s<'0'||*s>'2'||s[1])throw std::runtime_error("LAB_SUBMIT_AFTER must be 0, 1 or 2");
+-        return *s-'0';
+-    }
+-    const int submitAfter=submission();
+-    int splitSteps=0;
+-    double splitGap=0;
++    const bool fastDecode=layered&&[gpu.name isEqualToString:@"Apple M4"]&&
++        getenv("LAB_FAST_DECODE")&&!strcmp(getenv("LAB_FAST_DECODE"),"1");
+     int parts=0,width=0,capacity=B;
+     // M4 sweep in research/uzu-prompt. Charge narrower tiles for extra tape reads.
+     int tileWidth(int n)const{
+@@ -530,9 +520,9 @@
+             layer=&l;
+             if(trace&&(rows||count>1))sample("embedding",x,K*count*4);
+             lab_qwen_block(&builder,nullptr,l.recurrent,0);
+-            // Let the GPU start while the CPU encodes the remaining layers.
++            // Let the GPU start while the CPU encodes the remaining 30 layers.
+             // Both buffers use one ordered queue. Only the last needs a host wait.
+-            if(submitAfter&&layer==&layers[submitAfter-1]&&rows&&count==1&&pos>=promptSize&&!trace){
++            if(fastDecode&&layer==&layers[1]&&rows&&count==1&&!prompt()&&!trace){
+                 [enc endEncoding];first=cmd;[first commit];
+                 cmd=[queue commandBuffer];enc=[cmd computeCommandEncoder];
+             }
+@@ -638,11 +628,9 @@
+                 s.projection=nil;
+             }
+             double begin=first?first.GPUStartTime:cmd.GPUStartTime;
+-            double gap=first?1000*(cmd.GPUStartTime-first.GPUEndTime):0;
+-            if(first){splitSteps++;splitGap+=gap;}
+             if(profile)std::cerr<<Json{{"tokens",n},{"position",pos},{"gpu_start",begin},
+                 {"gpu_end",cmd.GPUEndTime},{"wait_ms",Ms(Clock::now()-submitted).count()},
+-                {"split_gap_ms",gap}}.dump()<<'\n';
++                {"split_gap_ms",first?1000*(cmd.GPUStartTime-first.GPUEndTime):0}}.dump()<<'\n';
+             gpuMs+=1000*(cmd.GPUEndTime-begin);
+             pos+=n;
+             return output?*(int*)winner.contents:-1;
+@@ -741,7 +729,7 @@
+                     throw std::runtime_error("empty or over 1024 tokens including output");
+                 string key=chat?"chat":req.value("session","");
+                 if(!key.empty()&&!layered)throw std::runtime_error("sessions require layered prefill");
+-                run.promptSize=n;run.pos=0;run.gpuMs=0;run.splitSteps=0;run.splitGap=0;
++                run.promptSize=n;run.pos=0;run.gpuMs=0;
+                 auto cache=key.empty()?nullptr:&sessions.get(key,run,ids);
+                 int next=cache?cache->restore(run,ids):-1;
+                 int reused=run.pos;
+@@ -780,8 +768,6 @@
+                 double ms=Ms(Clock::now()-start).count();
+                 Json result={{"text",text},{"tokens",tokens},{"prompt_tokens",n},{"ms",ms},
+                     {"ttft_ms",Ms(first-start).count()},{"gpu_ms",run.gpuMs},{"ids",std::vector<int>(ids,ids+n)}};
+-                if(run.submitAfter)result["submission"]={{"after",run.submitAfter},{"steps",run.splitSteps},
+-                    {"gap_ms",run.splitGap},{"fast_projections",run.fastDecode}};
+                 if(run.useSME){result["sme_ms"]=run.smeMs;result["sme_tiles"]=run.smeCalls;}
+                 if(chat){
+                     transcript=prompt+text+"<|im_end|>\n";

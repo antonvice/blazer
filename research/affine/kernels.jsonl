@@ -1,0 +1,360 @@
+{"engine": "mlx", "bits": 2, "role": "gate", "repeat": 0, "ms": 4.7712503001093864}
+{"engine": "mlx", "bits": 2, "role": "gate", "repeat": 1, "ms": 3.7857908755540848}
+{"engine": "mlx", "bits": 2, "role": "gate", "repeat": 2, "ms": 3.331291489303112}
+{"engine": "mlx", "bits": 2, "role": "gate", "repeat": 3, "ms": 3.3596670255064964}
+{"engine": "mlx", "bits": 2, "role": "gate", "repeat": 4, "ms": 3.387625329196453}
+{"engine": "mlx", "bits": 2, "role": "gate", "repeat": 5, "ms": 2.592291682958603}
+{"engine": "mlx", "bits": 2, "role": "gate", "repeat": 6, "ms": 2.547208219766617}
+{"engine": "mlx", "bits": 2, "role": "gate", "repeat": 7, "ms": 3.08991689234972}
+{"engine": "mlx", "bits": 2, "role": "gate", "repeat": 8, "ms": 2.8114160522818565}
+{"engine": "mlx", "bits": 2, "role": "gate", "repeat": 9, "ms": 2.4924157187342644}
+{"engine": "mlx", "bits": 2, "role": "gate", "repeat": 10, "ms": 2.5706253945827484}
+{"engine": "mlx", "bits": 2, "role": "gate", "repeat": 11, "ms": 2.6354165747761726}
+{"engine": "mlx", "bits": 2, "role": "gate", "repeat": 12, "ms": 2.613624557852745}
+{"engine": "mlx", "bits": 2, "role": "gate", "repeat": 13, "ms": 2.674708142876625}
+{"engine": "mlx", "bits": 2, "role": "gate", "repeat": 14, "ms": 2.5056665763258934}
+{"engine": "mlx", "bits": 2, "role": "down", "repeat": 0, "ms": 2.6356251910328865}
+{"engine": "mlx", "bits": 2, "role": "down", "repeat": 1, "ms": 2.559749409556389}
+{"engine": "mlx", "bits": 2, "role": "down", "repeat": 2, "ms": 2.63924989849329}
+{"engine": "mlx", "bits": 2, "role": "down", "repeat": 3, "ms": 2.612709067761898}
+{"engine": "mlx", "bits": 2, "role": "down", "repeat": 4, "ms": 2.744000405073166}
+{"engine": "mlx", "bits": 2, "role": "down", "repeat": 5, "ms": 3.5727499052882195}
+{"engine": "mlx", "bits": 2, "role": "down", "repeat": 6, "ms": 2.600874751806259}
+{"engine": "mlx", "bits": 2, "role": "down", "repeat": 7, "ms": 2.5817500427365303}
+{"engine": "mlx", "bits": 2, "role": "down", "repeat": 8, "ms": 2.5720829144120216}
+{"engine": "mlx", "bits": 2, "role": "down", "repeat": 9, "ms": 2.553374506533146}
+{"engine": "mlx", "bits": 2, "role": "down", "repeat": 10, "ms": 2.550874836742878}
+{"engine": "mlx", "bits": 2, "role": "down", "repeat": 11, "ms": 2.606417052447796}
+{"engine": "mlx", "bits": 2, "role": "down", "repeat": 12, "ms": 2.6906663551926613}
+{"engine": "mlx", "bits": 2, "role": "down", "repeat": 13, "ms": 2.5532925501465797}
+{"engine": "mlx", "bits": 2, "role": "down", "repeat": 14, "ms": 2.592790871858597}
+{"engine": "mlx", "bits": 2, "role": "head", "repeat": 0, "ms": 2.3999596014618874}
+{"engine": "mlx", "bits": 2, "role": "head", "repeat": 1, "ms": 2.290166914463043}
+{"engine": "mlx", "bits": 2, "role": "head", "repeat": 2, "ms": 2.2482499480247498}
+{"engine": "mlx", "bits": 2, "role": "head", "repeat": 3, "ms": 2.4031251668930054}
+{"engine": "mlx", "bits": 2, "role": "head", "repeat": 4, "ms": 2.3948336020112038}
+{"engine": "mlx", "bits": 2, "role": "head", "repeat": 5, "ms": 3.596874885261059}
+{"engine": "mlx", "bits": 2, "role": "head", "repeat": 6, "ms": 2.3436667397618294}
+{"engine": "mlx", "bits": 2, "role": "head", "repeat": 7, "ms": 2.331957221031189}
+{"engine": "mlx", "bits": 2, "role": "head", "repeat": 8, "ms": 2.239542081952095}
+{"engine": "mlx", "bits": 2, "role": "head", "repeat": 9, "ms": 2.38687451928854}
+{"engine": "mlx", "bits": 2, "role": "head", "repeat": 10, "ms": 2.5274576619267464}
+{"engine": "mlx", "bits": 2, "role": "head", "repeat": 11, "ms": 2.54204124212265}
+{"engine": "mlx", "bits": 2, "role": "head", "repeat": 12, "ms": 2.5390414521098137}
+{"engine": "mlx", "bits": 2, "role": "head", "repeat": 13, "ms": 2.670000307261944}
+{"engine": "mlx", "bits": 2, "role": "head", "repeat": 14, "ms": 2.479417249560356}
+{"bits":2,"engine":"mojo","gpu":3.620999865233898,"ms":3.913333,"repeat":0,"role":"gate"}
+{"bits":2,"engine":"mojo","gpu":3.864666447043419,"ms":4.340209,"repeat":1,"role":"gate"}
+{"bits":2,"engine":"mojo","gpu":3.8227504119277,"ms":4.325125,"repeat":2,"role":"gate"}
+{"bits":2,"engine":"mojo","gpu":3.6162910982966423,"ms":3.87825,"repeat":3,"role":"gate"}
+{"bits":2,"engine":"mojo","gpu":3.4261252731084824,"ms":3.689625,"repeat":4,"role":"gate"}
+{"bits":2,"engine":"mojo","gpu":3.4597916528582573,"ms":3.990292,"repeat":5,"role":"gate"}
+{"bits":2,"engine":"mojo","gpu":3.618083894252777,"ms":3.891083,"repeat":6,"role":"gate"}
+{"bits":2,"engine":"mojo","gpu":4.886209033429623,"ms":5.153792,"repeat":7,"role":"gate"}
+{"bits":2,"engine":"mojo","gpu":3.1869998201727867,"ms":3.451417,"repeat":8,"role":"gate"}
+{"bits":2,"engine":"mojo","gpu":3.214167430996895,"ms":3.504541,"repeat":9,"role":"gate"}
+{"bits":2,"engine":"mojo","gpu":3.6284998059272766,"ms":3.93125,"repeat":10,"role":"gate"}
+{"bits":2,"engine":"mojo","gpu":3.622249700129032,"ms":3.935709,"repeat":11,"role":"gate"}
+{"bits":2,"engine":"mojo","gpu":3.350166603922844,"ms":3.640292,"repeat":12,"role":"gate"}
+{"bits":2,"engine":"mojo","gpu":3.186500631272793,"ms":3.473416,"repeat":13,"role":"gate"}
+{"bits":2,"engine":"mojo","gpu":3.4599993377923965,"ms":3.756667,"repeat":14,"role":"gate"}
+{"bits":2,"engine":"mojo","gpu":4.168291576206684,"ms":4.3755,"repeat":0,"role":"down"}
+{"bits":2,"engine":"mojo","gpu":3.6965003237128258,"ms":3.9575,"repeat":1,"role":"down"}
+{"bits":2,"engine":"mojo","gpu":3.1423335894942284,"ms":3.428084,"repeat":2,"role":"down"}
+{"bits":2,"engine":"mojo","gpu":3.749249503016472,"ms":4.100209,"repeat":3,"role":"down"}
+{"bits":2,"engine":"mojo","gpu":3.628666512668133,"ms":3.992291,"repeat":4,"role":"down"}
+{"bits":2,"engine":"mojo","gpu":3.5738330334424973,"ms":3.884083,"repeat":5,"role":"down"}
+{"bits":2,"engine":"mojo","gpu":3.576332703232765,"ms":3.881792,"repeat":6,"role":"down"}
+{"bits":2,"engine":"mojo","gpu":3.8200831040740013,"ms":4.112459,"repeat":7,"role":"down"}
+{"bits":2,"engine":"mojo","gpu":4.230082966387272,"ms":4.747166,"repeat":8,"role":"down"}
+{"bits":2,"engine":"mojo","gpu":5.135833285748959,"ms":5.584708,"repeat":9,"role":"down"}
+{"bits":2,"engine":"mojo","gpu":4.155750386416912,"ms":4.542125,"repeat":10,"role":"down"}
+{"bits":2,"engine":"mojo","gpu":5.354541353881359,"ms":5.723209,"repeat":11,"role":"down"}
+{"bits":2,"engine":"mojo","gpu":5.039541982114315,"ms":5.355833,"repeat":12,"role":"down"}
+{"bits":2,"engine":"mojo","gpu":4.159083589911461,"ms":4.4519590000000004,"repeat":13,"role":"down"}
+{"bits":2,"engine":"mojo","gpu":6.069875322282314,"ms":6.40025,"repeat":14,"role":"down"}
+{"bits":2,"engine":"mojo","gpu":6.707792170345783,"ms":7.406625,"repeat":0,"role":"head"}
+{"bits":2,"engine":"mojo","gpu":3.5507911816239357,"ms":3.996625,"repeat":1,"role":"head"}
+{"bits":2,"engine":"mojo","gpu":4.576166160404682,"ms":5.045,"repeat":2,"role":"head"}
+{"bits":2,"engine":"mojo","gpu":4.574041813611984,"ms":5.077416,"repeat":3,"role":"head"}
+{"bits":2,"engine":"mojo","gpu":4.5003751292824745,"ms":5.001625,"repeat":4,"role":"head"}
+{"bits":2,"engine":"mojo","gpu":6.891124881803989,"ms":7.421708,"repeat":5,"role":"head"}
+{"bits":2,"engine":"mojo","gpu":6.5652914345264435,"ms":7.1195,"repeat":6,"role":"head"}
+{"bits":2,"engine":"mojo","gpu":5.869416519999504,"ms":6.428875,"repeat":7,"role":"head"}
+{"bits":2,"engine":"mojo","gpu":7.264374755322933,"ms":7.968292,"repeat":8,"role":"head"}
+{"bits":2,"engine":"mojo","gpu":4.576750099658966,"ms":5.174292,"repeat":9,"role":"head"}
+{"bits":2,"engine":"mojo","gpu":8.368750102818012,"ms":9.157167,"repeat":10,"role":"head"}
+{"bits":2,"engine":"mojo","gpu":8.353999815881252,"ms":10.250917,"repeat":11,"role":"head"}
+{"bits":2,"engine":"mojo","gpu":8.470334112644196,"ms":9.1925,"repeat":12,"role":"head"}
+{"bits":2,"engine":"mojo","gpu":7.001499645411968,"ms":7.692708,"repeat":13,"role":"head"}
+{"bits":2,"engine":"mojo","gpu":11.773374862968922,"ms":12.426666,"repeat":14,"role":"head"}
+{"bits":4,"engine":"mojo","gpu":4.307875409722328,"ms":4.560042,"repeat":0,"role":"gate"}
+{"bits":4,"engine":"mojo","gpu":4.803875461220741,"ms":5.316791,"repeat":1,"role":"gate"}
+{"bits":4,"engine":"mojo","gpu":5.696374922990799,"ms":5.942,"repeat":2,"role":"gate"}
+{"bits":4,"engine":"mojo","gpu":4.265083000063896,"ms":4.532042,"repeat":3,"role":"gate"}
+{"bits":4,"engine":"mojo","gpu":4.644792526960373,"ms":5.141292,"repeat":4,"role":"gate"}
+{"bits":4,"engine":"mojo","gpu":4.148125648498535,"ms":4.393875,"repeat":5,"role":"gate"}
+{"bits":4,"engine":"mojo","gpu":4.357875324785709,"ms":4.606084,"repeat":6,"role":"gate"}
+{"bits":4,"engine":"mojo","gpu":4.180249758064747,"ms":4.43925,"repeat":7,"role":"gate"}
+{"bits":4,"engine":"mojo","gpu":4.278874956071377,"ms":4.781917,"repeat":8,"role":"gate"}
+{"bits":4,"engine":"mojo","gpu":4.829125478863716,"ms":5.511667,"repeat":9,"role":"gate"}
+{"bits":4,"engine":"mojo","gpu":4.153958521783352,"ms":4.420542,"repeat":10,"role":"gate"}
+{"bits":4,"engine":"mojo","gpu":4.159749485552311,"ms":4.412584,"repeat":11,"role":"gate"}
+{"bits":4,"engine":"mojo","gpu":4.169249907135963,"ms":4.419667,"repeat":12,"role":"gate"}
+{"bits":4,"engine":"mojo","gpu":4.304041154682636,"ms":4.569792,"repeat":13,"role":"gate"}
+{"bits":4,"engine":"mojo","gpu":4.159333184361458,"ms":4.415334,"repeat":14,"role":"gate"}
+{"bits":4,"engine":"mojo","gpu":4.895541816949844,"ms":5.588666,"repeat":0,"role":"down"}
+{"bits":4,"engine":"mojo","gpu":5.221999250352383,"ms":6.135709,"repeat":1,"role":"down"}
+{"bits":4,"engine":"mojo","gpu":4.255999810993671,"ms":4.524834,"repeat":2,"role":"down"}
+{"bits":4,"engine":"mojo","gpu":4.704874940216541,"ms":5.281417,"repeat":3,"role":"down"}
+{"bits":4,"engine":"mojo","gpu":4.171124659478664,"ms":4.467042,"repeat":4,"role":"down"}
+{"bits":4,"engine":"mojo","gpu":4.517541266977787,"ms":4.791708,"repeat":5,"role":"down"}
+{"bits":4,"engine":"mojo","gpu":4.3402910232543945,"ms":4.817167,"repeat":6,"role":"down"}
+{"bits":4,"engine":"mojo","gpu":5.864333361387253,"ms":6.22,"repeat":7,"role":"down"}
+{"bits":4,"engine":"mojo","gpu":4.3412502855062485,"ms":4.676584,"repeat":8,"role":"down"}
+{"bits":4,"engine":"mojo","gpu":4.599500447511673,"ms":4.909917,"repeat":9,"role":"down"}
+{"bits":4,"engine":"mojo","gpu":4.45024948567152,"ms":4.750583,"repeat":10,"role":"down"}
+{"bits":4,"engine":"mojo","gpu":5.344292148947716,"ms":6.149416,"repeat":11,"role":"down"}
+{"bits":4,"engine":"mojo","gpu":4.6677496284246445,"ms":5.003166,"repeat":12,"role":"down"}
+{"bits":4,"engine":"mojo","gpu":4.623332992196083,"ms":4.947709,"repeat":13,"role":"down"}
+{"bits":4,"engine":"mojo","gpu":6.224249489605427,"ms":6.618833,"repeat":14,"role":"down"}
+{"bits":4,"engine":"mojo","gpu":4.939083941280842,"ms":5.202875,"repeat":0,"role":"head"}
+{"bits":4,"engine":"mojo","gpu":4.037083126604557,"ms":4.520625,"repeat":1,"role":"head"}
+{"bits":4,"engine":"mojo","gpu":3.473999910056591,"ms":3.904667,"repeat":2,"role":"head"}
+{"bits":4,"engine":"mojo","gpu":3.9104167371988297,"ms":4.41625,"repeat":3,"role":"head"}
+{"bits":4,"engine":"mojo","gpu":4.240250214934349,"ms":5.112208,"repeat":4,"role":"head"}
+{"bits":4,"engine":"mojo","gpu":3.6593740805983543,"ms":3.901667,"repeat":5,"role":"head"}
+{"bits":4,"engine":"mojo","gpu":3.5366248339414597,"ms":3.797375,"repeat":6,"role":"head"}
+{"bits":4,"engine":"mojo","gpu":3.6492496728897095,"ms":3.995292,"repeat":7,"role":"head"}
+{"bits":4,"engine":"mojo","gpu":3.9365002885460854,"ms":4.64575,"repeat":8,"role":"head"}
+{"bits":4,"engine":"mojo","gpu":3.6350833252072334,"ms":3.833291,"repeat":9,"role":"head"}
+{"bits":4,"engine":"mojo","gpu":3.5183336585760117,"ms":3.801584,"repeat":10,"role":"head"}
+{"bits":4,"engine":"mojo","gpu":3.6636246368288994,"ms":3.910208,"repeat":11,"role":"head"}
+{"bits":4,"engine":"mojo","gpu":4.272874444723129,"ms":5.079042,"repeat":12,"role":"head"}
+{"bits":4,"engine":"mojo","gpu":3.547833301126957,"ms":3.799709,"repeat":13,"role":"head"}
+{"bits":4,"engine":"mojo","gpu":3.5176249220967293,"ms":3.774333,"repeat":14,"role":"head"}
+{"engine": "mlx", "bits": 4, "role": "gate", "repeat": 0, "ms": 6.997666321694851}
+{"engine": "mlx", "bits": 4, "role": "gate", "repeat": 1, "ms": 4.576374776661396}
+{"engine": "mlx", "bits": 4, "role": "gate", "repeat": 2, "ms": 4.595290869474411}
+{"engine": "mlx", "bits": 4, "role": "gate", "repeat": 3, "ms": 4.449749365448952}
+{"engine": "mlx", "bits": 4, "role": "gate", "repeat": 4, "ms": 4.419166594743729}
+{"engine": "mlx", "bits": 4, "role": "gate", "repeat": 5, "ms": 4.5157913118600845}
+{"engine": "mlx", "bits": 4, "role": "gate", "repeat": 6, "ms": 4.514167085289955}
+{"engine": "mlx", "bits": 4, "role": "gate", "repeat": 7, "ms": 6.0125840827822685}
+{"engine": "mlx", "bits": 4, "role": "gate", "repeat": 8, "ms": 4.710666835308075}
+{"engine": "mlx", "bits": 4, "role": "gate", "repeat": 9, "ms": 4.5637087896466255}
+{"engine": "mlx", "bits": 4, "role": "gate", "repeat": 10, "ms": 4.574500024318695}
+{"engine": "mlx", "bits": 4, "role": "gate", "repeat": 11, "ms": 4.504208452999592}
+{"engine": "mlx", "bits": 4, "role": "gate", "repeat": 12, "ms": 4.646792076528072}
+{"engine": "mlx", "bits": 4, "role": "gate", "repeat": 13, "ms": 4.499457776546478}
+{"engine": "mlx", "bits": 4, "role": "gate", "repeat": 14, "ms": 5.83062507212162}
+{"engine": "mlx", "bits": 4, "role": "down", "repeat": 0, "ms": 4.530333913862705}
+{"engine": "mlx", "bits": 4, "role": "down", "repeat": 1, "ms": 4.700667224824429}
+{"engine": "mlx", "bits": 4, "role": "down", "repeat": 2, "ms": 4.622084088623524}
+{"engine": "mlx", "bits": 4, "role": "down", "repeat": 3, "ms": 5.023375153541565}
+{"engine": "mlx", "bits": 4, "role": "down", "repeat": 4, "ms": 5.317624658346176}
+{"engine": "mlx", "bits": 4, "role": "down", "repeat": 5, "ms": 4.819249734282494}
+{"engine": "mlx", "bits": 4, "role": "down", "repeat": 6, "ms": 4.597249440848827}
+{"engine": "mlx", "bits": 4, "role": "down", "repeat": 7, "ms": 4.564667120575905}
+{"engine": "mlx", "bits": 4, "role": "down", "repeat": 8, "ms": 4.680249840021133}
+{"engine": "mlx", "bits": 4, "role": "down", "repeat": 9, "ms": 4.621958360075951}
+{"engine": "mlx", "bits": 4, "role": "down", "repeat": 10, "ms": 5.392874591052532}
+{"engine": "mlx", "bits": 4, "role": "down", "repeat": 11, "ms": 5.1026251167058945}
+{"engine": "mlx", "bits": 4, "role": "down", "repeat": 12, "ms": 4.701000638306141}
+{"engine": "mlx", "bits": 4, "role": "down", "repeat": 13, "ms": 4.749249666929245}
+{"engine": "mlx", "bits": 4, "role": "down", "repeat": 14, "ms": 4.782167263329029}
+{"engine": "mlx", "bits": 4, "role": "head", "repeat": 0, "ms": 4.399624653160572}
+{"engine": "mlx", "bits": 4, "role": "head", "repeat": 1, "ms": 5.229332484304905}
+{"engine": "mlx", "bits": 4, "role": "head", "repeat": 2, "ms": 5.312291905283928}
+{"engine": "mlx", "bits": 4, "role": "head", "repeat": 3, "ms": 6.285957992076874}
+{"engine": "mlx", "bits": 4, "role": "head", "repeat": 4, "ms": 6.489499472081661}
+{"engine": "mlx", "bits": 4, "role": "head", "repeat": 5, "ms": 6.54170848429203}
+{"engine": "mlx", "bits": 4, "role": "head", "repeat": 6, "ms": 4.4177500531077385}
+{"engine": "mlx", "bits": 4, "role": "head", "repeat": 7, "ms": 7.723791524767876}
+{"engine": "mlx", "bits": 4, "role": "head", "repeat": 8, "ms": 7.48154241591692}
+{"engine": "mlx", "bits": 4, "role": "head", "repeat": 9, "ms": 6.418625824153423}
+{"engine": "mlx", "bits": 4, "role": "head", "repeat": 10, "ms": 7.751749828457832}
+{"engine": "mlx", "bits": 4, "role": "head", "repeat": 11, "ms": 6.584250368177891}
+{"engine": "mlx", "bits": 4, "role": "head", "repeat": 12, "ms": 9.136250242590904}
+{"engine": "mlx", "bits": 4, "role": "head", "repeat": 13, "ms": 14.81595728546381}
+{"engine": "mlx", "bits": 4, "role": "head", "repeat": 14, "ms": 15.290000475943089}
+{"engine": "mlx", "bits": 4, "role": "gate", "repeat": 0, "ms": 4.4273752719163895}
+{"engine": "mlx", "bits": 4, "role": "gate", "repeat": 1, "ms": 5.071999505162239}
+{"engine": "mlx", "bits": 4, "role": "gate", "repeat": 2, "ms": 4.392041824758053}
+{"engine": "mlx", "bits": 4, "role": "gate", "repeat": 3, "ms": 4.552249796688557}
+{"engine": "mlx", "bits": 4, "role": "gate", "repeat": 4, "ms": 4.456374794244766}
+{"engine": "mlx", "bits": 4, "role": "gate", "repeat": 5, "ms": 4.5720841735601425}
+{"engine": "mlx", "bits": 4, "role": "gate", "repeat": 6, "ms": 5.758542567491531}
+{"engine": "mlx", "bits": 4, "role": "gate", "repeat": 7, "ms": 4.3984586372971535}
+{"engine": "mlx", "bits": 4, "role": "gate", "repeat": 8, "ms": 4.450208507478237}
+{"engine": "mlx", "bits": 4, "role": "gate", "repeat": 9, "ms": 4.476415924727917}
+{"engine": "mlx", "bits": 4, "role": "gate", "repeat": 10, "ms": 4.698500037193298}
+{"engine": "mlx", "bits": 4, "role": "gate", "repeat": 11, "ms": 4.4975001364946365}
+{"engine": "mlx", "bits": 4, "role": "gate", "repeat": 12, "ms": 4.600750282406807}
+{"engine": "mlx", "bits": 4, "role": "gate", "repeat": 13, "ms": 5.803417414426804}
+{"engine": "mlx", "bits": 4, "role": "gate", "repeat": 14, "ms": 4.398457705974579}
+{"engine": "mlx", "bits": 4, "role": "down", "repeat": 0, "ms": 4.4807493686676025}
+{"engine": "mlx", "bits": 4, "role": "down", "repeat": 1, "ms": 4.483667202293873}
+{"engine": "mlx", "bits": 4, "role": "down", "repeat": 2, "ms": 4.587708041071892}
+{"engine": "mlx", "bits": 4, "role": "down", "repeat": 3, "ms": 4.454499110579491}
+{"engine": "mlx", "bits": 4, "role": "down", "repeat": 4, "ms": 4.625166766345501}
+{"engine": "mlx", "bits": 4, "role": "down", "repeat": 5, "ms": 4.640250466763973}
+{"engine": "mlx", "bits": 4, "role": "down", "repeat": 6, "ms": 6.958541460335255}
+{"engine": "mlx", "bits": 4, "role": "down", "repeat": 7, "ms": 4.935166798532009}
+{"engine": "mlx", "bits": 4, "role": "down", "repeat": 8, "ms": 5.6870002299547195}
+{"engine": "mlx", "bits": 4, "role": "down", "repeat": 9, "ms": 6.88166543841362}
+{"engine": "mlx", "bits": 4, "role": "down", "repeat": 10, "ms": 4.748291335999966}
+{"engine": "mlx", "bits": 4, "role": "down", "repeat": 11, "ms": 8.468249812722206}
+{"engine": "mlx", "bits": 4, "role": "down", "repeat": 12, "ms": 7.056917063891888}
+{"engine": "mlx", "bits": 4, "role": "down", "repeat": 13, "ms": 6.954750046133995}
+{"engine": "mlx", "bits": 4, "role": "down", "repeat": 14, "ms": 8.241292089223862}
+{"engine": "mlx", "bits": 4, "role": "head", "repeat": 0, "ms": 19.793666899204254}
+{"engine": "mlx", "bits": 4, "role": "head", "repeat": 1, "ms": 17.41595845669508}
+{"engine": "mlx", "bits": 4, "role": "head", "repeat": 2, "ms": 7.748249918222427}
+{"engine": "mlx", "bits": 4, "role": "head", "repeat": 3, "ms": 7.7763330191373825}
+{"engine": "mlx", "bits": 4, "role": "head", "repeat": 4, "ms": 7.723459042608738}
+{"engine": "mlx", "bits": 4, "role": "head", "repeat": 5, "ms": 10.389333590865135}
+{"engine": "mlx", "bits": 4, "role": "head", "repeat": 6, "ms": 7.07087479531765}
+{"engine": "mlx", "bits": 4, "role": "head", "repeat": 7, "ms": 7.193416357040405}
+{"engine": "mlx", "bits": 4, "role": "head", "repeat": 8, "ms": 5.338374525308609}
+{"engine": "mlx", "bits": 4, "role": "head", "repeat": 9, "ms": 11.141874827444553}
+{"engine": "mlx", "bits": 4, "role": "head", "repeat": 10, "ms": 5.358542315661907}
+{"engine": "mlx", "bits": 4, "role": "head", "repeat": 11, "ms": 7.588915526866913}
+{"engine": "mlx", "bits": 4, "role": "head", "repeat": 12, "ms": 6.57433457672596}
+{"engine": "mlx", "bits": 4, "role": "head", "repeat": 13, "ms": 7.458625361323357}
+{"engine": "mlx", "bits": 4, "role": "head", "repeat": 14, "ms": 8.719583041965961}
+{"bits":4,"engine":"mojo","gpu":4.75633330643177,"ms":5.233333,"repeat":0,"role":"gate"}
+{"bits":4,"engine":"mojo","gpu":4.7554997727274895,"ms":5.21875,"repeat":1,"role":"gate"}
+{"bits":4,"engine":"mojo","gpu":4.65525034815073,"ms":5.142542,"repeat":2,"role":"gate"}
+{"bits":4,"engine":"mojo","gpu":4.9400003626942635,"ms":5.685084,"repeat":3,"role":"gate"}
+{"bits":4,"engine":"mojo","gpu":4.097875207662582,"ms":4.341792,"repeat":4,"role":"gate"}
+{"bits":4,"engine":"mojo","gpu":4.477041773498058,"ms":4.735083,"repeat":5,"role":"gate"}
+{"bits":4,"engine":"mojo","gpu":4.222624935209751,"ms":4.462542,"repeat":6,"role":"gate"}
+{"bits":4,"engine":"mojo","gpu":4.231875762343407,"ms":4.476459,"repeat":7,"role":"gate"}
+{"bits":4,"engine":"mojo","gpu":4.13933303207159,"ms":4.401584,"repeat":8,"role":"gate"}
+{"bits":4,"engine":"mojo","gpu":4.2268335819244385,"ms":4.476917,"repeat":9,"role":"gate"}
+{"bits":4,"engine":"mojo","gpu":5.693499930202961,"ms":5.946125,"repeat":10,"role":"gate"}
+{"bits":4,"engine":"mojo","gpu":4.165083169937134,"ms":4.405,"repeat":11,"role":"gate"}
+{"bits":4,"engine":"mojo","gpu":4.297624342143536,"ms":4.559375,"repeat":12,"role":"gate"}
+{"bits":4,"engine":"mojo","gpu":4.17724996805191,"ms":4.439709,"repeat":13,"role":"gate"}
+{"bits":4,"engine":"mojo","gpu":4.240000620484352,"ms":4.517292,"repeat":14,"role":"gate"}
+{"bits":4,"engine":"mojo","gpu":4.635166376829147,"ms":4.908584,"repeat":0,"role":"down"}
+{"bits":4,"engine":"mojo","gpu":4.199624992907047,"ms":4.446333,"repeat":1,"role":"down"}
+{"bits":4,"engine":"mojo","gpu":4.465125501155853,"ms":4.711916,"repeat":2,"role":"down"}
+{"bits":4,"engine":"mojo","gpu":4.270583391189575,"ms":4.556292,"repeat":3,"role":"down"}
+{"bits":4,"engine":"mojo","gpu":4.5268340036273,"ms":4.8005,"repeat":4,"role":"down"}
+{"bits":4,"engine":"mojo","gpu":6.890375167131424,"ms":7.185167,"repeat":5,"role":"down"}
+{"bits":4,"engine":"mojo","gpu":4.5049162581563,"ms":4.788125,"repeat":6,"role":"down"}
+{"bits":4,"engine":"mojo","gpu":7.293750531971455,"ms":7.615834,"repeat":7,"role":"down"}
+{"bits":4,"engine":"mojo","gpu":4.7288332134485245,"ms":5.00875,"repeat":8,"role":"down"}
+{"bits":4,"engine":"mojo","gpu":5.021832883358002,"ms":5.332708,"repeat":9,"role":"down"}
+{"bits":4,"engine":"mojo","gpu":8.942250162363052,"ms":9.555042,"repeat":10,"role":"down"}
+{"bits":4,"engine":"mojo","gpu":6.02429173886776,"ms":8.257416,"repeat":11,"role":"down"}
+{"bits":4,"engine":"mojo","gpu":12.110874988138676,"ms":12.581833,"repeat":12,"role":"down"}
+{"bits":4,"engine":"mojo","gpu":15.447749756276608,"ms":15.843708,"repeat":13,"role":"down"}
+{"bits":4,"engine":"mojo","gpu":33.36337488144636,"ms":33.834042,"repeat":14,"role":"down"}
+{"bits":4,"engine":"mojo","gpu":4.024500027298927,"ms":4.602292,"repeat":0,"role":"head"}
+{"bits":4,"engine":"mojo","gpu":3.9938753470778465,"ms":4.606125,"repeat":1,"role":"head"}
+{"bits":4,"engine":"mojo","gpu":3.572000190615654,"ms":3.8415,"repeat":2,"role":"head"}
+{"bits":4,"engine":"mojo","gpu":3.8522491231560707,"ms":4.175542,"repeat":3,"role":"head"}
+{"bits":4,"engine":"mojo","gpu":4.168791696429253,"ms":4.976959,"repeat":4,"role":"head"}
+{"bits":4,"engine":"mojo","gpu":5.322542041540146,"ms":5.865291,"repeat":5,"role":"head"}
+{"bits":4,"engine":"mojo","gpu":3.7129996344447136,"ms":4.052125,"repeat":6,"role":"head"}
+{"bits":4,"engine":"mojo","gpu":3.886500373482704,"ms":4.500875,"repeat":7,"role":"head"}
+{"bits":4,"engine":"mojo","gpu":5.11141587048769,"ms":5.386292,"repeat":8,"role":"head"}
+{"bits":4,"engine":"mojo","gpu":3.561541438102722,"ms":3.862875,"repeat":9,"role":"head"}
+{"bits":4,"engine":"mojo","gpu":3.7006251513957977,"ms":4.014792,"repeat":10,"role":"head"}
+{"bits":4,"engine":"mojo","gpu":3.580000251531601,"ms":3.89125,"repeat":11,"role":"head"}
+{"bits":4,"engine":"mojo","gpu":5.238625220954418,"ms":5.573458,"repeat":12,"role":"head"}
+{"bits":4,"engine":"mojo","gpu":3.725792281329632,"ms":4.087333,"repeat":13,"role":"head"}
+{"bits":4,"engine":"mojo","gpu":3.625083714723587,"ms":3.955041,"repeat":14,"role":"head"}
+{"bits":2,"engine":"mojo","gpu":5.846749991178513,"ms":6.122625,"repeat":0,"role":"gate"}
+{"bits":2,"engine":"mojo","gpu":6.913125514984131,"ms":7.785791,"repeat":1,"role":"gate"}
+{"bits":2,"engine":"mojo","gpu":5.619625560939312,"ms":5.965584,"repeat":2,"role":"gate"}
+{"bits":2,"engine":"mojo","gpu":7.507041096687317,"ms":8.023042,"repeat":3,"role":"gate"}
+{"bits":2,"engine":"mojo","gpu":4.52012475579977,"ms":4.880958,"repeat":4,"role":"gate"}
+{"bits":2,"engine":"mojo","gpu":4.714249633252621,"ms":5.191333,"repeat":5,"role":"gate"}
+{"bits":2,"engine":"mojo","gpu":6.669124588370323,"ms":6.977875,"repeat":6,"role":"gate"}
+{"bits":2,"engine":"mojo","gpu":4.281832836568356,"ms":4.569916,"repeat":7,"role":"gate"}
+{"bits":2,"engine":"mojo","gpu":4.232250154018402,"ms":4.511667,"repeat":8,"role":"gate"}
+{"bits":2,"engine":"mojo","gpu":5.796249955892563,"ms":6.07425,"repeat":9,"role":"gate"}
+{"bits":2,"engine":"mojo","gpu":4.223625175654888,"ms":4.587209,"repeat":10,"role":"gate"}
+{"bits":2,"engine":"mojo","gpu":4.220999777317047,"ms":4.504833,"repeat":11,"role":"gate"}
+{"bits":2,"engine":"mojo","gpu":4.222291521728039,"ms":4.547417,"repeat":12,"role":"gate"}
+{"bits":2,"engine":"mojo","gpu":5.70495892316103,"ms":5.998542,"repeat":13,"role":"gate"}
+{"bits":2,"engine":"mojo","gpu":3.7944577634334564,"ms":4.073041,"repeat":14,"role":"gate"}
+{"bits":2,"engine":"mojo","gpu":4.269000142812729,"ms":4.541542,"repeat":0,"role":"down"}
+{"bits":2,"engine":"mojo","gpu":4.1561247780919075,"ms":4.4207090000000004,"repeat":1,"role":"down"}
+{"bits":2,"engine":"mojo","gpu":4.1770003736019135,"ms":4.674083,"repeat":2,"role":"down"}
+{"bits":2,"engine":"mojo","gpu":5.148833617568016,"ms":5.562375,"repeat":3,"role":"down"}
+{"bits":2,"engine":"mojo","gpu":3.658958710730076,"ms":4.172167,"repeat":4,"role":"down"}
+{"bits":2,"engine":"mojo","gpu":3.9705419912934303,"ms":4.244042,"repeat":5,"role":"down"}
+{"bits":2,"engine":"mojo","gpu":4.879833199083805,"ms":5.133209,"repeat":6,"role":"down"}
+{"bits":2,"engine":"mojo","gpu":3.648875281214714,"ms":3.852791,"repeat":7,"role":"down"}
+{"bits":2,"engine":"mojo","gpu":3.565416671335697,"ms":3.8785,"repeat":8,"role":"down"}
+{"bits":2,"engine":"mojo","gpu":4.097624681890011,"ms":4.385959,"repeat":9,"role":"down"}
+{"bits":2,"engine":"mojo","gpu":5.842249840497971,"ms":6.173292,"repeat":10,"role":"down"}
+{"bits":2,"engine":"mojo","gpu":3.812124952673912,"ms":4.1715,"repeat":11,"role":"down"}
+{"bits":2,"engine":"mojo","gpu":4.208624362945557,"ms":4.496334,"repeat":12,"role":"down"}
+{"bits":2,"engine":"mojo","gpu":6.827708333730698,"ms":7.096625,"repeat":13,"role":"down"}
+{"bits":2,"engine":"mojo","gpu":4.192208871245384,"ms":4.56475,"repeat":14,"role":"down"}
+{"bits":2,"engine":"mojo","gpu":4.754374735057354,"ms":5.549583,"repeat":0,"role":"head"}
+{"bits":2,"engine":"mojo","gpu":3.554415889084339,"ms":4.000333,"repeat":1,"role":"head"}
+{"bits":2,"engine":"mojo","gpu":4.567249678075314,"ms":5.335208,"repeat":2,"role":"head"}
+{"bits":2,"engine":"mojo","gpu":4.572625271975994,"ms":5.076208,"repeat":3,"role":"head"}
+{"bits":2,"engine":"mojo","gpu":3.844999708235264,"ms":4.332208,"repeat":4,"role":"head"}
+{"bits":2,"engine":"mojo","gpu":3.5514160990715027,"ms":4.101542,"repeat":5,"role":"head"}
+{"bits":2,"engine":"mojo","gpu":6.196499802172184,"ms":6.717083,"repeat":6,"role":"head"}
+{"bits":2,"engine":"mojo","gpu":6.648208014667034,"ms":7.1765,"repeat":7,"role":"head"}
+{"bits":2,"engine":"mojo","gpu":6.5987082198262215,"ms":7.212708,"repeat":8,"role":"head"}
+{"bits":2,"engine":"mojo","gpu":7.038791663944721,"ms":7.750167,"repeat":9,"role":"head"}
+{"bits":2,"engine":"mojo","gpu":5.3077079355716705,"ms":5.887291,"repeat":10,"role":"head"}
+{"bits":2,"engine":"mojo","gpu":9.842749685049057,"ms":10.5195,"repeat":11,"role":"head"}
+{"bits":2,"engine":"mojo","gpu":12.228124774992466,"ms":12.885583,"repeat":12,"role":"head"}
+{"bits":2,"engine":"mojo","gpu":17.219957895576954,"ms":18.046709,"repeat":13,"role":"head"}
+{"bits":2,"engine":"mojo","gpu":13.01374938338995,"ms":13.886583,"repeat":14,"role":"head"}
+{"engine": "mlx", "bits": 2, "role": "gate", "repeat": 0, "ms": 8.930000476539135}
+{"engine": "mlx", "bits": 2, "role": "gate", "repeat": 1, "ms": 7.936959154903889}
+{"engine": "mlx", "bits": 2, "role": "gate", "repeat": 2, "ms": 7.286124862730503}
+{"engine": "mlx", "bits": 2, "role": "gate", "repeat": 3, "ms": 5.002959631383419}
+{"engine": "mlx", "bits": 2, "role": "gate", "repeat": 4, "ms": 4.936667159199715}
+{"engine": "mlx", "bits": 2, "role": "gate", "repeat": 5, "ms": 6.263791583478451}
+{"engine": "mlx", "bits": 2, "role": "gate", "repeat": 6, "ms": 6.806542165577412}
+{"engine": "mlx", "bits": 2, "role": "gate", "repeat": 7, "ms": 4.91983350366354}
+{"engine": "mlx", "bits": 2, "role": "gate", "repeat": 8, "ms": 4.875125363469124}
+{"engine": "mlx", "bits": 2, "role": "gate", "repeat": 9, "ms": 4.889041185379028}
+{"engine": "mlx", "bits": 2, "role": "gate", "repeat": 10, "ms": 4.8921676352620125}
+{"engine": "mlx", "bits": 2, "role": "gate", "repeat": 11, "ms": 4.564708098769188}
+{"engine": "mlx", "bits": 2, "role": "gate", "repeat": 12, "ms": 6.713708862662315}
+{"engine": "mlx", "bits": 2, "role": "gate", "repeat": 13, "ms": 4.280500113964081}
+{"engine": "mlx", "bits": 2, "role": "gate", "repeat": 14, "ms": 4.042250104248524}
+{"engine": "mlx", "bits": 2, "role": "down", "repeat": 0, "ms": 3.898458555340767}
+{"engine": "mlx", "bits": 2, "role": "down", "repeat": 1, "ms": 3.876333124935627}
+{"engine": "mlx", "bits": 2, "role": "down", "repeat": 2, "ms": 4.105749540030956}
+{"engine": "mlx", "bits": 2, "role": "down", "repeat": 3, "ms": 5.3922925144433975}
+{"engine": "mlx", "bits": 2, "role": "down", "repeat": 4, "ms": 3.9179176092147827}
+{"engine": "mlx", "bits": 2, "role": "down", "repeat": 5, "ms": 4.05224971473217}
+{"engine": "mlx", "bits": 2, "role": "down", "repeat": 6, "ms": 3.8957083597779274}
+{"engine": "mlx", "bits": 2, "role": "down", "repeat": 7, "ms": 3.899708390235901}
+{"engine": "mlx", "bits": 2, "role": "down", "repeat": 8, "ms": 4.096374846994877}
+{"engine": "mlx", "bits": 2, "role": "down", "repeat": 9, "ms": 3.7987492978572845}
+{"engine": "mlx", "bits": 2, "role": "down", "repeat": 10, "ms": 3.814583644270897}
+{"engine": "mlx", "bits": 2, "role": "down", "repeat": 11, "ms": 5.383540876209736}
+{"engine": "mlx", "bits": 2, "role": "down", "repeat": 12, "ms": 3.8508744910359383}
+{"engine": "mlx", "bits": 2, "role": "down", "repeat": 13, "ms": 3.4162504598498344}
+{"engine": "mlx", "bits": 2, "role": "down", "repeat": 14, "ms": 3.8425419479608536}
+{"engine": "mlx", "bits": 2, "role": "head", "repeat": 0, "ms": 3.098083660006523}
+{"engine": "mlx", "bits": 2, "role": "head", "repeat": 1, "ms": 3.061208873987198}
+{"engine": "mlx", "bits": 2, "role": "head", "repeat": 2, "ms": 3.4537501633167267}
+{"engine": "mlx", "bits": 2, "role": "head", "repeat": 3, "ms": 3.550000488758087}
+{"engine": "mlx", "bits": 2, "role": "head", "repeat": 4, "ms": 5.221041850745678}
+{"engine": "mlx", "bits": 2, "role": "head", "repeat": 5, "ms": 3.5482915118336678}
+{"engine": "mlx", "bits": 2, "role": "head", "repeat": 6, "ms": 4.364375025033951}
+{"engine": "mlx", "bits": 2, "role": "head", "repeat": 7, "ms": 4.579833708703518}
+{"engine": "mlx", "bits": 2, "role": "head", "repeat": 8, "ms": 3.8673747330904007}
+{"engine": "mlx", "bits": 2, "role": "head", "repeat": 9, "ms": 3.75249981880188}
+{"engine": "mlx", "bits": 2, "role": "head", "repeat": 10, "ms": 4.543124698102474}
+{"engine": "mlx", "bits": 2, "role": "head", "repeat": 11, "ms": 5.857708863914013}
+{"engine": "mlx", "bits": 2, "role": "head", "repeat": 12, "ms": 7.160875014960766}
+{"engine": "mlx", "bits": 2, "role": "head", "repeat": 13, "ms": 8.60366690903902}
+{"engine": "mlx", "bits": 2, "role": "head", "repeat": 14, "ms": 7.524375803768635}

@@ -1,0 +1,207 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="915"><rect width="100%" height="100%" fill="white"/><g font-family="Helvetica Neue,Arial,sans-serif">
+<text x="42" y="38" font-size="14" fill="#00796f" font-weight="700" text-anchor="start">QWEN3.5-4B    /    APPLE M4    /    Q4_K_M</text>
+<text x="42" y="78" font-size="30" fill="#142e44" font-weight="700" text-anchor="start">How often did we beat stock llama.cpp?</text>
+<text x="42" y="109" font-size="17" fill="#50697c" font-weight="400" text-anchor="start">Full request time relative to stock. Each row includes four conversations in three orders. All prefixes were checked.</text>
+<text x="43" y="156" font-size="15" fill="#50697c" font-weight="700" text-anchor="start">Comparison</text>
+<text x="955" y="156" font-size="15" fill="#50697c" font-weight="700" text-anchor="end">Time</text>
+<text x="1074" y="156" font-size="15" fill="#50697c" font-weight="700" text-anchor="end">Wins</text>
+<path d="M345 173 L345 789" stroke="#dae4eb" stroke-width="1"/>
+<text x="345" y="814" font-size="13" fill="#50697c" font-weight="400" text-anchor="middle">-40%</text>
+<path d="M417.8571428571429 173 L417.8571428571429 789" stroke="#dae4eb" stroke-width="1"/>
+<text x="417.8571428571429" y="814" font-size="13" fill="#50697c" font-weight="400" text-anchor="middle">-30%</text>
+<path d="M490.7142857142857 173 L490.7142857142857 789" stroke="#dae4eb" stroke-width="1"/>
+<text x="490.7142857142857" y="814" font-size="13" fill="#50697c" font-weight="400" text-anchor="middle">-20%</text>
+<path d="M563.5714285714286 173 L563.5714285714286 789" stroke="#dae4eb" stroke-width="1"/>
+<text x="563.5714285714286" y="814" font-size="13" fill="#50697c" font-weight="400" text-anchor="middle">-10%</text>
+<path d="M636.4285714285714 173 L636.4285714285714 789" stroke="#142e44" stroke-width="1.7"/>
+<text x="636.4285714285714" y="814" font-size="13" fill="#142e44" font-weight="400" text-anchor="middle">0%</text>
+<path d="M709.2857142857142 173 L709.2857142857142 789" stroke="#dae4eb" stroke-width="1"/>
+<text x="709.2857142857142" y="814" font-size="13" fill="#50697c" font-weight="400" text-anchor="middle">10%</text>
+<path d="M782.1428571428571 173 L782.1428571428571 789" stroke="#dae4eb" stroke-width="1"/>
+<text x="782.1428571428571" y="814" font-size="13" fill="#50697c" font-weight="400" text-anchor="middle">20%</text>
+<path d="M855 173 L855 789" stroke="#dae4eb" stroke-width="1"/>
+<text x="855" y="814" font-size="13" fill="#50697c" font-weight="400" text-anchor="middle">30%</text>
+<text x="42" y="202" font-size="17" fill="#00796f" font-weight="700" text-anchor="start">GPU greedy sampling</text>
+<text x="42" y="223" font-size="14" fill="#50697c" font-weight="400" text-anchor="start">Original chats · 24 tokens</text>
+<path d="M445.4837942519682 205 L710.1511697247204 205" stroke="#00796f" stroke-width="1.5"/>
+<circle cx="494.25576709952884" cy="199" r="4.3" fill="#00796f" stroke="white" stroke-width="1.1"/>
+<circle cx="609.6318678406469" cy="205" r="4.3" fill="#00796f" stroke="white" stroke-width="1.1"/>
+<circle cx="632.1248305017137" cy="211" r="4.3" fill="#00796f" stroke="white" stroke-width="1.1"/>
+<circle cx="636.2620348069934" cy="199" r="4.3" fill="#00796f" stroke="white" stroke-width="1.1"/>
+<circle cx="643.1401533827302" cy="205" r="4.3" fill="#00796f" stroke="white" stroke-width="1.1"/>
+<circle cx="549.5623059271973" cy="211" r="4.3" fill="#00796f" stroke="white" stroke-width="1.1"/>
+<circle cx="640.3826973106593" cy="199" r="4.3" fill="#00796f" stroke="white" stroke-width="1.1"/>
+<circle cx="445.4837942519682" cy="205" r="4.3" fill="#00796f" stroke="white" stroke-width="1.1"/>
+<circle cx="710.1511697247204" cy="211" r="4.3" fill="#00796f" stroke="white" stroke-width="1.1"/>
+<circle cx="609.420233925713" cy="199" r="4.3" fill="#00796f" stroke="white" stroke-width="1.1"/>
+<circle cx="565.5584102925612" cy="205" r="4.3" fill="#00796f" stroke="white" stroke-width="1.1"/>
+<circle cx="528.9472217318137" cy="211" r="4.3" fill="#00796f" stroke="white" stroke-width="1.1"/>
+<path d="M609.52605088318 191 L609.52605088318 219" stroke="#00796f" stroke-width="3.5"/>
+<text x="955" y="211" font-size="18" fill="#00796f" font-weight="700" text-anchor="end">-3.7%</text>
+<text x="1074" y="211" font-size="17" fill="#142e44" font-weight="400" text-anchor="end">9 / 12</text>
+<text x="42" y="263" font-size="17" fill="#6550ab" font-weight="700" text-anchor="start">GPU token feedback</text>
+<text x="42" y="284" font-size="14" fill="#50697c" font-weight="400" text-anchor="start">Original chats · 24 tokens</text>
+<path d="M372.29227429762824 266 L745.1827246537707 266" stroke="#6550ab" stroke-width="1.5"/>
+<circle cx="635.5916497847433" cy="260" r="4.3" fill="#6550ab" stroke="white" stroke-width="1.1"/>
+<circle cx="670.1077440604395" cy="266" r="4.3" fill="#6550ab" stroke="white" stroke-width="1.1"/>
+<circle cx="745.1827246537707" cy="272" r="4.3" fill="#6550ab" stroke="white" stroke-width="1.1"/>
+<circle cx="567.8947417644783" cy="260" r="4.3" fill="#6550ab" stroke="white" stroke-width="1.1"/>
+<circle cx="581.1628255123503" cy="266" r="4.3" fill="#6550ab" stroke="white" stroke-width="1.1"/>
+<circle cx="372.29227429762824" cy="272" r="4.3" fill="#6550ab" stroke="white" stroke-width="1.1"/>
+<circle cx="665.72939763564" cy="260" r="4.3" fill="#6550ab" stroke="white" stroke-width="1.1"/>
+<circle cx="570.8666167421757" cy="266" r="4.3" fill="#6550ab" stroke="white" stroke-width="1.1"/>
+<circle cx="677.504843393501" cy="272" r="4.3" fill="#6550ab" stroke="white" stroke-width="1.1"/>
+<circle cx="612.9675883105092" cy="260" r="4.3" fill="#6550ab" stroke="white" stroke-width="1.1"/>
+<circle cx="446.220045185175" cy="266" r="4.3" fill="#6550ab" stroke="white" stroke-width="1.1"/>
+<circle cx="632.8798574365039" cy="272" r="4.3" fill="#6550ab" stroke="white" stroke-width="1.1"/>
+<path d="M622.9237228735066 252 L622.9237228735066 280" stroke="#6550ab" stroke-width="3.5"/>
+<text x="955" y="272" font-size="18" fill="#6550ab" font-weight="700" text-anchor="end">-1.9%</text>
+<text x="1074" y="272" font-size="17" fill="#142e44" font-weight="400" text-anchor="end">8 / 12</text>
+<text x="42" y="324" font-size="17" fill="#6550ab" font-weight="700" text-anchor="start">Feedback with a scheduler wait</text>
+<text x="42" y="345" font-size="14" fill="#50697c" font-weight="400" text-anchor="start">Second set · 32 tokens</text>
+<path d="M543.3800209367241 327 L804.4443990402664 327" stroke="#6550ab" stroke-width="1.5"/>
+<circle cx="678.5484742454291" cy="321" r="4.3" fill="#6550ab" stroke="white" stroke-width="1.1"/>
+<circle cx="628.8220562974652" cy="327" r="4.3" fill="#6550ab" stroke="white" stroke-width="1.1"/>
+<circle cx="661.8217853237818" cy="333" r="4.3" fill="#6550ab" stroke="white" stroke-width="1.1"/>
+<circle cx="632.0084132279138" cy="321" r="4.3" fill="#6550ab" stroke="white" stroke-width="1.1"/>
+<circle cx="543.3800209367241" cy="327" r="4.3" fill="#6550ab" stroke="white" stroke-width="1.1"/>
+<circle cx="688.8583130623956" cy="333" r="4.3" fill="#6550ab" stroke="white" stroke-width="1.1"/>
+<circle cx="607.6624130553971" cy="321" r="4.3" fill="#6550ab" stroke="white" stroke-width="1.1"/>
+<circle cx="659.2113720934383" cy="327" r="4.3" fill="#6550ab" stroke="white" stroke-width="1.1"/>
+<circle cx="762.2318459091164" cy="333" r="4.3" fill="#6550ab" stroke="white" stroke-width="1.1"/>
+<circle cx="648.4600428878942" cy="321" r="4.3" fill="#6550ab" stroke="white" stroke-width="1.1"/>
+<circle cx="630.779385118062" cy="327" r="4.3" fill="#6550ab" stroke="white" stroke-width="1.1"/>
+<circle cx="804.4443990402664" cy="333" r="4.3" fill="#6550ab" stroke="white" stroke-width="1.1"/>
+<path d="M653.8357074906662 313 L653.8357074906662 341" stroke="#6550ab" stroke-width="3.5"/>
+<text x="955" y="333" font-size="18" fill="#6550ab" font-weight="700" text-anchor="end">+2.4%</text>
+<text x="1074" y="333" font-size="17" fill="#142e44" font-weight="400" text-anchor="end">5 / 12</text>
+<text x="42" y="385" font-size="17" fill="#ad4a20" font-weight="700" text-anchor="start">One-token MTP</text>
+<text x="42" y="406" font-size="14" fill="#50697c" font-weight="400" text-anchor="start">Original chats · 24 tokens</text>
+<path d="M468.8055148995324 388 L759.0920245721654 388" stroke="#ad4a20" stroke-width="1.5"/>
+<circle cx="615.7186053753339" cy="382" r="4.3" fill="#ad4a20" stroke="white" stroke-width="1.1"/>
+<circle cx="716.5305679704147" cy="388" r="4.3" fill="#ad4a20" stroke="white" stroke-width="1.1"/>
+<circle cx="682.558177679437" cy="394" r="4.3" fill="#ad4a20" stroke="white" stroke-width="1.1"/>
+<circle cx="656.4362994908812" cy="382" r="4.3" fill="#ad4a20" stroke="white" stroke-width="1.1"/>
+<circle cx="759.0920245721654" cy="388" r="4.3" fill="#ad4a20" stroke="white" stroke-width="1.1"/>
+<circle cx="611.6999364399278" cy="394" r="4.3" fill="#ad4a20" stroke="white" stroke-width="1.1"/>
+<circle cx="592.3162792130025" cy="382" r="4.3" fill="#ad4a20" stroke="white" stroke-width="1.1"/>
+<circle cx="468.8055148995324" cy="388" r="4.3" fill="#ad4a20" stroke="white" stroke-width="1.1"/>
+<circle cx="554.6737944800612" cy="394" r="4.3" fill="#ad4a20" stroke="white" stroke-width="1.1"/>
+<circle cx="723.0855265559417" cy="382" r="4.3" fill="#ad4a20" stroke="white" stroke-width="1.1"/>
+<circle cx="729.3652378188892" cy="388" r="4.3" fill="#ad4a20" stroke="white" stroke-width="1.1"/>
+<circle cx="562.4682310844446" cy="394" r="4.3" fill="#ad4a20" stroke="white" stroke-width="1.1"/>
+<path d="M636.0774524331075 374 L636.0774524331075 402" stroke="#ad4a20" stroke-width="3.5"/>
+<text x="955" y="394" font-size="18" fill="#ad4a20" font-weight="700" text-anchor="end">-0.05%</text>
+<text x="1074" y="394" font-size="17" fill="#142e44" font-weight="400" text-anchor="end">6 / 12</text>
+<text x="42" y="446" font-size="17" fill="#ad4a20" font-weight="700" text-anchor="start">MTP + GPU sampling</text>
+<text x="42" y="467" font-size="14" fill="#50697c" font-weight="400" text-anchor="start">Two-row Metal path · 24 tokens</text>
+<path d="M548.4888830020102 449 L794.910599306073 449" stroke="#ad4a20" stroke-width="1.5"/>
+<circle cx="600.2189111585333" cy="443" r="4.3" fill="#ad4a20" stroke="white" stroke-width="1.1"/>
+<circle cx="678.9059050958374" cy="449" r="4.3" fill="#ad4a20" stroke="white" stroke-width="1.1"/>
+<circle cx="702.4331140872862" cy="455" r="4.3" fill="#ad4a20" stroke="white" stroke-width="1.1"/>
+<circle cx="627.7751991031355" cy="443" r="4.3" fill="#ad4a20" stroke="white" stroke-width="1.1"/>
+<circle cx="764.1884614373284" cy="449" r="4.3" fill="#ad4a20" stroke="white" stroke-width="1.1"/>
+<circle cx="794.910599306073" cy="455" r="4.3" fill="#ad4a20" stroke="white" stroke-width="1.1"/>
+<circle cx="672.8372039708535" cy="443" r="4.3" fill="#ad4a20" stroke="white" stroke-width="1.1"/>
+<circle cx="550.3090844709377" cy="449" r="4.3" fill="#ad4a20" stroke="white" stroke-width="1.1"/>
+<circle cx="601.6072372632641" cy="455" r="4.3" fill="#ad4a20" stroke="white" stroke-width="1.1"/>
+<circle cx="663.5148727063705" cy="443" r="4.3" fill="#ad4a20" stroke="white" stroke-width="1.1"/>
+<circle cx="711.4308998636751" cy="449" r="4.3" fill="#ad4a20" stroke="white" stroke-width="1.1"/>
+<circle cx="548.4888830020102" cy="455" r="4.3" fill="#ad4a20" stroke="white" stroke-width="1.1"/>
+<path d="M668.176038338612 435 L668.176038338612 463" stroke="#ad4a20" stroke-width="3.5"/>
+<text x="955" y="455" font-size="18" fill="#ad4a20" font-weight="700" text-anchor="end">+4.4%</text>
+<text x="1074" y="455" font-size="17" fill="#142e44" font-weight="400" text-anchor="end">5 / 12</text>
+<text x="42" y="507" font-size="17" fill="#6550ab" font-weight="700" text-anchor="start">Input snapshot</text>
+<text x="42" y="528" font-size="14" fill="#50697c" font-weight="400" text-anchor="start">New chats · 32 tokens</text>
+<path d="M502.2027651846024 510 L696.8052652299418 510" stroke="#6550ab" stroke-width="1.5"/>
+<circle cx="672.9116416115946" cy="504" r="4.3" fill="#6550ab" stroke="white" stroke-width="1.1"/>
+<circle cx="666.4800718326517" cy="510" r="4.3" fill="#6550ab" stroke="white" stroke-width="1.1"/>
+<circle cx="580.9722696189117" cy="516" r="4.3" fill="#6550ab" stroke="white" stroke-width="1.1"/>
+<circle cx="502.2027651846024" cy="504" r="4.3" fill="#6550ab" stroke="white" stroke-width="1.1"/>
+<circle cx="579.1915679853489" cy="510" r="4.3" fill="#6550ab" stroke="white" stroke-width="1.1"/>
+<circle cx="669.7490496074967" cy="516" r="4.3" fill="#6550ab" stroke="white" stroke-width="1.1"/>
+<circle cx="576.7553337860602" cy="504" r="4.3" fill="#6550ab" stroke="white" stroke-width="1.1"/>
+<circle cx="644.7614227895488" cy="510" r="4.3" fill="#6550ab" stroke="white" stroke-width="1.1"/>
+<circle cx="635.5968314141608" cy="516" r="4.3" fill="#6550ab" stroke="white" stroke-width="1.1"/>
+<circle cx="607.5083589247047" cy="504" r="4.3" fill="#6550ab" stroke="white" stroke-width="1.1"/>
+<circle cx="534.3071213537346" cy="510" r="4.3" fill="#6550ab" stroke="white" stroke-width="1.1"/>
+<circle cx="696.8052652299418" cy="516" r="4.3" fill="#6550ab" stroke="white" stroke-width="1.1"/>
+<path d="M621.5525951694328 496 L621.5525951694328 524" stroke="#6550ab" stroke-width="3.5"/>
+<text x="955" y="516" font-size="18" fill="#6550ab" font-weight="700" text-anchor="end">-2.0%</text>
+<text x="1074" y="516" font-size="17" fill="#142e44" font-weight="400" text-anchor="end">7 / 12</text>
+<text x="42" y="568" font-size="17" fill="#142e44" font-weight="700" text-anchor="start">Unchanged native build</text>
+<text x="42" y="589" font-size="14" fill="#50697c" font-weight="400" text-anchor="start">New chats · 32 tokens</text>
+<path d="M536.9856899659487 571 L780.6858707436054 571" stroke="#142e44" stroke-width="1.5"/>
+<circle cx="576.4639504890818" cy="565" r="4.3" fill="#142e44" stroke="white" stroke-width="1.1"/>
+<circle cx="563.2764952268751" cy="571" r="4.3" fill="#142e44" stroke="white" stroke-width="1.1"/>
+<circle cx="591.1758874813788" cy="577" r="4.3" fill="#142e44" stroke="white" stroke-width="1.1"/>
+<circle cx="736.8012409412696" cy="565" r="4.3" fill="#142e44" stroke="white" stroke-width="1.1"/>
+<circle cx="651.7008216868735" cy="571" r="4.3" fill="#142e44" stroke="white" stroke-width="1.1"/>
+<circle cx="536.9856899659487" cy="577" r="4.3" fill="#142e44" stroke="white" stroke-width="1.1"/>
+<circle cx="562.7856762212933" cy="565" r="4.3" fill="#142e44" stroke="white" stroke-width="1.1"/>
+<circle cx="653.9623611355298" cy="571" r="4.3" fill="#142e44" stroke="white" stroke-width="1.1"/>
+<circle cx="780.6858707436054" cy="577" r="4.3" fill="#142e44" stroke="white" stroke-width="1.1"/>
+<circle cx="637.9573772143735" cy="565" r="4.3" fill="#142e44" stroke="white" stroke-width="1.1"/>
+<circle cx="627.0740115681926" cy="571" r="4.3" fill="#142e44" stroke="white" stroke-width="1.1"/>
+<circle cx="608.2209426633419" cy="577" r="4.3" fill="#142e44" stroke="white" stroke-width="1.1"/>
+<path d="M617.6474771157673 557 L617.6474771157673 585" stroke="#142e44" stroke-width="3.5"/>
+<text x="955" y="577" font-size="18" fill="#142e44" font-weight="700" text-anchor="end">-2.6%</text>
+<text x="1074" y="577" font-size="17" fill="#142e44" font-weight="400" text-anchor="end">7 / 12</text>
+<text x="42" y="629" font-size="17" fill="#00796f" font-weight="700" text-anchor="start">Asynchronous feedback</text>
+<text x="42" y="650" font-size="14" fill="#50697c" font-weight="400" text-anchor="start">New chats · 32 tokens</text>
+<path d="M523.3086772073566 632 L798.3694289140126 632" stroke="#00796f" stroke-width="1.5"/>
+<circle cx="700.6712657146111" cy="626" r="4.3" fill="#00796f" stroke="white" stroke-width="1.1"/>
+<circle cx="674.0272063655566" cy="632" r="4.3" fill="#00796f" stroke="white" stroke-width="1.1"/>
+<circle cx="556.586610152708" cy="638" r="4.3" fill="#00796f" stroke="white" stroke-width="1.1"/>
+<circle cx="798.3694289140126" cy="626" r="4.3" fill="#00796f" stroke="white" stroke-width="1.1"/>
+<circle cx="698.2493719487074" cy="632" r="4.3" fill="#00796f" stroke="white" stroke-width="1.1"/>
+<circle cx="523.3086772073566" cy="638" r="4.3" fill="#00796f" stroke="white" stroke-width="1.1"/>
+<circle cx="592.3556655276043" cy="626" r="4.3" fill="#00796f" stroke="white" stroke-width="1.1"/>
+<circle cx="630.6175987083312" cy="632" r="4.3" fill="#00796f" stroke="white" stroke-width="1.1"/>
+<circle cx="704.0882313891527" cy="638" r="4.3" fill="#00796f" stroke="white" stroke-width="1.1"/>
+<circle cx="640.8747033950965" cy="626" r="4.3" fill="#00796f" stroke="white" stroke-width="1.1"/>
+<circle cx="546.5736615488602" cy="632" r="4.3" fill="#00796f" stroke="white" stroke-width="1.1"/>
+<circle cx="610.1788817826912" cy="638" r="4.3" fill="#00796f" stroke="white" stroke-width="1.1"/>
+<path d="M635.7461510517138 618 L635.7461510517138 646" stroke="#00796f" stroke-width="3.5"/>
+<text x="955" y="638" font-size="18" fill="#00796f" font-weight="700" text-anchor="end">-0.09%</text>
+<text x="1074" y="638" font-size="17" fill="#142e44" font-weight="400" text-anchor="end">6 / 12</text>
+<text x="42" y="690" font-size="17" fill="#142e44" font-weight="700" text-anchor="start">Unchanged native build</text>
+<text x="42" y="711" font-size="14" fill="#50697c" font-weight="400" text-anchor="start">Original chats · 64 tokens</text>
+<path d="M545.9396624642035 693 L690.6277906169978 693" stroke="#142e44" stroke-width="1.5"/>
+<circle cx="690.3569974905055" cy="687" r="4.3" fill="#142e44" stroke="white" stroke-width="1.1"/>
+<circle cx="545.9396624642035" cy="693" r="4.3" fill="#142e44" stroke="white" stroke-width="1.1"/>
+<circle cx="690.6277906169978" cy="699" r="4.3" fill="#142e44" stroke="white" stroke-width="1.1"/>
+<circle cx="645.6299824937671" cy="687" r="4.3" fill="#142e44" stroke="white" stroke-width="1.1"/>
+<circle cx="584.1198820865134" cy="693" r="4.3" fill="#142e44" stroke="white" stroke-width="1.1"/>
+<circle cx="552.3212214217714" cy="699" r="4.3" fill="#142e44" stroke="white" stroke-width="1.1"/>
+<circle cx="671.3082397429184" cy="687" r="4.3" fill="#142e44" stroke="white" stroke-width="1.1"/>
+<circle cx="637.2117274927912" cy="693" r="4.3" fill="#142e44" stroke="white" stroke-width="1.1"/>
+<circle cx="677.1378845382526" cy="699" r="4.3" fill="#142e44" stroke="white" stroke-width="1.1"/>
+<circle cx="660.5337276567634" cy="687" r="4.3" fill="#142e44" stroke="white" stroke-width="1.1"/>
+<circle cx="690.2165200108632" cy="693" r="4.3" fill="#142e44" stroke="white" stroke-width="1.1"/>
+<circle cx="671.2399479911284" cy="699" r="4.3" fill="#142e44" stroke="white" stroke-width="1.1"/>
+<path d="M665.8868378239458 679 L665.8868378239458 707" stroke="#142e44" stroke-width="3.5"/>
+<text x="955" y="699" font-size="18" fill="#142e44" font-weight="700" text-anchor="end">+4.0%</text>
+<text x="1074" y="699" font-size="17" fill="#142e44" font-weight="400" text-anchor="end">3 / 12</text>
+<text x="42" y="751" font-size="17" fill="#00796f" font-weight="700" text-anchor="start">Asynchronous feedback</text>
+<text x="42" y="772" font-size="14" fill="#50697c" font-weight="400" text-anchor="start">Original chats · 64 tokens</text>
+<path d="M567.9644829556914 754 L805.5060114296621 754" stroke="#00796f" stroke-width="1.5"/>
+<circle cx="805.5060114296621" cy="748" r="4.3" fill="#00796f" stroke="white" stroke-width="1.1"/>
+<circle cx="643.5647902847843" cy="754" r="4.3" fill="#00796f" stroke="white" stroke-width="1.1"/>
+<circle cx="616.5400694763289" cy="760" r="4.3" fill="#00796f" stroke="white" stroke-width="1.1"/>
+<circle cx="801.7506419660817" cy="748" r="4.3" fill="#00796f" stroke="white" stroke-width="1.1"/>
+<circle cx="582.4059065679331" cy="754" r="4.3" fill="#00796f" stroke="white" stroke-width="1.1"/>
+<circle cx="651.0927252374324" cy="760" r="4.3" fill="#00796f" stroke="white" stroke-width="1.1"/>
+<circle cx="648.5244208327296" cy="748" r="4.3" fill="#00796f" stroke="white" stroke-width="1.1"/>
+<circle cx="578.3661259274141" cy="754" r="4.3" fill="#00796f" stroke="white" stroke-width="1.1"/>
+<circle cx="567.9644829556914" cy="760" r="4.3" fill="#00796f" stroke="white" stroke-width="1.1"/>
+<circle cx="621.8178794970745" cy="748" r="4.3" fill="#00796f" stroke="white" stroke-width="1.1"/>
+<circle cx="596.1997535574675" cy="754" r="4.3" fill="#00796f" stroke="white" stroke-width="1.1"/>
+<circle cx="722.3140709498289" cy="760" r="4.3" fill="#00796f" stroke="white" stroke-width="1.1"/>
+<path d="M632.6913348909294 740 L632.6913348909294 768" stroke="#00796f" stroke-width="3.5"/>
+<text x="955" y="760" font-size="18" fill="#00796f" font-weight="700" text-anchor="end">-0.5%</text>
+<text x="1074" y="760" font-size="17" fill="#142e44" font-weight="400" text-anchor="end">6 / 12</text>
+<path d="M42 836 L1078 836" stroke="#dae4eb" stroke-width="1"/>
+<text x="42" y="866" font-size="16" fill="#142e44" font-weight="700" text-anchor="start">The promotion target is at least 10 wins in 12 pairs against both stock and the unchanged native build.</text>
+<text x="42" y="892" font-size="15" fill="#50697c" font-weight="400" text-anchor="start">Dots are matched observations. The short vertical marks are medians. Negative time changes are faster.</text>
+</g></svg>

@@ -1,0 +1,57 @@
+--- trellis.metal
++++ trellis.metal
+@@ -145,41 +145,23 @@
+             uint z=t/2*128+l+j*32;
+             q[j]=v[z]; k[j]=v[z+2048];
+         }
+-        float qi=rsqrt(simd_sum(dot(q,q))+1e-6f)*rsqrt(128.f);
+-        float ki=rsqrt(simd_sum(dot(k,k))+1e-6f);
+-        // Match contiguous groups of four for prefill. Normalization uses strided lanes.
+-        if(count>1){
+-            float4 qq,kk;
+-            for(uint j=0;j<4;j++){
+-                uint z=t/2*128+4*l+j;
+-                qq[j]=v[z];kk[j]=v[z+2048];
+-            }
+-            q=qq;k=kk;
+-        }
+-        q*=qi;k*=ki;
++        q*=rsqrt(simd_sum(dot(q,q))+1e-6f)*rsqrt(128.f);
++        k*=rsqrt(simd_sum(dot(k,k))+1e-6f);
+         float qk=simd_sum(dot(q,k));
+         float beta=1/(1+fast::exp(-bf(v[12288+t])));
+         float raw=bf(v[12320+t])+bias[t];
+-        float decay=fast::exp(-fast::exp(logA[t])*(raw>20.f?raw:fast::log(1+fast::exp(raw))));
++        float decay=fast::exp(-fast::exp(logA[t])*(max(raw,0.f)+log(1+exp(-abs(raw)))));
+         for(uint b=i/32;b<128;b+=16){
+-            uint base=(t*128+b)*128;
+-            float v0=v[4096+t*128+b];
+-            if(count>1){
+-                device float4 *p4=(device float4 *)(state+base);
+-                float4 s=p4[l]*decay;
+-                s+=k*(beta*(v0-simd_sum(dot(s,k))));
+-                p4[l]=s;
+-                float value=simd_sum(dot(s,q));
+-                if(!l)o[b]=bf(value);
+-            }else{
+-                float4 s;
+-                for(uint j=0;j<4;j++)s[j]=state[base+l+j*32];
+-                float d=beta*(v0-decay*simd_sum(dot(s,k)));
+-                float value=decay*simd_sum(dot(s,q))+d*qk;
+-                if(!l)o[b]=value;
+-                s=decay*s+d*k;
+-                for(uint j=0;j<4;j++)state[base+l+j*32]=s[j];
+-            }
++            uint base=(t*128+b)*128+l;
++            float4 s;
++            for(uint j=0;j<4;j++)s[j]=state[base+j*32];
++            float d=beta*(v[4096+t*128+b]-decay*simd_sum(dot(s,k)));
++            float value=decay*simd_sum(dot(s,q))+d*qk;
++            // Uzu prefill writes BF16 before the separate norm/gate kernel.
++            // Its single-token update keeps the intermediate in float.
++            if(!l)o[b]=count>1?bf(value):value;
++            s=decay*s+d*k;
++            for(uint j=0;j<4;j++)state[base+j*32]=s[j];
+         }
+         SYNC;
+         if(i<128){

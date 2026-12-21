@@ -1,0 +1,249 @@
+--- experiments/trellis.mm
++++ experiments/trellis.mm
+@@ -14,8 +14,6 @@
+ constexpr int K=2560,N=248320,B=32,CTX=512;
+ static id<MTLDevice> gpu;
+ static bool direct;
+-static const bool kv8=getenv("LAB_KV8")!=nullptr;
+-static const size_t headBytes=kv8?260:256*sizeof(float);
+ static Buffer alloc(size_t bytes,const void *src=nullptr){
+     auto b=[gpu newBufferWithLength:bytes options:MTLResourceStorageModeShared];
+     if(!b)throw std::runtime_error("Metal allocation failed");
+@@ -71,7 +69,7 @@
+             history=alloc(8192*16); ssm=alloc(32*128*128*4);
+         }else{
+             a=vec("query_norm.scales",256);b=vec("key_norm.scales",256);
+-            history=alloc(CTX*8*headBytes);
++            history=alloc(CTX*2048*4);
+         }
+     }
+ };
+@@ -94,32 +92,26 @@
+     Layer *layer;
+     Buffer table,lastNorm,lut;
+     Buffer x=alloc(B*K*4),norm=alloc(B*K*4),temp=alloc(B*18432*4),mix=alloc(B*9216*4),proj=alloc(B*K*4);
+-    Buffer q=alloc(B*9216),meta=alloc(B*8),query=alloc(B*16*headBytes),logits=alloc(N*4),winner=alloc(4);
++    Buffer q=alloc(B*9216),meta=alloc(B*8),query=alloc(B*4096*4),logits=alloc(N*4),winner=alloc(4);
+     int pos=0,count=0,rows=2;
+     Buffer partial;
+     int parts=0;
+     double gpuMs=0;
+     const char *trace=getenv("LAB_TRACE_DIR");
+-    bool profile=getenv("LAB_STEP_TIMES");
+     id<MTLCommandBuffer> cmd;
+-    // Sample the first prompt tile in the first four blocks. Never enable readbacks in timing runs.
++    // Only the first prompt tile is sampled. Never enable readbacks in timing runs.
+     void sample(const char *name,Buffer buf,int bytes){
+-        if(!trace||pos||layer>=&layers[4])return;
++        if(!trace||pos||layer!=&layers[0])return;
+         [enc endEncoding];[cmd commit];[cmd waitUntilCompleted];
+         if(cmd.error)throw std::runtime_error(cmd.error.localizedDescription.UTF8String);
+-        auto index=layer-layers.data();
+-        auto prefix=index?std::to_string(index)+"-":"";
+-        std::ofstream f(string(trace)+"/"+prefix+name,std::ios::binary);
++        std::ofstream f(string(trace)+"/"+name,std::ios::binary);
+         f.exceptions(std::ios::badbit|std::ios::failbit);
+         f.write((char*)buf.contents,bytes);
+         cmd=[queue commandBuffer];enc=[cmd computeCommandEncoder];
+     }
+     Run(const Tape &t){
+-        NSString *state=[NSString stringWithUTF8String:getenv("LAB_STATE")?:".cache/uzu/air/state.metallib"];
+-        for(NSString *op in @[@"lookup",@"rotateQ",@"rms",@"residual",@"swiglu",@"prefill",@"splitK",@"combine",@"conv",@"delta",@"best"])
+-            pipes[op.UTF8String]=pipeline(state,op);
+-        for(NSString *op in @[@"prepare",@"attention"])
+-            pipes[op.UTF8String]=pipeline(kv8?@".cache/uzu/air/kv8.metallib":state,op);
++        for(NSString *op in @[@"lookup",@"rotateQ",@"rms",@"residual",@"swiglu",@"prefill",@"splitK",@"combine",@"conv",@"delta",@"prepare",@"attention",@"best"])
++            pipes[op.UTF8String]=pipeline(@".cache/uzu/air/state.metallib",op);
+         for(NSString *op in @[@"one",@"two",@"four",@"aligned"])
+             pipes[op.UTF8String]=pipeline([NSString stringWithFormat:@".cache/uzu/air/%@.metallib",op]);
+         if(direct){
+@@ -154,7 +146,7 @@
+         bind("rotateQ",{input,m.signs,m.mix,q,meta});
+         if(final)[enc setBufferOffset:(count-1)*K*4 atIndex:0];
+         arg(5,m.k);arg(6,m.offset);launch(batch*512,512);
+-        if(trace&&!pos&&layer<&layers[4]&&!final){
++        if(trace&&layer==&layers[0]&&!final){
+             const char *name=&m==&layer->in?"in":&m==&layer->out?"out":&m==&layer->up?"up":"down";
+             sample((string(name)+".q").c_str(),q,batch*m.k);
+             sample((string(name)+".meta").c_str(),meta,batch*8);
+@@ -247,11 +239,7 @@
+     }
+     void blocks(){
+         lab_node_builder builder{this,nullptr};
+-        for(auto &l:layers){
+-            layer=&l;
+-            if(trace&&(rows||count>1))sample("embedding",x,K*count*4);
+-            lab_qwen_block(&builder,nullptr,l.recurrent,0);
+-        }
++        for(auto &l:layers){layer=&l;lab_qwen_block(&builder,nullptr,l.recurrent,0);}
+     }
+     int cpuStep(int id,bool output){
+         auto src=(const uint16_t*)table.contents+size_t(id)*K;
+@@ -280,10 +268,7 @@
+                 sample("state",l.ssm,l.ssm.length);
+             }else{
+                 bind("prepare",{temp,l.a,l.b,query,l.history});arg(5,pos);launch(20*32*count);
+-                sample("query",query,count*16*headBytes);
+-                sample("kv",l.history,count*8*headBytes);
+                 bind("attention",{temp,query,l.history,mix});arg(4,pos);launch(512*count);
+-                sample("attention",mix,count*4096*4);
+             }
+             linear(l.out,mix,proj);break;
+         case 4:case 7:bind("residual",{x,proj});launch(K*count);break;
+@@ -300,19 +285,17 @@
+             if(!rows&&count==1)return cpuStep(*ids,output);
+             cmd=[queue commandBuffer];
+             enc=[cmd computeCommandEncoder];
++            layer=&layers[0];
+             bind("lookup",{table,x});[enc setBytes:ids length:n*4 atIndex:2];launch(K*n);
++            sample("embedding",x,K*n*4);
+             blocks();
+             if(output){
+                 bind("rms",{x,lastNorm,norm});launch(512*count,512);
+                 linear(head,norm,logits,true);
+                 bind("best",{logits,winner});launch(512,512);
+             }
+-            [enc endEncoding];enc=nil;[cmd commit];
+-            auto submitted=profile?Clock::now():Clock::time_point{};
+-            [cmd waitUntilCompleted];
++            [enc endEncoding];enc=nil;[cmd commit];[cmd waitUntilCompleted];
+             if(cmd.error)throw std::runtime_error(cmd.error.localizedDescription.UTF8String);
+-            if(profile)std::cerr<<Json{{"tokens",n},{"position",pos},{"gpu_start",cmd.GPUStartTime},
+-                {"gpu_end",cmd.GPUEndTime},{"wait_ms",Ms(Clock::now()-submitted).count()}}.dump()<<'\n';
+             gpuMs+=1000*(cmd.GPUEndTime-cmd.GPUStartTime);
+             pos+=n;
+             return output?*(int*)winner.contents:-1;
+@@ -345,14 +328,12 @@
+             try{
+                 auto start=Clock::now();
+                 Json req=cli?Json{{"user",argv[2]},{"limit",std::stoi(argv[3])}}:Json::parse(line);
+-                // Preserve the original 16-token control for JSON experiment requests.
+-                int batch=req.value("batch",cli?B:16),cap=req.value("limit",32);
++                int batch=req.value("batch",16),cap=req.value("limit",32);
+                 run.rows=req.value("rows",2);
+-                if(kv8&&!run.rows)throw std::runtime_error("INT8 attention requires GPU decode");
+                 run.parts=req.value("parts",0);
+                 if(run.parts<0||run.parts>16||(run.parts&(run.parts-1)))throw std::runtime_error("invalid split");
+                 if(run.parts&&!run.partial)run.partial=alloc(16*B*18432*4);
+-                if((run.rows<0||run.rows>(direct?8:4))||batch>B||batch<1||cap<=0||cap>=CTX)throw std::runtime_error("invalid rows, batch or limit");
++                if((run.rows<0||run.rows>(direct?8:4))||batch>(run.parts?B:16)||batch<1||cap<=0||cap>=CTX)throw std::runtime_error("invalid rows, batch or limit");
+                 string prompt=req.contains("prompt")?req.at("prompt").get<string>():
+                     "<|im_start|>user\n"+req.at("user").get<string>()+"<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n";
+                 int ids[CTX];
+--- experiments/trellis.metal
++++ experiments/trellis.metal
+@@ -64,29 +64,21 @@
+     SYNC;
+     peak=simd_max(i%32<16?partial[i%32]:0.f);
+     float scale=peak>0?precise::divide(peak,127.f):1.f;
+-    // Uzu reduces the four integer column groups before applying codebook offsets.
+-    threadgroup int4 groups[16];
+-    int4 sum=0;
++    float sum=0;
+     for(uint j=0;j<k/512;j++){
+         uint z=(j/d*512+i)*d+j%d;
+         char val=char(clamp(round(v[j]/scale),-127.f,127.f));
+         q[t*k+z]=val;
+-        sum[z%4]+=int(val);
++        sum+=float(val)*offset[z%4];
+     }
++    SYNC;
+     sum=simd_sum(sum);
+-    if(!(i%32))groups[i/32]=sum;
++    if(!(i%32))partial[i/32]=sum;
+     SYNC;
+-    sum=simd_sum(i%32<16?groups[i%32]:int4(0));
+-    if(i==0)meta[t]=float2(scale,dot(float4(sum),offset));
++    sum=simd_sum(i%32<16?partial[i%32]:0.f);
++    if(i==0)meta[t]=float2(scale,sum);
+ }
+ 
+-// For this checkpoint Uzu reduces partials on projections back to the
+-// residual width. Reproduce each epilogue's FP32 order before BF16 rounding.
+-inline float scaled(float v,float level,float2 meta,float scale,uint n){
+-    #pragma clang fp reassociate(off)
+-    float d=fma(v,level,meta.y);
+-    return n==2560?(d*meta.x)*scale:d*(scale*meta.x);
+-}
+ // Split long rows across SIMD groups. Each 8x8 weight tile serves up to 32 tokens.
+ template<int tiles, bool partial>
+ inline void mm(device const char *w,device const char *x,device const float *scales,
+@@ -110,14 +102,13 @@
+         if(tok>=count)continue;
+         float v=acc[p].thread_elements()[z];
+         if(partial)y[(i/32%parts*count+tok)*n+row]=v;
+-        else y[tok*n+row]=scaled(v,level,meta[tok],scales[row],n);
++        else y[tok*n+row]=(v*level+meta[tok].y)*scales[row]*meta[tok].x;
+     }
+ }
+ kernel void prefill(device const char *w,device const char *x,device const float *scales,
+     device const float2 *meta,device float *y,constant uint &k,constant float &level,
+     constant uint &n,constant uint &count,ID){
+-    if(count>16)mm<4,false>(w,x,scales,meta,y,k,level,n,count,1,i);
+-    else mm<2,false>(w,x,scales,meta,y,k,level,n,count,1,i);
++    mm<2,false>(w,x,scales,meta,y,k,level,n,count,1,i);
+ }
+ kernel void splitK(device const char *w,device const char *x,device const float *scales,
+     device const float2 *meta,device float *y,constant uint &k,constant float &level,
+@@ -130,7 +121,7 @@
+     device float *y,constant uint &n,constant uint &count,constant float &level,constant uint &parts,ID){
+     float dot=0;
+     for(uint j=0;j<parts;j++)dot+=v[j*n*count+i];
+-    y[i]=scaled(dot,level,meta[i/n],scales[i%n],n);
++    y[i]=(dot*level+meta[i/n].y)*scales[i%n]*meta[i/n].x;
+ }
+ kernel void conv(device float *p,device const float4 *w,device float3 *state,constant uint &count,ID){
+     float3 h=state[i];
+@@ -153,41 +144,21 @@
+             uint z=t/2*128+l+j*32;
+             q[j]=v[z]; k[j]=v[z+2048];
+         }
+-        float qi=rsqrt(simd_sum(dot(q,q))+1e-6f)*rsqrt(128.f);
+-        float ki=rsqrt(simd_sum(dot(k,k))+1e-6f);
+-        // Match contiguous groups of four for prefill. Normalization uses strided lanes.
+-        if(count>1){
+-            float4 qq,kk;
+-            for(uint j=0;j<4;j++){
+-                uint z=t/2*128+4*l+j;
+-                qq[j]=v[z];kk[j]=v[z+2048];
+-            }
+-            q=qq;k=kk;
+-        }
+-        q*=qi;k*=ki;
++        q*=rsqrt(simd_sum(dot(q,q))+1e-6f)*rsqrt(128.f);
++        k*=rsqrt(simd_sum(dot(k,k))+1e-6f);
+         float qk=simd_sum(dot(q,k));
+         float beta=1/(1+fast::exp(-bf(v[12288+t])));
+         float raw=bf(v[12320+t])+bias[t];
+-        float decay=fast::exp(-fast::exp(logA[t])*(raw>20.f?raw:fast::log(1+fast::exp(raw))));
++        float decay=fast::exp(-fast::exp(logA[t])*(max(raw,0.f)+log(1+exp(-abs(raw)))));
+         for(uint b=i/32;b<128;b+=16){
+-            uint base=(t*128+b)*128;
+-            float v0=v[4096+t*128+b];
+-            if(count>1){
+-                device float4 *p4=(device float4 *)(state+base);
+-                float4 s=p4[l]*decay;
+-                s+=k*(beta*(v0-simd_sum(dot(s,k))));
+-                p4[l]=s;
+-                float value=simd_sum(dot(s,q));
+-                if(!l)o[b]=bf(value);
+-            }else{
+-                float4 s;
+-                for(uint j=0;j<4;j++)s[j]=state[base+l+j*32];
+-                float d=beta*(v0-decay*simd_sum(dot(s,k)));
+-                float value=decay*simd_sum(dot(s,q))+d*qk;
+-                if(!l)o[b]=value;
+-                s=decay*s+d*k;
+-                for(uint j=0;j<4;j++)state[base+l+j*32]=s[j];
+-            }
++            uint base=(t*128+b)*128+l;
++            float4 s;
++            for(uint j=0;j<4;j++)s[j]=state[base+j*32];
++            float d=beta*(v[4096+t*128+b]-decay*simd_sum(dot(s,k)));
++            float value=decay*simd_sum(dot(s,q))+d*qk;
++            if(!l)o[b]=value;
++            s=decay*s+d*k;
++            for(uint j=0;j<4;j++)state[base+j*32]=s[j];
+         }
+         SYNC;
+         if(i<128){

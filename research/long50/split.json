@@ -1,0 +1,93 @@
+{
+  "control": {
+    "arm": "mtp3-smart-q4",
+    "round": 1,
+    "task": "zh_report",
+    "ms": 7085.261167,
+    "ttft_ms": 5330.864917,
+    "output_tokens": 24,
+    "input": "ids",
+    "decode_tps": 13.109923143075575,
+    "prompt_tokens": 616,
+    "prompt_length_match": true,
+    "prompt_ids_match": null,
+    "finish": "length",
+    "sha256": "bfca59419d8b4c958118d08ed146969f181d8c8bcf622da7dc83109acbf9f815",
+    "text": "**关于社区流动图书车下周工作的交接说明**\n\n各位负责人，大家好。以下是基于 2026",
+    "ids": [],
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 616,
+      "prompt_ms": 5320.329,
+      "prompt_per_token_ms": 8.636897727272727,
+      "prompt_per_second": 115.7823134621938,
+      "predicted_n": 24,
+      "predicted_ms": 1753.826,
+      "predicted_per_token_ms": 76.25330434782609,
+      "predicted_per_second": 13.114185785819117,
+      "draft_n": 36,
+      "draft_n_accepted": 11
+    },
+    "variant": "baseline",
+    "block": "split"
+  },
+  "test": {
+    "arm": "mtp3-smart-q4",
+    "round": 1,
+    "task": "zh_report",
+    "ms": 7462.445874999999,
+    "ttft_ms": 5188.717334,
+    "output_tokens": 24,
+    "input": "ids",
+    "decode_tps": 10.11554351597507,
+    "prompt_tokens": 616,
+    "prompt_length_match": true,
+    "prompt_ids_match": null,
+    "finish": "length",
+    "sha256": "bfca59419d8b4c958118d08ed146969f181d8c8bcf622da7dc83109acbf9f815",
+    "text": "**关于社区流动图书车下周工作的交接说明**\n\n各位负责人，大家好。以下是基于 2026",
+    "ids": [],
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 616,
+      "prompt_ms": 5176.823,
+      "prompt_per_token_ms": 8.403933441558442,
+      "prompt_per_second": 118.99189908559747,
+      "predicted_n": 24,
+      "predicted_ms": 2273.365,
+      "predicted_per_token_ms": 98.84195652173912,
+      "predicted_per_second": 10.11716112458844,
+      "draft_n": 36,
+      "draft_n_accepted": 11
+    },
+    "variant": "both",
+    "block": "split"
+  },
+  "prompt": [
+    [
+      128,
+      0,
+      1310720
+    ],
+    [
+      128,
+      1310720,
+      1310720
+    ],
+    [
+      128,
+      2621440,
+      1310720
+    ],
+    [
+      128,
+      3932160,
+      1310720
+    ],
+    [
+      104,
+      5242880,
+      1064960
+    ]
+  ]
+}

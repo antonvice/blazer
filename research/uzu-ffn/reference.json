@@ -1,0 +1,50 @@
+[
+  {
+    "task": "guitar",
+    "prompt_tokens": 24,
+    "completion_tokens": 16,
+    "sha256": "beaa67ce7b0c6965b8660fc8c6021582877876a59334fce05799b8dff53147b1"
+  },
+  {
+    "task": "sphere",
+    "prompt_tokens": 19,
+    "completion_tokens": 16,
+    "sha256": "d590bd586730b7064600aeca945a99670e4aeedbcb91466c7d7de6e9e69e5c19"
+  },
+  {
+    "task": "circuit",
+    "prompt_tokens": 33,
+    "completion_tokens": 16,
+    "sha256": "fde3d64e65582afbf7a37a621ebce658dd1e8297075749b5dd1a7b94300f95fc"
+  },
+  {
+    "task": "facts",
+    "prompt_tokens": 53,
+    "completion_tokens": 16,
+    "sha256": "4069c169b0e261d7d59320de9c97f7cc35c33cc2af31c69cb8d257c985c78cdc"
+  },
+  {
+    "task": "travel",
+    "prompt_tokens": 75,
+    "completion_tokens": 16,
+    "sha256": "cd61d5e05b52dba8d03843b7d04964e763be5a4fbf7fb84741fd458b0df36ac6"
+  },
+  {
+    "task": "ethics",
+    "prompt_tokens": 83,
+    "completion_tokens": 16,
+    "sha256": "be16a42056cefce234ddf1f9e29c38b5e6131aee60894f18922b82c11baa136d"
+  },
+  {
+    "task": "1766",
+    "prompt_tokens": 35,
+    "completion_tokens": 128,
+    "sha256": "bf63b6226bca1201d6d1af287fb6a37257881443a99592851f97b505bb9081ed"
+  },
+  {
+    "task": "1753",
+    "prompt_tokens": 35,
+    "completion_tokens": 512,
+    "sha256": "90a3943c0aaba05add5a4ceffcca6dad69176dac4012b84249c544c59923fae1"
+  }
+]

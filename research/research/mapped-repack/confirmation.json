@@ -1,0 +1,362 @@
+[
+  [
+    {
+      "engine": "stock",
+      "device": "cpu",
+      "quant": "Q4_K_M",
+      "ready_s": 0.6379205826669931,
+      "idle_physical": 715867792,
+      "peak_physical": 750716608,
+      "physical": 749618904,
+      "rss": 1057112064,
+      "input_hash": "02f9124e7b5a58555af1861a7b908b485888ad95f444b8b68288b4cf72c29507",
+      "runs": [
+        {
+          "prompt": 128,
+          "output": 64,
+          "seconds": 0.8778453748673201,
+          "pp": 480.56526489283016,
+          "tg": 103.14662702343395,
+          "token_hash": "a6ff88579925fb1434282d25357cef129d64646a369c61a6e15e0d0ffc58742d"
+        },
+        {
+          "prompt": 1024,
+          "output": 64,
+          "seconds": 2.9439367912709713,
+          "pp": 453.28307085115404,
+          "tg": 92.16576378353626,
+          "token_hash": "1d020695ff53bfc226e0c661cc1e8097abf269b70a7368eb49fce62cbcc99ea6"
+        }
+      ]
+    },
+    {
+      "engine": "mojo",
+      "device": "cpu",
+      "quant": "Q4_K_M",
+      "ready_s": 0.8660709168761969,
+      "idle_physical": 212026952,
+      "peak_physical": 246843024,
+      "physical": 246843024,
+      "rss": 1045987328,
+      "input_hash": "02f9124e7b5a58555af1861a7b908b485888ad95f444b8b68288b4cf72c29507",
+      "runs": [
+        {
+          "prompt": 128,
+          "output": 64,
+          "seconds": 0.8186169592663646,
+          "pp": 538.1769256643121,
+          "tg": 108.60046749915534,
+          "token_hash": "a6ff88579925fb1434282d25357cef129d64646a369c61a6e15e0d0ffc58742d"
+        },
+        {
+          "prompt": 1024,
+          "output": 64,
+          "seconds": 2.655323499813676,
+          "pp": 501.7627847834555,
+          "tg": 102.65702451058672,
+          "token_hash": "1d020695ff53bfc226e0c661cc1e8097abf269b70a7368eb49fce62cbcc99ea6"
+        }
+      ]
+    }
+  ],
+  [
+    {
+      "engine": "stock",
+      "device": "cpu",
+      "quant": "Q4_K_M",
+      "ready_s": 0.5463696252554655,
+      "idle_physical": 713868920,
+      "peak_physical": 843106056,
+      "physical": 843106056,
+      "rss": 1148256256,
+      "input_hash": "02f9124e7b5a58555af1861a7b908b485888ad95f444b8b68288b4cf72c29507",
+      "runs": [
+        {
+          "prompt": 1024,
+          "output": 64,
+          "seconds": 2.8810872081667185,
+          "pp": 457.6446317927156,
+          "tg": 98.30831672755019,
+          "token_hash": "1d020695ff53bfc226e0c661cc1e8097abf269b70a7368eb49fce62cbcc99ea6"
+        },
+        {
+          "prompt": 128,
+          "output": 64,
+          "seconds": 0.8979407921433449,
+          "pp": 458.7238160087444,
+          "tg": 102.41670920482366,
+          "token_hash": "a6ff88579925fb1434282d25357cef129d64646a369c61a6e15e0d0ffc58742d"
+        }
+      ]
+    },
+    {
+      "engine": "mojo",
+      "device": "cpu",
+      "quant": "Q4_K_M",
+      "ready_s": 0.7430250411853194,
+      "idle_physical": 213485152,
+      "peak_physical": 341264064,
+      "physical": 340870848,
+      "rss": 1139949568,
+      "input_hash": "02f9124e7b5a58555af1861a7b908b485888ad95f444b8b68288b4cf72c29507",
+      "runs": [
+        {
+          "prompt": 1024,
+          "output": 64,
+          "seconds": 2.77897304110229,
+          "pp": 488.7105010714405,
+          "tg": 92.50435724889105,
+          "token_hash": "1d020695ff53bfc226e0c661cc1e8097abf269b70a7368eb49fce62cbcc99ea6"
+        },
+        {
+          "prompt": 128,
+          "output": 64,
+          "seconds": 0.9565077079460025,
+          "pp": 424.4974845207655,
+          "tg": 96.69042488535278,
+          "token_hash": "a6ff88579925fb1434282d25357cef129d64646a369c61a6e15e0d0ffc58742d"
+        }
+      ]
+    }
+  ],
+  [
+    {
+      "engine": "stock",
+      "device": "cpu",
+      "quant": "Q4_K_M",
+      "ready_s": 0.5327862920239568,
+      "idle_physical": 717342304,
+      "peak_physical": 751634088,
+      "physical": 751470248,
+      "rss": 1055244288,
+      "input_hash": "02f9124e7b5a58555af1861a7b908b485888ad95f444b8b68288b4cf72c29507",
+      "runs": [
+        {
+          "prompt": 128,
+          "output": 64,
+          "seconds": 0.9796535829082131,
+          "pp": 478.39379284053786,
+          "tg": 88.55603066568834,
+          "token_hash": "a6ff88579925fb1434282d25357cef129d64646a369c61a6e15e0d0ffc58742d"
+        },
+        {
+          "prompt": 1024,
+          "output": 64,
+          "seconds": 3.152634708210826,
+          "pp": 415.9093447600094,
+          "tg": 91.86338310967759,
+          "token_hash": "1d020695ff53bfc226e0c661cc1e8097abf269b70a7368eb49fce62cbcc99ea6"
+        }
+      ]
+    },
+    {
+      "engine": "mojo",
+      "device": "cpu",
+      "quant": "Q4_K_M",
+      "ready_s": 0.7588606663048267,
+      "idle_physical": 212616776,
+      "peak_physical": 247039608,
+      "physical": 247039608,
+      "rss": 1046200320,
+      "input_hash": "02f9124e7b5a58555af1861a7b908b485888ad95f444b8b68288b4cf72c29507",
+      "runs": [
+        {
+          "prompt": 128,
+          "output": 64,
+          "seconds": 0.8357333755120635,
+          "pp": 508.9422748129239,
+          "tg": 107.96989182445124,
+          "token_hash": "a6ff88579925fb1434282d25357cef129d64646a369c61a6e15e0d0ffc58742d"
+        },
+        {
+          "prompt": 1024,
+          "output": 64,
+          "seconds": 2.8043062081560493,
+          "pp": 469.4469786227416,
+          "tg": 101.26207911943781,
+          "token_hash": "1d020695ff53bfc226e0c661cc1e8097abf269b70a7368eb49fce62cbcc99ea6"
+        }
+      ]
+    }
+  ],
+  [
+    {
+      "engine": "stock",
+      "device": "cpu",
+      "quant": "Q4_K_M",
+      "ready_s": 0.5340180406346917,
+      "idle_physical": 715785824,
+      "peak_physical": 845022936,
+      "physical": 844564184,
+      "rss": 1150074880,
+      "input_hash": "02f9124e7b5a58555af1861a7b908b485888ad95f444b8b68288b4cf72c29507",
+      "runs": [
+        {
+          "prompt": 1024,
+          "output": 64,
+          "seconds": 3.0612498745322227,
+          "pp": 423.9912816792705,
+          "tg": 97.84872586980529,
+          "token_hash": "1d020695ff53bfc226e0c661cc1e8097abf269b70a7368eb49fce62cbcc99ea6"
+        },
+        {
+          "prompt": 128,
+          "output": 64,
+          "seconds": 0.9003955414518714,
+          "pp": 443.81108903613244,
+          "tg": 103.51235493893591,
+          "token_hash": "a6ff88579925fb1434282d25357cef129d64646a369c61a6e15e0d0ffc58742d"
+        }
+      ]
+    },
+    {
+      "engine": "mojo",
+      "device": "cpu",
+      "quant": "Q4_K_M",
+      "ready_s": 0.7460787082090974,
+      "idle_physical": 212649520,
+      "peak_physical": 341509800,
+      "physical": 341509800,
+      "rss": 1140637696,
+      "input_hash": "02f9124e7b5a58555af1861a7b908b485888ad95f444b8b68288b4cf72c29507",
+      "runs": [
+        {
+          "prompt": 1024,
+          "output": 64,
+          "seconds": 2.8109733341261744,
+          "pp": 468.71788721750477,
+          "tg": 100.96801076992115,
+          "token_hash": "1d020695ff53bfc226e0c661cc1e8097abf269b70a7368eb49fce62cbcc99ea6"
+        },
+        {
+          "prompt": 128,
+          "output": 64,
+          "seconds": 0.866934958845377,
+          "pp": 477.1294698271524,
+          "tg": 105.91884598895419,
+          "token_hash": "a6ff88579925fb1434282d25357cef129d64646a369c61a6e15e0d0ffc58742d"
+        }
+      ]
+    }
+  ],
+  [
+    {
+      "engine": "stock",
+      "device": "cpu",
+      "quant": "Q4_K_M",
+      "ready_s": 0.5473520839586854,
+      "idle_physical": 713672312,
+      "peak_physical": 748144320,
+      "physical": 747816640,
+      "rss": 1053130752,
+      "input_hash": "02f9124e7b5a58555af1861a7b908b485888ad95f444b8b68288b4cf72c29507",
+      "runs": [
+        {
+          "prompt": 128,
+          "output": 64,
+          "seconds": 0.9180379994213581,
+          "pp": 458.78300639070386,
+          "tg": 98.6843651070882,
+          "token_hash": "a6ff88579925fb1434282d25357cef129d64646a369c61a6e15e0d0ffc58742d"
+        },
+        {
+          "prompt": 1024,
+          "output": 64,
+          "seconds": 3.4614877505227923,
+          "pp": 365.7179428937146,
+          "tg": 95.37651012807703,
+          "token_hash": "1d020695ff53bfc226e0c661cc1e8097abf269b70a7368eb49fce62cbcc99ea6"
+        }
+      ]
+    },
+    {
+      "engine": "mojo",
+      "device": "cpu",
+      "quant": "Q4_K_M",
+      "ready_s": 0.7668910846114159,
+      "idle_physical": 213599864,
+      "peak_physical": 247629480,
+      "physical": 247236264,
+      "rss": 1046380544,
+      "input_hash": "02f9124e7b5a58555af1861a7b908b485888ad95f444b8b68288b4cf72c29507",
+      "runs": [
+        {
+          "prompt": 128,
+          "output": 64,
+          "seconds": 0.8589439997449517,
+          "pp": 484.02893585482155,
+          "tg": 106.09061148607687,
+          "token_hash": "a6ff88579925fb1434282d25357cef129d64646a369c61a6e15e0d0ffc58742d"
+        },
+        {
+          "prompt": 1024,
+          "output": 64,
+          "seconds": 2.9830643329769373,
+          "pp": 436.05325811414633,
+          "tg": 99.39416887542596,
+          "token_hash": "1d020695ff53bfc226e0c661cc1e8097abf269b70a7368eb49fce62cbcc99ea6"
+        }
+      ]
+    }
+  ],
+  [
+    {
+      "engine": "stock",
+      "device": "cpu",
+      "quant": "Q4_K_M",
+      "ready_s": 0.536377958022058,
+      "idle_physical": 715671136,
+      "peak_physical": 865404680,
+      "physical": 865093384,
+      "rss": 1051787264,
+      "input_hash": "02f9124e7b5a58555af1861a7b908b485888ad95f444b8b68288b4cf72c29507",
+      "runs": [
+        {
+          "prompt": 1024,
+          "output": 64,
+          "seconds": 3.2068311665207148,
+          "pp": 402.5769643416668,
+          "tg": 95.38459675026192,
+          "token_hash": "1d020695ff53bfc226e0c661cc1e8097abf269b70a7368eb49fce62cbcc99ea6"
+        },
+        {
+          "prompt": 128,
+          "output": 64,
+          "seconds": 0.9377905828878284,
+          "pp": 421.3686580725018,
+          "tg": 100.04096915879836,
+          "token_hash": "a6ff88579925fb1434282d25357cef129d64646a369c61a6e15e0d0ffc58742d"
+        }
+      ]
+    },
+    {
+      "engine": "mojo",
+      "device": "cpu",
+      "quant": "Q4_K_M",
+      "ready_s": 0.7512847911566496,
+      "idle_physical": 211863136,
+      "peak_physical": 340838104,
+      "physical": 340428504,
+      "rss": 1139556352,
+      "input_hash": "02f9124e7b5a58555af1861a7b908b485888ad95f444b8b68288b4cf72c29507",
+      "runs": [
+        {
+          "prompt": 1024,
+          "output": 64,
+          "seconds": 2.9816032918170094,
+          "pp": 439.47573634717554,
+          "tg": 97.04012223974763,
+          "token_hash": "1d020695ff53bfc226e0c661cc1e8097abf269b70a7368eb49fce62cbcc99ea6"
+        },
+        {
+          "prompt": 128,
+          "output": 64,
+          "seconds": 0.9278572499752045,
+          "pp": 413.3152077393273,
+          "tg": 102.44652047710808,
+          "token_hash": "a6ff88579925fb1434282d25357cef129d64646a369c61a6e15e0d0ffc58742d"
+        }
+      ]
+    }
+  ]
+]

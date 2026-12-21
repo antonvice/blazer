@@ -1,0 +1,218 @@
+--- experiments/qtip.mojo
++++ experiments/qtip.mojo
+@@ -266,16 +266,15 @@
+ 
+ 
+ @always_inline
+-def swiglu(up: Float32, gate: Float32, table: Input) -> Float32:
+-    var index = bitcast[DType.uint16](BFloat16(gate))
+-    var value = table.unsafe_bitcast[BFloat16]().unsafe_load(Int(index))
+-    return Float32(BFloat16(up) * value)
++def swiglu(up: Float32, gate: Float32) -> Float32:
++    var g = Float32(BFloat16(gate))
++    var a = 1 / (1 + external_call["air.fast_exp.f32", Float32](-abs(g)))
++    return Float32(BFloat16(up) * BFloat16(g * (1 - a if g < 0 else a)))
+ 
+ 
+ @always_inline
+-def stream[v: Int, bits: Int, rows: Int, half: Bool, fuse: Bool = False, center: Bool = False, residual: Bool = False](
+-    w: Codes, x: Input, s: F, m: F, y: Out, k: Int32, level: Float32, stride: Int32, lut: Input,
+-):
++def stream[v: Int, bits: Int, rows: Int, half: Bool, fuse: Bool = False, center: Bool = False](w: Codes, x: Input, s: F, m: F, y: Out,
++                                                     k: Int32, level: Float32, stride: Int32):
+     var lane = UInt32(global_idx.x) & 31
+     var r = (UInt32(global_idx.x) >> 5) * UInt32(rows)
+     comptime if fuse:
+@@ -309,11 +308,6 @@
+                 var signed = bitcast[DType.int8, 16](u) - 54
+                 dots[j] += (a * signed.cast[DType.float32]()).reduce_add()
+         c += 512
+-        comptime if residual and center:
+-            # Keep at most six 16-wide windows in the biased partial sum.
+-            if c >> 9 == 6 or c >> 9 == 12:
+-                dots -= correction * 1078
+-                correction = 0
+     comptime for j in range(rows):
+         # For K=2560 there are 80 integer products per lane, safely below 2**24.
+         comptime if center:
+@@ -325,143 +319,108 @@
+             dots[j] = (dots[j] * level + m.unsafe_load(1)) * s.unsafe_load(Int(r) + off) * m.unsafe_load()
+         comptime if fuse:
+             comptime for j in range(2):
+-                y.unsafe_store(Int(r) + j, swiglu(dots[j], dots[j + 2], lut))
++                y.unsafe_store(Int(r) + j, swiglu(dots[j], dots[j + 2]))
+         else:
+             comptime for j in range(rows):
+-                comptime if residual:
+-                    var a = y.unsafe_load(Int(r) + j)
+-                    dots[j] = Float32(BFloat16(a + Float32(BFloat16(dots[j]))))
+                 y.unsafe_store(Int(r) + j, dots[j])
+ 
+ 
+ def s26(w: Codes, x: Input, s: F, m: F, y: Out, k: Int32, level: Float32, stride: Int32, lut: Input):
+-    stream[2, 6, 2, False](w, x, s, m, y, k, level, stride, lut)
++    stream[2, 6, 2, False](w, x, s, m, y, k, level, stride)
+ 
+ 
+ def s46(w: Codes, x: Input, s: F, m: F, y: Out, k: Int32, level: Float32, stride: Int32, lut: Input):
+-    stream[4, 6, 2, False](w, x, s, m, y, k, level, stride, lut)
++    stream[4, 6, 2, False](w, x, s, m, y, k, level, stride)
+ 
+ 
+ def s47(w: Codes, x: Input, s: F, m: F, y: Out, k: Int32, level: Float32, stride: Int32, lut: Input):
+-    stream[4, 7, 2, False](w, x, s, m, y, k, level, stride, lut)
++    stream[4, 7, 2, False](w, x, s, m, y, k, level, stride)
+ 
+ 
+ def s48(w: Codes, x: Input, s: F, m: F, y: Out, k: Int32, level: Float32, stride: Int32, lut: Input):
+-    stream[4, 8, 2, False](w, x, s, m, y, k, level, stride, lut)
++    stream[4, 8, 2, False](w, x, s, m, y, k, level, stride)
+ 
+ 
+ def t26(w: Codes, x: Input, s: F, m: F, y: Out, k: Int32, level: Float32, stride: Int32, lut: Input):
+-    stream[2, 6, 4, False](w, x, s, m, y, k, level, stride, lut)
++    stream[2, 6, 4, False](w, x, s, m, y, k, level, stride)
+ 
+ 
+ def t46(w: Codes, x: Input, s: F, m: F, y: Out, k: Int32, level: Float32, stride: Int32, lut: Input):
+-    stream[4, 6, 4, False](w, x, s, m, y, k, level, stride, lut)
++    stream[4, 6, 4, False](w, x, s, m, y, k, level, stride)
+ 
+ 
+ def t47(w: Codes, x: Input, s: F, m: F, y: Out, k: Int32, level: Float32, stride: Int32, lut: Input):
+-    stream[4, 7, 4, False](w, x, s, m, y, k, level, stride, lut)
++    stream[4, 7, 4, False](w, x, s, m, y, k, level, stride)
+ 
+ 
+ def t48(w: Codes, x: Input, s: F, m: F, y: Out, k: Int32, level: Float32, stride: Int32, lut: Input):
+-    stream[4, 8, 4, False](w, x, s, m, y, k, level, stride, lut)
++    stream[4, 8, 4, False](w, x, s, m, y, k, level, stride)
+ 
+ 
+ def v26(w: Codes, x: Input, s: F, m: F, y: Out, k: Int32, level: Float32, stride: Int32, lut: Input):
+-    stream[2, 6, 4, True](w, x, s, m, y, k, level, stride, lut)
++    stream[2, 6, 4, True](w, x, s, m, y, k, level, stride)
+ 
+ 
+ def v46(w: Codes, x: Input, s: F, m: F, y: Out, k: Int32, level: Float32, stride: Int32, lut: Input):
+-    stream[4, 6, 4, True](w, x, s, m, y, k, level, stride, lut)
++    stream[4, 6, 4, True](w, x, s, m, y, k, level, stride)
+ 
+ 
+ def v47(w: Codes, x: Input, s: F, m: F, y: Out, k: Int32, level: Float32, stride: Int32, lut: Input):
+-    stream[4, 7, 4, True](w, x, s, m, y, k, level, stride, lut)
++    stream[4, 7, 4, True](w, x, s, m, y, k, level, stride)
+ 
+ 
+ def v48(w: Codes, x: Input, s: F, m: F, y: Out, k: Int32, level: Float32, stride: Int32, lut: Input):
+-    stream[4, 8, 4, True](w, x, s, m, y, k, level, stride, lut)
++    stream[4, 8, 4, True](w, x, s, m, y, k, level, stride)
+ 
+ 
+ def a26(w: Codes, x: Input, s: F, m: F, y: Out, k: Int32, level: Float32, stride: Int32, lut: Input):
+-    stream[2, 6, 4, True, True](w, x, s, m, y, k, level, stride, lut)
++    stream[2, 6, 4, True, True](w, x, s, m, y, k, level, stride)
+ 
+ 
+ def a46(w: Codes, x: Input, s: F, m: F, y: Out, k: Int32, level: Float32, stride: Int32, lut: Input):
+-    stream[4, 6, 4, True, True](w, x, s, m, y, k, level, stride, lut)
++    stream[4, 6, 4, True, True](w, x, s, m, y, k, level, stride)
+ 
+ 
+ def a47(w: Codes, x: Input, s: F, m: F, y: Out, k: Int32, level: Float32, stride: Int32, lut: Input):
+-    stream[4, 7, 4, True, True](w, x, s, m, y, k, level, stride, lut)
++    stream[4, 7, 4, True, True](w, x, s, m, y, k, level, stride)
+ 
+ 
+ def a48(w: Codes, x: Input, s: F, m: F, y: Out, k: Int32, level: Float32, stride: Int32, lut: Input):
+-    stream[4, 8, 4, True, True](w, x, s, m, y, k, level, stride, lut)
++    stream[4, 8, 4, True, True](w, x, s, m, y, k, level, stride)
+ 
+ 
+ def c26(w: Codes, x: Input, s: F, m: F, y: Out, k: Int32, level: Float32, stride: Int32, lut: Input):
+-    stream[2, 6, 4, True, True, True](w, x, s, m, y, k, level, stride, lut)
++    stream[2, 6, 4, True, True, True](w, x, s, m, y, k, level, stride)
+ 
+ 
+ def c46(w: Codes, x: Input, s: F, m: F, y: Out, k: Int32, level: Float32, stride: Int32, lut: Input):
+-    stream[4, 6, 4, True, True, True](w, x, s, m, y, k, level, stride, lut)
++    stream[4, 6, 4, True, True, True](w, x, s, m, y, k, level, stride)
+ 
+ 
+ def c47(w: Codes, x: Input, s: F, m: F, y: Out, k: Int32, level: Float32, stride: Int32, lut: Input):
+-    stream[4, 7, 4, True, True, True](w, x, s, m, y, k, level, stride, lut)
++    stream[4, 7, 4, True, True, True](w, x, s, m, y, k, level, stride)
+ 
+ 
+ def c48(w: Codes, x: Input, s: F, m: F, y: Out, k: Int32, level: Float32, stride: Int32, lut: Input):
+-    stream[4, 8, 4, True, True, True](w, x, s, m, y, k, level, stride, lut)
++    stream[4, 8, 4, True, True, True](w, x, s, m, y, k, level, stride)
+ 
+ 
+ def i26(w: Codes, x: Input, s: F, m: F, y: Out, k: Int32, level: Float32, stride: Int32, lut: Input):
+-    stream[2, 6, 4, True, False, True](w, x, s, m, y, k, level, stride, lut)
++    stream[2, 6, 4, True, False, True](w, x, s, m, y, k, level, stride)
+ 
+ 
+ def i46(w: Codes, x: Input, s: F, m: F, y: Out, k: Int32, level: Float32, stride: Int32, lut: Input):
+-    stream[4, 6, 4, True, False, True](w, x, s, m, y, k, level, stride, lut)
++    stream[4, 6, 4, True, False, True](w, x, s, m, y, k, level, stride)
+ 
+ 
+ def i47(w: Codes, x: Input, s: F, m: F, y: Out, k: Int32, level: Float32, stride: Int32, lut: Input):
+-    stream[4, 7, 4, True, False, True](w, x, s, m, y, k, level, stride, lut)
++    stream[4, 7, 4, True, False, True](w, x, s, m, y, k, level, stride)
+ 
+ 
+ def i48(w: Codes, x: Input, s: F, m: F, y: Out, k: Int32, level: Float32, stride: Int32, lut: Input):
+-    stream[4, 8, 4, True, False, True](w, x, s, m, y, k, level, stride, lut)
++    stream[4, 8, 4, True, False, True](w, x, s, m, y, k, level, stride)
+ 
+ 
+-def r26(w: Codes, x: Input, s: F, m: F, y: Out, k: Int32, level: Float32, stride: Int32, lut: Input):
+-    stream[2, 6, 4, True, False, False, True](w, x, s, m, y, k, level, stride, lut)
+-
+-
+-def r46(w: Codes, x: Input, s: F, m: F, y: Out, k: Int32, level: Float32, stride: Int32, lut: Input):
+-    stream[4, 6, 4, True, False, False, True](w, x, s, m, y, k, level, stride, lut)
+-
+-
+-def r47(w: Codes, x: Input, s: F, m: F, y: Out, k: Int32, level: Float32, stride: Int32, lut: Input):
+-    stream[4, 7, 4, True, False, False, True](w, x, s, m, y, k, level, stride, lut)
+-
+-
+-def r48(w: Codes, x: Input, s: F, m: F, y: Out, k: Int32, level: Float32, stride: Int32, lut: Input):
+-    stream[4, 8, 4, True, False, False, True](w, x, s, m, y, k, level, stride, lut)
+-
+-
+-def o26(w: Codes, x: Input, s: F, m: F, y: Out, k: Int32, level: Float32, stride: Int32, lut: Input):
+-    stream[2, 6, 4, True, False, True, True](w, x, s, m, y, k, level, stride, lut)
+-
+-
+-def o46(w: Codes, x: Input, s: F, m: F, y: Out, k: Int32, level: Float32, stride: Int32, lut: Input):
+-    stream[4, 6, 4, True, False, True, True](w, x, s, m, y, k, level, stride, lut)
+-
+-
+-def o47(w: Codes, x: Input, s: F, m: F, y: Out, k: Int32, level: Float32, stride: Int32, lut: Input):
+-    stream[4, 7, 4, True, False, True, True](w, x, s, m, y, k, level, stride, lut)
+-
+-
+-def o48(w: Codes, x: Input, s: F, m: F, y: Out, k: Int32, level: Float32, stride: Int32, lut: Input):
+-    stream[4, 8, 4, True, False, True, True](w, x, s, m, y, k, level, stride, lut)
+-
+-
+ def main() raises:
+     var ctx = DeviceContext()
+     _ = ctx.compile_function[u26]()
+@@ -520,11 +479,3 @@
+     _ = ctx.compile_function[i46]()
+     _ = ctx.compile_function[i47]()
+     _ = ctx.compile_function[i48]()
+-    _ = ctx.compile_function[r26]()
+-    _ = ctx.compile_function[r46]()
+-    _ = ctx.compile_function[r47]()
+-    _ = ctx.compile_function[r48]()
+-    _ = ctx.compile_function[o26]()
+-    _ = ctx.compile_function[o46]()
+-    _ = ctx.compile_function[o47]()
+-    _ = ctx.compile_function[o48]()

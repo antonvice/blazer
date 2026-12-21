@@ -1,0 +1,17 @@
+Failed to initialize Crashpad.  Crash reporting will not be available.  Cause: while locating crashpad handler: unable to locate crashpad handler executable
+/Users/antonvice/Documents/programming/qwen-asm-lab/experiments/ffn_gpu.mojo:2:6: error: unable to locate module 'max'
+from max.gpu import global_idx
+     ^
+/Users/antonvice/Documents/programming/qwen-asm-lab/experiments/ffn_gpu.mojo:3:6: error: unable to locate module 'max'
+from max.gpu.host import DeviceContext
+     ^
+/Users/antonvice/Documents/programming/qwen-asm-lab/experiments/ffn_gpu.mojo:3:10: error: 'gpu' does not refer to a nested package
+from max.gpu.host import DeviceContext
+         ^
+/Users/antonvice/Documents/programming/qwen-asm-lab/experiments/ffn_gpu.mojo:4:6: error: unable to locate module 'max'
+from max.gpu.primitives import warp
+     ^
+/Users/antonvice/Documents/programming/qwen-asm-lab/experiments/ffn_gpu.mojo:4:10: error: 'gpu' does not refer to a nested package
+from max.gpu.primitives import warp
+         ^
+.cache/mojo/bin/mojo: error: failed to parse the provided Mojo source module

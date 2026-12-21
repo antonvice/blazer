@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="577"><rect width="100%" height="100%" fill="white"/><g font-family="Helvetica Neue, Arial, sans-serif">
+<text x="40" y="47" fill="#172e46" font-size="29" font-weight="700" text-anchor="start">M4  /  Paired elapsed time versus stock llama.cpp</text>
+<text x="40" y="78" fill="#486279" font-size="17" font-weight="400" text-anchor="start">Each dot is one comparison. Negative values mean less time. Zero is stock.</text>
+<path d="M310 141 L310 301" stroke="#dce4eb" stroke-width="1" stroke-linecap="round"/>
+<path d="M310 367 L310 484" stroke="#dce4eb" stroke-width="1" stroke-linecap="round"/>
+<text x="310" y="509" fill="#486279" font-size="14" font-weight="400" text-anchor="middle">-30%</text>
+<path d="M386.25 141 L386.25 301" stroke="#dce4eb" stroke-width="1" stroke-linecap="round"/>
+<path d="M386.25 367 L386.25 484" stroke="#dce4eb" stroke-width="1" stroke-linecap="round"/>
+<text x="386.25" y="509" fill="#486279" font-size="14" font-weight="400" text-anchor="middle">-20%</text>
+<path d="M462.5 141 L462.5 301" stroke="#dce4eb" stroke-width="1" stroke-linecap="round"/>
+<path d="M462.5 367 L462.5 484" stroke="#dce4eb" stroke-width="1" stroke-linecap="round"/>
+<text x="462.5" y="509" fill="#486279" font-size="14" font-weight="400" text-anchor="middle">-10%</text>
+<path d="M538.75 141 L538.75 301" stroke="#172e46" stroke-width="2" stroke-linecap="round"/>
+<path d="M538.75 367 L538.75 484" stroke="#172e46" stroke-width="2" stroke-linecap="round"/>
+<text x="538.75" y="509" fill="#486279" font-size="14" font-weight="400" text-anchor="middle">0%</text>
+<path d="M615 141 L615 301" stroke="#dce4eb" stroke-width="1" stroke-linecap="round"/>
+<path d="M615 367 L615 484" stroke="#dce4eb" stroke-width="1" stroke-linecap="round"/>
+<text x="615" y="509" fill="#486279" font-size="14" font-weight="400" text-anchor="middle">+10%</text>
+<path d="M691.25 141 L691.25 301" stroke="#dce4eb" stroke-width="1" stroke-linecap="round"/>
+<path d="M691.25 367 L691.25 484" stroke="#dce4eb" stroke-width="1" stroke-linecap="round"/>
+<text x="691.25" y="509" fill="#486279" font-size="14" font-weight="400" text-anchor="middle">+20%</text>
+<path d="M767.5 141 L767.5 301" stroke="#dce4eb" stroke-width="1" stroke-linecap="round"/>
+<path d="M767.5 367 L767.5 484" stroke="#dce4eb" stroke-width="1" stroke-linecap="round"/>
+<text x="767.5" y="509" fill="#486279" font-size="14" font-weight="400" text-anchor="middle">+30%</text>
+<path d="M843.75 141 L843.75 301" stroke="#dce4eb" stroke-width="1" stroke-linecap="round"/>
+<path d="M843.75 367 L843.75 484" stroke="#dce4eb" stroke-width="1" stroke-linecap="round"/>
+<text x="843.75" y="509" fill="#486279" font-size="14" font-weight="400" text-anchor="middle">+40%</text>
+<path d="M920 141 L920 301" stroke="#dce4eb" stroke-width="1" stroke-linecap="round"/>
+<path d="M920 367 L920 484" stroke="#dce4eb" stroke-width="1" stroke-linecap="round"/>
+<text x="920" y="509" fill="#486279" font-size="14" font-weight="400" text-anchor="middle">+50%</text>
+<text x="40" y="122" fill="#172e46" font-size="19" font-weight="700" text-anchor="start">Full Q4_K_M requests  /  Two rounds with the order reversed</text>
+<text x="1032" y="122" fill="#486279" font-size="15" font-weight="600" text-anchor="end">Median</text>
+<text x="40" y="350" fill="#172e46" font-size="19" font-weight="700" text-anchor="start">Isolated Q4_K feed-forward operation  /  Six launches per variant</text>
+<text x="40" y="168" fill="#172e46" font-size="18" font-weight="400" text-anchor="start">Dinner</text>
+<path d="M356.09507731669856 162 L513.456832816508 162" stroke="#a9b9c7" stroke-width="2" stroke-linecap="round"/>
+<circle cx="513.456832816508" cy="158" r="5" fill="#007a70" stroke="white" stroke-width="1.2"/>
+<circle cx="356.09507731669856" cy="166" r="5" fill="#007a70" stroke="white" stroke-width="1.2"/>
+<text x="1032" y="168" fill="#007a70" font-size="18" font-weight="700" text-anchor="end">-13.6%</text>
+<text x="40" y="208" fill="#172e46" font-size="18" font-weight="400" text-anchor="start">Rainy-day follow-up</text>
+<path d="M392.10203526265934 202 L460.27867315520234 202" stroke="#a9b9c7" stroke-width="2" stroke-linecap="round"/>
+<circle cx="392.10203526265934" cy="198" r="5" fill="#007a70" stroke="white" stroke-width="1.2"/>
+<circle cx="460.27867315520234" cy="206" r="5" fill="#007a70" stroke="white" stroke-width="1.2"/>
+<text x="1032" y="208" fill="#007a70" font-size="18" font-weight="700" text-anchor="end">-14.8%</text>
+<text x="40" y="248" fill="#172e46" font-size="18" font-weight="400" text-anchor="start">Database index</text>
+<path d="M476.7823177630696 242 L673.7327381172671 242" stroke="#a9b9c7" stroke-width="2" stroke-linecap="round"/>
+<circle cx="476.7823177630696" cy="238" r="5" fill="#007a70" stroke="white" stroke-width="1.2"/>
+<circle cx="673.7327381172671" cy="246" r="5" fill="#ac5220" stroke="white" stroke-width="1.2"/>
+<text x="1032" y="248" fill="#ac5220" font-size="18" font-weight="700" text-anchor="end">+4.8%</text>
+<text x="40" y="288" fill="#172e46" font-size="18" font-weight="400" text-anchor="start">Story opening</text>
+<path d="M421.01037516366085 282 L644.4474141125378 282" stroke="#a9b9c7" stroke-width="2" stroke-linecap="round"/>
+<circle cx="421.01037516366085" cy="278" r="5" fill="#007a70" stroke="white" stroke-width="1.2"/>
+<circle cx="644.4474141125378" cy="286" r="5" fill="#ac5220" stroke="white" stroke-width="1.2"/>
+<text x="1032" y="288" fill="#007a70" font-size="18" font-weight="700" text-anchor="end">-0.8%</text>
+<text x="40" y="392" fill="#172e46" font-size="18" font-weight="400" text-anchor="start">Mojo · one row</text>
+<path d="M760.7227918371482 386 L870.9889574109213 386" stroke="#a9b9c7" stroke-width="2" stroke-linecap="round"/>
+<circle cx="778.8583333314464" cy="382" r="5" fill="#ac5220" stroke="white" stroke-width="1.2"/>
+<circle cx="783.5117191545179" cy="390" r="5" fill="#ac5220" stroke="white" stroke-width="1.2"/>
+<circle cx="870.9889574109213" cy="382" r="5" fill="#ac5220" stroke="white" stroke-width="1.2"/>
+<circle cx="760.7227918371482" cy="390" r="5" fill="#ac5220" stroke="white" stroke-width="1.2"/>
+<circle cx="769.1726420637895" cy="382" r="5" fill="#ac5220" stroke="white" stroke-width="1.2"/>
+<circle cx="774.1587236746552" cy="390" r="5" fill="#ac5220" stroke="white" stroke-width="1.2"/>
+<text x="1032" y="392" fill="#ac5220" font-size="18" font-weight="700" text-anchor="end">+31.2%</text>
+<text x="40" y="431" fill="#172e46" font-size="18" font-weight="400" text-anchor="start">Mojo · two rows</text>
+<path d="M750.0357920337092 425 L818.7252282680695 425" stroke="#a9b9c7" stroke-width="2" stroke-linecap="round"/>
+<circle cx="818.7252282680695" cy="421" r="5" fill="#ac5220" stroke="white" stroke-width="1.2"/>
+<circle cx="766.5182698166934" cy="429" r="5" fill="#ac5220" stroke="white" stroke-width="1.2"/>
+<circle cx="792.0209626894894" cy="421" r="5" fill="#ac5220" stroke="white" stroke-width="1.2"/>
+<circle cx="788.6640736701172" cy="429" r="5" fill="#ac5220" stroke="white" stroke-width="1.2"/>
+<circle cx="791.1943312277583" cy="421" r="5" fill="#ac5220" stroke="white" stroke-width="1.2"/>
+<circle cx="750.0357920337092" cy="429" r="5" fill="#ac5220" stroke="white" stroke-width="1.2"/>
+<text x="1032" y="431" fill="#ac5220" font-size="18" font-weight="700" text-anchor="end">+32.9%</text>
+<text x="40" y="470" fill="#172e46" font-size="18" font-weight="400" text-anchor="start">Mojo · compiled handle</text>
+<path d="M736.7586849726033 464 L830.0035211267606 464" stroke="#a9b9c7" stroke-width="2" stroke-linecap="round"/>
+<circle cx="764.8430947203947" cy="460" r="5" fill="#ac5220" stroke="white" stroke-width="1.2"/>
+<circle cx="766.8334080529014" cy="468" r="5" fill="#ac5220" stroke="white" stroke-width="1.2"/>
+<circle cx="830.0035211267606" cy="460" r="5" fill="#ac5220" stroke="white" stroke-width="1.2"/>
+<circle cx="765.5167600256887" cy="468" r="5" fill="#ac5220" stroke="white" stroke-width="1.2"/>
+<circle cx="742.4813680320457" cy="460" r="5" fill="#ac5220" stroke="white" stroke-width="1.2"/>
+<circle cx="736.7586849726033" cy="468" r="5" fill="#ac5220" stroke="white" stroke-width="1.2"/>
+<text x="1032" y="470" fill="#ac5220" font-size="18" font-weight="700" text-anchor="end">+29.7%</text>
+<text x="40" y="553" fill="#486279" font-size="17" font-weight="400" text-anchor="start">The native server used ggml Metal throughout. The experimental Mojo kernel was timed separately.</text>
+</g></svg>

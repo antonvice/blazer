@@ -1,0 +1,11 @@
+--- trellis.metal
++++ trellis.metal
+@@ -159,7 +159,7 @@
+             float value=decay*simd_sum(dot(s,q))+d*qk;
+             // Uzu prefill writes BF16 before the separate norm/gate kernel.
+             // Its single-token update keeps the intermediate in float.
+-            if(!l)o[b]=count>1?bf(value):value;
++            if(!l)o[b]=value;
+             s=decay*s+d*k;
+             for(uint j=0;j<4;j++)state[base+j*32]=s[j];
+         }

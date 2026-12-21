@@ -19,7 +19,7 @@ if [ ! -s .cache/adaptive/policy/libllama-common.1.dylib ]; then
   node experiments/build_adaptive.mjs .cache/adaptive/policy
 fi
 .cache/mojo/bin/mojo build -O3 engine/cli.mojo -o "$b/qwen"
-install -m 755 "$b/qwen" .cache/native/qwen
+install -m 755 "$b/qwen" .cache/native/blazer
 ```
 
 The first long run used a pilot with separate cost estimates by width. The extra `pilot` build flag reproduces its decision rule. Skip this block on the installed setup. To regenerate the plots without repeating the pilot, reuse the local `.cache/sustained/long` directory for `$b/long`.

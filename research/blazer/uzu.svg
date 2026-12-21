@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 460" width="1200" height="460" font-family="Helvetica Neue,Arial,sans-serif">
+<title>Blazer and Uzu on the same 30 chats</title>
+<rect width="1200" height="460" rx="20" fill="#121924"/>
+<text x="46" y="48" font-size="18" fill="#ff844a" font-weight="700">BLAZER    /    APPLE M4     +     32 GB    /    LOW POWER MODE</text>
+<text x="46" y="107" font-size="44" fill="#ffffff" font-weight="700">Blazer finished first on 26 of 30 chats</text>
+<text x="46" y="146" font-size="23" fill="#c4d0de" font-weight="400">Same Mirai 4B-S weights as Uzu 0.7.5   ·   128 tokens per reply   ·   Median time saved 8.17%</text>
+<text x="46" y="201" font-size="17" fill="#c4d0de" font-weight="400">+20%</text>
+<path d="M 115 195 H 1158" stroke="#2b384b"/>
+<text x="46" y="261" font-size="17" fill="#c4d0de" font-weight="400">+10%</text>
+<path d="M 115 255 H 1158" stroke="#2b384b"/>
+<text x="46" y="321" font-size="17" fill="#c4d0de" font-weight="400">0%</text>
+<path d="M 115 315 H 1158" stroke="#a2afc0"/>
+<text x="46" y="381" font-size="17" fill="#c4d0de" font-weight="400">-10%</text>
+<path d="M 115 375 H 1158" stroke="#2b384b"/>
+<rect x="116" y="315.00" width="27" height="64.47" rx="2" fill="#78c5ed"/>
+<rect x="151" y="315.00" width="27" height="54.35" rx="2" fill="#78c5ed"/>
+<rect x="186" y="315.00" width="27" height="34.29" rx="2" fill="#78c5ed"/>
+<rect x="221" y="315.00" width="27" height="20.92" rx="2" fill="#78c5ed"/>
+<rect x="256" y="312.19" width="27" height="2.81" rx="2" fill="#ff844a"/>
+<rect x="291" y="311.39" width="27" height="3.61" rx="2" fill="#ff844a"/>
+<rect x="326" y="308.19" width="27" height="6.81" rx="2" fill="#ff844a"/>
+<rect x="361" y="302.12" width="27" height="12.88" rx="2" fill="#ff844a"/>
+<rect x="396" y="299.15" width="27" height="15.85" rx="2" fill="#ff844a"/>
+<rect x="431" y="298.07" width="27" height="16.93" rx="2" fill="#ff844a"/>
+<rect x="466" y="291.84" width="27" height="23.16" rx="2" fill="#ff844a"/>
+<rect x="501" y="280.28" width="27" height="34.72" rx="2" fill="#ff844a"/>
+<rect x="536" y="278.53" width="27" height="36.47" rx="2" fill="#ff844a"/>
+<rect x="571" y="277.81" width="27" height="37.19" rx="2" fill="#ff844a"/>
+<rect x="606" y="267.05" width="27" height="47.95" rx="2" fill="#ff844a"/>
+<rect x="641" y="264.91" width="27" height="50.09" rx="2" fill="#ff844a"/>
+<rect x="676" y="264.19" width="27" height="50.81" rx="2" fill="#ff844a"/>
+<rect x="711" y="262.20" width="27" height="52.80" rx="2" fill="#ff844a"/>
+<rect x="746" y="255.10" width="27" height="59.90" rx="2" fill="#ff844a"/>
+<rect x="781" y="252.28" width="27" height="62.72" rx="2" fill="#ff844a"/>
+<rect x="816" y="251.39" width="27" height="63.61" rx="2" fill="#ff844a"/>
+<rect x="851" y="247.02" width="27" height="67.98" rx="2" fill="#ff844a"/>
+<rect x="886" y="244.54" width="27" height="70.46" rx="2" fill="#ff844a"/>
+<rect x="921" y="239.68" width="27" height="75.32" rx="2" fill="#ff844a"/>
+<rect x="956" y="233.78" width="27" height="81.22" rx="2" fill="#ff844a"/>
+<rect x="991" y="232.96" width="27" height="82.04" rx="2" fill="#ff844a"/>
+<rect x="1026" y="216.74" width="27" height="98.26" rx="2" fill="#ff844a"/>
+<rect x="1061" y="201.70" width="27" height="113.30" rx="2" fill="#ff844a"/>
+<rect x="1096" y="185.57" width="27" height="129.43" rx="2" fill="#ff844a"/>
+<rect x="1131" y="183.54" width="27" height="131.46" rx="2" fill="#ff844a"/>
+<text x="46" y="429" font-size="19" fill="#78c5ed" font-weight="700">Uzu faster</text>
+<text x="183" y="429" font-size="19" fill="#ff844a" font-weight="700">Blazer faster</text>
+<text x="467" y="429" font-size="20" fill="#c4d0de" font-weight="400">Each bar shows time saved on one full request, sorted by result.</text>
+</svg>

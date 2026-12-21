@@ -7,7 +7,7 @@ set -eu
 a=research/affine-flash
 d=.cache/affine-flash
 bash "$a/build.sh"
-.cache/mojo/bin/mojo build -O3 engine/cli.mojo -o .cache/native/qwen
+.cache/mojo/bin/mojo build -O3 engine/cli.mojo -o .cache/native/blazer
 .cache/bench001/lm/bin/python research/affine-long/inputs.py
 cmp .cache/affine-long/sources.json research/affine-long/sources.json
 sha256sum -c research/affine-long/weights.sha256
@@ -46,7 +46,7 @@ node "$a/chunks.mjs" > "$out/chunks.jsonl"
 bash "$a/trial.sh" "$out/controls" mojo/65536 mlx/65536
 bash "$a/trial.sh" "$out/confirm" panel/4096 mojo/4096 mojo/4096 panel/4096 mlx/4096 mojo/1024 panel/1024 panel/1024 mojo/1024 mlx/1024
 bash "$a/trial.sh" "$out/combined" flash/65536
-./qwen mlx --mtp-flash --stdin 32 < .cache/affine-long/1024.txt
+./blazer mlx --mtp-flash --stdin 32 < .cache/affine-long/1024.txt
 sed "s@d+'worker'@'.cache/affine-flash/worker'@" research/affine-long/edges.mjs > "$d/edges.mjs"
 LAB_PANEL=1 node "$d/edges.mjs" > "$out/edges.jsonl"
 ```

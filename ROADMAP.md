@@ -1,4 +1,4 @@
-# Mac inference roadmap
+# Blazer · Mac inference roadmap
 
 ## Qwen3.5 · multi-token prediction
 

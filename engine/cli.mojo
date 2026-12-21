@@ -5,17 +5,19 @@ from local_models import apple_chip, mlx_command, readable
 
 
 def usage():
-    print("""Usage
-  ./qwen run "PROMPT" [options]     Print one answer
-  ./qwen chat [options]             Interactive chat
-  ./qwen serve [--port N] [options] Local OpenAI API on 127.0.0.1 (default 8080)
-  ./qwen mlx [--fused|--mtp|--mtp-adaptive|--mtp-flash] "PROMPT" [N]  M4 Qwen3.5-4B MLX 4-bit
+    print("""Blazer 🔥  ·  Local inference on Apple Silicon
+
+Usage
+  ./blazer run "PROMPT" [options]     Print one answer
+  ./blazer chat [options]             Interactive chat
+  ./blazer serve [--port N] [options] Local OpenAI API on 127.0.0.1 (default 8080)
+  ./blazer mlx [--fused|--mtp|--mtp-adaptive|--mtp-flash] "PROMPT" [N]  M4 Qwen3.5-4B MLX 4-bit
   --mtp            Draft with the BF16 MTP head and verify two tokens together
   --mtp-adaptive   With mlx, adaptive speculation and 66,560 total tokens
   --mtp-flash      Adaptive MTP, shared Q4 tiles and fused attention past 16K
-  ./qwen mlx --mtp-adaptive --stdin 32 < prompt.txt   Read one UTF-8 prompt
-  ./qwen mirai [--packed|--fused|--reuse|--prefill] "PROMPT" [N]  Experimental M4 Qwen3.5-4B-S, 1024 total tokens
-  ./qwen mirai --chat [N]          Keep the M4 model loaded. /reset clears history, /exit quits
+  ./blazer mlx --mtp-adaptive --stdin 32 < prompt.txt   Read one UTF-8 prompt
+  ./blazer mirai [--packed|--fused|--reuse|--prefill] "PROMPT" [N]  Experimental M4 Qwen3.5-4B-S, 1024 total tokens
+  ./blazer mirai --chat [N]          Keep the M4 model loaded. /reset clears history, /exit quits
   --prefill        Process the prompt layer by layer with packed Mojo GPU tiles
   --packed         Use low-memory Mojo GPU prefill with mirai
   --reuse          Share activations across eight packed projection rows
@@ -72,13 +74,13 @@ def run() raises:
         var adaptive = flash or (len(args) > 3 and args[3] == "--mtp-adaptive")
         var i = 4 if fused or mtp or adaptive else 3
         if len(args) <= i or len(args) > i + 2 or not args[i]:
-            raise Error('Usage: ./qwen mlx [--fused|--mtp|--mtp-adaptive|--mtp-flash] "PROMPT" [N]')
+            raise Error('Usage: ./blazer mlx [--fused|--mtp|--mtp-adaptive|--mtp-flash] "PROMPT" [N]')
         var limit = Int(args[i + 1]) if len(args) == i + 2 else 32
         var context = 66560 if adaptive else 1024
         if limit < 1 or limit >= context:
             raise Error("Expected 1 to " + String(context - 1) + " generated tokens")
         if args[i] == "--stdin" and not adaptive:
-            raise Error("Use ./qwen mlx --mtp-adaptive or --mtp-flash with --stdin [N]")
+            raise Error("Use ./blazer mlx --mtp-adaptive or --mtp-flash with --stdin [N]")
         var weights = root + "/.cache/bench001/mlx4\0"
         if external_call["setenv", Int32](String("LAB_MLX\0").unsafe_ptr(), weights.unsafe_ptr(), Int32(1)) != 0:
             raise Error("Cannot set the MLX checkpoint path")
@@ -105,7 +107,7 @@ def run() raises:
         )
         var i = 4 if packed else 3
         if len(args) <= i or len(args) > i + 2 or not args[i]:
-            raise Error('Usage: ./qwen mirai [--packed|--fused|--reuse|--prefill] "PROMPT" [N]')
+            raise Error('Usage: ./blazer mirai [--packed|--fused|--reuse|--prefill] "PROMPT" [N]')
         var cap = Int(args[i + 1]) if len(args) == i + 2 else 32
         if cap < 1 or cap >= 1024:
             raise Error("Expected 1 to 1023 generated tokens")
@@ -116,7 +118,7 @@ def run() raises:
         return
     var serve = mode == "serve"
     if not serve and mode != "run" and mode != "chat":
-        raise Error("Expected run, chat, serve, mlx or mirai. See ./qwen --help")
+        raise Error("Expected run, chat, serve, mlx or mirai. See ./blazer --help")
     var default_model = root + "/.cache/models/Qwen3.5-4B-Q4_K_M.gguf"
     var model = default_model
     var explain = False
@@ -214,10 +216,10 @@ def run() raises:
         elif flag == "--port" and serve:
             port = Int(value)
         else:
-            raise Error("Unexpected argument ", flag, ". See ./qwen --help")
+            raise Error("Unexpected argument ", flag, ". See ./blazer --help")
 
     if mode == "run" and not explain and not prompt.strip():
-        raise Error("Expected one quoted prompt. See ./qwen --help")
+        raise Error("Expected one quoted prompt. See ./blazer --help")
     if context < 1 or tokens < 1 or port < 1 or port > 65535:
         raise Error("Use positive token counts and a port in 1..65535")
     if device != "cpu" and device != "metal":

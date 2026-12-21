@@ -20,8 +20,8 @@ set -eu
 a=research/affine-decode
 d=.cache/affine-decode
 bash "$a/build.sh"
-.cache/mojo/bin/mojo build -O3 engine/cli.mojo -o .cache/native/qwen
-./qwen mlx --fused "What is 17 + 26? Answer with the number." 16
+.cache/mojo/bin/mojo build -O3 engine/cli.mojo -o .cache/native/blazer
+./blazer mlx --fused "What is 17 + 26? Answer with the number." 16
 ```
 
 The worker can also read one JSON object per line containing a templated prompt and a token limit. Set LAB_MLX=.cache/bench001/mlx4 for that interface. LAB_AFFINE_FAST=1 selects the fused kernels, LAB_AFFINE_OVERLAP=1 enables command preparation. Unset the corresponding variable to disable a feature. Stage profiling disables overlap.

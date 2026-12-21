@@ -68,8 +68,8 @@ if [[ ! -f .cache/step/metal/qkv2.metallib ]]; then
     mkdir -p .cache/step
     node experiments/build_step.mjs .cache/step/metal
 fi
-.cache/mojo/bin/mojo build -O3 engine/cli.mojo -o .cache/native/qwen
-bash experiments/step_cli_check.sh .cache/native/qwen
+.cache/mojo/bin/mojo build -O3 engine/cli.mojo -o .cache/native/blazer
+bash experiments/step_cli_check.sh .cache/native/blazer
 bash experiments/step_live.sh "$b/live"
 for offset in 1400 1500 1600 1700; do
     curl -fsS --retry 3 "https://datasets-server.huggingface.co/rows?dataset=OpenAssistant%2Foasst1&config=default&split=validation&offset=$offset&length=100" -o ".cache/solo/$offset.json"

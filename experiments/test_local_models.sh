@@ -2,7 +2,11 @@
 # No weights required. Create aliases, dummy backends and spaced paths under a fresh root.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-bin=${QWEN_CLI:-.cache/native/qwen}
+bin=${QWEN_CLI:-.cache/native/blazer}
+if [[ -z ${QWEN_CLI:-} ]]; then
+    help=$(./blazer --help)
+    [[ $help == Blazer* && $help == *"./blazer run"* && $help == "$(./qwen --help)" ]]
+fi
 root=$(mktemp -d .cache/test-routes-XXXXXX)
 trap 'rm -rf "$root"' EXIT
 d=$root/.cache

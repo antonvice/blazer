@@ -12,12 +12,15 @@ pins = json.loads((ROOT / "engine/models.json").read_text())["repositories"]
 parser = argparse.ArgumentParser(description=__doc__)
 selection = parser.add_mutually_exclusive_group()
 selection.add_argument("--all", action="store_true", help="include the 4B checkpoint and SmolLM2")
+selection.add_argument("--4b", dest="qwen4b", action="store_true", help="only the default Qwen3.5-4B GGUF")
 selection.add_argument("--moe", action="store_true", help="only Qwen3.5-35B-A3B Q3_K_M (16.36 GB)")
 parser.add_argument("--all-quants", action="store_true", help="fetch every pinned text quant for each selected model")
 args = parser.parse_args()
 dest.mkdir(parents=True, exist_ok=True)
 if args.moe:
     pins = [next(r for r in pins if r["base"] == "Qwen/Qwen3.5-35B-A3B")]
+elif args.qwen4b:
+    pins = [next(r for r in pins if r["base"] == "Qwen/Qwen3.5-4B")]
 elif args.all:
     pins = [r for r in pins if not r.get("opt_in")]
 else:

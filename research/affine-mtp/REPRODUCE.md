@@ -22,8 +22,8 @@ a=research/affine-mtp
 d=.cache/affine-mtp
 bash research/affine-tile/worker.sh
 bash "$a/build.sh"
-.cache/mojo/bin/mojo build -O3 engine/cli.mojo -o .cache/native/qwen
-./qwen mlx --mtp "Explain why the sky looks blue." 48
+.cache/mojo/bin/mojo build -O3 engine/cli.mojo -o .cache/native/blazer
+./blazer mlx --mtp "Explain why the sky looks blue." 48
 ```
 
 The build applies the affine, tiled and MTP patches in order to a generated worker in the local cache. The original workers and the independent stock MLX process retain their own binaries.

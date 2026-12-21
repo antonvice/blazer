@@ -66,6 +66,6 @@ if [ ! -s .cache/polyglot/smart/libllama-server-impl.dylib ]; then
 fi
 .cache/mojo/bin/mojo build -O3 engine/cli.mojo -o "$b/qwen"
 TEST_CLI="$b/qwen" bash experiments/smart_cli.sh "$b/cli"
-install -m 755 "$b/qwen" .cache/native/qwen
+install -m 755 "$b/qwen" .cache/native/blazer
 bash experiments/polyglot_refresh.sh "$b/refresh" "$o"
 ```

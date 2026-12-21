@@ -48,7 +48,7 @@ fi
 configure "$cache/llama-src" "$cache/build" -DLAB_ENGINE_DIR="$root/engine" -DLAB_OBJECT_DIR="$obj"
 if [ "${1:-}" = --native ]; then
     cmake --build "$cache/build" --target llama-cli llama-server -j "$jobs"
-    "$mojo" build -O3 engine/cli.mojo -o "$cache/qwen"
+    "$mojo" build -O3 engine/cli.mojo -o "$cache/blazer"
     exit 0
 fi
 cmake --build "$cache/build" --target llama-bench llama-server -j "$jobs"

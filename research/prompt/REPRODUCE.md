@@ -55,7 +55,7 @@ PROMPTS=experiments/m4_holdout.json LAB_WARM="$b/second/warm.json" \
     bash experiments/m4_crossover.sh "$b/second" "$b/metal" prompt 4 32
 
 .cache/mojo/bin/mojo build -O3 engine/cli.mojo -o "$b/qwen"
-install -m 755 "$b/qwen" .cache/native/qwen
+install -m 755 "$b/qwen" .cache/native/blazer
 bash experiments/traffic_cli.sh "$b/cli"
 PROMPTS=experiments/traffic_prompts.json bash experiments/m4_crossover.sh "$b/live" "$b/metal" public3 2 32
 bash experiments/prompt_bf16.sh "$b"

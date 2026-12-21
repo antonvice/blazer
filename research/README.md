@@ -1,4 +1,4 @@
-# Inference experiments on Apple M4
+# Blazer · Inference experiments on Apple M4
 
 [Recurrent and feed-forward projections](affine-recurrent/README.md) · [GPU stage profile](affine-recurrent/profile.png) · [Context scaling](affine-recurrent/positions.png) · [Stock MLX comparison](affine-recurrent/repeat.png) · [Model compatibility checks including Muse Glimmer](affine-recurrent/models.jsonl). The new tiles gave mixed request results. The long-context worker reuses 65 MiB of attention scratch space.
 

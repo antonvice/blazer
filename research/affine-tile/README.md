@@ -3,7 +3,7 @@
 **The tiled 4-bit worker saved a median 53.0% to first token and 17.3% over the complete request versus the earlier Mojo worker.** Against stock MLX-LM it finished earlier on 4 of 12 chats. That leaves no evidence of a consistent end-to-end lead.
 
 ```bash
-./qwen mlx "What is 17 + 26? Reply with the number only." 16
+./blazer mlx "What is 17 + 26? Reply with the number only." 16
 ```
 
 This experimental one-shot command uses Qwen3.5-4B MLX 4-bit, the Mojo graph and our Metal worker. The cap defaults to 32 tokens. Input and output share a 1,024-token budget. The stock Python installation, default GGUF path and Mirai worker are unchanged.
@@ -67,8 +67,8 @@ set -eu
 a=research/affine-tile
 d=.cache/affine-tile
 bash "$a/build.sh"
-.cache/mojo/bin/mojo build -O3 engine/cli.mojo -o .cache/native/qwen
-./qwen mlx "Return only the two-letter country code for Japan." 16
+.cache/mojo/bin/mojo build -O3 engine/cli.mojo -o .cache/native/blazer
+./blazer mlx "Return only the two-letter country code for Japan." 16
 out=$(mktemp -d "$d/run-XXXXXX")
 for bits in 4 2; do
   "$d/probe" "$bits" test

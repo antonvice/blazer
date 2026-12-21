@@ -7,11 +7,11 @@ set -eu
 a=research/affine-long
 d=.cache/affine-long
 bash "$a/build.sh"
-.cache/mojo/bin/mojo build -O3 engine/cli.mojo -o .cache/native/qwen
+.cache/mojo/bin/mojo build -O3 engine/cli.mojo -o .cache/native/blazer
 .cache/bench001/lm/bin/python "$a/inputs.py"
 cmp "$d/sources.json" "$a/sources.json"
 sha256sum -c "$a/weights.sha256"
-./qwen mlx --mtp-adaptive --stdin 32 < "$d/1024.txt"
+./blazer mlx --mtp-adaptive --stdin 32 < "$d/1024.txt"
 ```
 
 Use plain UTF-8 user text for stdin. The worker adds the same user and empty thinking template as for a command-line question. The generated .json inputs contain the template already and go directly to the worker.

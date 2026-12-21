@@ -45,6 +45,20 @@ Each row pairs two fresh processes. Each process warmed up once, then tokenized 
 
 **Keep the previous default.** The candidate lost both first-token comparisons at 1K and won both at 2K. Only one benchmark worker ran at a time, but other programs were doing inference. The [system monitor](pairs-load.log) recorded elevated pressure in 125 of 176 samples and 5,127,005 additional swapouts. The scheduler paused during the third process. The [internal timers](pairs.jsonl) exclude that wait. The previous shared worker averaged 6.53 s to first token at 1K under much lighter load. Comparing these new times with a historical MLX-LM time would misstate performance.
 
+### Repeat with stock MLX-LM
+
+![Two runs per backend in reverse order, with time to first token, total and peak memory](repeat.png)
+
+The [six additional requests](repeat.jsonl) used the same 1,024-token input and returned identical 32-token sequences. Each engine ran twice, in opposite orders. The following arithmetic means describe this sample only.
+
+| Route | First token | Full request | Peak process footprint |
+|---|---:|---:|---:|
+| Original Mojo | 23.74 s | 31.14 s | 3.00 GB |
+| Candidate Mojo | 22.95 s | 29.96 s | 3.00 GB |
+| Stock MLX-LM | 20.24 s | 30.14 s | 3.94 GB |
+
+The candidate saved 3.3% to first token and 3.8% overall versus the original in this repeat. It took 13.4% longer to first token than stock and used 23.9% less peak process memory. Each beat the other once on full requests. Their 0.6% average total time difference is much smaller than the variation between runs. The [monitor](repeat-load.log) recorded elevated pressure in 89 of 106 samples including the initial wait. A quiet repeat is still needed. None of these short inputs activates the long-context scratch change.
+
 ## Memory
 
 The [fused attention path](../affine-flash/worker.patch) starts beyond 16,384 positions. It now stores its partial sums in the same Metal buffer that held the short-context scores. The two operations never use the buffer at the same time. At 128 queries and 16 heads, scores require 128 MiB and the 32 × 260 partial values per query and head require 65 MiB. One 128 MiB allocation replaces 193 MiB of scratch. Actual peak process savings on a fresh 64K run remain unmeasured.
@@ -53,7 +67,7 @@ The [fused attention path](../affine-flash/worker.patch) starts beyond 16,384 po
 
 ## Local model support
 
-The [smoke test](models.mjs) asks for six times seven with 12 output tokens. It exercises real CLI execution. The [individual results](models.jsonl) include the answer, backend and macOS process footprint. A match means that the reply contains 42. The test does not grade instruction following, measure steady throughput or establish a model's general quality.
+The [smoke test](models.mjs) asks for six times seven with 12 output tokens, extended to 256 for Glimmer. It exercises real CLI execution. The [individual results](models.jsonl) include the answer, backend and macOS process footprint. The latter can omit memory-mapped weights and does not measure total GPU residency. A match means that the final answer contains 42. The test does not grade instruction following, measure steady throughput or establish a model's general quality.
 
 | Checkpoint | Route | Result |
 |---|---|---|
@@ -63,12 +77,13 @@ The [smoke test](models.mjs) asks for six times seven with 12 output tokens. It 
 | Qwen3.5-4B MLX 2-bit | Custom Mojo worker and stock MLX-LM | Identical repeated punctuation. The [previous 12 checks](../affine-tile/README.md) also failed |
 | SmolLM2-135M Instruct GGUF Q4_K_M | Project llama.cpp on Metal | Generated text but answered 12 |
 | Muse Glimmer 1.5 30B IQ3_XXS | Project llama.cpp on CPU | Began generating, then hit the 12-token limit before the final answer |
+| Muse Glimmer 1.5 30B IQ3_XXS | Project llama.cpp on Metal | 42 with a 256-token allowance |
 
 The [loopback API check](server.json) received HTTP 200 with the answer 42 from Qwen3.5-0.8B MLX 4-bit. Interactive chat generated text and quit on `q`. That interface used the checkpoint's default thinking mode and reached the 24-token test cap before answering. The API and single-prompt tests disabled thinking. Run MLX-LM's development server only on a trusted local machine.
 
 The compatibility routes rely on the model support in the installed backends. Custom kernels are selected only for the two named aliases on base M4. M5 hardware was unavailable.
 
-The large-model case now uses **Muse Glimmer 1.5 30B Uncensored IQ3_XXS** in place of Qwen 35B. The [local GGUF header](glimmer.json) identifies a 52-layer `muse-glimmer` model with six storage types and no embedded draft head. The 1,048,576-token training context is metadata. The first smoke used the explicit 11.14 GB file path, CPU memory mapping and 512 tokens of context. It entered reasoning despite the CLI's `--reasoning off` setting. The updated case uses Metal, 1,024 tokens of context and up to 256 output tokens, scores only the final answer and checks whether the file is already open. A missing final answer counts as incomplete.
+The large-model case now uses **Muse Glimmer 1.5 30B Uncensored IQ3_XXS** in place of Qwen 35B. The [local GGUF header](glimmer.json) identifies a 52-layer `muse-glimmer` model with six storage types and no embedded draft head. The 1,048,576-token training context is metadata. The first smoke used the explicit 11.14 GB file path, CPU memory mapping and 512 tokens of context. It entered reasoning despite the CLI's `--reasoning off` setting. The updated case uses Metal, 1,024 tokens of context and up to 256 output tokens, scores only the final answer and checks whether the file is already open. The correct answer took 262.6 s from process launch to exit under heavy system load. That duration includes startup and reasoning. The different token budgets preclude a CPU versus Metal speed comparison.
 
 ## Reproduction
 
@@ -91,6 +106,8 @@ LAB_PANEL=1 LAB_STAGES=1 LAB_MLX=.cache/bench001/mlx4 "$d/worker" \
 grep '^{' "$out/profile.log" > "$out/stages.jsonl"
 bash research/affine-flash/trial.sh "$out/pairs" \
   base/1024 tuned/1024 tuned/1024 base/1024 tuned/2048 base/2048 base/2048 tuned/2048
+bash research/affine-flash/trial.sh "$out/repeat" \
+  base/1024 tuned/1024 mlx/1024 mlx/1024 tuned/1024 base/1024
 node "$a/report.mjs"
 bash experiments/test_local_models.sh
 node "$a/models.mjs" "$out/models.jsonl"

@@ -120,3 +120,35 @@ assert(maxError<=.005)
 Object.assign(stats,{maxError,positionLabels:parts.map(p=>p[0]),positions})
 console.log(positions,stats.monitor,maxError)
 writeFileSync('stats.json',JSON.stringify(stats,null,2)+'\n')
+
+const repeat=load('repeat')
+assert.deepEqual(repeat.map(x=>x.arm),['base','tuned','mlx','mlx','tuned','base'])
+const limit=Math.max(...repeat.map(x=>x.ms)), scale=510/limit
+const one=expected.find(x=>x.n===1024)
+const labels={base:'Mojo original',tuned:'Mojo candidate',mlx:'Stock MLX-LM'}
+const colors={base:'#3866b7',tuned:'#007c72',mlx:'#8548a0'}
+svg='<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="680" font-family="Helvetica Neue,Arial,sans-serif"><rect width="100%" height="100%" fill="#f9fbfc"/>'
+text(48,48,'QWEN3.5-4B    /    MLX 4-BIT    /    APPLE M4    /    LOW POWER MODE',16,'#586c7f',650)
+text(48,104,'Six requests on a busy Mac',38,'#142b41',700)
+text(48,148,'Same 1,024 input tokens and 32 output tokens. Bars show the time before and after the first token.',21)
+for(const [x,label] of [[48,'Run order'],[795,'First token'],[930,'Total'],[1040,'Peak GB']])text(x,203,label,17,'#53677a',600)
+for(const [i,r] of repeat.entries()){
+  assert.equal(r.ids,one.ids)
+  assert.deepEqual(r.tokens,one.tokens)
+  assert(r.power===1&&r.ms>r.first&&r.first>0&&r.tokens.length===32&&r.n===1024)
+  if(i)assert(r.begin>=repeat[i-1].end)
+  const y=252+i*50+(i>=3?22:0),color=colors[r.arm]
+  text(48,y,String(i+1),18,'#627389')
+  text(80,y,labels[r.arm],20)
+  svg+='<rect x="251" y="'+(y-20)+'" width="'+r.ms*scale+'" height="23" fill="'+color+'" fill-opacity="0.27"/><rect x="251" y="'+(y-20)+'" width="'+r.first*scale+'" height="23" fill="'+color+'"/>'
+  text(795,y,(r.first/1000).toFixed(2)+' s',20,color,600)
+  text(930,y,(r.ms/1000).toFixed(2)+' s')
+  text(1040,y,(r.peak/1e9).toFixed(2))
+}
+const log=readFileSync('repeat-load.log','utf8').trim().split('\n').map(s=>s.split(' '))
+const high=log.filter(r=>r[1]!=='1').length
+text(48,596,'Dark bars show first-token latency. Lighter extensions cover the remaining 31 tokens. Warmup and loading are excluded.',18,'#526e7d')
+text(48,630,'Memory pressure was elevated in '+high+' of '+log.length+' system samples. Competing work and swapping make this ranking unreliable.',18,'#9e4210',600)
+writeFileSync('repeat.svg',svg+'</svg>')
+execFileSync('rsvg-convert',['repeat.svg','-o','repeat.png'])
+console.log({high,samples:log.length},repeat.map(r=>[r.arm,r.first/1000,r.ms/1000,r.peak/1e9]))

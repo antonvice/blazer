@@ -8,3 +8,4 @@
 {"model":".cache/bench001/mlx4","backend":"bench001/lm/bin/mlx_lm.generate","begin":1797874620234,"end":1797874653895,"pressure":2,"peak":3125398456,"answer":"42","matched":true}
 {"model":".cache/models/Muse-Glimmer-1.5-30B-Uncensored-IQ3_XXS.gguf","backend":"native/build/bin/llama-cli","begin":1797875273178,"end":1797876102576,"pressure":2,"peak":1818027320,"answer":"","matched":false,"device":"cpu","limit":12,"context":512,"stoppedBeforeAnswer":true}
 {"model":".cache/bench001/mlx2","backend":"bench001/lm/bin/mlx_lm.generate","begin":1797876122804,"end":1797876142934,"pressure":2,"peak":1886947272,"answer":"I\n\n#\n\n#\n\n#\n\n#\n\n#","matched":false}
+{"model":".cache/models/Muse-Glimmer-1.5-30B-Uncensored-IQ3_XXS.gguf","backend":"native/build/bin/llama-cli","begin":1797876751130,"end":1797877013731,"pressure":2,"peak":244687752,"device":"metal","limit":256,"context":1024,"stoppedBeforeAnswer":false,"answer":"42","matched":true}

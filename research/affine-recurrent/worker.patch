@@ -1,0 +1,69 @@
+--- worker.mm
++++ worker.mm
+@@ -158,6 +158,7 @@
+     // histories use a fixed set of independent online softmax sums.
+     static constexpr int crossover=16384, strips=32;
+     static_assert(crossover%B==0);
++    const bool tuned=getenv("LAB_TUNED");
+     const bool panels=!control&&getenv("LAB_PANEL");
+     const bool fused=!control&&!getenv("LAB_NO_FLASH");
+     Buffer scores;
+@@ -344,7 +345,7 @@
+             if(q.at("mode")!="affine"||q.at("group_size")!=64||(bits!=2&&bits!=4)||
+                 !cfg.at("tie_word_embeddings").get<bool>()||cfg.at("model_type")!="qwen3_5")
+                 throw std::runtime_error("expected Qwen3.5 affine 2 or 4-bit group 64");
+-            if(bits!=4||kv8||plan||trace||stages.buffer)throw std::runtime_error("MTP requires plain 4-bit affine GPU mode");
++            if(bits!=4||kv8||plan||trace||(stages.buffer&&submitAfter))throw std::runtime_error("MTP requires plain 4-bit affine GPU mode");
+             mtp.reset(new Draft(getenv("LAB_MTP_HEAD")?:".cache/models/Qwen3.5-4B-MTP-BF16.gguf"));
+             for(auto op:{"draft","verify2","join"})
+                 pipes[op]=pipeline([NSString stringWithFormat:@".cache/affine-mtp/%s.metallib",op]);
+@@ -358,6 +359,8 @@
+                 pipes[op.UTF8String]=pipeline(@".cache/affine-long/long.metallib",op);
+             for(auto op:{"nativeStrip","finish","tall"})
+                 pipes[op]=pipeline([NSString stringWithFormat:@".cache/affine-flash/%s.metallib",op]);
++            if(tuned)for(auto op:{"walkSquare","bigSquare","square"})
++                pipes[op]=pipeline([NSString stringWithFormat:@".cache/affine-flash/%s.metallib",op]);
+             affine.reset(new Affine{t,bits});
+             for(auto op:{"a","short","shared"})
+                 pipes[op]=pipeline([NSString stringWithFormat:@".cache/affine-tile/%s%d.metallib",op,bits]);
+@@ -387,7 +390,7 @@
+         if(stages.buffer){
+             [enc endEncoding];
+             bool projectionOp=(air&&dst==4)||!strcmp(name,"prefill")||!strcmp(name,"combine");
+-            enc=stages.next(cmd,projectionOp?projection:name);
++            enc=stages.next(cmd,projectionOp&&projection?projection:name);
+         }
+         [enc setComputePipelineState:pipes.at(name)];
+         int i=0;
+@@ -407,7 +410,8 @@
+         [enc dispatchThreads:MTLSizeMake(threads,groupsY,1) threadsPerThreadgroup:MTLSizeMake(group,1,1)];
+     }
+     void linear(Matrix &m,Buffer input,Buffer output,bool final=false){
+-        if(stages.buffer)projection=final?"head":&m==&layer->in?"in":&m==&layer->out?"out":&m==&layer->up?"up":"down";
++        if(stages.buffer)projection=final?"head":&m==&layer->in?(layer->recurrent?"rec_in":"attn_in"):
++            &m==&layer->out?(layer->recurrent?"rec_out":"attn_out"):&m==&layer->up?"up":"down";
+         int batch=final?1:count;
+         if(affine){
+             if(m.levels){
+@@ -424,6 +428,13 @@
+                 arg(5,m.k);arg(6,m.n);launch(m.n*8,64);return;
+             }
+             const int tile=tiled&&batch>=16&&m.n%64==0 ? (batch==16?16:32) : 0;
++            if(tuned&&tile==32&&batch%64==0&&m.n!=10240){
++                bool walk=m.n==12352;
++                bind(walk?"walkSquare":m.n==18432?"square":"bigSquare",{m.tape,m.scales,m.biases,input,output},true);
++                arg(5,m.k);arg(6,m.n);arg(7,batch);
++                launch((walk?batch:m.n)*2,128,(walk?m.n:batch)/64);
++                return;
++            }
+             bind(tile==32?(panels&&batch>=64?"tall":"shared"):tile?"short":"a",{m.tape,m.scales,m.biases,input,output},true);
+             arg(5,m.k);arg(6,m.n);arg(7,tile?batch:final?count-1:0);
+             if(tile)launch(m.n*2,128,(batch+tile-1)/tile);
+@@ -723,6 +734,7 @@
+         [enc endEncoding];enc=nil;[cmd commit];[cmd waitUntilCompleted];
+         if(cmd.error)throw std::runtime_error(cmd.error.localizedDescription.UTF8String);
+         gpuMs+=1000*(cmd.GPUEndTime-cmd.GPUStartTime);
++        if(stages.buffer)stages.report(pos,verifying?-2:-count);
+     }
+     // Pair each target hidden row with the actual token at the next position.
+     // After rejection only the first hidden row and its correction are valid.

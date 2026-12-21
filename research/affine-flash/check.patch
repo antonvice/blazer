@@ -12,12 +12,11 @@
          if(r.control)throw std::runtime_error("unset LAB_LONG_CONTROL");
          std::mt19937 rng(43);
          auto fill=[&](Buffer b){
-@@ -50,9 +54,13 @@
+@@ -50,9 +54,12 @@
              };
              value(0,d*32+t%32);value(1024,8192+(t%32)*256+d);
          }
 -        r.scores=alloc(size_t(B)*16*maxContext*4);
-+        r.accum=alloc(Run::strips*B*16*260*4);
 +        r.scores=alloc(B*16*Run::crossover*4);
          fill(r.temp);
 -        for(auto [pos,count]:std::vector<std::pair<int,int>>{{0,1},{1,2},{3,7},{31,8},{63,33},{1023,65},{2029,128},{65502,35},{65535,2},{66559,1}}){
@@ -28,7 +27,7 @@
              r.pos=pos;r.count=count;
              auto prepare=[&](bool base){
                  r.bind(base?"prepare":"appendKV",{r.temp,l.a,l.b,r.query,base?old:kv});
-@@ -66,7 +74,7 @@
+@@ -66,7 +73,7 @@
              std::cout<<Json{{"attention",count},{"position",pos},{"scalar_ms",a},{"new_ms",b}}.dump()<<std::endl;
              compare(ref,r.mix,count*4096,.005);
          }
@@ -37,7 +36,7 @@
          r.count=B;
          fill(r.mix);
          for(auto matrix:{&l.up,&l.down,&l.in,&r.mtp->eh,&r.mtp->block.in}){
-@@ -82,8 +90,8 @@
+@@ -82,8 +89,8 @@
              };
              auto test=[&]{
                  if(m.levels)return r.linear(m,r.mix,r.temp);
@@ -48,7 +47,7 @@
              };
              timed(prior);timed(test);
              std::cout<<Json{{"matrix",m.levels?"draft":"q4"},{"k",m.k},{"n",m.n}}.dump()<<std::endl;
-@@ -96,5 +104,6 @@
+@@ -96,5 +103,6 @@
              }
              std::cout<<Json{{"old_ms",base},{"new_ms",candidate}}.dump()<<std::endl;
          }

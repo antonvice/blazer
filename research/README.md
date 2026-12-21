@@ -1,5 +1,7 @@
 # Inference experiments on Apple M4
 
+[Recurrent and feed-forward projections](affine-recurrent/README.md) · [GPU stage profile](affine-recurrent/profile.png) · [Model compatibility checks](affine-recurrent/models.jsonl). The new tiles gave mixed request results. The long-context worker reuses 65 MiB of attention scratch space.
+
 [Fused attention and shared Q4 projections on M4](affine-flash/README.md) · [64K request](affine-flash/document.png) · [Chunk size](affine-flash/chunks.png) · [Attention kernels](affine-flash/attention.png). The opt-in path saved 18.2% to first token in the fresh 64K comparison. Stock MLX-LM was still quicker.
 
 [Qwen3.5-4B on 128 to 65,536 input tokens](affine-long/README.md) · [Time to first token](affine-long/latency.png) · [Throughput and memory](affine-long/scaling.png) · [Inside a 64K request](affine-long/chunks.png). The adaptive MLX worker now supports long document input on stdin.

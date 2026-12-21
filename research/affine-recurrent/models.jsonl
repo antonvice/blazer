@@ -1,0 +1,10 @@
+{"model":".cache/models/SmolLM2-135M-Instruct-Q4_K_M.gguf","backend":"native/build/bin/llama-cli","begin":1797874050271,"end":1797874053366,"pressure":1,"peak":132056096,"answer":"Six times seven is 12.","matched":false}
+{"model":".cache/models/Qwen3.5-0.8B-UD-IQ2_M.gguf","backend":"native/build/bin/llama-cli","begin":1797874053425,"end":1797874059376,"pressure":1,"peak":233342320,"answer":"6 × 7 = 42","matched":true}
+{"model":".cache/models/Qwen3.5-0.8B-Q4_K_M.gguf","backend":"native/build/bin/llama-cli","begin":1797874059396,"end":1797874062244,"pressure":1,"peak":236176896,"answer":"42","matched":true}
+{"model":".cache/models/Qwen3.5-0.8B-Q8_0.gguf","backend":"native/build/bin/llama-cli","begin":1797874062266,"end":1797874066489,"pressure":2,"peak":224708264,"answer":"42","matched":true}
+{"model":".cache/models/mlx-4bit","backend":"bench001/lm/bin/mlx_lm.generate","begin":1797874331297,"end":1797874348026,"pressure":2,"peak":1102398928,"answer":"42","matched":true}
+{"model":"mlx2","backend":"affine-tile/worker","begin":1797874473143,"end":1797874520250,"pressure":2,"peak":1654835912,"answer":"I\n\n#\n\n#\n\n#\n\n#\n\n#","matched":false}
+{"model":"mlx4","backend":"affine-flash/worker","begin":1797874541353,"end":1797874610183,"pressure":2,"peak":3008319904,"answer":"42","matched":true}
+{"model":".cache/bench001/mlx4","backend":"bench001/lm/bin/mlx_lm.generate","begin":1797874620234,"end":1797874653895,"pressure":2,"peak":3125398456,"answer":"42","matched":true}
+{"model":".cache/models/Muse-Glimmer-1.5-30B-Uncensored-IQ3_XXS.gguf","backend":"native/build/bin/llama-cli","begin":1797875273178,"end":1797876102576,"pressure":2,"peak":1818027320,"answer":"","matched":false,"device":"cpu","limit":12,"context":512,"stoppedBeforeAnswer":true}
+{"model":".cache/bench001/mlx2","backend":"bench001/lm/bin/mlx_lm.generate","begin":1797876122804,"end":1797876142934,"pressure":2,"peak":1886947272,"answer":"I\n\n#\n\n#\n\n#\n\n#\n\n#","matched":false}

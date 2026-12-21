@@ -1,0 +1,1 @@
+{"model":".cache/models/mlx-4bit","status":200,"role":"assistant","content":"42","usage":{"prompt_tokens":24,"completion_tokens":3,"total_tokens":27,"prompt_tokens_details":{"cached_tokens":0}}}

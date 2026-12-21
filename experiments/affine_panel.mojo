@@ -10,11 +10,12 @@ from verify4_mma import Pair, step
 
 
 @always_inline
-def panel[rows: Int, tokens: Int, native: Bool = False](w: Words, s: BF, b: BF, x: In, y: Out,
+def panel[rows: Int, tokens: Int, native: Bool = False, wide: Bool = False, swap: Bool = False](w: Words, s: BF, b: BF, x: In, y: Out,
                                  cols: Int32, channels: Int32, count: Int32):
     # Two by two SIMD groups share two 32-column panels. Offset each row
     # by 16 extra bytes so consecutive fragment rows use different banks.
-    comptime pitch = 40
+    comptime width = 64 if wide else 32
+    comptime pitch = width + 8
     comptime plane = (rows + tokens)*16*pitch
     var tile = stack_allocation[2*plane, BFloat16, address_space=AddressSpace.SHARED]()
     var tid = global_idx.x & 127
@@ -23,31 +24,35 @@ def panel[rows: Int, tokens: Int, native: Bool = False](w: Words, s: BF, b: BF, 
     var c = ((lane >> 1) & 4) + ((lane & 1) << 1)
     var row = (global_idx.x >> 7) * (16*rows)
     var token = global_idx.y * (16*tokens)
+    comptime if swap:
+        row = global_idx.y * (16*rows)
+        token = (global_idx.x >> 7) * (16*tokens)
     var rr = (tid >> 6)*8*rows + r
     var tt = ((tid >> 5) & 1)*8*tokens + c
-    var local = tid >> 2
-    var col = (tid & 3)*8
+    comptime step_rows = 16 if wide else 32
+    var local = tid // (width//8)
+    var col = (tid % (width//8))*8
     var k = Int(cols)
     var m = Int(count)
     var acc = SIMD[DType.float32, 2*rows*tokens](0)
-    for g in range(k >> 5):
+    for g in range(k // width):
         var base = (g & 1)*plane
         var xt = base + 16*rows*pitch
-        var src = g*32 + col
-        comptime for t in range(tokens//2):
-            var a = min(token+local+32*t,m-1)*k + src
-            tile.unsafe_store(xt+(local+32*t)*pitch+col, x.unsafe_load[width=8](a).cast[DType.bfloat16]())
-        comptime for u in range(rows//2):
-            var p = (row+local+32*u)*k + src
+        var src = g*width + col
+        comptime for t in range(tokens*16//step_rows):
+            var a = min(token+local+step_rows*t,m-1)*k + src
+            tile.unsafe_store(xt+(local+step_rows*t)*pitch+col, x.unsafe_load[width=8](a).cast[DType.bfloat16]())
+        comptime for u in range(rows*16//step_rows):
+            var p = (row+local+step_rows*u)*k + src
             var word = w.unsafe_load(p >> 3)
             var scale = Float32(s.unsafe_load(p >> 6))
             var bias = Float32(b.unsafe_load(p >> 6))
             var decoded = SIMD[DType.bfloat16,8](0)
             comptime for j in range(8):
                 decoded[j] = BFloat16(Float32((word >> UInt32(j*4)) & 15)*scale + bias)
-            tile.unsafe_store(base+(local+32*u)*pitch+col,decoded)
+            tile.unsafe_store(base+(local+step_rows*u)*pitch+col,decoded)
         barrier()
-        comptime for h in range(4):
+        comptime for h in range(width//8):
             comptime for u in range(rows):
                 var v = tile.unsafe_load[width=2](base+(rr+8*u)*pitch+8*h+c)
                 comptime for t in range(tokens):

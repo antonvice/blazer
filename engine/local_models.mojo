@@ -6,19 +6,14 @@ def readable(path: String) -> Bool:
     return external_call["access", Int32]((path + "\0").unsafe_ptr(), Int32(4)) == 0
 
 
-def apple_chip() -> String:
+def host_chip() -> String:
     var buf = List[UInt8](length=128, fill=0)
-    var size = UInt(128)
-    if external_call["sysctlbyname", Int32](
-        String("machdep.cpu.brand_string\0").unsafe_ptr(), buf.unsafe_ptr(),
-        Pointer(to=size), UInt(0), UInt(0)
-    ) != 0:
-        return "unknown"
+    external_call["blazer_host", NoneType](buf.unsafe_ptr())
     return String(unsafe_from_utf8_ptr=buf.unsafe_ptr())
 
 
-def set_option(name: String, value: String) raises:
-    if external_call["setenv", Int32]((name + "\0").unsafe_ptr(), (value + "\0").unsafe_ptr(), Int32(1)) != 0:
+def set_option(name: String, value: String, overwrite: Bool = True) raises:
+    if external_call["setenv", Int32]((name + "\0").unsafe_ptr(), (value + "\0").unsafe_ptr(), Int32(overwrite)) != 0:
         raise Error("Cannot set ", name)
 
 
@@ -28,7 +23,7 @@ def mlx_command(root: String, mode: String, model: String, prompt: String,
     var path = root + "/.cache/bench001/" + model if alias else model
     if not readable(path + "/config.json"):
         raise Error("Expected a local MLX-LM directory with config.json at ", path)
-    var chip = apple_chip()
+    var chip = host_chip()
     var four = model == "mlx4"
     var worker = root + "/.cache/" + ("affine-flash" if four else "affine-tile") + "/worker"
     var budget = 66560 if four else 1024

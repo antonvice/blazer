@@ -1,0 +1,44 @@
+{
+  "oracomputing": {
+    "repo": "oracomputing/Qwen4-35B-A3B-Ora-GGUF",
+    "revision": "9ec7eff2ded6ad0ed4b62ed43c0de63f1065e07b",
+    "files": {
+      "Qwen4-35B-A3B-Ora-2.6bpw-00001-of-00002.gguf": {
+        "size": 11868602656,
+        "sha256": "76d60580d7a213024e579e729b12a2d9405ed359b08aa3073ef8094617738558"
+      },
+      "Qwen4-35B-A3B-Ora-2.6bpw-00002-of-00002.gguf": {
+        "size": 11520258240,
+        "sha256": "419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4"
+      }
+    }
+  },
+  "unsloth": {
+    "repo": "unsloth/Qwen4-35B-A3B-GGUF",
+    "revision": "3260a77d6f04ad2a5b227b1915b6a1d148140fad",
+    "files": {
+      "UD-IQ2_XXS/Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf": {
+        "size": 11876524128,
+        "sha256": "a3279790ac5ed52479275f9d7877f473f98261620541184d51a46d4414e2cc3b"
+      },
+      "UD-IQ2_XXS/Qwen4-35B-A3B-UD-IQ2_XXS-00002-of-00002.gguf": {
+        "size": 11520258240,
+        "sha256": "419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4"
+      }
+    }
+  },
+  "trymirai": {
+    "repo": "trymirai/Qwen4-35B-A3B-S",
+    "revision": "3f2a7566e8c7553f903af5bb95a0e98801f765cf",
+    "files": {
+      "model.safetensors": {
+        "size": 22717745306,
+        "sha256": "7bfdf65bebc68c30530bb23d538c5800db84fc35825936c58d404a27dd9e4641"
+      },
+      "speculator/model.safetensors": {
+        "size": 115622302,
+        "sha256": "d3f19b3b6451b06fdd5df69480494610614ec8a53aee52cb15602725f4d60cff"
+      }
+    }
+  }
+}

@@ -11,3 +11,4 @@
             r.pipes[op]=pipeline([NSString stringWithFormat:@".cache/affine-long/%s.metallib",op]);
         for(auto op:{"nativeStrip","finish"})
             r.pipes[op]=pipeline([NSString stringWithFormat:@".cache/affine-flash/%s.metallib",op]);
+        if(r.compact)r.pipes["finishGate"]=pipeline(@".cache/affine-flash/finishGate.metallib");

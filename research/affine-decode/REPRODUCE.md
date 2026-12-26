@@ -20,7 +20,7 @@ set -eu
 a=research/affine-decode
 d=.cache/affine-decode
 bash "$a/build.sh"
-.cache/mojo/bin/mojo build -O3 engine/cli.mojo -o .cache/native/blazer
+sh engine/build_cli.sh .cache/native/blazer
 ./blazer mlx --fused "What is 17 + 26? Answer with the number." 16
 ```
 

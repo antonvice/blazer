@@ -1,0 +1,16 @@
+Qwen3.5-4B-BF16.gguf.ppl
+perplexity: calculating perplexity over 8 chunks, n_ctx=256, batch_size=256, n_seq=1
+[1]4.9343,[2]5.9627,[3]6.1728,[4]5.6309,[5]5.9354,[6]6.5232,[7]6.8508,[8]6.2012,
+Final estimate: PPL = 6.2012 +/- 0.48638
+Qwen3.5-4B-Q4_K_M.gguf.ppl
+perplexity: calculating perplexity over 8 chunks, n_ctx=256, batch_size=256, n_seq=1
+[1]4.9788,[2]6.0638,[3]6.3273,[4]5.7410,[5]6.0078,[6]6.6260,[7]6.9637,[8]6.2971,
+Final estimate: PPL = 6.2971 +/- 0.49647
+blazer.gguf.ppl
+perplexity: calculating perplexity over 8 chunks, n_ctx=256, batch_size=256, n_seq=1
+[1]5.0016,[2]5.9710,[3]6.1976,[4]5.6479,[5]5.9168,[6]6.5016,[7]6.8324,[8]6.1702,
+Final estimate: PPL = 6.1702 +/- 0.48510
+fixed.gguf.ppl
+perplexity: calculating perplexity over 8 chunks, n_ctx=256, batch_size=256, n_seq=1
+[1]4.9695,[2]5.9645,[3]6.2469,[4]5.6925,[5]5.9673,[6]6.5501,[7]6.8842,[8]6.2341,
+Final estimate: PPL = 6.2341 +/- 0.49160

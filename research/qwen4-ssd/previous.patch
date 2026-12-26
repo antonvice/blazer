@@ -1,0 +1,227 @@
+--- a/engine/graph.mojo
++++ b/engine/graph.mojo
+@@ -54,30 +54,6 @@
+ def predict(freq: Pointer[Float32, ImmUntrackedOrigin], last: Pointer[Int64, ImmUntrackedOrigin],
+             slots: Pointer[Int32, ImmUntrackedOrigin], capacity: Int32, clock: Int64, count: Int32,
+-            current: Pointer[Int32, ImmUntrackedOrigin], width: Int32,
+-            history: Pointer[Int32, ImmUntrackedOrigin], rows: Int32, adaptive: Int32,
+-            scores: Pointer[Float32, MutUntrackedOrigin], limit: Int32, result: Pointer[Int32, MutUntrackedOrigin]) abi("C") -> Int32:
+-    """Vote for missing experts from similar verified routes in this layer."""
+-    var total = 0
+-    var best = 0
+-    var k = Int(width)
+-    for row in range(Int(rows)):
+-        var base = 2 * row * k
+-        var matches = 0
+-        for i in range(k):
+-            for j in range(k):
+-                if current.unsafe_load(i) == history.unsafe_load(base + j):
+-                    matches += 1
+-                    break
+-        if matches < 2 or matches * 3 < k:
+-            continue
+-        best = max(best, matches)
+-        var weight = matches * matches * matches
+-        total += weight
+-        for j in range(k):
+-            var id = Int(history.unsafe_load(base + k + j))
+-            scores.unsafe_store(id, scores.unsafe_load(id) + Float32(weight))
+-    # Adaptive reads require a strong match and agreement across neighbors.
+-    if adaptive and best * 8 < k * 5:
+-        return 0
++            limit: Int32, result: Pointer[Int32, MutUntrackedOrigin]) abi("C") -> Int32:
++    """Rank nonresident experts using the next layer's verified routing history."""
+     var n = 0
+     for e in range(Int(count)):
+@@ -85,12 +61,9 @@
+         if seen < 0 or slots.unsafe_load(e) < capacity:
+             continue
+-        if adaptive and scores.unsafe_load(e) * 4 < Float32(3 * total):
+-            continue
+-        var score = scores.unsafe_load(e) + freq.unsafe_load(e) / Float32(1 + clock - seen)
+-        scores.unsafe_store(e, score)
++        var score = freq.unsafe_load(e) / Float32(1 + clock - seen)
+         var j = n
+         while j > 0:
+             var i = Int(result.unsafe_load(j - 1))
+-            if score <= scores.unsafe_load(i):
++            if score <= freq.unsafe_load(i) / Float32(1 + clock - last.unsafe_load(i)):
+                 break
+             if j < Int(limit):
+--- a/engine/expert_routes.h
++++ b/engine/expert_routes.h
+@@ -3,5 +3,4 @@
+ #include <cstdint>
+ #include <cstdio>
+-#include <string>
+ #include <vector>
+ 
+@@ -43,13 +42,15 @@
+ 
+     void finish() {
+-        std::string hot;
++        std::fprintf(stderr, "blazer-moe request=%zu selections=%zu adjacent=%zu prior_request=%zu retained=%zu hits=%zu misses=%zu uploaded=%zu",
++            request++, selections, repeated,
++            reused, retained, hits,
++            misses, uploaded);
+         for (size_t i = 0; i < history.size(); ++i) {
+             const auto & uses = history[i].uses;
+             if (uses.empty()) continue;
+             auto top = std::max_element(uses.begin(), uses.end(), [](const expert & a, const expert & b) { return a.count < b.count; });
+-            hot += " hot" + std::to_string(i) + "=" + std::to_string(top - uses.begin()) + "/" + std::to_string(top->count);
++            std::fprintf(stderr, " hot%zu=%zu/%zu", i, size_t(top - uses.begin()), top->count);
+         }
+-        std::fprintf(stderr, "blazer-moe request=%zu selections=%zu adjacent=%zu prior_request=%zu retained=%zu hits=%zu misses=%zu uploaded=%zu%s\n",
+-            request++, selections, repeated, reused, retained, hits, misses, uploaded, hot.c_str());
++        std::fputc('\n', stderr);
+         selections = repeated = reused = retained = hits = misses = uploaded = 0;
+     }
+@@ -57,4 +58,3 @@
+ 
+ extern "C" int32_t blazer_predict(const float *, const int64_t *, const int32_t *,
+-                                 int32_t, int64_t, int32_t, const int32_t *, int32_t,
+-                                 const int32_t *, int32_t, int32_t, float *, int32_t, int32_t *);
++                                 int32_t, int64_t, int32_t, int32_t, int32_t *);
+--- a/engine/expert_ahead.inc
++++ b/engine/expert_ahead.inc
+@@ -2,5 +2,5 @@
+ // workers between two verified lookups. No cache slot is assigned speculatively.
+ ggml_backend_t pending = nullptr;
+-size_t issued = 0, guessed = 0, used = 0, early = 0, rounds = 0;
++size_t guessed = 0, used = 0, early = 0, rounds = 0;
+ const char * depth = std::getenv("BLAZER_LOOKAHEAD");
+ const int limit = depth ? std::clamp(std::atoi(depth), 0, 8) : 0;
+@@ -8,39 +8,10 @@
+ const bool adaptive = std::getenv("BLAZER_ADAPT_READS") != nullptr;
+ 
+-// Bounded history of adjacent-layer routes. Never train on a guess.
+-struct transitions {
+-    std::vector<int32_t> pairs;
+-    int width = 0, cursor = 0;
+-};
+-std::vector<transitions> history;
+-std::vector<float> scores;
+-std::vector<int32_t> previous;
+-int previous_layer = -1, previous_width = 0;
+-
+-void observe(int il, const std::vector<int32_t> & ids, int width) {
+-    if (history.size() <= size_t(il)) history.resize(il + 1);
+-    if (il > 0 && il == previous_layer + 1 && width == previous_width && ids.size() == previous.size()) {
+-        auto & h = history[il-1];
+-        if (h.width != width) h = {{}, width, 0};
+-        for (size_t i = 0; i < ids.size(); i += width) {
+-            size_t pos = 2*width*h.cursor;
+-            if (pos == h.pairs.size()) h.pairs.resize(pos + 2*width);
+-            std::copy_n(previous.data()+i, width, h.pairs.data()+pos);
+-            std::copy_n(ids.data()+i, width, h.pairs.data()+pos+width);
+-            h.cursor = (h.cursor + 1) % 128;
+-        }
++void end_request(bool report) {
++    if (limit && report) {
++        fprintf(stderr, "blazer-predict guessed_bytes=%zu used_bytes=%zu early_bytes=%zu paused=%d\n",
++                guessed, used, early, int(paused));
+     }
+-    previous = ids;
+-    previous_layer = il;
+-    previous_width = width;
+-}
+-
+-void end_request(bool report) {
+-    if (report) {
+-        fprintf(stderr, "blazer-predict guessed_bytes=%zu used_bytes=%zu early_bytes=%zu paused=%d aligned_bytes=%zu\n",
+-                guessed, used, early, int(paused), issued);
+-    }
+-    issued = guessed = used = early = rounds = 0;
+-    previous_layer = -1;
++    guessed = used = early = rounds = 0;
+     paused = false;
+ }
+@@ -66,5 +37,4 @@
+                               s.data, nullptr, 0, src+done, skew, n});
+             pending = backend;
+-            issued += read;
+             guessed += n;
+             done += n;
+--- a/engine/experts.patch
++++ b/engine/experts.patch
+@@ -125,11 +125,5 @@
+          const auto it = stages.find(backend);
+          if (!ok || it == stages.end()) {
+-@@ -1039,4 +1047,5 @@
+-                     s.busy = false;
+-                 }
+-+                issued += pieces[n_disp].size;
+-                 pieces[n_disp].buf = s.data;
+-                 {
+-@@ -1379,4 +1388,5 @@
++@@ -1379,4 +1387,5 @@
+  
+      std::unique_ptr<moe_cache_reader> reader;
+@@ -137,5 +131,5 @@
+      std::vector<moe_cache_reader::range> uploads;
+      moe_cache_pins pins;
+-@@ -1959,4 +1969,5 @@
++@@ -1959,4 +1968,5 @@
+  
+          if (!no_alloc) {
+@@ -143,5 +137,5 @@
+              const auto mappings = model.get_mappings();
+  
+-@@ -2678,4 +2689,8 @@
++@@ -2678,4 +2688,8 @@
+          ggml_backend_synchronize(backend);
+  
+@@ -152,5 +146,5 @@
+          if (trace != nullptr) {
+              write_trace(il, n_used);
+-@@ -2691,4 +2706,5 @@
++@@ -2691,4 +2705,5 @@
+          size_t n_hit = 0;
+          // a layer that shares the slots of its owner plans in its slot map, the owner's visit advances the clock once per ubatch
+@@ -158,5 +152,5 @@
+          if (!g.lru.plan(l.owner, l.owner == il, ids.data(), ids.size(), n_tokens, n_used, n_zero, n_cpu, fills, cpu, n_hit)) {
+              GGML_ABORT("the MoE cache is too small for the experts selected in layer %d", il);
+-@@ -2716,5 +2732,5 @@
++@@ -2716,5 +2731,5 @@
+              for (size_t i = 0; i < fills.size();) {
+                  size_t n = 1;
+@@ -165,5 +159,5 @@
+                      n++;
+                  }
+-@@ -2738,5 +2754,5 @@
++@@ -2738,5 +2753,5 @@
+          }
+  
+@@ -172,5 +166,5 @@
+              reader->upload(backend, uploads);
+              uploads.clear();
+-@@ -2749,6 +2765,31 @@
++@@ -2749,6 +2764,26 @@
+          st.bytes  += bytes;
+  
+@@ -183,5 +177,4 @@
+          ggml_backend_tensor_set_async(backend, dst, g.lru.slot_map[l.owner], 0, ggml_nbytes(l.slot_map));
+ +
+-+        if (reader && reader->limit) reader->observe(il, ids, n_used);
+ +        if (reader && reader->limit && !reader->paused && n_tokens == 1 && il + 1 < int(layers.size())) {
+ +            const auto & next = layers[il + 1];
+@@ -191,11 +184,7 @@
+ +                const int key = hist.make_key(owner, 0);
+ +                int32_t guesses[8];
+-+                const auto & h = reader->history[il];
+-+                const int rows = h.width == n_used ? h.pairs.size() / (2*n_used) : 0;
+-+                reader->scores.assign(hist.n_expert, 0.0f);
+ +                const int count = blazer_predict(hist.crf.data()+key, hist.last_use.data()+key,
+ +                    hist.slot_map[owner], hist.n_slots, hist.clock[owner], hist.n_expert,
+-+                    ids.data(), n_used, rows ? h.pairs.data() : ids.data(), rows, reader->adaptive,
+-+                    reader->scores.data(), std::min(reader->limit, n_used), guesses);
+++                    std::min(reader->limit, n_used), guesses);
+ +                for (int i = 0; i < count; ++i) reader->forecast(backend, next.experts, guesses[i]);
+ +                reader->start_forecast();
+@@ -204,5 +193,5 @@
+  
+          return true;
+-@@ -3231,4 +3272,13 @@
++@@ -3231,4 +3266,13 @@
+  }
+  

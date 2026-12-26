@@ -1,6 +1,6 @@
 --- worker.mm
 +++ worker.mm
-@@ -154,6 +154,12 @@
+@@ -154,7 +154,22 @@
      std::unique_ptr<Draft> mtp;
      Shortlist shortlist{.ids=alloc(4*(Shortlist::common+Shortlist::extra+maxContext+8))};
      const bool control=getenv("LAB_LONG_CONTROL");
@@ -11,9 +11,19 @@
 +    const bool panels=!control&&getenv("LAB_PANEL");
 +    const bool fused=!control&&!getenv("LAB_NO_FLASH");
      Buffer scores;
++    bool compact=fused&&getenv("LAB_COMPACT");
++    bool adaptiveParts=compact&&!strcmp(getenv("LAB_COMPACT"),"auto");
++    static constexpr int compactLimit=4096, compactParts=8;
++    static_assert(compactLimit%B==0 && compactParts*260<=compactLimit);
++    static constexpr int late=32768;
++    int scoreLimit(int n)const{
++        if(!compact)return crossover;
++        return adaptiveParts&&n>late?strips*260:compactLimit;
++    }
      void prepareRequest(int n,int limit){
          // Fresh requests can discard old KV. Allocate by valid positions,
-@@ -163,7 +169,11 @@
+         // independently of the maximum number of queries in flight.
+@@ -163,7 +178,11 @@
          for(auto &l:layers)if(!l.recurrent)grow(l);
          grow(mtp->block);
          if(!control && n>=8){
@@ -21,12 +31,12 @@
 +            int width=(n+31)&~31;
 +            // Fused attention reuses the score buffer for its disjoint partial sums.
 +            static_assert(strips*260<=crossover);
-+            if(fused)width=std::min(width,crossover);
++            if(fused)width=std::min(width,scoreLimit(n));
 +            size_t scratch=size_t(std::min(n,B))*16*width*4;
              if(scores.length<scratch)scores=alloc(scratch);
          }
      }
-@@ -270,6 +280,9 @@
+@@ -270,6 +289,9 @@
          f.write((char*)buf.contents,bytes);
          cmd=[queue commandBuffer];enc=[cmd computeCommandEncoder];
      }
@@ -36,16 +46,17 @@
      Run(const Tape &t,bool unpack=false){
          if(layered&&(!lean||!rowMode))throw std::runtime_error("layered prefill needs row reuse");
          if(plan<0||plan>31)throw std::runtime_error("invalid FFN plan");
-@@ -343,6 +356,8 @@
+@@ -343,6 +365,9 @@
                  pipes[op]=pipeline([NSString stringWithFormat:@".cache/affine-long/%s.metallib",op]);
              for(NSString *op in @[@"appendKV",@"splitKV",@"causal",@"gateAttention"])
                  pipes[op.UTF8String]=pipeline(@".cache/affine-long/long.metallib",op);
++            if(compact)pipes["finishGate"]=pipeline(@".cache/affine-flash/finishGate.metallib");
 +            for(auto op:{"nativeStrip","finish","tall"})
 +                pipes[op]=pipeline([NSString stringWithFormat:@".cache/affine-flash/%s.metallib",op]);
              affine.reset(new Affine{t,bits});
              for(auto op:{"a","short","shared"})
                  pipes[op]=pipeline([NSString stringWithFormat:@".cache/affine-tile/%s%d.metallib",op,bits]);
-@@ -409,7 +424,7 @@
+@@ -409,7 +434,7 @@
                  arg(5,m.k);arg(6,m.n);launch(m.n*8,64);return;
              }
              const int tile=tiled&&batch>=16&&m.n%64==0 ? (batch==16?16:32) : 0;
@@ -54,17 +65,23 @@
              arg(5,m.k);arg(6,m.n);arg(7,tile?batch:final?count-1:0);
              if(tile)launch(m.n*2,128,(batch+tile-1)/tile);
              else launch(m.n*8,64,batch);
-@@ -635,6 +650,16 @@
+@@ -635,6 +660,22 @@
          if(control||count<8){
              bind(control?"attention":"splitKV",{temp,query,history,mix});
              arg(4,pos);launch((control?512:8192)*count,control?128:512);
 +            return;
 +        }
-+        if(fused&&pos+count>crossover){
++        if(fused&&pos+count>(compact?compactLimit:crossover)){
++            int parts=compact&&(!adaptiveParts||pos+count<=late)?compactParts:strips;
 +            bind("nativeStrip",{query,history,scores},true,2);
-+            arg(3,pos);arg(4,count);arg(5,strips);
-+            [enc dispatchThreads:MTLSizeMake(128*((count+7)/8),4,strips)
++            arg(3,pos);arg(4,count);arg(5,parts);
++            [enc dispatchThreads:MTLSizeMake(128*((count+7)/8),4,parts)
 +                threadsPerThreadgroup:MTLSizeMake(128,1,1)];
++            if(compact){
++                bind("finishGate",{scores,temp,mix},true,2);
++                arg(3,count*16);arg(4,parts);launch(count*512);
++                return;
++            }
 +            bind("finish",{scores,mix},true,1);
 +            arg(2,count*16);arg(3,strips);launch(count*512);
 +            bind("gateAttention",{temp,mix});launch(count*4096);

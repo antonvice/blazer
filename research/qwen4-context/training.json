@@ -1,0 +1,54 @@
+{
+  "expert_training_examples": 329472,
+  "prefix_training_examples": 76122,
+  "expert_validation": {
+    "rows": 79872,
+    "last": {
+      "precision8": 0.7327724358974359,
+      "recall96": 0.6268887279748974
+    },
+    "ema": {
+      "precision8": 0.7135416666666666,
+      "recall96": 0.6555636012551291
+    },
+    "network": {
+      "precision8": 0.9214743589743589,
+      "recall96": 0.7181269611392711
+    }
+  },
+  "expert_test": {
+    "rows": 59904,
+    "last": {
+      "precision8": 0.7126068376068376,
+      "recall96": 0.611750305997552
+    },
+    "ema": {
+      "precision8": 0.7024572649572649,
+      "recall96": 0.6351285189718482
+    },
+    "network": {
+      "precision8": 0.9081196581196581,
+      "recall96": 0.691921664626683
+    }
+  },
+  "synthetic_prefix_test": {
+    "lru": 0.2937037037037037,
+    "frequency": 0.3162962962962963,
+    "network": 0.31796296296296295
+  },
+  "document_512": {
+    "rows": 309504,
+    "last": {
+      "precision8": 0.999793217535153,
+      "recall96": 0.47866682820248235
+    },
+    "ema": {
+      "precision8": 0.9903846153846154,
+      "recall96": 0.4750907594550673
+    },
+    "network": {
+      "precision8": 1.0,
+      "recall96": 0.47909294854387996
+    }
+  }
+}

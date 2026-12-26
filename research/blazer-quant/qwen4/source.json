@@ -1,0 +1,18 @@
+{
+  "repo": "unsloth/Qwen4-35B-A3B-GGUF",
+  "revision": "3260a77d6f04ad2a5b227b1915b6a1d148140fad",
+  "files": {
+    "imatrix_unsloth.gguf_file": {
+      "size": 389173984,
+      "sha256": "47db5944ed3727c94f750061785bdb5949f34e77e8e5ecc715f313d9e5e96694"
+    },
+    "BF16/Qwen4-35B-A3B-BF16-00002-of-00003.gguf": {
+      "size": 35736365888,
+      "sha256": "abb6e4ca93dbed61788cddb2d27e2c9d1f8b75997a86637c54a234b05d79bbb4"
+    },
+    "BF16/Qwen4-35B-A3B-BF16-00001-of-00003.gguf": {
+      "size": 36113704416,
+      "sha256": "395c2816afa6350a6ad980d892c562912962d59c3057bde68c186536ead23bf1"
+    }
+  }
+}

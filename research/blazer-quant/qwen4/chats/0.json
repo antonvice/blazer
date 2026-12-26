@@ -1,0 +1,72 @@
+{
+  "model": "Qwen4-35B-A3B-Ora-2.6bpw-00001-of-00002.gguf",
+  "settings": [
+    "--device",
+    "metal",
+    "--moe-cache-mib",
+    "6144",
+    "--ssd-experts",
+    "--expert-batch",
+    "512",
+    "--prefetch-experts",
+    "0",
+    "--cache-type-k",
+    "q8_0",
+    "--cache-type-v",
+    "q8_0"
+  ],
+  "fit": "Blazer  ·  fitted context 4096  ·  batch 512  ·  KV q8_0/q8_0  ·  expert budget 6144 MiB",
+  "peak_mib": 7219,
+  "rows": [
+    {
+      "name": "warmup",
+      "cap": 6,
+      "prompt": 27,
+      "generated": 3,
+      "answer": "OK.",
+      "first_s": 2.1397830424830317,
+      "seconds": 2.4043952506035566,
+      "tps": 11.123241151617012
+    },
+    {
+      "name": "extract",
+      "cap": 24,
+      "prompt": 54,
+      "generated": 6,
+      "answer": "B-904",
+      "first_s": 1.856485417112708,
+      "seconds": 2.611793667078018,
+      "tps": 7.895212637044674
+    },
+    {
+      "name": "planning",
+      "cap": 64,
+      "prompt": 54,
+      "generated": 64,
+      "answer": "# Six-Hour Flight Delay with Your Dog: Practical Plan\n\n## Immediate Actions (First 30 Minutes)\n\n**At the airport:**\n- Ask the airline about their pet policy during the delay—some airlines have specific rules about whether your dog can stay in the cargo hold area or if you need to collect",
+      "first_s": 1.1787559585645795,
+      "seconds": 7.187029249966145,
+      "tps": 10.485824405119393
+    },
+    {
+      "name": "code",
+      "cap": 64,
+      "prompt": 62,
+      "generated": 64,
+      "answer": "# Review of `distinct(items)`\n\n## The Bug\n\nThe comment says **\"keep the first occurrence of each item in order\"**, but the implementation **does not preserve order**. `set` is unordered, so `list(set(items))` returns items in an arbitrary order.\n\n```python\n>>> distinct([3",
+      "first_s": 1.3088507493957877,
+      "seconds": 7.567250124178827,
+      "tps": 10.067088020255255
+    },
+    {
+      "name": "rewrite",
+      "cap": 64,
+      "prompt": 60,
+      "generated": 64,
+      "answer": "**Rewritten Version**\n\n\"Thank you for your patience while we adjust our timeline. I understand the deadline has passed, and we're currently revising our schedule to accommodate the change. Could you please send an update by end of day so we can plan accordingly?\"\n\n**Why Each Change Matters**\n\nThe original",
+      "first_s": 1.346581875346601,
+      "seconds": 9.071580832824111,
+      "tps": 8.155944287570126
+    }
+  ]
+}

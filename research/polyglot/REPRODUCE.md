@@ -64,7 +64,7 @@ mkdir -p .cache/polyglot
 if [ ! -s .cache/polyglot/smart/libllama-server-impl.dylib ]; then
   node experiments/build_smart.mjs .cache/polyglot/smart
 fi
-.cache/mojo/bin/mojo build -O3 engine/cli.mojo -o "$b/qwen"
+sh engine/build_cli.sh "$b/qwen"
 TEST_CLI="$b/qwen" bash experiments/smart_cli.sh "$b/cli"
 install -m 755 "$b/qwen" .cache/native/blazer
 bash experiments/polyglot_refresh.sh "$b/refresh" "$o"

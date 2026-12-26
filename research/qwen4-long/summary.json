@@ -1,0 +1,590 @@
+{
+  "128": {
+    "n": 21,
+    "First token": {
+      "stock": 18.340840542000006,
+      "blazer": 4.0706515410000135,
+      "medianChange": -0.7780553442096432,
+      "pairedChange": -0.7806841641163468,
+      "wins": 21,
+      "ten": 21
+    },
+    "Decode": {
+      "stock": 4.636302102422927,
+      "blazer": 5.986099875256642,
+      "medianChange": 0.29113671693833587,
+      "pairedChange": 0.32297646760188914,
+      "wins": 20,
+      "ten": 14
+    },
+    "Whole reply": {
+      "stock": 44.95165545900003,
+      "blazer": 25.124051167000026,
+      "medianChange": -0.44108729900024635,
+      "pairedChange": -0.44322171570976854,
+      "wins": 21,
+      "ten": 21
+    },
+    "Resident memory": {
+      "stock": 15.946456909179688,
+      "blazer": 8.467208862304688,
+      "medianChange": -0.4690225602760397,
+      "pairedChange": -0.4698580445150572,
+      "wins": 21,
+      "ten": 21
+    },
+    "Physical footprint": {
+      "stock": 8.626847110688686,
+      "blazer": 8.531997330486774,
+      "medianChange": -0.010994721360529591,
+      "pairedChange": -0.011010249730991517,
+      "wins": 21,
+      "ten": 0
+    },
+    "Process disk reads": {
+      "stock": 8.27679443359375,
+      "blazer": 9.037612915039062,
+      "medianChange": 0.09192187718923073,
+      "pairedChange": 0.18186331591623683,
+      "wins": 4,
+      "ten": 1
+    },
+    "Prompt speed": {
+      "stock": 4.5686834306890685,
+      "blazer": 21.779397253899855,
+      "medianChange": 3.7671057941116732,
+      "pairedChange": 3.5730158420411966,
+      "wins": 21,
+      "ten": 21
+    },
+    "Before first token": {
+      "stock": 5.190727233886719,
+      "blazer": 5.526340484619141,
+      "medianChange": 0.06465630644997722,
+      "pairedChange": 0.16209152843388042,
+      "wins": 6,
+      "ten": 2
+    },
+    "After first token": {
+      "stock": 3.0614585876464844,
+      "blazer": 3.87847900390625,
+      "medianChange": 0.2668729276811337,
+      "pairedChange": 0.29990675566955827,
+      "wins": 3,
+      "ten": 2
+    }
+  },
+  "256": {
+    "n": 6,
+    "First token": {
+      "stock": 19.307963458499987,
+      "blazer": 4.391979458499987,
+      "medianChange": -0.7725301548275669,
+      "pairedChange": -0.7861570263595354,
+      "wins": 6,
+      "ten": 6
+    },
+    "Decode": {
+      "stock": 5.14710652268335,
+      "blazer": 5.832979865699968,
+      "medianChange": 0.1332541574560322,
+      "pairedChange": 0.10558618357701555,
+      "wins": 6,
+      "ten": 3
+    },
+    "Whole reply": {
+      "stock": 68.219429021,
+      "blazer": 48.3168773755,
+      "medianChange": -0.29174315779414384,
+      "pairedChange": -0.2927575741217652,
+      "wins": 6,
+      "ten": 6
+    },
+    "Resident memory": {
+      "stock": 16.05023956298828,
+      "blazer": 8.461280822753906,
+      "medianChange": -0.4728252628536742,
+      "pairedChange": -0.4689487849806925,
+      "wins": 6,
+      "ten": 6
+    },
+    "Physical footprint": {
+      "stock": 8.642166879028082,
+      "blazer": 8.529365245252848,
+      "medianChange": -0.01305247113996022,
+      "pairedChange": -0.012674210069950731,
+      "wins": 6,
+      "ten": 0
+    },
+    "Process disk reads": {
+      "stock": 10.910995483398438,
+      "blazer": 14.752191543579102,
+      "medianChange": 0.35204817617468676,
+      "pairedChange": 0.20996280750173257,
+      "wins": 0,
+      "ten": 0
+    },
+    "Prompt speed": {
+      "stock": 4.497792602442088,
+      "blazer": 21.029385479476552,
+      "medianChange": 3.675490254499195,
+      "pairedChange": 3.6905333323212837,
+      "wins": 6,
+      "ten": 6
+    },
+    "Before first token": {
+      "stock": 5.396333694458008,
+      "blazer": 6.519599914550781,
+      "medianChange": 0.2081535879158769,
+      "pairedChange": 0.18376777460720772,
+      "wins": 1,
+      "ten": 0
+    },
+    "After first token": {
+      "stock": 5.575294494628906,
+      "blazer": 7.629150390625,
+      "medianChange": 0.3683851853879154,
+      "pairedChange": 0.3642114710633533,
+      "wins": 0,
+      "ten": 0
+    }
+  },
+  "512": {
+    "n": 3,
+    "First token": {
+      "stock": 25.280893917000007,
+      "blazer": 6.942565499999968,
+      "medianChange": -0.7253829107944845,
+      "pairedChange": -0.8050804081870077,
+      "wins": 3,
+      "ten": 3
+    },
+    "Decode": {
+      "stock": 4.673864132901853,
+      "blazer": 6.173649768806331,
+      "medianChange": 0.3208877265701151,
+      "pairedChange": 0.1509803773604106,
+      "wins": 2,
+      "ten": 2
+    },
+    "Whole reply": {
+      "stock": 134.61449324999998,
+      "blazer": 91.04713745800001,
+      "medianChange": -0.3236453574957092,
+      "pairedChange": -0.24277984086977178,
+      "wins": 3,
+      "ten": 3
+    },
+    "Resident memory": {
+      "stock": 15.7626953125,
+      "blazer": 8.495285034179688,
+      "medianChange": -0.46105124372715445,
+      "pairedChange": -0.46105124372715445,
+      "wins": 3,
+      "ten": 3
+    },
+    "Physical footprint": {
+      "stock": 8.696396760642529,
+      "blazer": 8.596252247691154,
+      "medianChange": -0.011515632934849585,
+      "pairedChange": -0.012501397080945997,
+      "wins": 3,
+      "ten": 0
+    },
+    "Process disk reads": {
+      "stock": 18.48675537109375,
+      "blazer": 25.260696411132812,
+      "medianChange": 0.36642130563543507,
+      "pairedChange": 0.24156412161164575,
+      "wins": 0,
+      "ten": 0
+    },
+    "Prompt speed": {
+      "stock": 5.551794165261332,
+      "blazer": 24.532267074421803,
+      "medianChange": 3.4187998229338223,
+      "pairedChange": 4.139055503999995,
+      "wins": 3,
+      "ten": 3
+    },
+    "Before first token": {
+      "stock": 6.786598205566406,
+      "blazer": 8.471710205078125,
+      "medianChange": 0.2482999506482615,
+      "pairedChange": 0.2057436900247558,
+      "wins": 1,
+      "ten": 1
+    },
+    "After first token": {
+      "stock": 11.700157165527344,
+      "blazer": 16.788986206054688,
+      "medianChange": 0.4349368105516369,
+      "pairedChange": 0.26409536651201737,
+      "wins": 0,
+      "ten": 0
+    }
+  },
+  "all": {
+    "n": 30,
+    "First token": {
+      "stock": 19.111566500000016,
+      "blazer": 4.210294896000006,
+      "medianChange": -0.77969912115786,
+      "pairedChange": -0.7843980631310634,
+      "wins": 30,
+      "ten": 30
+    },
+    "Decode": {
+      "stock": 4.822121638255977,
+      "blazer": 5.942217335207029,
+      "medianChange": 0.2322827545586672,
+      "pairedChange": 0.1752646934582085,
+      "wins": 28,
+      "ten": 19
+    },
+    "Whole reply": {
+      "stock": 50.42107708349998,
+      "blazer": 27.123159374999993,
+      "medianChange": -0.4620670373605348,
+      "pairedChange": -0.4133984280316084,
+      "wins": 30,
+      "ten": 30
+    },
+    "Resident memory": {
+      "stock": 15.965469360351562,
+      "blazer": 8.472053527832031,
+      "medianChange": -0.4693514273453546,
+      "pairedChange": -0.4689487849806925,
+      "wins": 30,
+      "ten": 30
+    },
+    "Physical footprint": {
+      "stock": 8.642166879028082,
+      "blazer": 8.530234973877668,
+      "medianChange": -0.012951833344255204,
+      "pairedChange": -0.011630479731258525,
+      "wins": 30,
+      "ten": 0
+    },
+    "Process disk reads": {
+      "stock": 8.677213668823242,
+      "blazer": 10.513385772705078,
+      "medianChange": 0.21160849253708047,
+      "pairedChange": 0.19639571659804567,
+      "wins": 4,
+      "ten": 1
+    },
+    "Prompt speed": {
+      "stock": 4.563281054435921,
+      "blazer": 21.824293599458674,
+      "medianChange": 3.7825880850015787,
+      "pairedChange": 3.6495980337036045,
+      "wins": 30,
+      "ten": 30
+    },
+    "Before first token": {
+      "stock": 5.264593124389648,
+      "blazer": 5.577732086181641,
+      "medianChange": 0.05948018287325785,
+      "pairedChange": 0.1623453887663624,
+      "wins": 8,
+      "ten": 3
+    },
+    "After first token": {
+      "stock": 3.6706600189208984,
+      "blazer": 4.194202423095703,
+      "medianChange": 0.14262895541296028,
+      "pairedChange": 0.30617060322652234,
+      "wins": 3,
+      "ten": 2
+    }
+  },
+  "normalPressure": {
+    "n": 13,
+    "First token": {
+      "stock": 18.320431791999997,
+      "blazer": 3.930977291999996,
+      "medianChange": -0.7854320609563067,
+      "pairedChange": -0.7876378985283197,
+      "wins": 13,
+      "ten": 13
+    },
+    "Decode": {
+      "stock": 4.921953163622821,
+      "blazer": 5.938387233599607,
+      "medianChange": 0.2065103092587406,
+      "pairedChange": 0.2065103092587406,
+      "wins": 12,
+      "ten": 7
+    },
+    "Whole reply": {
+      "stock": 45.12397820799998,
+      "blazer": 25.144331584000028,
+      "medianChange": -0.4427722780093397,
+      "pairedChange": -0.44322171570976854,
+      "wins": 13,
+      "ten": 13
+    },
+    "Resident memory": {
+      "stock": 16.076187133789062,
+      "blazer": 8.481033325195312,
+      "medianChange": -0.4724474619127935,
+      "pairedChange": -0.4698580445150572,
+      "wins": 13,
+      "ten": 13
+    },
+    "Physical footprint": {
+      "stock": 8.626847110688686,
+      "blazer": 8.531997330486774,
+      "medianChange": -0.010994721360529591,
+      "pairedChange": -0.01122732958515138,
+      "wins": 13,
+      "ten": 0
+    },
+    "Process disk reads": {
+      "stock": 8.315105438232422,
+      "blazer": 8.833892822265625,
+      "medianChange": 0.062390956781840146,
+      "pairedChange": 0.175167220053271,
+      "wins": 3,
+      "ten": 0
+    },
+    "Prompt speed": {
+      "stock": 4.5686834306890685,
+      "blazer": 21.704974243856153,
+      "medianChange": 3.7508159786379673,
+      "pairedChange": 3.717739449673754,
+      "wins": 13,
+      "ten": 13
+    },
+    "Before first token": {
+      "stock": 5.1680755615234375,
+      "blazer": 5.407993316650391,
+      "medianChange": 0.046423035474394414,
+      "pairedChange": 0.16209152843388042,
+      "wins": 4,
+      "ten": 1
+    },
+    "After first token": {
+      "stock": 3.0614585876464844,
+      "blazer": 3.9090118408203125,
+      "medianChange": 0.276846225062084,
+      "pairedChange": 0.2086051725603537,
+      "wins": 2,
+      "ten": 1
+    }
+  },
+  "stockFirst": {
+    "n": 15,
+    "First token": {
+      "stock": 19.23548979200004,
+      "blazer": 4.207418541999999,
+      "medianChange": -0.7812679277992782,
+      "pairedChange": -0.797795083813601,
+      "wins": 15,
+      "ten": 15
+    },
+    "Decode": {
+      "stock": 4.553727074886013,
+      "blazer": 6.066516402497847,
+      "medianChange": 0.33220904607017987,
+      "pairedChange": 0.33477760357114916,
+      "wins": 14,
+      "ten": 11
+    },
+    "Whole reply": {
+      "stock": 61.69800949999998,
+      "blazer": 25.144331584000028,
+      "medianChange": -0.5924612189636356,
+      "pairedChange": -0.45675535922337906,
+      "wins": 15,
+      "ten": 15
+    },
+    "Resident memory": {
+      "stock": 15.713638305664062,
+      "blazer": 8.445663452148438,
+      "medianChange": -0.46252654618477795,
+      "pairedChange": -0.4625663593928583,
+      "wins": 15,
+      "ten": 15
+    },
+    "Physical footprint": {
+      "stock": 8.637497678399086,
+      "blazer": 8.529998451471329,
+      "medianChange": -0.012445644668199973,
+      "pairedChange": -0.011515632934849585,
+      "wins": 15,
+      "ten": 0
+    },
+    "Process disk reads": {
+      "stock": 9.23199462890625,
+      "blazer": 10.822296142578125,
+      "medianChange": 0.1722597962408352,
+      "pairedChange": 0.17322437263563084,
+      "wins": 3,
+      "ten": 1
+    },
+    "Prompt speed": {
+      "stock": 4.854170238626813,
+      "blazer": 22.281639928698752,
+      "medianChange": 3.5902057063004778,
+      "pairedChange": 3.963670125892838,
+      "wins": 15,
+      "ten": 15
+    },
+    "Before first token": {
+      "stock": 5.215335845947266,
+      "blazer": 5.550098419189453,
+      "medianChange": 0.0641881142711691,
+      "pairedChange": 0.13619591370088635,
+      "wins": 4,
+      "ten": 3
+    },
+    "After first token": {
+      "stock": 3.787036895751953,
+      "blazer": 4.105171203613281,
+      "medianChange": 0.08400612843729882,
+      "pairedChange": 0.2006763556739415,
+      "wins": 3,
+      "ten": 2
+    }
+  },
+  "blazerFirst": {
+    "n": 15,
+    "First token": {
+      "stock": 18.987643207999994,
+      "blazer": 4.261726333999999,
+      "medianChange": -0.7755526429839159,
+      "pairedChange": -0.7682228069839158,
+      "wins": 15,
+      "ten": 15
+    },
+    "Decode": {
+      "stock": 5.0265728046513445,
+      "blazer": 5.810040906976898,
+      "medianChange": 0.15586526501726383,
+      "pairedChange": 0.12396232371168314,
+      "wins": 14,
+      "ten": 8
+    },
+    "Whole reply": {
+      "stock": 44.014408166999985,
+      "blazer": 27.182344749999988,
+      "medianChange": -0.3824216686757569,
+      "pairedChange": -0.37522298149073385,
+      "wins": 15,
+      "ten": 15
+    },
+    "Resident memory": {
+      "stock": 16.170303344726562,
+      "blazer": 8.481033325195312,
+      "medianChange": -0.47551798229183273,
+      "pairedChange": -0.47063764415401077,
+      "wins": 15,
+      "ten": 15
+    },
+    "Physical footprint": {
+      "stock": 8.646836079657078,
+      "blazer": 8.530471496284008,
+      "medianChange": -0.01345747534717745,
+      "pairedChange": -0.011745326527667466,
+      "wins": 15,
+      "ten": 0
+    },
+    "Process disk reads": {
+      "stock": 8.571640014648438,
+      "blazer": 10.276752471923828,
+      "medianChange": 0.19892487952847437,
+      "pairedChange": 0.31213372051845023,
+      "wins": 1,
+      "ten": 0
+    },
+    "Prompt speed": {
+      "stock": 4.557878678182772,
+      "blazer": 20.955393363550186,
+      "medianChange": 3.597619823418624,
+      "pairedChange": 3.3260646880666425,
+      "wins": 15,
+      "ten": 15
+    },
+    "Before first token": {
+      "stock": 5.313850402832031,
+      "blazer": 6.072357177734375,
+      "medianChange": 0.14274146191584447,
+      "pairedChange": 0.25444837697418987,
+      "wins": 4,
+      "ten": 0
+    },
+    "After first token": {
+      "stock": 3.394184112548828,
+      "blazer": 4.283233642578125,
+      "medianChange": 0.2619332070827691,
+      "pairedChange": 0.4295588020395187,
+      "wins": 0,
+      "ten": 0
+    }
+  },
+  "matches": {
+    "inputHash": 30,
+    "output": 30,
+    "outputHash": 30,
+    "answer": 30,
+    "traceHash": 30
+  },
+  "stock": {
+    "inputs": [
+      65,
+      89.5,
+      183
+    ],
+    "belowCap": [],
+    "generated": 5760,
+    "streamed": 5749,
+    "pressure": 17,
+    "seconds": 1834.7980646269996,
+    "readsGiB": 305.2337989807129,
+    "peakFootGiB": 8.795807838439941,
+    "peakRSSGiB": 16.943115234375,
+    "loadSeconds": 20.513198895999984
+  },
+  "blazer": {
+    "inputs": [
+      65,
+      89.5,
+      183
+    ],
+    "belowCap": [],
+    "generated": 5760,
+    "streamed": 5749,
+    "pressure": 2,
+    "seconds": 1104.1332931280003,
+    "readsGiB": 370.0110778808594,
+    "peakFootGiB": 8.674117915332317,
+    "peakRSSGiB": 8.698455810546875,
+    "loadSeconds": 1.9995971460000002
+  },
+  "experts": {
+    "batch": 216.3220672607422,
+    "single": 193.8346710205078,
+    "batchSec": 67.310256,
+    "singleSec": 103.89096500000001,
+    "batchRate": 3.2138054453505895,
+    "singleRate": 1.8657509921147406,
+    "batchHitRate": 0.6019577555858898,
+    "singleHitRate": 0.9452635332295252,
+    "retained": 0.41094067426132125,
+    "guesses": 0.6714553833007812,
+    "used": 0.32396697998046875,
+    "shared": 409.83277130126953,
+    "aligned": 420.149169921875,
+    "loadShare": 0.15505484896211072
+  },
+  "replay": {
+    "oldBatch": 206.8991928100586,
+    "oldSingle": 189.4274444580078,
+    "newBatch": 216.3220672607422,
+    "newSingle": 193.8346710205078,
+    "change": 0.03489571407189884,
+    "fewer": 11
+  }
+}

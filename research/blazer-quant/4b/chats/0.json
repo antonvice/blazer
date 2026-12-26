@@ -1,0 +1,61 @@
+{
+  "model": "fixed.gguf",
+  "settings": [
+    "--device",
+    "metal"
+  ],
+  "fit": "Blazer  ·  fitted context 4096  ·  batch 512  ·  KV f16/f16  ·  expert budget 0 MiB",
+  "peak_mib": 825,
+  "rows": [
+    {
+      "name": "warmup",
+      "cap": 6,
+      "prompt": 16,
+      "generated": 2,
+      "answer": "OK",
+      "first_s": 0.49897758290171623,
+      "seconds": 0.6017052503302693,
+      "tps": null
+    },
+    {
+      "name": "extract",
+      "cap": 24,
+      "prompt": 43,
+      "generated": 6,
+      "answer": "B-904",
+      "first_s": 0.8474418753758073,
+      "seconds": 1.224668875336647,
+      "tps": 16.655301741594606
+    },
+    {
+      "name": "planning",
+      "cap": 64,
+      "prompt": 43,
+      "generated": 64,
+      "answer": "Dealing with a six-hour delay and a dog is stressful, but with preparation, you can keep both you and your pet calm and safe. Here is a practical, step-by-step plan covering the immediate wait and a specific strategy for an overnight scenario.\n\n### Phase 1: Immediate Preparation (Before the Gate)",
+      "first_s": 0.5257390001788735,
+      "seconds": 5.896204041317105,
+      "tps": 11.731364509337423
+    },
+    {
+      "name": "code",
+      "cap": 64,
+      "prompt": 51,
+      "generated": 64,
+      "answer": "### Code Review\n\n#### 1. Correctness Analysis\n**The function is incorrect** based on the comment provided.\n\n*   **The Claim:** The comment states: `# keep the first occurrence of each item in order`.\n*   **The Reality:** In Python 3, `set()` is an",
+      "first_s": 0.5472779590636492,
+      "seconds": 6.276599042117596,
+      "tps": 10.996926440165657
+    },
+    {
+      "name": "rewrite",
+      "cap": 64,
+      "prompt": 49,
+      "generated": 64,
+      "answer": "### Rewritten Version\n\"Thank you for your hard work so far. We noticed the submission was received after our original deadline, which means we'll need to adjust our current schedule to accommodate this. Could you please send us a brief update on the current status by the end of the day? We appreciate your flexibility and",
+      "first_s": 0.9511206252500415,
+      "seconds": 6.410457666032016,
+      "tps": 11.540709264382755
+    }
+  ]
+}

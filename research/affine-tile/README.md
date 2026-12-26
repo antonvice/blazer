@@ -67,7 +67,7 @@ set -eu
 a=research/affine-tile
 d=.cache/affine-tile
 bash "$a/build.sh"
-.cache/mojo/bin/mojo build -O3 engine/cli.mojo -o .cache/native/blazer
+sh engine/build_cli.sh .cache/native/blazer
 ./blazer mlx "Return only the two-letter country code for Japan." 16
 out=$(mktemp -d "$d/run-XXXXXX")
 for bits in 4 2; do

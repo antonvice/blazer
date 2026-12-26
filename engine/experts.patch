@@ -1,0 +1,522 @@
+--- a/src/llama-ext.h
++++ b/src/llama-ext.h
+@@ -19,4 +19,9 @@
+ // all the LLM architectures known to the library
+ LLAMA_API std::vector<llm_arch> llama_arch_all();
++#ifdef __APPLE__
++LLAMA_API void blazer_request_end(llama_context * ctx) __attribute__((weak_import));
++#else
++LLAMA_API void blazer_request_end(llama_context * ctx);
++#endif
+ 
+ // the canonical name of an architecture (e.g. "llama"), or "unknown"
+--- a/src/llama-context.h
++++ b/src/llama-context.h
+@@ -223,4 +223,5 @@
+     llama_perf_context_data perf_get_data() const;
+     void perf_reset();
++    friend void blazer_request_end(llama_context * ctx);
+ 
+     llama_memory_breakdown memory_breakdown() const;
+--- a/src/llama-context.cpp
++++ b/src/llama-context.cpp
+@@ -7000,4 +7000,10 @@
+ }
+ 
++void blazer_request_end(llama_context * ctx) {
++    if (ctx->moe_cache) {
++        ctx->moe_cache->request_end();
++    }
++}
++
+ void llama_perf_context_reset(llama_context * ctx) {
+     ctx->perf_reset();
+--- a/src/llama-moe-cache.h
++++ b/src/llama-moe-cache.h
+@@ -61,4 +61,5 @@
+     // before computing a ubatch of n_tokens tokens: moves the state of the cache between the host and the devices if the other side uses it
+     void prepare(int64_t n_tokens);
++    void request_end();
+ 
+     ggml_tensor * get_resident(const ggml_tensor * t) const;
+--- a/tools/server/server-context.cpp
++++ b/tools/server/server-context.cpp
+@@ -1702,4 +1702,5 @@
+ 
+             slot.callback_on_reset = [this](const server_slot & slot) {
++                if (blazer_request_end && slots.size() == 1) blazer_request_end(slot.ctx_tgt);
+                 // flush the generated token stats before reset()
+                 if (slot.stats.n_gen > 0) {
+--- a/src/llama-moe-cache.cpp
++++ b/src/llama-moe-cache.cpp
+@@ -1,3 +1,4 @@
+ #include "llama-moe-cache.h"
++#include "expert_routes.h"
+ 
+ #include "llama-ext.h"
+@@ -37,5 +38,5 @@
+ #if defined(__linux__)
+ #include <unistd.h>
+-#elif defined(__APPLE__) && TARGET_OS_IOS
++#elif defined(__APPLE__) && (TARGET_OS_IOS || TARGET_OS_OSX)
+ #include <fcntl.h>
+ #include <mach/mach.h>
+@@ -361,6 +362,17 @@
+ 
+     int class_of(int32_t key) const {
+-        return class_of_crf(crf[key]);
+-    }
++        const int rank = class_of_crf(crf[key]);
++        if (!time_ms) return rank;
++        // A measured short-term benefit can protect a newcomer, never demote a hot expert.
++        const int floor = std::clamp(int(2*time_ms[key_expert(key)] - 0.1f), 0, n_class-1);
++        promoted += floor > rank;
++        return std::max(rank, floor);
++    }
++
++    const float * time_ms = nullptr;
++    mutable size_t promoted = 0;
++    bool ssd_residency = false;
++    const float * prompt_credit = nullptr;
++    int64_t prompt_batch = 0;
+ 
+     // the decay of a CRF after d tokens
+@@ -372,5 +384,5 @@
+     // fma rounds the same on the host and on the device, a separate multiply and add may or may not be contracted
+     void use(int32_t il, int32_t key) {
+-        crf[key]      = std::fma(crf[key], decay(clock[il] - last_use[key]), 1.0f);
++        crf[key]      = std::fma(crf[key], decay((clock[il] - last_use[key]) * (ssd_residency ? 2 : 1)), prompt_credit ? prompt_credit[key_expert(key)] : 1.0f);
+         last_use[key] = clock[il];
+     }
+@@ -421,4 +433,10 @@
+ 
+     int32_t victim(int32_t il) const {
++        if (ssd_residency || prompt_credit) {
++            const int32_t slot = blazer_victim(head, next.data(), key_of.data(), seen.data(), last_use.data(),
++                    clock.data(), n_expert, il, seen_gen, n_class, prompt_credit ? prompt_batch : 8);
++            GGML_ASSERT(slot >= 0);
++            return slot;
++        }
+         int32_t res = -1;
+         double res_score = -1.0;
+@@ -730,5 +748,5 @@
+     }
+     return avail;
+-#elif defined(__APPLE__) && TARGET_OS_IOS
++#elif defined(__APPLE__) && (TARGET_OS_IOS || TARGET_OS_OSX)
+     // free pages, plus the file pages and purgeable pages that can be reclaimed
+     vm_statistics64_data_t vm;
+@@ -789,4 +807,5 @@
+         size_t          skew;   // of src in buf
+         size_t          n;      // bytes uploaded
++        bool            shared = false;
+     };
+ 
+@@ -820,12 +839,13 @@
+ 
+     moe_cache_reader(const llama_model & model, const std::vector<ggml_backend_t> & backends) {
+-#if defined(__linux__) || defined(_WIN32) || (defined(__APPLE__) && TARGET_OS_IOS)
++#if defined(__linux__) || defined(_WIN32) || (defined(__APPLE__) && (TARGET_OS_IOS || TARGET_OS_OSX))
+         size_t align_max = 1;
+         for (const auto & m : model.get_mappings()) {
+-#if defined(__APPLE__) && TARGET_OS_IOS
++#if defined(__APPLE__) && (TARGET_OS_IOS || TARGET_OS_OSX)
+             // no O_DIRECT: F_NOCACHE skips the page cache, the reads stay page aligned
+             auto f = std::make_unique<llama_file>(m.path.c_str(), "rb", false);
+             const size_t align  = (size_t) sysconf(_SC_PAGESIZE);
+             const bool   direct = fcntl(f->file_id(), F_NOCACHE, 1) != -1;
++            fcntl(f->file_id(), F_RDAHEAD, 0);
+ #else
+             auto f = std::make_unique<llama_file>(m.path.c_str(), "rb", true);
+@@ -857,10 +877,10 @@
+             ggml_backend_buffer_type_t buft = ggml_backend_dev_host_buffer_type(dev);
+             size_t pad = 0;
+-#if defined(__APPLE__) && TARGET_OS_IOS
++#if defined(__APPLE__) && (TARGET_OS_IOS || TARGET_OS_OSX)
+             // unified memory: no pinned host buffer type, the device reads a CPU buffer directly
+             if (buft == nullptr) {
+                 buft = ggml_backend_dev_buffer_type(ggml_backend_dev_by_type(GGML_BACKEND_DEVICE_TYPE_CPU));
+-                pad  = align_max;
+-            }
++            }
++            pad = align_max;
+ #endif
+             ggml_backend_buffer_ptr buf(buft ? ggml_backend_buft_alloc_buffer(buft, n_slots*slot_size + pad) : nullptr);
+@@ -899,4 +919,7 @@
+         for (auto & t : workers) {
+             t.join();
++        }
++        if (bytes) {
++            fprintf(stderr, "blazer-ssd direct_bytes=%zu active=%d\n", bytes, int(ok));
+         }
+         // the backends may already be freed, the events belong to the devices
+@@ -929,5 +952,5 @@
+     // a short read continues at an aligned offset
+     static bool read_piece(const piece & p) {
+-#if defined(__linux__) || defined(_WIN32) || (defined(__APPLE__) && TARGET_OS_IOS)
++#if defined(__linux__) || defined(_WIN32) || (defined(__APPLE__) && (TARGET_OS_IOS || TARGET_OS_OSX))
+         size_t done = 0;
+         while (done < p.n_need) {
+@@ -981,15 +1004,37 @@
+             }
+             const size_t i = n_taken++;
+-            const piece p = pieces[i];
++            piece p = pieces[i];
++            // Adjacent GGUF ranges can use one aligned read even if their destination
++            // slots are disjoint. Claim only already dispatched, verified Metal work.
++            while (join && p.shared && n_taken < n_ready) {
++                const auto & q = pieces[n_taken];
++                if (!q.shared || q.fd != p.fd || q.offs < p.offs || q.offs > p.offs + p.size ||
++                    q.offs - p.offs + q.size > slot_size) break;
++                p.size = std::max(p.size, q.offs - p.offs + q.size);
++                p.n_need = std::max(p.n_need, q.offs - p.offs + q.n_need);
++                ++n_taken;
++                ++combined;
++                if (batch_upload) ++batch_combined;
++            }
++            const size_t end = n_taken;
+             lock.unlock();
+             const bool res = read_piece(p);
++            if (res && p.shared) {
++                for (size_t j = i; j < end; ++j) {
++                    const auto & q = pieces[j];
++                    ggml_backend_tensor_set(q.dst, p.buf + (q.offs - p.offs) + q.skew, q.dst_offs, q.n);
++                }
++            }
+             lock.lock();
+-            state[i] = res ? 1 : 2;
++            std::fill(state.begin() + i, state.begin() + end, res ? 1 : 2);
+             cv_done.notify_all();
+         }
+     }
+ 
++#include "expert_ahead.inc"
++
+     // the ranges outside of the mappings with direct I/O are uploaded from their source
+-    void upload(ggml_backend_t backend, const std::vector<range> & ranges) {
++    void upload(ggml_backend_t backend, std::vector<range> & ranges, bool verified = false) {
++        if (pending) verify_forecast(backend, ranges);
+         const auto it = stages.find(backend);
+         if (!ok || it == stages.end()) {
+@@ -1016,4 +1061,7 @@
+                 const size_t start  = offs - skew;
+                 pieces.push_back({ f->fd, start, n_read, std::min(n_read, f->size - start), f->align, nullptr, r.dst, r.offs + done, r.src + done, skew, n });
++#if defined(__APPLE__) && TARGET_OS_OSX
++                pieces.back().shared = verified && parallel && strcmp(ggml_backend_buffer_name(r.dst->buffer), "MTL0") == 0;
++#endif
+                 done += n;
+             }
+@@ -1039,4 +1087,6 @@
+                     s.busy = false;
+                 }
++                ++reads;
++                issued += pieces[n_disp].size;
+                 pieces[n_disp].buf = s.data;
+                 {
+@@ -1057,4 +1107,9 @@
+             }
+             if (p.buf != nullptr && state[i] == 1) {
++                if (p.shared) {
++                    shared_bytes += p.n;
++                    bytes += p.n;
++                    continue;
++                }
+                 ggml_backend_tensor_set_async(backend, p.dst, p.buf + p.skew, p.dst_offs, p.n);
+                 slot & s = st.slots[(st.next + i) % st.slots.size()];
+@@ -1379,4 +1434,5 @@
+ 
+     std::unique_ptr<moe_cache_reader> reader;
++    std::unique_ptr<blazer_routes> routes;
+     std::vector<moe_cache_reader::range> uploads;
+     moe_cache_pins pins;
+@@ -1385,4 +1441,5 @@
+     FILE * trace = nullptr;
+ 
++    int time_depth = 0;
+     bool seed_enabled = true;
+     std::vector<int32_t> seed_ids;
+@@ -1420,4 +1477,8 @@
+         if (devices.empty()) {
+             throw std::runtime_error("MoE cache requires a GPU backend");
++        }
++        const char * timed = getenv("BLAZER_TIME_NET");
++        if (timed && atoi(timed) == 1 && model.arch == LLM_ARCH_QWEN4EXP && n_expert_used == 8 && !cpu_share) {
++            time_depth = model.hparams.n_layer();
+         }
+         if (model.split_mode() == LLAMA_SPLIT_MODE_TENSOR) {
+@@ -1515,4 +1576,30 @@
+             LLAMA_LOG_WARN("%s: no layer has all of its experts in host memory, MoE cache is disabled\n", __func__);
+             return;
++        }
++
++        // On Metal a single bank above 1024 experts disables the grouped matmul.
++        const char * split = getenv("BLAZER_METAL_BANKS");
++        if (split && atoi(split) && model.arch == LLM_ARCH_QWEN4EXP && devices.size() == 1 &&
++                !devices[0].shared && !cpu_share && strcmp(ggml_backend_buft_name(devices[0].buft), "MTL0") == 0) {
++            auto original = std::move(groups);
++            groups.clear();
++            for (auto & g : original) {
++                const int parts = blazer_bank_count(g.n_owners, g.ref.front()->ne[2], size, devices[0].host_bytes);
++                if (parts == 1 || g.n_scalar) {
++                    groups.push_back(std::move(g));
++                    continue;
++                }
++                for (int p = 0; p < parts; ++p) {
++                    const int start = p*g.n_owners/parts, stop = (p+1)*g.n_owners/parts;
++                    groups.emplace_back();
++                    auto & bank = groups.back();
++                    bank.id = g.id;
++                    bank.layers.assign(g.layers.begin()+start, g.layers.begin()+stop);
++                    bank.ref = llama_moe_cache_layer_experts(model.layers[bank.layers.front()]);
++                    bank.scale_rows = g.scale_rows;
++                    bank.n_owners = stop-start;
++                    bank.host_bytes = (g.host_bytes/g.n_owners)*bank.n_owners;
++                }
++            }
+         }
+ 
+@@ -1959,4 +2046,5 @@
+ 
+         if (!no_alloc) {
++            if (getenv("BLAZER_EXPERT_STATS")) routes = std::make_unique<blazer_routes>();
+             const auto mappings = model.get_mappings();
+ 
+@@ -2524,5 +2612,8 @@
+ 
+         // large batches use most experts of a layer, so they gain little from the cache and would evict the experts used in generation
+-        if (n_tokens == 0 || n_tokens > max_batch || std::min(n_tokens*n_expert_used, l.slot_map->ne[1]) > groups[l.ig].n_slots) {
++        // A host SSD reader can stream a whole layer once per prompt tile.
++        // Do not combine it with the large-batch seeder, device lookup or CPU spill.
++        const int64_t limit = reader && !seed_enabled && !cpu_part && !groups[l.ig].dev_lookup ? 2048 : max_batch;
++        if (n_tokens == 0 || n_tokens > limit || std::min(n_tokens*n_expert_used, l.slot_map->ne[1]) > groups[l.ig].n_slots) {
+             return nullptr;
+         }
+@@ -2676,6 +2767,12 @@
+         ids.resize(ggml_nelements(sel));
++        const int64_t readback_start = routes ? ggml_time_us() : 0;
+         ggml_backend_tensor_get_async(backend, sel, ids.data(), 0, ggml_nbytes(sel));
+         ggml_backend_synchronize(backend);
++        const int64_t readback_us = routes ? ggml_time_us() - readback_start : 0;
+ 
++        if (reader && (reader->limit || reader->prompt_ahead) && reader->stages.count(backend)) {
++            // The synchronization above completed every earlier transfer on this queue.
++            for (auto & s : reader->stages.at(backend).slots) s.busy = false;
++        }
+         if (trace != nullptr) {
+             write_trace(il, n_used);
+@@ -2691,6 +2786,19 @@
+         size_t n_hit = 0;
+         // a layer that shares the slots of its owner plans in its slot map, the owner's visit advances the clock once per ubatch
++        g.lru.ssd_residency = reader && reader->residency;
++        g.lru.prompt_batch = n_tokens;
++        g.lru.prompt_credit = reader && reader->prompt_policy && n_tokens >= 32 ?
++                reader->learn(il, ids, n_tokens, n_used, g.lru.n_expert) : nullptr;
++        if (routes) routes->observe(il, g.lru.n_expert, g.lru.slot_map[l.owner], g.n_slots, ids, n_used);
++        if (time_depth && reader && n_tokens == 1 && il < time_depth && n_used == 8) {
++            g.lru.time_ms = reader->price(il, time_depth, ids, g.lru.n_expert);
++        }
+         if (!g.lru.plan(l.owner, l.owner == il, ids.data(), ids.size(), n_tokens, n_used, n_zero, n_cpu, fills, cpu, n_hit)) {
+             GGML_ABORT("the MoE cache is too small for the experts selected in layer %d", il);
++        }
++        if (g.lru.time_ms) {
++            reader->promotions += g.lru.promoted;
++            g.lru.promoted = 0;
++            g.lru.time_ms = nullptr;
+         }
+         g.gen++;
+@@ -2716,5 +2824,5 @@
+             for (size_t i = 0; i < fills.size();) {
+                 size_t n = 1;
+-                while (i + n < fills.size() && fills[i + n].expert == fills[i].expert + (int32_t) n && fills[i + n].slot == fills[i].slot + (int32_t) n) {
++                while (!(reader && reader->pending) && i + n < fills.size() && fills[i + n].expert == fills[i].expert + (int32_t) n && fills[i + n].slot == fills[i].slot + (int32_t) n) {
+                     n++;
+                 }
+@@ -2738,6 +2846,15 @@
+         }
+ 
+-        if (!uploads.empty()) {
+-            reader->upload(backend, uploads);
++        if (!uploads.empty() || (reader && reader->pending)) {
++            const int64_t start = routes ? ggml_time_us() : 0;
++            reader->batch_upload = n_tokens > 1;
++            const size_t before = reader->reads;
++            reader->upload(backend, uploads, true);
++            if (n_tokens > 1) reader->batch_reads += reader->reads - before;
++            if (routes) {
++                const int64_t us = ggml_time_us() - start;
++                routes->upload_us += us;
++                if (n_tokens > 1) routes->batch_us += us;
++            }
+             uploads.clear();
+         }
+@@ -2749,6 +2868,45 @@
+         st.bytes  += bytes;
+ 
++        if (routes) {
++            routes->readback(n_tokens, fills.empty() && cpu.empty(), readback_us);
++            routes->hits += n_hit;
++            routes->misses += fills.size() + cpu.size();
++            routes->uploaded += bytes;
++            if (n_tokens > 1) {
++                routes->batch_bytes += bytes;
++                routes->batch_hits += n_hit;
++                routes->batch_misses += fills.size() + cpu.size();
++            }
++        }
+         // the next copy synchronizes the backend before it changes the slot map again
+         ggml_backend_tensor_set_async(backend, dst, g.lru.slot_map[l.owner], 0, ggml_nbytes(l.slot_map));
++
++        g.lru.prompt_credit = nullptr;
++        if (reader && reader->prompt_ahead && n_tokens >= 128 && il+1 < int(layers.size())) {
++            const auto & next = layers[il+1];
++            if (next.ig >= 0 && groups[next.ig].id == g.id) {
++                const auto & h = groups[next.ig].lru;
++                reader->anticipate(backend, il+1, next.experts, h.slot_map[next.owner], h.n_slots, h.n_expert);
++            }
++        }
++        if (reader && reader->limit) reader->observe(il, ids, n_used);
++        if (reader && reader->limit && !reader->paused && n_tokens == 1 && il + 1 < int(layers.size())) {
++            const auto & next = layers[il + 1];
++            if (next.ig >= 0 && groups[next.ig].id == g.id) {
++                const auto & hist = groups[next.ig].lru;
++                const int owner = next.owner;
++                const int key = hist.make_key(owner, 0);
++                int32_t guesses[8];
++                const auto & h = reader->history[il];
++                const int rows = h.width == n_used ? h.pairs.size() / (2*n_used) : 0;
++                reader->scores.assign(hist.n_expert, 0.0f);
++                const int count = blazer_predict(hist.crf.data()+key, hist.last_use.data()+key,
++                    hist.slot_map[owner], hist.n_slots, hist.clock[owner], hist.n_expert,
++                    ids.data(), n_used, rows ? h.pairs.data() : ids.data(), rows, reader->adaptive,
++                    reader->scores.data(), std::min(reader->limit, n_used), guesses);
++                for (int i = 0; i < count; ++i) reader->forecast(backend, next.experts, guesses[i]);
++                reader->start_forecast();
++            }
++        }
+ 
+         return true;
+@@ -3231,4 +3386,13 @@
+ }
+ 
++void llama_moe_cache::request_end() {
++    if (pimpl->reader) {
++        auto & r = *pimpl->reader;
++        if (r.pending) r.verify_forecast(nullptr, pimpl->uploads);
++        r.end_request(bool(pimpl->routes));
++    }
++    if (pimpl->routes) pimpl->routes->finish();
++}
++
+ void llama_moe_cache::prepare(int64_t n_tokens) {
+     pimpl->prepare(n_tokens);
+--- a/src/llama-model.cpp
++++ b/src/llama-model.cpp
+@@ -2171,5 +2171,6 @@
+     load_prec_policy(ml);
+ 
+-    ml.init_mappings(true, use_mlock ? &pimpl->mlock_mmaps : nullptr);
++    const char * direct = getenv("LLAMA_MOE_CACHE_DIRECT_IO");
++    ml.init_mappings(!direct || !atoi(direct), use_mlock ? &pimpl->mlock_mmaps : nullptr);
+     pimpl->mappings.reserve(ml.mappings.size());
+ 
+--- a/tools/server/server-slot-sched.h
++++ b/tools/server/server-slot-sched.h
+@@ -85,4 +85,8 @@
+ 
+     std::list<server_prompt_cache_state> states;
++    // Short-lived access history. Never used for cache identity or restoration.
++    uint64_t recent[32] = {};
++    size_t saves = 0;
++    void discard();
+ 
+     // in bytes, 0 = no limit
+--- a/tools/server/server-slot-sched.cpp
++++ b/tools/server/server-slot-sched.cpp
+@@ -6,4 +6,48 @@
+ 
+ #include <algorithm>
++#include <cstdlib>
++
++extern "C" float blazer_prefix_logit(int32_t, int32_t, int32_t, int32_t);
++
++static uint64_t prefix_group(const server_tokens & ids) {
++    // Group related sessions for ranking only. Collisions can only change eviction.
++    uint64_t key = 14695981039346656037ull;
++    for (size_t i = 0; i < std::min<size_t>(64, ids.size()); ++i) {
++        key = (key ^ uint32_t(ids[i])) * 1099511628211ull;
++    }
++    return key;
++}
++
++static bool learned_cache() {
++    static const bool enabled = getenv("BLAZER_PREFIX_NET") && atoi(getenv("BLAZER_PREFIX_NET")) == 1;
++    return enabled;
++}
++
++void server_prompt_cache::discard() {
++    auto victim = states.begin();
++    if (learned_cache()) {
++        auto rank = [&](const server_tokens & ids) {
++            const auto key = prefix_group(ids);
++            int age = 64, near = 0, hits = 0, prior = 0;
++            for (size_t i = 1; i <= std::min<size_t>(32, saves); ++i) {
++                if (recent[(saves - i) % 32] != key) continue;
++                if (++hits == 1) age = i;
++                if (hits == 2) prior = i;
++                near += i <= 8;
++            }
++            return blazer_prefix_logit(age, near, hits, prior);
++        };
++        float least = rank(victim->prompt.tokens);
++        for (auto it = std::next(victim); it != states.end(); ++it) {
++            const float score = rank(it->prompt.tokens);
++            if (score < least) {
++                least = score;
++                victim = it;
++            }
++        }
++        SRV_TRC("blazer-prefix ranked %zu saved states\n", states.size());
++    }
++    states.erase(victim);
++}
+ 
+ //
+@@ -124,8 +168,8 @@
+         // make room before allocating the new vectors to avoid breaching the limit
+         while (!states.empty() && size() + state_size_new > limit_size) {
+-            SRV_WRN(" - making room for prompt cache entry, removing oldest entry (size = %.3f MiB)\n",
++            SRV_WRN(" - making room for prompt cache entry, choosing entry to remove (size = %.3f MiB)\n",
+                     states.front().size() / (1024.0 * 1024.0));
+ 
+-            states.pop_front();
++            discard();
+         }
+     }
+@@ -162,4 +206,5 @@
+     });
+ 
++    if (learned_cache()) recent[saves++ % 32] = prefix_group(prompt.tokens);
+     return &states.back();
+ }
+@@ -278,7 +323,7 @@
+     if (limit_size > 0) {
+         while (!states.empty() && size() > limit_size) {
+-            SRV_WRN(" - cache size limit reached, removing oldest entry (size = %.3f MiB)\n", states.front().size() / (1024.0 * 1024.0));
+-
+-            states.pop_front();
++            SRV_WRN(" - cache size limit reached, choosing entry to remove (size = %.3f MiB)\n", states.front().size() / (1024.0 * 1024.0));
++
++            discard();
+         }
+     }
+@@ -292,8 +337,8 @@
+     if (limit_tokens > 0) {
+         while (!states.empty() && n_tokens() > limit_tokens_cur) {
+-            SRV_WRN(" - cache token limit (%zu, est: %zu) reached, removing oldest entry (size = %.3f MiB)\n",
++            SRV_WRN(" - cache token limit (%zu, est: %zu) reached, choosing entry to remove (size = %.3f MiB)\n",
+                     limit_tokens, limit_tokens_cur, states.front().size() / (1024.0 * 1024.0));
+ 
+-            states.pop_front();
++            discard();
+         }
+     }

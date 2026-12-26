@@ -1,0 +1,122 @@
+[
+  {
+    "question": "What is 17 + 26? Reply with the number only.",
+    "expected": "43",
+    "responses": {
+      "fixed": "43",
+      "blazer": "43",
+      "unsloth": "43",
+      "bf16": "43"
+    }
+  },
+  {
+    "question": "Return only the two-letter country code for Japan in uppercase.",
+    "expected": "JP",
+    "responses": {
+      "fixed": "JP",
+      "blazer": "JP",
+      "unsloth": "JP",
+      "bf16": "JP"
+    }
+  },
+  {
+    "question": "What is 8 times 7? Reply with just the number.",
+    "expected": "56",
+    "responses": {
+      "fixed": "56",
+      "blazer": "56",
+      "unsloth": "56",
+      "bf16": "56"
+    }
+  },
+  {
+    "question": "From 'Order AB-041 arrived Tuesday', extract the order ID. Reply with only that ID.",
+    "expected": "AB-041",
+    "responses": {
+      "fixed": "AB-041",
+      "blazer": "AB-041",
+      "unsloth": "AB-041",
+      "bf16": "AB-041"
+    }
+  },
+  {
+    "question": "Sort these numbers in ascending order: 8, 2, 5. Output only the numbers with commas and no spaces.",
+    "expected": "2,5,8",
+    "responses": {
+      "fixed": "2, 5, 8",
+      "blazer": "2, 5, 8",
+      "unsloth": "2, 5, 8",
+      "bf16": "2, 5, 8"
+    }
+  },
+  {
+    "question": "Translate 'cat' to Spanish. Reply with just the lowercase noun, no article.",
+    "expected": "gato",
+    "responses": {
+      "fixed": "el gato",
+      "blazer": "el gato",
+      "unsloth": "el gato",
+      "bf16": "el gato"
+    }
+  },
+  {
+    "question": "Return the ISO date only, YYYY-MM-DD. The date is 9 April 2023.",
+    "expected": "2023-04-09",
+    "responses": {
+      "fixed": "2023-04-09",
+      "blazer": "2023-04-09",
+      "unsloth": "2023-04-09",
+      "bf16": "2023-04-09"
+    }
+  },
+  {
+    "question": "If a box has 12 pencils and I remove 5, how many are left? Output only the digit.",
+    "expected": "7",
+    "responses": {
+      "fixed": "17",
+      "blazer": "17",
+      "unsloth": "17",
+      "bf16": "17"
+    }
+  },
+  {
+    "question": "Return only the capital of France, in English, with normal capitalization.",
+    "expected": "Paris",
+    "responses": {
+      "fixed": "London",
+      "blazer": "Paris",
+      "unsloth": "Paris",
+      "bf16": "Paris"
+    }
+  },
+  {
+    "question": "Is 19 a prime number? Answer only yes or no in lowercase.",
+    "expected": "yes",
+    "responses": {
+      "fixed": "no",
+      "blazer": "no",
+      "unsloth": "no",
+      "bf16": "no"
+    }
+  },
+  {
+    "question": "The key for violet is 3621 and the key for lime is 1853. Reply with only the key for lime.",
+    "expected": "1853",
+    "responses": {
+      "fixed": "1853",
+      "blazer": "1853",
+      "unsloth": "1853",
+      "bf16": "1853"
+    }
+  },
+  {
+    "question": "Complete this sequence: 3, 6, 12, 24, ... Return only the next number.",
+    "expected": "48",
+    "responses": {
+      "fixed": "To find the next number in the sequence 3, 6, 1",
+      "blazer": "To find the next number in the sequence 3, 6, 1",
+      "unsloth": "To find the next number in the sequence $3, 6, 1",
+      "bf16": "To find the next number in the sequence $3, 6, 1"
+    }
+  }
+]

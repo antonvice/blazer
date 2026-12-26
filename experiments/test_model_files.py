@@ -13,6 +13,13 @@ import launch
 
 
 class ModelFilesTest(unittest.TestCase):
+    def test_thinker_pin(self):
+        with tempfile.TemporaryDirectory() as cache, patch.object(launch, "CACHE", Path(cache)):
+            model = Path(cache) / "models/Muse-Glimmer-1.5-30B-Uncensored-IQ3_XXS.gguf"
+            model.parent.mkdir()
+            model.touch()
+            self.assertEqual(launch.resolve("aimlapi/Muse-Glimmer-1.5-30B-Uncensored-GGUF", None), model)
+
     def test_qwen_moe_pin(self):
         with tempfile.TemporaryDirectory() as cache, patch.object(launch, "CACHE", Path(cache)):
             model = Path(cache) / "models/Qwen3.5-35B-A3B-Q3_K_M.gguf"

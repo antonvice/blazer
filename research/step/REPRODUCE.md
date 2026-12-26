@@ -68,7 +68,7 @@ if [[ ! -f .cache/step/metal/qkv2.metallib ]]; then
     mkdir -p .cache/step
     node experiments/build_step.mjs .cache/step/metal
 fi
-.cache/mojo/bin/mojo build -O3 engine/cli.mojo -o .cache/native/blazer
+sh engine/build_cli.sh .cache/native/blazer
 bash experiments/step_cli_check.sh .cache/native/blazer
 bash experiments/step_live.sh "$b/live"
 for offset in 1400 1500 1600 1700; do

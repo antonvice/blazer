@@ -1,7 +1,7 @@
 // Build an opt-in ggml Metal library, keeping the native build untouched.
 import {execFileSync} from 'node:child_process'
 import {writeFileSync, symlinkSync, readdirSync} from 'node:fs'
-import {root,out,read,replace,build} from './m4_build.mjs'
+import {root,out,read,replace,build,metalTarget} from './m4_build.mjs'
 
 function compile(tool, ...args) {
   execFileSync(tool,args,{stdio:'inherit'})
@@ -11,7 +11,7 @@ const single=process.argv[3]==='single'
 if(process.argv[3] && !single) throw Error('Optional mode must be single')
 if(!execFileSync(mojo,['--version'],{encoding:'utf8'}).startsWith('Mojo 1.2.0 (2016d0cd)'))
   throw Error('Verify the Metal pointer ABI before changing the Mojo compiler')
-compile(mojo,'build','--target-accelerator=apple-m4','--emit','air','-O3',
+compile(mojo,'build',metalTarget(),'--emit','air','-O3',
   single?'experiments/decode_air.mojo':'experiments/verify_air.mojo','-o',out+'/verify.bc')
 const air = readdirSync(out).filter(name=>name.endsWith('.air'))
 if(air.length!==1 || !air[0].startsWith('verify_m4_verify_verify_')) throw Error('Expected just the Mojo verification kernel')

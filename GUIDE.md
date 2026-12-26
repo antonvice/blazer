@@ -50,7 +50,21 @@ Try `LAB_FAST_DECODE=1 ./blazer mirai --chat 64` for the experimental packed pro
 
 To try submitting after layer one with the original Mojo projections, run `LAB_SUBMIT_AFTER=1 ./blazer mirai --chat 64` on M4. Use `0` for one command buffer or `2` to submit after layer two. [The isolated test](research/uzu-early/README.md) kept one buffer as the default.
 
-## Qwen3.5 mixture of experts
+## Hard thinker on Apple Silicon
+
+Use [Muse Glimmer 1.5 30B Uncensored](https://huggingface.co/aimlapi/Muse-Glimmer-1.5-30B-Uncensored-GGUF) for harder text questions. The native CLI runs the dense IQ3_XXS model with high reasoning effort on Metal. The regular default stays at 4B.
+
+```sh
+./engine/build.sh --native
+python3 engine/fetch.py --thinker
+./blazer run --model thinker "What is the smallest positive integer divisible by 6, 8 and 15?"
+./blazer chat --model thinker
+./blazer serve --model thinker --port 8080
+```
+
+The fetcher verifies the 11.14 GB file and links it from the shared Hugging Face cache. A single run releases its memory on exit. Chat and server sessions keep it loaded until you quit. The default output limit for the thinker is 2,048 tokens, including reasoning. Use `--tokens` to change it. Avoid loading a second instance in Studio at the same time on a 32 GB Mac.
+
+## Historical Qwen3.5 mixture of experts benchmark
 
 The native CLI also runs [Qwen3.5-35B-A3B](research/moe/README.md). Its optional download is 16.36 GB. The default stays at 4B.
 
@@ -201,7 +215,24 @@ WITH_REFERENCE=1 ./engine/build.sh
 python3 engine/fetch.py --all
 ```
 
-`WITH_REFERENCE=1` also builds an unmodified reference binary and separate libraries. The build patches a project-owned copy under `.cache`. On supported build hosts the upstream CUDA and HIP backends can be requested with `GGML_CUDA=ON` or `GGML_HIP=ON`. Hardware validation currently covers the M4 CPU and Metal.
+`WITH_REFERENCE=1` also builds an unmodified reference binary and separate libraries. The build patches a project-owned copy under `.cache`. The build chooses Metal on Apple Silicon and checks for NVIDIA or AMD toolchains and hardware on Linux. See [device selection](README.md#choose-a-device) for overrides. The native CLI lists registered devices with `./blazer devices`. Hardware validation currently covers the M4 CPU and Metal.
+
+To check the native device path on a new host, build with `./engine/build.sh --native` and fetch the default 4B file first. The first two checks use synthetic inventories. The last checks use the local GGUF with each available backend. Specify the GPU explicitly for the live check so a CPU fallback cannot masquerade as a GPU result.
+
+```sh
+sh experiments/test_backends.sh
+.cache/mojo/bin/mojo run -I engine experiments/test_devices.mojo
+bash experiments/test_local_models.sh
+python3 experiments/test_v02.py
+./blazer devices
+./blazer run --auto --explain
+# Set GPU to an ID printed by devices on this machine.
+for backend in cpu "${GPU:?}"; do
+    ./blazer run --device "$backend" --stats --tokens 16 "What is 17 + 26? Reply with the number only."
+done
+```
+
+Expect `43` from each worker. Verify GPU activity with the host profiler and compare full responses and logits before drawing speed conclusions. The Linux footer reports peak resident set size. Dedicated GPU memory requires a separate measurement.
 
 The correctness runner requires NumPy, and the figure generator requires Matplotlib. The optional same-host MLX comparison uses MLX LM 0.32.2 with MLX 0.32.5. Full-logit and recurrent-state captures use several GB under `.cache/validation`. To create a matching Mac benchmark environment, run the following from the project root.
 

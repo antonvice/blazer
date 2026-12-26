@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="422" viewBox="0 0 1080 422" role="img" aria-labelledby="title desc">
+  <title id="title">Blazer · plan a Qwen4 35B chat on an Apple M4</title>
+  <desc id="desc">Selected lines of an actual planning preview. A 12 GiB budget results in an estimated 7,935 MiB expert cache with Q8 KV and SSD streaming.</desc>
+  <rect x="1" y="1" width="1078" height="420" rx="18" fill="#101419" stroke="#303842" stroke-width="2"/>
+  <path d="M1 53h1078" stroke="#303842"/>
+  <circle cx="30" cy="27" r="7" fill="#ff685b"/>
+  <circle cx="54" cy="27" r="7" fill="#f8bd48"/>
+  <circle cx="78" cy="27" r="7" fill="#4dc27a"/>
+  <g xml:space="preserve" font-family="Menlo, Consolas, monospace" font-size="21" fill="#f3f5fa">
+    <text x="540" y="33" font-size="17" fill="#a6b0bd" text-anchor="middle">blazer  —  zsh</text>
+    <text x="37" y="99"><tspan fill="#73dced">❯ </tspan>./blazer chat qwen4-35b --memory-mib 12288 --explain</text>
+    <text x="37" y="153"><tspan fill="#ff8c31" font-weight="bold">Blazer</tspan><tspan fill="#888f9b">   /   </tspan>Execution plan</text>
+    <g fill="#aebaca" transform="translate(62,199)">
+      <text>Hardware</text><text y="37">Context</text><text y="74">Reply</text>
+      <text y="111">Expert reads</text><text y="148">KV</text><text y="185">Expert cache</text>
+    </g>
+    <g transform="translate(271,199)">
+      <text>Apple M4  ·  metal</text><text y="37">4096 tokens</text>
+      <text y="74">256 tokens · up to 3840 for input and template</text>
+      <text y="111">SSD · read ahead 1</text><text y="148">q8_0 / q8_0</text><text y="185">7935 MiB</text>
+    </g>
+  </g>
+</svg>

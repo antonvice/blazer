@@ -10,7 +10,7 @@ const [file,...jobs]=process.argv.slice(2)
 const pressure=()=>+execFileSync('sysctl',['-n','kern.memorystatus_vm_pressure_level'])
 const warm={prompt:'<|im_start|>user\nExplain caches.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n',limit:6}
 const workers={mlx:['.cache/bench001/lm/bin/python','research/v0.01/mlx_worker.py',model],mojo:[d+'worker'],old:['.cache/affine-smart/late/worker'],control:[d+'worker']}
-for(const arm of ['flash','panel','strip']) workers[arm]=['.cache/affine-flash/worker']
+for(const arm of ['flash','panel','strip','compact','adaptive']) workers[arm]=['.cache/affine-flash/worker']
 for(const arm of ['base','tuned']) workers[arm]=['.cache/affine-recurrent/worker']
 const lock=d+'running'
 closeSync(openSync(lock,'wx'))
@@ -23,7 +23,9 @@ try {
   if(arm!=='mlx'){env.LAB_MLX=model;env.LAB_PROGRESS='1'}
   if(arm==='control')env.LAB_LONG_CONTROL='1'
   if(arm==='panel')env.LAB_NO_FLASH='1'
-  if(['flash','panel','base','tuned'].includes(arm))env.LAB_PANEL='1'
+  if(['flash','panel','base','tuned','compact','adaptive'].includes(arm))env.LAB_PANEL='1'
+  if(arm==='compact')env.LAB_COMPACT='1'
+  if(arm==='adaptive')env.LAB_COMPACT='auto'
   if(arm==='tuned')env.LAB_TUNED='1'
   const start=Date.now()
   while(pressure()!==1)await new Promise(resolve=>setTimeout(resolve,10000))

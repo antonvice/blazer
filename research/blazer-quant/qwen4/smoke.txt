@@ -1,0 +1,5 @@
+43
+Blazer  ·  fitted context 1024  ·  batch 32  ·  KV q8_0/q8_0  ·  expert budget 1536 MiB
+
+  First text 2.82 s  ·  7.8 tok/s  ·  0 reused  ·  2518 MiB process peak
+blazer-ssd direct_bytes=3375136768 active=1

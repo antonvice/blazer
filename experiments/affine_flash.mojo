@@ -6,6 +6,7 @@ from max.gpu import global_idx
 from max.gpu.host import DeviceContext
 from max.gpu.primitives import warp
 from std.ffi import external_call
+from std.math import exp
 from verify4_mma import step, Pair
 
 
@@ -123,7 +124,8 @@ def cachedStrip(q: In, kv: BF, y: Out, offset: Int32, length: Int32, parts: Int3
     online[True, True, True](q, kv, y, offset, length, Int(parts))
 
 
-def finish(x: In, y: Out, rows: Int32, parts: Int32):
+@always_inline
+def reduce_strips(x: In, rows: Int32, parts: Int32) -> SIMD[DType.float32, 8]:
     var row = global_idx.x >> 5
     var col = (global_idx.x & 31) * 8
     var acc = SIMD[DType.float32, 8](0)
@@ -138,7 +140,19 @@ def finish(x: In, y: Out, rows: Int32, parts: Int32):
         acc = a * acc + b * x.unsafe_load[width=8](src+col)
         den = a * den + b * pair[1]
         peak = top
-    y.unsafe_store(row*256+col, acc / den)
+    return acc / den
+
+
+def finish(x: In, y: Out, rows: Int32, parts: Int32):
+    y.unsafe_store(global_idx.x*8, reduce_strips(x, rows, parts))
+
+
+def finishGate(x: In, p: In, y: Out, rows: Int32, parts: Int32):
+    var ix = global_idx.x*8
+    var gate = p.unsafe_load[width=8](ix//4096*10240 + 6144 + ix%4096)
+    gate = gate.cast[DType.bfloat16]().cast[DType.float32]()
+    var z = reduce_strips(x, rows, parts) / (1 + exp(-gate))
+    y.unsafe_store(ix,z.cast[DType.bfloat16]().cast[DType.float32]())
 
 
 def split(x: In, kv: BF, y: Out, width: Int32, m: Int32, parts: Int32):
@@ -160,5 +174,6 @@ def main() raises:
     _ = ctx.compile_function[merge]()
     _ = ctx.compile_function[strip]()
     _ = ctx.compile_function[finish]()
+    _ = ctx.compile_function[finishGate]()
     _ = ctx.compile_function[nativeStrip]()
     _ = ctx.compile_function[cachedStrip]()

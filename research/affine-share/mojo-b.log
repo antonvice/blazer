@@ -1,0 +1,19 @@
+{"cache_bytes":272629760,"pack_ms":11.231999844312668,"unpack_ms":7.442833855748177}
+       78.88 real         1.66 user         0.60 sys
+           578224128  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+               35902  page reclaims
+                  65  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                  65  voluntary context switches
+                8127  involuntary context switches
+         17780884155  instructions retired
+          4358677879  cycles elapsed
+           714998768  peak memory footprint

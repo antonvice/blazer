@@ -1,5 +1,27 @@
 # Blazer · Inference experiments on Apple M4
 
+[Blazer 35B scale fitting](blazer-quant/qwen4/README.md) · [Hardware-aware quantization](blazer-quant/hardware/README.md)
+
+[M4 quantization trials](blazer-quant/m4.md) · [Qwen3.5 4B fidelity](blazer-quant/4b/fidelity.svg) and [chat timings including Qwen4 35B Ora and Unsloth](blazer-quant/m4.svg). Same Blazer runtime for each pair.
+
+[Blazer Quant](blazer-quant/README.md) · Ora, Unsloth and Mirai methods, a row scorer and a mixed-precision GGUF allocation experiment. [First real 0.8B export](blazer-quant/first/README.md) and [allocation map](blazer-quant/first/allocation.svg).
+
+[v0.2 release tests](release/README.md) · Offline checks, a 30-chat streaming panel and a runbook for the next Mac session.
+
+[v0.2 priorities and competing engines](blazer/v0.2.md) · [Expert cache replay](qwen4-scheduler/capacity.png) · [Per-chat payloads](qwen4-scheduler/capacity.csv). Replaying the routes from 30 chats, increasing expert memory from 4 to 8 GiB reduced simulated single-token weight transfers by 63%. Only the 8 GiB configuration was timed on this panel.
+
+[Qwen4 35B · Learned expert scheduling](qwen4-scheduler/README.md) · [Three-engine comparison](qwen4-scheduler/comparison.png) · [All 30 pairs](qwen4-scheduler/paired.png) · [Architectures](qwen4-scheduler/architectures.png). Both Blazer builds beat the configured llama.cpp reference on all 30 requests. The 81-parameter scheduler won 16 against current Blazer. Its estimated 0.88% speed gain is inconclusive.
+
+[Qwen4 35B · 4K–16K documents](qwen4-context/README.md) · [Latency and memory](qwen4-context/results.png) · [Neural cache predictions](qwen4-context/prediction.png). With the same 8 GiB expert budget, the first token on a 4,107-token document went from 208.1 s to 55.8 s. Frequency-based retention and smaller Metal banks beat learned prefetch on this workload.
+
+[Qwen4 35B · 30 extended replies](qwen4-long/README.md) · [Speed and memory](qwen4-long/comparison.png) · [Every paired chat](qwen4-long/pairs.png) · [Expert traffic](qwen4-long/experts.png). Experimental Blazer finished all 30 requests sooner than the mapped reference. The new eviction policy moved 3.5% more weight data in replay and stays opt-in.
+
+[Qwen4 35B on a 32 GiB Mac](qwen4-ssd/README.md) · [Eight matched chats](qwen4-ssd/chats.png) · [Read-ahead and disk traffic](qwen4-ssd/reads.png). The 36.24 GB Heretic v3 checkpoint includes a lazy embedding table. On four held-out chats, the revised Mojo predictor reduced discarded speculative payload from 246 to 15 MiB.
+
+[GGUF expert streaming on macOS](ssd/README.md) · [Granite measurements](ssd/granite.csv). The resident model was fastest in the repeat. The SSD path reduced peak RSS versus the mapped expert cache and raised the macOS process footprint. Forced read-ahead wasted most of its traffic.
+
+[v0.2 · Long-context attention](affine-share/README.md) · [64K vs MLX-LM](affine-share/comparison.png) · [8K in both orders](affine-share/orders.png) · [Before and after](affine-share/repeat.png) · [Kernel experiments](affine-share/experiments.png) · [Memory and numerical checks](affine-share/memory.png). The default flash worker used 57.8% less peak process memory than MLX-LM at 64K. MLX-LM delivered the first token sooner. Both new settings remain opt-in.
+
 [Recurrent and feed-forward projections](affine-recurrent/README.md) · [GPU stage profile](affine-recurrent/profile.png) · [Context scaling](affine-recurrent/positions.png) · [Stock MLX comparison](affine-recurrent/repeat.png) · [Model compatibility checks including Muse Glimmer](affine-recurrent/models.jsonl). The new tiles gave mixed request results. The long-context worker reuses 65 MiB of attention scratch space.
 
 [Fused attention and shared Q4 projections on M4](affine-flash/README.md) · [64K request](affine-flash/document.png) · [Chunk size](affine-flash/chunks.png) · [Attention kernels](affine-flash/attention.png). The opt-in path saved 18.2% to first token in the fresh 64K comparison. Stock MLX-LM was still quicker.

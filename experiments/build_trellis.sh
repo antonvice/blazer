@@ -38,6 +38,6 @@ if [[ ${1:-} == --replay ]]; then
     mkdir -p .cache/uzu/force
     link_worker experiments/trellis_force.mm .cache/uzu/force/replay
 fi
-.cache/mojo/bin/mojo build -O3 engine/cli.mojo -o .cache/uzu/blazer-cli
+sh engine/build_cli.sh .cache/uzu/blazer-cli
 .cache/uzu/blazer-cli "$PWD" --help | grep 'blazer mirai'
 mv .cache/uzu/blazer-cli .cache/native/blazer

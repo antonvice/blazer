@@ -1,6 +1,6 @@
 import {execFileSync} from 'node:child_process'
 import {writeFileSync,symlinkSync,readdirSync} from 'node:fs'
-import {root,out,read,replace,build} from './m4_build.mjs'
+import {root,out,read,replace,build,metalTarget} from './m4_build.mjs'
 const mojo=process.env.MOJO_GPU||'.cache/max/bin/mojo'
 if(!execFileSync(mojo,['--version'],{encoding:'utf8'}).startsWith('Mojo 1.2.0 (2016d0cd)'))
   throw Error('Recheck AIR device pointer ABI')
@@ -23,7 +23,7 @@ from solo_air import stream
 def main() raises:
     var ctx = DeviceContext()
 `+kernels.map(([name])=>'    _ = ctx.compile_function['+name+']()\n').join(''))
-execFileSync(mojo,['build','-I','experiments','--target-accelerator=apple-m4','--emit','air','-O3',
+execFileSync(mojo,['build','-I','experiments',metalTarget(),'--emit','air','-O3',
   out+'/ops.mojo','-o',out+'/bench.bc'],{stdio:'inherit'})
 const paths=kernels.map(([name])=>{
   const files=readdirSync(out).filter(f=>f.endsWith('.air')&&f.startsWith('bench_ops_'+name+'_'))

@@ -17,13 +17,13 @@
              value(0,d*32+t%32);value(1024,8192+(t%32)*256+d);
          }
 -        r.scores=alloc(size_t(B)*16*maxContext*4);
-+        r.scores=alloc(B*16*Run::crossover*4);
++        r.scores=alloc(B*16*r.scoreLimit(maxContext)*4);
          fill(r.temp);
 -        for(auto [pos,count]:std::vector<std::pair<int,int>>{{0,1},{1,2},{3,7},{31,8},{63,33},{1023,65},{2029,128},{65502,35},{65535,2},{66559,1}}){
 +        for(auto [pos,count]:std::vector<std::pair<int,int>>{
 +                {0,1},{1,2},{3,7},{31,8},{63,33},{1023,65},{2029,128},
-+                {16256,128},{16384,8},{16384,128},{32768,79},
-+                {65408,128},{65502,35},{65535,2},{66559,1}}){
++                {3968,128},{4090,8},{4096,128},{4215,9},{16256,128},{16384,8},{16384,128},{32768,79},
++                {65408,128},{65502,35},{65535,2},{66525,35},{66559,1}}){
              r.pos=pos;r.count=count;
              auto prepare=[&](bool base){
                  r.bind(base?"prepare":"appendKV",{r.temp,l.a,l.b,r.query,base?old:kv});

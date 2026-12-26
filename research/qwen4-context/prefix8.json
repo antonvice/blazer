@@ -1,0 +1,402 @@
+[
+  {
+    "mode": "0",
+    "label": "0-A",
+    "limitMiB": 8,
+    "input": "ed41ed9b488a1f4d764a690089824c69bd4f71c5be722d327bdcddd6728bc5fc",
+    "tokens": 84,
+    "cached": 3,
+    "ttft": 989.9762920000003,
+    "hash": "159d9be31aa0b3c91a7c6c431c7866cb99a46aedd09b9d26d65e9d8440378873"
+  },
+  {
+    "mode": "0",
+    "label": "1-B",
+    "limitMiB": 8,
+    "input": "85534ef2266998c5f3300685370e4eaa65503189fdd73b250d1e37d93b0680f1",
+    "tokens": 132,
+    "cached": 4,
+    "ttft": 1350.641917,
+    "hash": "1bb2086a09a79606235bb5a83b8faeaad132e799d586b5e2152478caf1786326"
+  },
+  {
+    "mode": "0",
+    "label": "2-A",
+    "limitMiB": 8,
+    "input": "ed41ed9b488a1f4d764a690089824c69bd4f71c5be722d327bdcddd6728bc5fc",
+    "tokens": 84,
+    "cached": 4,
+    "ttft": 820.9497080000001,
+    "hash": "82aa8474f26b6bafecb9d7f1051b5be75dc4cdabef23ddee5bca77b548325c43"
+  },
+  {
+    "mode": "0",
+    "label": "3-C",
+    "limitMiB": 8,
+    "input": "d116f2240eeaac69e6631e1f02cb81a9b4d7774f919e1009ab930f3e7dff019d",
+    "tokens": 111,
+    "cached": 3,
+    "ttft": 1213.279125,
+    "hash": "11e20a38dcc61cdc12a1274cd556ecc8c31fdae99ec49a5cd7fab05909a5f7e9"
+  },
+  {
+    "mode": "0",
+    "label": "4-D",
+    "limitMiB": 8,
+    "input": "516508a1b4464ee96f6739f33331d434f9b3a45418d96d32ef3c9faa91bc5237",
+    "tokens": 105,
+    "cached": 3,
+    "ttft": 1203.7038749999992,
+    "hash": "483f48c23e0598ff6f2619fe2b07d7ac29ec6ef5fb73a5a98be24ede0f45d50d"
+  },
+  {
+    "mode": "0",
+    "label": "5-A",
+    "limitMiB": 8,
+    "input": "ed41ed9b488a1f4d764a690089824c69bd4f71c5be722d327bdcddd6728bc5fc",
+    "tokens": 84,
+    "cached": 3,
+    "ttft": 1052.4011249999985,
+    "hash": "159d9be31aa0b3c91a7c6c431c7866cb99a46aedd09b9d26d65e9d8440378873"
+  },
+  {
+    "mode": "0",
+    "label": "6-E",
+    "limitMiB": 8,
+    "input": "e40b4d76d98caae8200f8248e70c14210a2aea7fd412eb8f2b7d16c5d7ab97d7",
+    "tokens": 172,
+    "cached": 3,
+    "ttft": 1961.0435830000006,
+    "hash": "f912f5057e0245885443d8bb392395274861a9e0b2fb1784ccf64349fb7826e5"
+  },
+  {
+    "mode": "0",
+    "label": "7-A",
+    "limitMiB": 8,
+    "input": "ed41ed9b488a1f4d764a690089824c69bd4f71c5be722d327bdcddd6728bc5fc",
+    "tokens": 84,
+    "cached": 83,
+    "ttft": 84.13045799999963,
+    "hash": "159d9be31aa0b3c91a7c6c431c7866cb99a46aedd09b9d26d65e9d8440378873"
+  },
+  {
+    "mode": "0",
+    "label": "8-F",
+    "limitMiB": 8,
+    "input": "8b5879fdd3710991a911d7aeca647ca174c03de48bebf68d413550094a18a0a1",
+    "tokens": 78,
+    "cached": 4,
+    "ttft": 971.7463750000006,
+    "hash": "0c79cc7176b50eac724a5907ec067f65f277cab14b74b0ff2dac004a1b303291"
+  },
+  {
+    "mode": "0",
+    "label": "9-A",
+    "limitMiB": 8,
+    "input": "ed41ed9b488a1f4d764a690089824c69bd4f71c5be722d327bdcddd6728bc5fc",
+    "tokens": 84,
+    "cached": 4,
+    "ttft": 950.3424169999998,
+    "hash": "82aa8474f26b6bafecb9d7f1051b5be75dc4cdabef23ddee5bca77b548325c43"
+  },
+  {
+    "mode": "0",
+    "label": "10-B",
+    "limitMiB": 8,
+    "input": "85534ef2266998c5f3300685370e4eaa65503189fdd73b250d1e37d93b0680f1",
+    "tokens": 132,
+    "cached": 4,
+    "ttft": 1341.6509160000023,
+    "hash": "1bb2086a09a79606235bb5a83b8faeaad132e799d586b5e2152478caf1786326"
+  },
+  {
+    "mode": "0",
+    "label": "11-G",
+    "limitMiB": 8,
+    "input": "baad0f051c991db6ef3d10033328fb08181312ed81bc142211bd4146bbcd966d",
+    "tokens": 77,
+    "cached": 3,
+    "ttft": 884.1579170000005,
+    "hash": "06b0ca7c7eac940c2d60b4e0ed3fdfe0c8f3536f2de716ca15e35e3c4d2957c2"
+  },
+  {
+    "mode": "0",
+    "label": "12-H",
+    "limitMiB": 8,
+    "input": "7f8f4d56c01533b1936ff079e83eb2f9a8a05e02f23e0e135b779ebd539d915e",
+    "tokens": 75,
+    "cached": 4,
+    "ttft": 876.9825000000019,
+    "hash": "8efebc58dfc7a6535c5837f585d794125d616a45e9d93ed911acf77d35a81eaf"
+  },
+  {
+    "mode": "0",
+    "label": "13-A",
+    "limitMiB": 8,
+    "input": "ed41ed9b488a1f4d764a690089824c69bd4f71c5be722d327bdcddd6728bc5fc",
+    "tokens": 84,
+    "cached": 3,
+    "ttft": 960.2045839999992,
+    "hash": "159d9be31aa0b3c91a7c6c431c7866cb99a46aedd09b9d26d65e9d8440378873"
+  },
+  {
+    "mode": "0",
+    "label": "14-I",
+    "limitMiB": 8,
+    "input": "c1b9c8189f20b9b9a5935064f8cf04a846896f599dce104c61e750ee1d74f43b",
+    "tokens": 93,
+    "cached": 3,
+    "ttft": 1087.0048330000027,
+    "hash": "e96ddedb08f9b97157010ac3572aee6962aaae38202810b0d2052dbbf8fa18f6"
+  },
+  {
+    "mode": "0",
+    "label": "15-A",
+    "limitMiB": 8,
+    "input": "ed41ed9b488a1f4d764a690089824c69bd4f71c5be722d327bdcddd6728bc5fc",
+    "tokens": 84,
+    "cached": 3,
+    "ttft": 984.5571249999994,
+    "hash": "159d9be31aa0b3c91a7c6c431c7866cb99a46aedd09b9d26d65e9d8440378873"
+  },
+  {
+    "mode": "0",
+    "label": "16-B",
+    "limitMiB": 8,
+    "input": "85534ef2266998c5f3300685370e4eaa65503189fdd73b250d1e37d93b0680f1",
+    "tokens": 132,
+    "cached": 4,
+    "ttft": 1354.5488750000004,
+    "hash": "1bb2086a09a79606235bb5a83b8faeaad132e799d586b5e2152478caf1786326"
+  },
+  {
+    "mode": "0",
+    "label": "17-J",
+    "limitMiB": 8,
+    "input": "b5fd092281165d54cfde8e35781faee5ada6acdc87f31659ef9b5a0b2dd0decb",
+    "tokens": 107,
+    "cached": 3,
+    "ttft": 1251.4697919999999,
+    "hash": "f82d5b594119a1d571fc0126d3d4cdfa32c0fb72f0c344079eba5b1cc33bdb78"
+  },
+  {
+    "mode": "0",
+    "label": "18-B",
+    "limitMiB": 8,
+    "input": "85534ef2266998c5f3300685370e4eaa65503189fdd73b250d1e37d93b0680f1",
+    "tokens": 132,
+    "cached": 3,
+    "ttft": 1453.8043749999997,
+    "hash": "1bb2086a09a79606235bb5a83b8faeaad132e799d586b5e2152478caf1786326"
+  },
+  {
+    "mode": "0",
+    "label": "19-A",
+    "limitMiB": 8,
+    "input": "ed41ed9b488a1f4d764a690089824c69bd4f71c5be722d327bdcddd6728bc5fc",
+    "tokens": 84,
+    "cached": 4,
+    "ttft": 1000.8090840000004,
+    "hash": "82aa8474f26b6bafecb9d7f1051b5be75dc4cdabef23ddee5bca77b548325c43"
+  },
+  {
+    "mode": "1",
+    "label": "0-A",
+    "limitMiB": 8,
+    "input": "ed41ed9b488a1f4d764a690089824c69bd4f71c5be722d327bdcddd6728bc5fc",
+    "tokens": 84,
+    "cached": 3,
+    "ttft": 911.9467080000002,
+    "hash": "159d9be31aa0b3c91a7c6c431c7866cb99a46aedd09b9d26d65e9d8440378873"
+  },
+  {
+    "mode": "1",
+    "label": "1-B",
+    "limitMiB": 8,
+    "input": "85534ef2266998c5f3300685370e4eaa65503189fdd73b250d1e37d93b0680f1",
+    "tokens": 132,
+    "cached": 4,
+    "ttft": 1223.138125,
+    "hash": "1bb2086a09a79606235bb5a83b8faeaad132e799d586b5e2152478caf1786326"
+  },
+  {
+    "mode": "1",
+    "label": "2-A",
+    "limitMiB": 8,
+    "input": "ed41ed9b488a1f4d764a690089824c69bd4f71c5be722d327bdcddd6728bc5fc",
+    "tokens": 84,
+    "cached": 4,
+    "ttft": 834.0699999999997,
+    "hash": "82aa8474f26b6bafecb9d7f1051b5be75dc4cdabef23ddee5bca77b548325c43"
+  },
+  {
+    "mode": "1",
+    "label": "3-C",
+    "limitMiB": 8,
+    "input": "d116f2240eeaac69e6631e1f02cb81a9b4d7774f919e1009ab930f3e7dff019d",
+    "tokens": 111,
+    "cached": 3,
+    "ttft": 1285.7489580000001,
+    "hash": "11e20a38dcc61cdc12a1274cd556ecc8c31fdae99ec49a5cd7fab05909a5f7e9"
+  },
+  {
+    "mode": "1",
+    "label": "4-D",
+    "limitMiB": 8,
+    "input": "516508a1b4464ee96f6739f33331d434f9b3a45418d96d32ef3c9faa91bc5237",
+    "tokens": 105,
+    "cached": 3,
+    "ttft": 1205.1771249999993,
+    "hash": "483f48c23e0598ff6f2619fe2b07d7ac29ec6ef5fb73a5a98be24ede0f45d50d"
+  },
+  {
+    "mode": "1",
+    "label": "5-A",
+    "limitMiB": 8,
+    "input": "ed41ed9b488a1f4d764a690089824c69bd4f71c5be722d327bdcddd6728bc5fc",
+    "tokens": 84,
+    "cached": 3,
+    "ttft": 981.8819999999996,
+    "hash": "159d9be31aa0b3c91a7c6c431c7866cb99a46aedd09b9d26d65e9d8440378873"
+  },
+  {
+    "mode": "1",
+    "label": "6-E",
+    "limitMiB": 8,
+    "input": "e40b4d76d98caae8200f8248e70c14210a2aea7fd412eb8f2b7d16c5d7ab97d7",
+    "tokens": 172,
+    "cached": 3,
+    "ttft": 1838.5064590000002,
+    "hash": "f912f5057e0245885443d8bb392395274861a9e0b2fb1784ccf64349fb7826e5"
+  },
+  {
+    "mode": "1",
+    "label": "7-A",
+    "limitMiB": 8,
+    "input": "ed41ed9b488a1f4d764a690089824c69bd4f71c5be722d327bdcddd6728bc5fc",
+    "tokens": 84,
+    "cached": 83,
+    "ttft": 80.69895800000086,
+    "hash": "159d9be31aa0b3c91a7c6c431c7866cb99a46aedd09b9d26d65e9d8440378873"
+  },
+  {
+    "mode": "1",
+    "label": "8-F",
+    "limitMiB": 8,
+    "input": "8b5879fdd3710991a911d7aeca647ca174c03de48bebf68d413550094a18a0a1",
+    "tokens": 78,
+    "cached": 4,
+    "ttft": 965.525083999999,
+    "hash": "0c79cc7176b50eac724a5907ec067f65f277cab14b74b0ff2dac004a1b303291"
+  },
+  {
+    "mode": "1",
+    "label": "9-A",
+    "limitMiB": 8,
+    "input": "ed41ed9b488a1f4d764a690089824c69bd4f71c5be722d327bdcddd6728bc5fc",
+    "tokens": 84,
+    "cached": 4,
+    "ttft": 964.177040999999,
+    "hash": "82aa8474f26b6bafecb9d7f1051b5be75dc4cdabef23ddee5bca77b548325c43"
+  },
+  {
+    "mode": "1",
+    "label": "10-B",
+    "limitMiB": 8,
+    "input": "85534ef2266998c5f3300685370e4eaa65503189fdd73b250d1e37d93b0680f1",
+    "tokens": 132,
+    "cached": 4,
+    "ttft": 1250.5145830000001,
+    "hash": "1bb2086a09a79606235bb5a83b8faeaad132e799d586b5e2152478caf1786326"
+  },
+  {
+    "mode": "1",
+    "label": "11-G",
+    "limitMiB": 8,
+    "input": "baad0f051c991db6ef3d10033328fb08181312ed81bc142211bd4146bbcd966d",
+    "tokens": 77,
+    "cached": 3,
+    "ttft": 1003.9053749999985,
+    "hash": "06b0ca7c7eac940c2d60b4e0ed3fdfe0c8f3536f2de716ca15e35e3c4d2957c2"
+  },
+  {
+    "mode": "1",
+    "label": "12-H",
+    "limitMiB": 8,
+    "input": "7f8f4d56c01533b1936ff079e83eb2f9a8a05e02f23e0e135b779ebd539d915e",
+    "tokens": 75,
+    "cached": 4,
+    "ttft": 881.5236250000016,
+    "hash": "8efebc58dfc7a6535c5837f585d794125d616a45e9d93ed911acf77d35a81eaf"
+  },
+  {
+    "mode": "1",
+    "label": "13-A",
+    "limitMiB": 8,
+    "input": "ed41ed9b488a1f4d764a690089824c69bd4f71c5be722d327bdcddd6728bc5fc",
+    "tokens": 84,
+    "cached": 3,
+    "ttft": 1044.4424169999984,
+    "hash": "159d9be31aa0b3c91a7c6c431c7866cb99a46aedd09b9d26d65e9d8440378873"
+  },
+  {
+    "mode": "1",
+    "label": "14-I",
+    "limitMiB": 8,
+    "input": "c1b9c8189f20b9b9a5935064f8cf04a846896f599dce104c61e750ee1d74f43b",
+    "tokens": 93,
+    "cached": 3,
+    "ttft": 1010.590959000001,
+    "hash": "e96ddedb08f9b97157010ac3572aee6962aaae38202810b0d2052dbbf8fa18f6"
+  },
+  {
+    "mode": "1",
+    "label": "15-A",
+    "limitMiB": 8,
+    "input": "ed41ed9b488a1f4d764a690089824c69bd4f71c5be722d327bdcddd6728bc5fc",
+    "tokens": 84,
+    "cached": 3,
+    "ttft": 999.4774580000012,
+    "hash": "159d9be31aa0b3c91a7c6c431c7866cb99a46aedd09b9d26d65e9d8440378873"
+  },
+  {
+    "mode": "1",
+    "label": "16-B",
+    "limitMiB": 8,
+    "input": "85534ef2266998c5f3300685370e4eaa65503189fdd73b250d1e37d93b0680f1",
+    "tokens": 132,
+    "cached": 4,
+    "ttft": 1331.552042000003,
+    "hash": "1bb2086a09a79606235bb5a83b8faeaad132e799d586b5e2152478caf1786326"
+  },
+  {
+    "mode": "1",
+    "label": "17-J",
+    "limitMiB": 8,
+    "input": "b5fd092281165d54cfde8e35781faee5ada6acdc87f31659ef9b5a0b2dd0decb",
+    "tokens": 107,
+    "cached": 3,
+    "ttft": 1309.5802920000024,
+    "hash": "f82d5b594119a1d571fc0126d3d4cdfa32c0fb72f0c344079eba5b1cc33bdb78"
+  },
+  {
+    "mode": "1",
+    "label": "18-B",
+    "limitMiB": 8,
+    "input": "85534ef2266998c5f3300685370e4eaa65503189fdd73b250d1e37d93b0680f1",
+    "tokens": 132,
+    "cached": 3,
+    "ttft": 1339.1696669999983,
+    "hash": "1bb2086a09a79606235bb5a83b8faeaad132e799d586b5e2152478caf1786326"
+  },
+  {
+    "mode": "1",
+    "label": "19-A",
+    "limitMiB": 8,
+    "input": "ed41ed9b488a1f4d764a690089824c69bd4f71c5be722d327bdcddd6728bc5fc",
+    "tokens": 84,
+    "cached": 4,
+    "ttft": 1010.2068339999969,
+    "hash": "82aa8474f26b6bafecb9d7f1051b5be75dc4cdabef23ddee5bca77b548325c43"
+  }
+]

@@ -6,3 +6,11 @@ __pycache__/
 /research/rmsnorm-bench
 *.gguf
 *.safetensors
+*.bq3
+*.bq4
+/research/blazer-quant/hub/
+/research/blazer-quant/v2/
+/research/blazer-quant/v3/
+/research/blazer-quant/v4/
+/research/blazer-quant/codesign/
+/research/blazer-quant/unsloth-audit/

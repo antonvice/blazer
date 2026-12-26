@@ -1,12 +1,20 @@
-# Blazer 🔥
+<div align="center">
 
-**Run language models locally on Apple Silicon.** Blazer pairs a Mojo CLI with custom Metal kernels for selected Qwen models. It also runs compatible GGUF files through a pinned llama.cpp build and local MLX checkpoints through MLX-LM.
+# 🔥 Blazer
 
-[Quick start](#build-and-reproduce-on-the-mac) · [Local API](#serve-a-model) · [Benchmarks](#m4-benchmarks) · [v0.2 roadmap](#v02-roadmap) · [Model guide](GUIDE.md) · [Research](research/README.md)
+**Local language models on Apple Silicon**
 
-[![Blazer finished sooner than Uzu on 26 of 30 chats using identical Mirai 4B-S weights. Median time saved was 8.17 percent.](research/blazer/uzu.svg)](research/v0.01/README.md)
+Mojo · Metal · GGUF · MLX &nbsp; / &nbsp; **v0.2.0-dev**
 
-On the same Mirai weights, Blazer decoded at **17.65 tokens/s** versus Uzu's **15.92**. Uzu delivered the first token sooner. For a 128-token answer, Blazer finished in a median **7.56 seconds** versus **8.23**. [See every request](research/v0.01/requests.csv) or [build the Mirai worker](#run-the-specialized-workers).
+[Get started](#build-and-reproduce-on-the-mac) · [Chat](#in-the-terminal) · [Local API](#serve-a-model) · [Benchmarks](#m4-benchmarks) · [Roadmap](ROADMAP.md) · [Research](research/README.md)
+
+</div>
+
+Run a small model entirely in memory, or give a larger mixture of experts a budget and stream missing weights from SSD. Preview the tradeoffs before you start. See the speed, memory use and amount of conversation history reused as you chat.
+
+[![Selected lines from an M4 preview for Qwen4 35B with a 12 GiB planning budget.](research/release/terminal.svg)](#fit-a-gguf-to-mac-memory)
+
+Blazer uses a Mojo launcher and memory planner, a pinned llama.cpp backend for GGUF, and MLX-LM for local MLX directories. [Specialized Mojo and Metal workers](#run-the-specialized-workers) are opt-in. The new terminal and automatic 35B workflow are in development. [See the M4 checks](research/release/README.md#first-m4-run).
 
 ## Build and reproduce on the Mac
 
@@ -19,22 +27,85 @@ uv venv --python 3.12 .cache/mojo
 source .cache/mojo/bin/activate
 uv pip install mojo==1.2.0 huggingface_hub==1.22.0
 ./engine/build.sh --native
-python3 engine/fetch.py --4b
+./blazer fetch qwen3.5-4b
 ./blazer run "Why does the Moon look larger near the horizon?" --tokens 128
 ```
 
-Already have a GGUF? Skip the download and pass its path with `--model`. The native GGUF CLI and server run without Python after setup. Existing scripts can still call `./qwen`.
+### Choose a device
+
+```sh
+./blazer devices
+./blazer run --device auto --explain
+./blazer run --device metal "What is a solar eclipse?"
+```
+
+For GGUF, `--device auto` is the default. Blazer asks the linked backend which devices it can use. It prefers Metal on Apple Silicon, then the supported GPU with the most free memory, then CPU. Override with `cpu`, `metal`, `cuda`, `rocm` or an exact ID from `./blazer devices`, such as `MTL0`. An unavailable explicit choice fails. The separate `--auto` flag enables [memory planning](#fit-a-gguf-to-mac-memory).
+
+**Apple Silicon first.** We verified CPU and Metal on M4. The Linux build can select NVIDIA CUDA or AMD ROCm when it detects the corresponding GPU and toolkit. To select one explicitly, run one of these on the target host with its toolchain installed.
+
+```sh
+BLAZER_BACKEND=cuda ./engine/build.sh --native
+BLAZER_BACKEND=rocm ./engine/build.sh --native
+```
+
+Build one backend per installation. CUDA and ROCm use the pinned GGUF worker's layer fitting by default. Blazer's SSD expert cache requires Metal. Discrete GPU selection passed simulated tests. Physical NVIDIA, AMD and M5 measurements are pending.
+
+### In the terminal
+
+| Model | Download once | Use it for |
+|---|---|---|
+| [Qwen3.5 4B](https://huggingface.co/unsloth/Qwen3.5-4B-GGUF) · Q4_K_M | `./blazer fetch qwen3.5-4b` | Everyday chat, 2.74 GB, default |
+| [Qwen4 35B A3B Heretic v3](https://huggingface.co/OS-Software/Qwen4-35B-A3B-Uncensored-Heretic-v3-GGUF) · UD-Q4_K_XL | `./blazer fetch qwen4-35b` | Experimental automatic placement, two shards totaling 36.24 GB |
+
+Fetch verifies pinned SHA-256 digests. The larger model is a modified checkpoint with a lazily read embedding table. File size alone doesn't tell you how much memory it will use. The older `moe` alias still selects Qwen3.5.
+
+Already have a GGUF? Pass its path with `--model`. The native GGUF CLI and server run without Python after setup. Existing checkouts should rebuild with `./engine/build.sh --native` before using the new flags. Existing scripts can still call `./qwen`.
 
 ```bash
 ./blazer chat
 ./blazer run --device cpu "Explain a heat pump in two sentences."
 ./blazer run --model /path/to/model.gguf --context 8192 "Write a haiku."
 ./blazer run --draft "Change port 8080 to 9090. Copy everything else exactly. The server listens on port 8080 and flushes pending writes every fifteen seconds."
-./blazer run --explain
-./blazer --help
+./blazer run --plain "Give me a one-line commit message." > message.txt
+./blazer --help-all
 ```
 
-Use `--draft` for edits and verbatim extraction. For open-ended writing, start with ordinary decoding. The default GGUF context is 4,096 tokens. In GGUF chat, use `/clear` to reset and `/exit` to quit.
+In GGUF chat, type `/read notes.md` to stage a file, then ask a question. Use `/regen` to retry, `/clear` to start over, `/help` for commands and `/exit` to quit. The default window is 4,096 tokens including the template and up to 256 reply tokens. Try `--draft` for verbatim edits or extraction.
+
+**Reading the footer** · First text starts when the backend assigns the request. It may include reasoning and excludes model loading and queue time. The other figures show decode tokens/s, reused prompt tokens and the process's lifetime peak physical footprint on macOS or peak RSS on Linux. These counters go to stderr for interactive GGUF runs. Use `--stats` to request them in a pipeline or server, `NO_COLOR=1` for uncolored text, or `--plain` for simple terminal output without the automatic footer.
+
+### Fit a GGUF to Mac memory
+
+Start with `--auto --explain` to inspect the plan. Blazer estimates available RAM, weights and attention storage for the requested context. It tries resident weights first, then Q8 KV where supported. For a mixture of experts (MoE) it can keep a bounded Metal cache and read missing experts from the GGUF. Dense models need room for all their weights. The `qwen4-35b` alias enables automatic planning. Other GGUFs opt in with `--auto`. The preview reads metadata and may sample file throughput when SSD streaming is selected. Speed stays **Unmeasured** until a matching benchmark exists.
+
+```bash
+./blazer chat qwen4-35b --memory-mib 12288 --explain
+./blazer chat qwen4-35b --memory-mib 12288
+./blazer run --auto --context 65536 --explain
+./blazer chat --model /path/to/moe.gguf --auto --context 8192
+./blazer serve --model /path/to/moe.gguf --moe-cache-mib 4096 --ssd-experts --expert-stats
+```
+
+`--memory-mib N` limits the planner's estimate. macOS can use more memory. Use `--cache-type-k q8_0 --cache-type-v q8_0` to request quantized KV explicitly. Streaming trades extra reads for lower resident memory and can slow generation significantly. See the [settings guide](research/ssd/README.md) and [36.24 GB Qwen4 MoE test on a 32 GiB Mac](research/qwen4-ssd/README.md).
+
+### Make a Blazer Quant GGUF
+
+This experimental command takes a floating-point GGUF, its calibration statistics and a quantized control for the same model. It uses the control as the size budget. For a split source or control, pass its first numbered shard. The exporter writes one GGUF to a new directory under `.cache/quant`. It needs Node and the [native build](#build-and-reproduce-on-the-mac).
+
+```bash
+cmake --build .cache/native/build --target llama-quantize llama-imatrix -j 4
+sh research/blazer-quant/build.sh
+model=$(./blazer quantize original.gguf imatrix.gguf control.gguf) &&
+  ./blazer chat --model "$model"
+```
+
+To include real GPU timings, use `./blazer quantize --hardware original.gguf imatrix.gguf control.gguf` with a single dense source. It benchmarks the current GPU and keeps the original allocation if no proposal passes all four timing rounds under the error limit. [How hardware selection works](research/blazer-quant/hardware/README.md)
+
+For the default 4B server, [measure the local Metal workers](research/blazer-quant/hardware/README.md#local-serving-profiles) on an M4 or M5. Run `python3 research/blazer-quant/hardware/tune.py` after building the overlays. Check the selection with `./blazer serve --auto --explain`. Our M4 kept standard Metal.
+
+The exporter checks every requested tensor type and the complete file size. In the [4B M4 trial](research/blazer-quant/m4.md), Blazer reduced average divergence from BF16 by 26.4% on one document at nearly identical file size to local Q4_K_M. The paired chat requests took 5.1% longer. Q4_K_M remains the default.
+
+[4B fidelity by section](research/blazer-quant/4b/fidelity.svg) · [4B and 35B chat timings](research/blazer-quant/m4.svg) · [Reproduce the first export](research/blazer-quant/first/README.md#reproduce) · [How precision is assigned](research/blazer-quant/README.md#implemented-baseline)
 
 ### Use a local MLX checkpoint
 
@@ -63,6 +134,10 @@ curl -sS http://127.0.0.1:8080/v1/chat/completions \
 Pass `--model` to serve a different GGUF or an MLX directory. For MLX-LM, include `"model":"default_model"` in the request body. Keep these development servers on a trusted machine.
 
 ## M4 benchmarks
+
+[![Blazer finished sooner than Uzu on 26 of 30 chats using identical Mirai 4B-S weights. Median time saved was 8.17 percent.](research/blazer/uzu.svg)](research/v0.01/README.md)
+
+On the same Mirai weights, Blazer decoded at **17.65 tokens/s** versus Uzu's **15.92**. Uzu delivered the first token sooner. For a 128-token answer, Blazer finished in a median **7.56 seconds** versus **8.23**. [See every request](research/v0.01/requests.csv) or [build the Mirai worker](#run-the-specialized-workers).
 
 These are selected experiments on one 32 GB M4 MacBook Air. Each row has its own workload and baseline. Percentages are median changes across matched requests except for the single 64K memory measurement.
 
@@ -109,13 +184,15 @@ For larger GGUFs, the [Muse Glimmer 1.5 IQ3_XXS smoke test](research/affine-recu
 
 ## v0.2 roadmap
 
-We're working toward a CLI that can tell you which model fits your Mac, why it picked a backend and how long you can expect to wait. These are planned milestones.
+**v0.2 · Fit, chat, verify.** Choose a memory budget, check the proposed plan, then compare it with the running server. The 4B and 35B paths have run on an M4. Session quality and paired benchmarks remain open release checks. The [earlier 35B study](research/qwen4-scheduler/README.md) used fixed settings and an older baseline.
 
-- **Start long answers sooner.** Cut repeated reads in fused attention. Measure full 16K, 32K and 64K requests against MLX-LM.
-- **Make model selection predictable.** Extend `--explain` with quantization, usable context, memory estimates and fallback reasons. Test GGUF and MLX on M4 and M5 separately.
-- **Go beyond a single answer.** Validate Muse Glimmer 1.5 IQ3_XXS on longer chats. Test streaming, cancellation and session isolation.
-- **Choose when to draft.** Use measured verification cost and acceptance to decide when multi-token prediction helps. Keep ordinary decoding available.
+| Next | What changes |
+|---|---|
+| [v0.3](ROADMAP.md#path-to-v10) | Compare compatible models and quants before downloading. |
+| v0.4 | Reuse long documents across questions, edits and tool calls. |
+| v0.5 | Give GGUF and MLX the same planning tools across tested Macs. |
+| v1.0 | Install a versioned local runtime with a stable API and published compatibility results. |
 
-[Full v0.2 plan and release checks](ROADMAP.md#v02) · [Architecture and measurement overview](research/blazer/launch/Blazer.pdf)
+[**Blazer Quant**](research/blazer-quant/README.md) is a parallel experiment in assigning precision under a file and expert cache budget. The [first 0.8B export](research/blazer-quant/first/README.md) used 541.83 MB and matched Unsloth’s larger file on 7 of 12 short checks. The [Qwen4 35B experiment](research/blazer-quant/qwen4/README.md) refits the expert scales from BF16 and selects packed weights from Ora and Unsloth. Both files are credited as sources. The 2.64-bit decoder and shared embedding table total 23.38 GB. Mirai still needs a compatible host.
 
-[Kernel notes](research/KERNELS.md) · [Research archive](research/README.md) · [Roadmap](ROADMAP.md)
+[Release criteria](ROADMAP.md#v02) · [Test protocol](research/release/README.md) · [Engine comparison](research/blazer/v0.2.md) · [Architecture](research/blazer/launch/Blazer.pdf) · [Model guide](GUIDE.md) · [Kernel notes](research/KERNELS.md)

@@ -7,7 +7,7 @@ set -eu
 a=research/affine-long
 d=.cache/affine-long
 bash "$a/build.sh"
-.cache/mojo/bin/mojo build -O3 engine/cli.mojo -o .cache/native/blazer
+sh engine/build_cli.sh .cache/native/blazer
 .cache/bench001/lm/bin/python "$a/inputs.py"
 cmp "$d/sources.json" "$a/sources.json"
 sha256sum -c "$a/weights.sha256"

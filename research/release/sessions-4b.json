@@ -1,0 +1,400 @@
+{
+  "device": "blazer",
+  "followup_tokens_reused": {
+    "MANGO": 21,
+    "TULIP": 22
+  },
+  "multi_turn": [
+    "MANGO",
+    "TULIP"
+  ],
+  "overlap_s": 3.130967332981527,
+  "overlap": [
+    "MANGO MANGO MANGO MANGO MANGO MANGO MANGO MANGO MANGO MANGO MANGO MANGO MANGO MANGO MANGO MANGO",
+    "TULIP TULIP TULIP TULIP TULIP TULIP TULIP TULIP TULIP TULIP TUL"
+  ],
+  "fresh_after_cancel_s": 2.267132041975856,
+  "cancel_log": [
+    "0.21.741.079 W srv          stop: cancel task, id_task = 168"
+  ],
+  "boundary": {
+    "1023": {
+      "status": 200,
+      "detail": "generated one token"
+    },
+    "1024": {
+      "status": 400,
+      "detail": "Need 1024 prompt + 1 reply tokens in a 1024-token context window. Shorten the prompt or lower max_tokens."
+    },
+    "1025": {
+      "status": 400,
+      "detail": "Need 1025 prompt + 1 reply tokens in a 1024-token context window. Shorten the prompt or lower max_tokens."
+    }
+  },
+  "reserved_reply": 400,
+  "coding_sessions": [
+    {
+      "name": "tax",
+      "turns": [
+        {
+          "reused": 0,
+          "seconds": 0.612657499499619,
+          "fresh_seconds": 0.74263995885849,
+          "correct": true
+        },
+        {
+          "reused": 35,
+          "seconds": 0.5185497496277094,
+          "fresh_seconds": 1.3189992923289537,
+          "correct": true
+        },
+        {
+          "reused": 57,
+          "seconds": 0.8714201245456934,
+          "fresh_seconds": 1.846544999629259,
+          "correct": true
+        },
+        {
+          "reused": 80,
+          "seconds": 1.9307745834812522,
+          "fresh_seconds": 2.838453957810998,
+          "correct": true
+        },
+        {
+          "reused": 103,
+          "seconds": 1.0088191665709019,
+          "fresh_seconds": 2.205550250597298,
+          "correct": true
+        }
+      ],
+      "edited_correct": true
+    },
+    {
+      "name": "fee",
+      "turns": [
+        {
+          "reused": 0,
+          "seconds": 0.5855985404923558,
+          "fresh_seconds": 0.6076268339529634,
+          "correct": true
+        },
+        {
+          "reused": 35,
+          "seconds": 0.7551554581150413,
+          "fresh_seconds": 1.4101097919046879,
+          "correct": true
+        },
+        {
+          "reused": 57,
+          "seconds": 0.7307102922350168,
+          "fresh_seconds": 2.62485720962286,
+          "correct": false
+        },
+        {
+          "reused": 80,
+          "seconds": 1.128596750088036,
+          "fresh_seconds": 2.1674305833876133,
+          "correct": false
+        },
+        {
+          "reused": 102,
+          "seconds": 0.7616095002740622,
+          "fresh_seconds": 1.4928491655737162,
+          "correct": true
+        }
+      ],
+      "edited_correct": true
+    },
+    {
+      "name": "tip",
+      "turns": [
+        {
+          "reused": 0,
+          "seconds": 0.807235499843955,
+          "fresh_seconds": 0.8166705835610628,
+          "correct": false
+        },
+        {
+          "reused": 35,
+          "seconds": 0.8335578329861164,
+          "fresh_seconds": 1.4028278747573495,
+          "correct": false
+        },
+        {
+          "reused": 58,
+          "seconds": 1.6143652498722076,
+          "fresh_seconds": 2.6042890837416053,
+          "correct": false
+        },
+        {
+          "reused": 82,
+          "seconds": 1.6269944999366999,
+          "fresh_seconds": 2.102077916264534,
+          "correct": false
+        },
+        {
+          "reused": 106,
+          "seconds": 0.6355075845494866,
+          "fresh_seconds": 1.9290403751656413,
+          "correct": false
+        }
+      ],
+      "edited_correct": true
+    },
+    {
+      "name": "reward",
+      "turns": [
+        {
+          "reused": 0,
+          "seconds": 0.9224297078326344,
+          "fresh_seconds": 2.050517207942903,
+          "correct": true
+        },
+        {
+          "reused": 35,
+          "seconds": 2.3701872499659657,
+          "fresh_seconds": 1.5191366663202643,
+          "correct": true
+        },
+        {
+          "reused": 57,
+          "seconds": 1.1965150414034724,
+          "fresh_seconds": 1.8705677911639214,
+          "correct": true
+        },
+        {
+          "reused": 80,
+          "seconds": 0.8284419998526573,
+          "fresh_seconds": 1.7156025413423777,
+          "correct": true
+        },
+        {
+          "reused": 103,
+          "seconds": 0.6484857918694615,
+          "fresh_seconds": 2.563969041220844,
+          "correct": true
+        }
+      ],
+      "edited_correct": true
+    },
+    {
+      "name": "duty",
+      "turns": [
+        {
+          "reused": 0,
+          "seconds": 0.729121582582593,
+          "fresh_seconds": 1.0862093744799495,
+          "correct": true
+        },
+        {
+          "reused": 35,
+          "seconds": 0.9409108748659492,
+          "fresh_seconds": 1.1113606672734022,
+          "correct": true
+        },
+        {
+          "reused": 57,
+          "seconds": 0.769677166827023,
+          "fresh_seconds": 1.743716875091195,
+          "correct": true
+        },
+        {
+          "reused": 81,
+          "seconds": 0.5879650004208088,
+          "fresh_seconds": 1.7878990834578872,
+          "correct": true
+        },
+        {
+          "reused": 104,
+          "seconds": 0.6025652503594756,
+          "fresh_seconds": 1.9393795412033796,
+          "correct": true
+        }
+      ],
+      "edited_correct": true
+    },
+    {
+      "name": "bonus",
+      "turns": [
+        {
+          "reused": 0,
+          "seconds": 0.706863958388567,
+          "fresh_seconds": 0.9233435420319438,
+          "correct": true
+        },
+        {
+          "reused": 35,
+          "seconds": 0.9128114581108093,
+          "fresh_seconds": 1.5808762907981873,
+          "correct": true
+        },
+        {
+          "reused": 57,
+          "seconds": 1.8993247095495462,
+          "fresh_seconds": 2.533973249606788,
+          "correct": true
+        },
+        {
+          "reused": 81,
+          "seconds": 1.1481189168989658,
+          "fresh_seconds": 1.8441370828077197,
+          "correct": true
+        },
+        {
+          "reused": 104,
+          "seconds": 0.587846958078444,
+          "fresh_seconds": 1.6461409581825137,
+          "correct": true
+        }
+      ],
+      "edited_correct": false
+    },
+    {
+      "name": "commission",
+      "turns": [
+        {
+          "reused": 0,
+          "seconds": 1.2273907493799925,
+          "fresh_seconds": 0.6063137091696262,
+          "correct": true
+        },
+        {
+          "reused": 35,
+          "seconds": 0.7812171252444386,
+          "fresh_seconds": 1.1570327915251255,
+          "correct": true
+        },
+        {
+          "reused": 57,
+          "seconds": 0.7055763332173228,
+          "fresh_seconds": 1.8782122917473316,
+          "correct": false
+        },
+        {
+          "reused": 81,
+          "seconds": 0.6076212916523218,
+          "fresh_seconds": 1.748512958176434,
+          "correct": true
+        },
+        {
+          "reused": 105,
+          "seconds": 1.3046245826408267,
+          "fresh_seconds": 1.5608353754505515,
+          "correct": true
+        }
+      ],
+      "edited_correct": true
+    },
+    {
+      "name": "credit",
+      "turns": [
+        {
+          "reused": 0,
+          "seconds": 0.692784084007144,
+          "fresh_seconds": 0.9117117496207356,
+          "correct": true
+        },
+        {
+          "reused": 35,
+          "seconds": 1.0114164995029569,
+          "fresh_seconds": 1.1369415000081062,
+          "correct": true
+        },
+        {
+          "reused": 57,
+          "seconds": 0.8018880421295762,
+          "fresh_seconds": 1.4080588342621922,
+          "correct": false
+        },
+        {
+          "reused": 81,
+          "seconds": 0.9311419175937772,
+          "fresh_seconds": 1.6728445421904325,
+          "correct": true
+        },
+        {
+          "reused": 105,
+          "seconds": 0.6954463329166174,
+          "fresh_seconds": 1.8113390412181616,
+          "correct": true
+        }
+      ],
+      "edited_correct": false
+    },
+    {
+      "name": "refund",
+      "turns": [
+        {
+          "reused": 0,
+          "seconds": 0.7865396244451404,
+          "fresh_seconds": 0.7240217495709658,
+          "correct": false
+        },
+        {
+          "reused": 35,
+          "seconds": 0.8663067501038313,
+          "fresh_seconds": 1.1134719159454107,
+          "correct": false
+        },
+        {
+          "reused": 58,
+          "seconds": 0.7944493750110269,
+          "fresh_seconds": 1.5542173329740763,
+          "correct": false
+        },
+        {
+          "reused": 83,
+          "seconds": 1.2074210420250893,
+          "fresh_seconds": 1.6905822921544313,
+          "correct": false
+        },
+        {
+          "reused": 107,
+          "seconds": 0.7901478745043278,
+          "fresh_seconds": 2.5274631660431623,
+          "correct": false
+        }
+      ],
+      "edited_correct": false
+    },
+    {
+      "name": "discount",
+      "turns": [
+        {
+          "reused": 0,
+          "seconds": 0.8086358336731791,
+          "fresh_seconds": 0.7469947915524244,
+          "correct": true
+        },
+        {
+          "reused": 36,
+          "seconds": 0.711047999560833,
+          "fresh_seconds": 1.1227480424568057,
+          "correct": true
+        },
+        {
+          "reused": 59,
+          "seconds": 0.8197098756209016,
+          "fresh_seconds": 1.774890792556107,
+          "correct": true
+        },
+        {
+          "reused": 83,
+          "seconds": 0.9978106655180454,
+          "fresh_seconds": 1.757027791813016,
+          "correct": true
+        },
+        {
+          "reused": 107,
+          "seconds": 0.5918918335810304,
+          "fresh_seconds": 1.9368552919477224,
+          "correct": true
+        }
+      ],
+      "edited_correct": true
+    }
+  ],
+  "fit": [
+    "Blazer  \u00b7  fitted context 1024  \u00b7  batch 512  \u00b7  KV f16/f16  \u00b7  expert budget 0 MiB"
+  ]
+}

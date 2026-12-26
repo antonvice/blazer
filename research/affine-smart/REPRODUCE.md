@@ -12,7 +12,7 @@ a=research/affine-smart
 d=.cache/affine-smart
 bash "$a/build.sh"
 bash "$a/build.sh" late
-.cache/mojo/bin/mojo build -O3 engine/cli.mojo -o .cache/native/blazer
+sh engine/build_cli.sh .cache/native/blazer
 ./blazer mlx --mtp-adaptive "Explain why leaves change color." 256
 ```
 

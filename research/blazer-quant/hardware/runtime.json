@@ -1,0 +1,205 @@
+{
+  "chip": "Apple M4",
+  "system": "25.6.0",
+  "selected": "standard",
+  "runs": {
+    "standard": [
+      [
+        {
+          "name": "planning",
+          "cap": 32,
+          "prompt": 43,
+          "generated": 32,
+          "answer": "Dealing with a six-hour delay and a dog is stressful, but with preparation, you can turn this into a manageable situation. Here is a practical, step",
+          "first_s": 0.6010102089494467,
+          "seconds": 4.6323804166167974,
+          "tps": 7.690230646167268
+        },
+        {
+          "name": "code",
+          "cap": 32,
+          "prompt": 51,
+          "generated": 32,
+          "answer": "### Code Review\n\n#### 1. Correctness Analysis\nThe function **does not behave as documented**.\n\n*   **Documentation Claim**: `# keep the",
+          "first_s": 0.5324874157086015,
+          "seconds": 4.382472165860236,
+          "tps": 8.054482597277195
+        },
+        {
+          "name": "rewrite",
+          "cap": 32,
+          "prompt": 49,
+          "generated": 32,
+          "answer": "### Rewritten Version\n\"Thank you for your hard work so far. We noticed the deadline for this section was missed, which has required us to adjust our",
+          "first_s": 0.8886726247146726,
+          "seconds": 4.908810708671808,
+          "tps": 7.7115218344354455
+        }
+      ],
+      [
+        {
+          "name": "planning",
+          "cap": 32,
+          "prompt": 43,
+          "generated": 32,
+          "answer": "Dealing with a six-hour delay and a dog is stressful, but with preparation, you can turn this into a manageable situation. Here is a practical, step",
+          "first_s": 0.8244616659358144,
+          "seconds": 4.77591837476939,
+          "tps": 7.845779229167522
+        },
+        {
+          "name": "code",
+          "cap": 32,
+          "prompt": 51,
+          "generated": 32,
+          "answer": "### Code Review\n\n#### 1. Correctness Analysis\nThe function **does not behave as documented**.\n\n*   **Documentation Claim**: `# keep the",
+          "first_s": 0.8766392497345805,
+          "seconds": 4.890473582781851,
+          "tps": 7.723700317827401
+        },
+        {
+          "name": "rewrite",
+          "cap": 32,
+          "prompt": 49,
+          "generated": 32,
+          "answer": "### Rewritten Version\n\"Thank you for your hard work so far. We noticed the deadline for this section was missed, which has required us to adjust our",
+          "first_s": 0.7087105000391603,
+          "seconds": 4.821453457698226,
+          "tps": 7.538142928822936
+        }
+      ]
+    ],
+    "qkv": [
+      [
+        {
+          "name": "planning",
+          "cap": 32,
+          "prompt": 43,
+          "generated": 32,
+          "answer": "Dealing with a six-hour delay and a dog is stressful, but with preparation, you can turn this into a manageable situation. Here is a practical, step",
+          "first_s": 1.4810825837776065,
+          "seconds": 4.838505959138274,
+          "tps": 9.234008808147866
+        },
+        {
+          "name": "code",
+          "cap": 32,
+          "prompt": 51,
+          "generated": 32,
+          "answer": "### Code Review\n\n#### 1. Correctness Analysis\nThe function **does not behave as documented**.\n\n*   **Documentation Claim**: `# keep the",
+          "first_s": 1.0329440413042903,
+          "seconds": 4.689053041860461,
+          "tps": 8.483229858183842
+        },
+        {
+          "name": "rewrite",
+          "cap": 32,
+          "prompt": 49,
+          "generated": 32,
+          "answer": "### Rewritten Version\n\"Thank you for your hard work so far. We noticed the deadline for this section was missed, which has required us to adjust our",
+          "first_s": 1.0209000827744603,
+          "seconds": 5.187261874787509,
+          "tps": 7.440952590554467
+        }
+      ],
+      [
+        {
+          "name": "planning",
+          "cap": 32,
+          "prompt": 43,
+          "generated": 32,
+          "answer": "Dealing with a six-hour delay and a dog is stressful, but with preparation, you can turn this into a manageable situation. Here is a practical, step",
+          "first_s": 0.9739477504044771,
+          "seconds": 4.641242625191808,
+          "tps": 8.453545919848299
+        },
+        {
+          "name": "code",
+          "cap": 32,
+          "prompt": 51,
+          "generated": 32,
+          "answer": "### Code Review\n\n#### 1. Correctness Analysis\nThe function **does not behave as documented**.\n\n*   **Documentation Claim**: `# keep the",
+          "first_s": 0.8845149585977197,
+          "seconds": 4.283777208067477,
+          "tps": 9.120503586572648
+        },
+        {
+          "name": "rewrite",
+          "cap": 32,
+          "prompt": 49,
+          "generated": 32,
+          "answer": "### Rewritten Version\n\"Thank you for your hard work so far. We noticed the deadline for this section was missed, which has required us to adjust our",
+          "first_s": 1.0989950001239777,
+          "seconds": 4.383180749602616,
+          "tps": 9.440059447639035
+        }
+      ]
+    ],
+    "ffn": [
+      [
+        {
+          "name": "planning",
+          "cap": 32,
+          "prompt": 43,
+          "generated": 32,
+          "answer": "Dealing with a six-hour delay and a dog is stressful, but with preparation, you can turn this into a manageable situation. Here is a practical, step",
+          "first_s": 1.2406019596382976,
+          "seconds": 5.522628250531852,
+          "tps": 7.239845424129296
+        },
+        {
+          "name": "code",
+          "cap": 32,
+          "prompt": 51,
+          "generated": 32,
+          "answer": "### Code Review\n\n#### 1. Correctness Analysis\nThe function **does not behave as documented**.\n\n*   **Documentation Claim**: `# keep the",
+          "first_s": 0.841904915869236,
+          "seconds": 4.909492332488298,
+          "tps": 7.621792870740402
+        },
+        {
+          "name": "rewrite",
+          "cap": 32,
+          "prompt": 49,
+          "generated": 32,
+          "answer": "### Rewritten Version\n\"Thank you for your hard work so far. We noticed the deadline for this section was missed, which has required us to adjust our",
+          "first_s": 1.088162500411272,
+          "seconds": 4.904517167247832,
+          "tps": 8.123411479392512
+        }
+      ],
+      [
+        {
+          "name": "planning",
+          "cap": 32,
+          "prompt": 43,
+          "generated": 32,
+          "answer": "Dealing with a six-hour delay and a dog is stressful, but with preparation, you can turn this into a manageable situation. Here is a practical, step",
+          "first_s": 0.6014118744060397,
+          "seconds": 5.495281375013292,
+          "tps": 6.334582048907927
+        },
+        {
+          "name": "code",
+          "cap": 32,
+          "prompt": 51,
+          "generated": 32,
+          "answer": "### Code Review\n\n#### 1. Correctness Analysis\nThe function **does not behave as documented**.\n\n*   **Documentation Claim**: `# keep the",
+          "first_s": 1.1209672493860126,
+          "seconds": 4.668729458004236,
+          "tps": 8.73842192781067
+        },
+        {
+          "name": "rewrite",
+          "cap": 32,
+          "prompt": 49,
+          "generated": 32,
+          "answer": "### Rewritten Version\n\"Thank you for your hard work so far. We noticed the deadline for this section was missed, which has required us to adjust our",
+          "first_s": 0.8417434161528945,
+          "seconds": 5.2209109999239445,
+          "tps": 7.079419264794151
+        }
+      ]
+    ]
+  }
+}

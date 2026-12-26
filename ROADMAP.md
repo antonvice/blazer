@@ -1,31 +1,71 @@
 # Blazer · Mac inference roadmap
 
+**Blazer should find the fastest verified way to finish a request on the Mac you have, while leaving room for your other work.** You choose the model, the context you need and a memory budget. Blazer should explain the tradeoffs, run the same plan it showed you and report what actually happened.
+
+[Current capabilities](README.md) · [Evidence and competing engines](research/blazer/v0.2.md) · [Path to v1.0](#path-to-v10)
+
 ## v0.2
 
-Give someone with a local checkpoint a reliable answer to three questions. Will it fit? How quickly will text appear? Which settings should I use? The following items are planned. Current support and measured results are in the [README](README.md).
+**One supported workflow.** A developer on an M4 MacBook Air with 32 GiB should be able to start a Qwen4 35B MoE chat, ask follow-ups through the local API and get a useful alternative when the requested context will not fit. Qwen3.5 4B covers the everyday case where all weights fit. This is the **v0.2.0-dev** target. In the [first M4 run](research/release/README.md#first-m4-run), both models generated, reused history and recovered from cancellation. Both failed strict answer checks. Release validation remains open.
 
-| Priority | Work | How we'll check it |
+| Workstream | In the development tree | Still to prove on the Mac |
 |---|---|---|
-| 1. Long prompts | Reduce repeated key and value reads in the Mojo fused attention kernel. Test projection tiles separately on shorter prompts. | Run real documents at 2K, 16K, 32K and 64K on Qwen3.5-4B. Check late-position logits and recurrent state, measure first token and total time, and reproduce peak memory after the scratch-buffer change. |
-| 2. Model fit | Extend `--explain` to report the detected format and quantization, context and reply budgets, estimated memory, selected backend and reasons for falling back. | Exercise GGUF and MLX directories, missing weights, unsupported formats and requests at and over the context boundary. Compare estimates with measured memory. |
-| 3. Larger models | Use Muse Glimmer 1.5 30B IQ3_XXS for the large-model test. Keep Qwen 0.8B and 4B as fast regression cases. | Pin files and prompts. Compare final answers on CPU and Metal where practical. Account for reasoning tokens, run multi-turn chats and verify recovery after cancellation. |
-| 4. Adaptive decoding | Decide when to draft, verify or stop speculating using the observed cost per accepted token. | Compare plain decoding, prompt lookup and trained MTP where supported. Use held-out edits and original writing with 128, 256 and 512 output tokens. Verify state after both accepted and rejected drafts. |
-| 5. Mac release | Run the same CLI and loopback API checks on M4 and M5. Publish a support table by chip, backend, format and quantization. | Build from a clean checkout, verify two isolated clients, cancel a stream and issue a fresh request. Mark hardware that hasn't been tested. |
+| Install | `fetch` aliases, pinned files and hashes, split GGUF checks | Repeat installation on a clean checkout without previously cached weights |
+| Plan | Mojo memory estimate, KV and expert controls, reply allowance and shortfall messages | The 12 GiB plan matched one 35B launch. Test other budgets and collect speed profiles. |
+| Chat | Terminal styling, file and retry controls, plain mode, per-request counters and a context guard | Real color and plain modes passed. Verify recovery with large files and memory pressure. |
+| Serve | [Session tests](experiments/mac_sessions.py) for five turns, edited history, cancellation and isolation | Ten 4B sessions and one 35B session ran. Repeat the full 35B panel and examine exact answer failures. |
+| Measure | [30-chat runner](research/release/README.md), mock stream checks and routing wait counters | Freeze settings, run paired trials and report quality, memory and uncertainty |
 
-**Why start with attention?** The [four-layer replay](research/affine-recurrent/README.md#how-context-changes-the-bottleneck) put 56.4% of measured GPU stage time in attention over history near 64K. The [full document run](research/affine-flash/README.md) used 57.3% less peak process memory than MLX-LM, but delivered the first token 118 seconds later. The replay suggests where to look. Only the full request can tell us whether the change helped.
+**Parallel research** · [Blazer Quant](research/blazer-quant/README.md) uses standard GGUF formats and a per-tensor allocation recipe. The [first dense export](research/blazer-quant/first/README.md) reproduced byte for byte. The [4B export and 35B baselines](research/blazer-quant/m4.md) show a 4B fidelity gain with slower chat. The [hardware option](research/blazer-quant/hardware/README.md) measures single-token GPU matrix operations. The [35B scale-fitting experiment](research/blazer-quant/qwen4/README.md) passed the 23.39 GB complete-file budget. Next test new domains and strict formatting before recommending either release. Test whether smaller expert weights reduce stalls enough to justify the quality cost. Ship a quant only after measuring the complete file, answer quality and time at a matched memory budget.
+
+**Give the larger model a job to earn.** Run the same code edits with tests, document questions with known answers and structured extractions on both sizes. Report correct completions, time and memory together. If 4B solves a task as reliably and sooner, recommend it. Keep model choice explicit.
+
+### What to ship, in order
+
+1. **Make the result reproducible.** Give the [two-shard Qwen4 GGUF](research/qwen4-ssd/README.md#model-and-placement) a pinned, opt-in download and a distinct model name. Keep the existing `moe` alias for Qwen3.5. Validate both shards. Test a clean build, download, `run`, `chat` and loopback `serve` without relying on a developer's cache. Document runtime and model licenses before distributing binaries or weights.
+2. **Make `--auto --explain` useful before loading.** Show model and quant, requested context, reply allowance, estimated active weights, KV precision, expert budget, batch and fallback reasons. Distinguish a planning estimate from a hard limit. Preserve explicit settings. If the plan fails, give a smaller tested context or the memory shortfall. Report speed only for a matching measured profile. Show “unmeasured” otherwise.
+3. **Verify the plan in the running server.** Compare actual placement with the preview under the same available memory. Explain changes made by backend fitting. Show first visible text, generation rate, peak physical footprint and reused prompt tokens. Keep reports local and exclude prompt contents. Reuse the existing server and counters.
+4. **Make returning to a conversation fast and correct.** Exercise a five-turn coding session with a shared document, an edited prefix and an unrelated second client. Verify prefix reuse against a fresh run, including recurrent state where applicable. Test cancellation, retry, a full window and one token over. A single worker may queue clients. No cross-session output or silent truncation.
+5. **Prove the default.** Compare the public CLI and API against tuned alternatives using the protocol below. Prefer the existing backend whenever it wins. Keep experimental flags out of the quick start.
 
 ### Release checks
 
-- Pin the model, tokenizer, prompt IDs and software versions. Compare the same weights wherever possible. Report different quantizations separately.
-- Run one benchmark engine at a time and reverse the order. Record chip, power mode, memory pressure, swap activity and warmup. Keep noisy trials visible.
-- Publish time to first token, total latency, sustained decode, memory and answer checks together. Report p99 only with enough repeated requests per configuration and include the sample count.
-- Change a default only after a repeatable improvement on complete requests and passing correctness checks. Keep the previous path available for comparison.
+| Question | Proposed pass condition |
+|---|---|
+| Can someone reproduce it? | A clean checkout on M4 runs both supported checkpoints. Missing shards, impossible budgets and unsupported options fail with actionable messages. Publish exact builds, weight hashes and supported contexts. |
+| Is the answer preserved? | At fixed weights, precision and settings, verify greedy IDs and visible text for scheduling changes. Compare forced-token logits and state on divergence. Test accepted and rejected drafts before enabling any speculation. Report different precision separately. |
+| Does automatic selection help? | Freeze the candidate settings on development prompts. On held-out requests, automatic selection takes at most 10% longer than the fastest eligible fixed configuration per workload and budget, using paired geometric mean total time. Publish failures and memory pressure alongside timings. |
+| Can we claim a speed win? | Require at least 10% less complete-request time against the best tuned matching baseline in a named workload, with a paired 95% interval excluding zero savings and a repeat in reverse order. Hold quality and memory constraints fixed. A useful planner can ship without this claim. |
+| Does the Mac stay usable? | Separate load and steady-state peaks. Record process footprint, RSS, system pressure, swap change and disk reads. Reject defaults that repeatedly cause critical pressure or sustained swapping under the stated test conditions. |
 
-### After v0.2
+Run one engine at a time. Use 30 new chats with 128–512 token output budgets, plus ten five-turn sessions and separate 4K and 16K documents with room for answers. Report cold start, warm first text, follow-up first text, sustained decode, complete time and answer checks by workload. Include sample counts. Test 4 and 8 GiB expert caches where safe, then compare automatic plans under the same overall memory allowance. [Baseline and experiment design](research/blazer/v0.2.md#the-next-comparison).
 
-Evaluate fixed-depth looped models against reference implementations, then test dynamic exits. Bring up NVIDIA and AMD with the same fixtures when hardware is available. Keep the GUI last.
+### Performance work
+
+- **Decode first for chat.** Measure Metal execution, idle gaps, routing readback and blocking weight transfers separately. Try GPU lookup for resident experts only if synchronization leaves measurable idle time. Preserve verified routing, slot lifetimes and eviction accounting on misses.
+- **Prompt processing first for documents.** Test the batch and Metal bank choices around the planner threshold. Compare overlap of known reads with useful computation against demand reads. For follow-ups, measure how much prompt work can be skipped safely before optimizing the remaining work.
+- **Mojo first for code we own.** Keep planning and scheduling in Mojo. Use packed Mojo GPU kernels where a full profile identifies a compute bottleneck. Keep existing Metal kernels when faster. Use assembly for isolated CPU hot spots with a measured advantage.
+
+Defer a larger neural scheduler, default MTP, a 64K speed claim and the GUI. The [existing experiments](#engineering-notes) stay available. M5 needs its own measurements.
+
+## Path to v1.0
+
+| Milestone | What the user gains | Proof before expanding |
+|---|---|---|
+| v0.3 · Model choice | Inspect compatible Hugging Face files before download and recommend a quant and context for the Mac. | A second MoE family plus a resident dense family use the same planner. Check Muse Glimmer 1.5 beyond its smoke test. Compare quality separately across quants. |
+| v0.4 · Longer sessions | Reuse verified prefixes across document questions and tool calls. Balance memory for expert weights, KV and recurrent state as history grows. | Measure 2K, 16K, 32K and 64K documents, repeated turns and edits. Verify late logits, retrieval, cancellations and isolation. Support only the lengths that pass. |
+| v0.5 · More Macs and formats | Give GGUF and MLX users the same planning and reporting experience. Choose ordinary decoding, lookup or trained MTP when supported. | Validate M4 and M5 separately, including a lower-memory Mac. Require independent tests for each format and backend. Keep unmeasured configurations explicit. |
+| v1.0 · Dependable local runtime | Install a versioned release, run offline and connect an editor or agent through a stable local API. | Publish a tested model/chip matrix, reproducible performance reports, upgrade and rollback instructions. Pass sustained sessions, pressure recovery, streaming and tool-call tests from a clean install. |
+
+**Hardware order** · Apple Silicon stays first. [Device selection](README.md#choose-a-device) uses the native GGUF registry. M4 CPU and Metal generated text. Linux CUDA and ROCm build selection and device routing have synthetic coverage. Verify on NVIDIA, then AMD, with the same GGUF and prompts. Check actual offload, first text, decode, host RSS and VRAM separately before tuning kernels. Keep looped models on a separate research track and the GUI last.
 
 ## Engineering notes
+
+### Long-context attention
+
+**Long-context evidence.** The [four-layer replay](research/affine-recurrent/README.md#how-context-changes-the-bottleneck) put 56.4% of measured GPU stage time in attention over history near 64K. The [full document run](research/affine-flash/README.md) used 57.3% less peak process memory than MLX-LM, but delivered the first token 118 seconds later. The replay suggests where to look. Only the full request can tell us whether the change helped.
+
+**Follow-up tests.** [Complete requests and Mojo kernel trials](research/affine-share/README.md) show that compact saved 0.7% and 5.1% to first token at 8K versus the default. At 64K the adaptive version used 78 MB less peak process memory and took 13.8% longer than the default. Keep both changes opt-in. Profile projections and attention through a full request on a quiet device before changing the defaults.
 
 ### Qwen3.5 · multi-token prediction
 

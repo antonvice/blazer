@@ -1,0 +1,82 @@
+{
+  "device": "blazer",
+  "followup_tokens_reused": {
+    "MANGO": 38,
+    "TULIP": 38
+  },
+  "multi_turn": [
+    "MANGO",
+    "TULIP"
+  ],
+  "overlap_s": 5.095517291687429,
+  "overlap": [
+    "MANGO MANGO MANGO MANGO MANGO MANGO MANGO MANGO MANGO MANGO MANGO MANGO MANGO MANGO MANGO MANGO",
+    "TULIP TULIP TULIP TULIP TULIP TULIP TULIP TULIP TULIP TULIP TUL"
+  ],
+  "fresh_after_cancel_s": 1.8945316672325134,
+  "cancel_log": [
+    "0.39.856.354 W srv          stop: cancel task, id_task = 170"
+  ],
+  "boundary": {
+    "1023": {
+      "status": 200,
+      "detail": "generated one token"
+    },
+    "1024": {
+      "status": 400,
+      "detail": "Need 1024 prompt + 1 reply tokens in a 1024-token context window. Shorten the prompt or lower max_tokens."
+    },
+    "1025": {
+      "status": 400,
+      "detail": "Need 1025 prompt + 1 reply tokens in a 1024-token context window. Shorten the prompt or lower max_tokens."
+    }
+  },
+  "reserved_reply": 400,
+  "coding_sessions": [
+    {
+      "name": "tax",
+      "turns": [
+        {
+          "reused": 0,
+          "seconds": 8.975394083186984,
+          "fresh_seconds": 8.011056499555707,
+          "answer": "## Result\n\n`tax(100)` evaluates as follows:\n\n1. `cents * 1` \u2192 `100 * 1`",
+          "correct": false
+        },
+        {
+          "reused": 81,
+          "seconds": 1.2538900412619114,
+          "fresh_seconds": 5.036636125296354,
+          "answer": "**2**",
+          "correct": false
+        },
+        {
+          "reused": 108,
+          "seconds": 1.2158602913841605,
+          "fresh_seconds": 5.093351624906063,
+          "answer": "**10**",
+          "correct": false
+        },
+        {
+          "reused": 136,
+          "seconds": 1.0505010839551687,
+          "fresh_seconds": 5.634977584704757,
+          "answer": "**5**",
+          "correct": false
+        },
+        {
+          "reused": 162,
+          "seconds": 0.9630049169063568,
+          "fresh_seconds": 7.790782208554447,
+          "answer": "**3**",
+          "correct": false
+        }
+      ],
+      "edited_answer": "**2**",
+      "edited_correct": false
+    }
+  ],
+  "fit": [
+    "Blazer  \u00b7  fitted context 1024  \u00b7  batch 32  \u00b7  KV q8_0/q8_0  \u00b7  expert budget 8738 MiB"
+  ]
+}

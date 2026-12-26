@@ -22,7 +22,7 @@ a=research/affine-mtp
 d=.cache/affine-mtp
 bash research/affine-tile/worker.sh
 bash "$a/build.sh"
-.cache/mojo/bin/mojo build -O3 engine/cli.mojo -o .cache/native/blazer
+sh engine/build_cli.sh .cache/native/blazer
 ./blazer mlx --mtp "Explain why the sky looks blue." 48
 ```
 

@@ -1,0 +1,72 @@
+{
+  "model": "Qwen4-35B-A3B-Blazer-00001-of-00002.gguf",
+  "settings": [
+    "--device",
+    "metal",
+    "--moe-cache-mib",
+    "6144",
+    "--ssd-experts",
+    "--expert-batch",
+    "512",
+    "--prefetch-experts",
+    "0",
+    "--cache-type-k",
+    "q8_0",
+    "--cache-type-v",
+    "q8_0"
+  ],
+  "fit": "Blazer  ·  fitted context 4096  ·  batch 512  ·  KV q8_0/q8_0  ·  expert budget 6144 MiB",
+  "peak_mib": 7199,
+  "rows": [
+    {
+      "name": "warmup",
+      "cap": 6,
+      "prompt": 27,
+      "generated": 3,
+      "answer": "OK.",
+      "first_s": 2.3168018329888582,
+      "seconds": 3.0336414575576782,
+      "tps": 5.41934679190851
+    },
+    {
+      "name": "extract",
+      "cap": 24,
+      "prompt": 54,
+      "generated": 8,
+      "answer": "**B-904**",
+      "first_s": 2.3024557922035456,
+      "seconds": 3.0036637084558606,
+      "tps": 11.762062722320033
+    },
+    {
+      "name": "planning",
+      "cap": 64,
+      "prompt": 54,
+      "generated": 64,
+      "answer": "Here is a practical plan to manage a six-hour delay with your dog, focusing on minimizing stress for both of you while maximizing the use of your time.\n\n### Phase 1: Immediate Triage (First 30 Minutes)\n\n**1. Secure Your Gear**\n*   **Confirm the new time:**",
+      "first_s": 1.4038898749276996,
+      "seconds": 9.853570625185966,
+      "tps": 7.456165696504522
+    },
+    {
+      "name": "code",
+      "cap": 64,
+      "prompt": 62,
+      "generated": 64,
+      "answer": "## Bug: The Comment Is Wrong — Order Is Not Preserved\n\nThe function claims to \"keep the first occurrence of each item in order,\" but `set` is an **unordered** data structure. Converting to a `set` and back to a `list` destroys the original ordering.\n\n```python\n",
+      "first_s": 1.545196957886219,
+      "seconds": 11.85533395782113,
+      "tps": 6.1109537744984905
+    },
+    {
+      "name": "rewrite",
+      "cap": 64,
+      "prompt": 60,
+      "generated": 64,
+      "answer": "**Rewritten Version**\n\nI understand the deadline has passed, and I want to be transparent about the impact: we'll need to revisit our full schedule as a result. Could you please send an update by end of day today? Thank you — I appreciate you staying on top of this.\n\n**Why Each Change",
+      "first_s": 1.6786387087777257,
+      "seconds": 11.133349416777492,
+      "tps": 6.663588165920236
+    }
+  ]
+}

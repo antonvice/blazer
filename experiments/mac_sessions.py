@@ -15,7 +15,6 @@ import time
 import urllib.request
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageFont
 from research import ROOT, save
 
 OUT = ROOT / "results/mac-release"
@@ -32,6 +31,8 @@ def server(
     tokens=None,
     cache_prompt=False,
     prompt_lookup=False,
+    memory_mib=None,
+    native_options=(),
 ):
     with socket.socket() as sock:
         sock.bind(("127.0.0.1", 0))
@@ -66,6 +67,11 @@ def server(
         args.append("--weight-cache")
     if vision:
         args += ["--mmproj", "auto"]
+    if device == "blazer":
+        args = [ROOT / "blazer", "serve", "--model", model, "--auto", "--stats",
+                "--context", str(context or 1024), "--port", str(port), *native_options]
+        if memory_mib is not None:
+            args.extend(["--memory-mib", str(memory_mib)])
     with (work / f"{device}-{vision}.log").open("w+") as log:
         proc = subprocess.Popen(args, stdout=log, stderr=log)
         try:
@@ -138,9 +144,44 @@ def history(word, answer):
     ]
 
 
-def run(device, work, model=None, output=OUT, vision=True, cache_prompt=False):
+def coding_sessions(port, count=10):
+    # Change an early literal, then query the edited version on the same slot.
+    results = []
+    for rate, name in enumerate(("tax", "fee", "tip", "reward", "duty", "bonus",
+                                 "commission", "credit", "refund", "discount"), 1):
+        if rate > count:
+            break
+        turns, samples = [], []
+        source = f"def {name}(cents): return cents * {rate} // 100\n"
+        for cents in (100, 200, 1000, 500, 300):
+            question = f"Return only the digits for {name}({cents})."
+            turns.append({"role": "user", "content": (source if not turns else "") + question})
+            start = time.monotonic()
+            answer = chat_reply(port, turns)
+            elapsed = time.monotonic() - start
+            content = answer["choices"][0]["message"]["content"].strip()
+            reused = answer["usage"]["prompt_tokens_details"]["cached_tokens"]
+            if len(turns) > 1:
+                assert reused > 0, (name, cents)
+            start = time.monotonic()
+            fresh = chat_reply(port, turns, cache_prompt=False)
+            uncached = time.monotonic() - start
+            assert fresh["usage"]["prompt_tokens_details"]["cached_tokens"] == 0
+            assert fresh["choices"][0]["message"]["content"].strip() == content
+            samples.append(dict(reused=reused, seconds=elapsed, fresh_seconds=uncached,
+                                answer=content, correct=content == str(cents * rate // 100)))
+            turns.append({"role": "assistant", "content": content})
+        edited = [{"role": "user", "content": turns[0]["content"].replace(f"* {rate} ", f"* {rate + 1} ")}]
+        answer = send_chat(port, edited)
+        fresh = chat_reply(port, edited, cache_prompt=False)
+        assert fresh["choices"][0]["message"]["content"].strip() == answer
+        results.append(dict(name=name, turns=samples, edited_answer=answer, edited_correct=answer == str(rate + 1)))
+    return results
+
+
+def run(device, work, model=None, output=OUT, vision=True, cache_prompt=False, sessions=10, memory_mib=None):
     row = {"device": device}
-    with server(work, device, model=model, cache_prompt=cache_prompt) as port:
+    with server(work, device, model=model, cache_prompt=cache_prompt, memory_mib=memory_mib) as port:
         histories = []
         expected = []
         for word in ["MANGO", "TULIP"]:
@@ -292,8 +333,19 @@ def run(device, work, model=None, output=OUT, vision=True, cache_prompt=False):
                 "detail": r.get("error", {}).get("message", "generated one token"),
             }
         assert send_chat(port, histories[0]) == expected[0]
+        if device == "blazer":
+            status, error = post(port, "/completion", {
+                "prompt": [token] * 1023, "n_predict": 2, "cache_prompt": False,
+            })
+            assert 400 <= status < 500 and "reply" in str(error).lower(), error
+            row["reserved_reply"] = status
+            row["coding_sessions"] = coding_sessions(port, sessions)
+            logs = log_path.read_text(errors="replace").splitlines()
+            row["fit"] = [line for line in logs if "Blazer  ·  fitted" in line]
+            assert row["fit"] and any("process peak" in line for line in logs)
     if not vision:
         return row
+    from PIL import Image, ImageDraw, ImageFont
     with server(
         work, device, vision=True, model=model, cache_prompt=cache_prompt
     ) as port:
@@ -356,15 +408,24 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", help="model argument for the public launcher")
     parser.add_argument("--output", type=Path)
+    parser.add_argument("--native", action="store_true", help="Test the Blazer GGUF CLI on Metal, text only")
     parser.add_argument("--text-only", action="store_true")
     parser.add_argument("--cache-prompt", action="store_true")
+    parser.add_argument("--sessions", type=int, default=10, choices=range(1, 11))
+    parser.add_argument("--memory-mib", type=int)
     args = parser.parse_args()
+    if (args.sessions != 10 or args.memory_mib is not None) and not args.native:
+        parser.error("--sessions and --memory-mib require --native")
+    if args.native:
+        if not args.model:
+            parser.error("pass --model with --native")
+        args.text_only = args.cache_prompt = True
     if (args.model or args.cache_prompt) and not args.output:
         parser.error("provide a separate --output directory for the selected model")
     output = args.output or OUT
     output.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory() as tmp:
-        for device in ("cpu", "MTL0"):
+        for device in (("blazer",) if args.native else ("cpu", "MTL0")):
             row = run(
                 device,
                 Path(tmp),
@@ -372,5 +433,10 @@ if __name__ == "__main__":
                 output,
                 not args.text_only,
                 args.cache_prompt,
+                args.sessions,
+                args.memory_mib,
             )
             save(output / f"sessions-{device}.json", row)
+            if args.native:
+                assert all(s["edited_correct"] and all(t["correct"] for t in s["turns"])
+                           for s in row["coding_sessions"]), "Check incorrect answers in the session report"

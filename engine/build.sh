@@ -12,6 +12,14 @@ case "${1:-}" in
     "") ;;
     *) echo 'usage: engine/build.sh [--native]' >&2; exit 2;;
 esac
+backend=$(sh engine/backend.sh)
+metal=OFF; cuda=OFF; hip=OFF
+case "$backend" in
+    metal) metal=ON;;
+    cuda) cuda=ON;;
+    rocm) hip=ON;;
+esac
+echo "Blazer · $(uname -m) · $backend"
 src=$(python3 engine/source.py)
 obj="$cache/obj"
 mkdir -p "$obj"
@@ -26,7 +34,7 @@ esac
 configure() {
     source_dir=$1; build_dir=$2; shift 2
     cmake -S "$source_dir" -B "$build_dir" -DCMAKE_BUILD_TYPE=Release -DGGML_NATIVE=ON \
-        -DGGML_CUDA="${GGML_CUDA:-OFF}" -DGGML_HIP="${GGML_HIP:-OFF}" \
+        -DGGML_METAL="$metal" -DGGML_CUDA="$cuda" -DGGML_HIP="$hip" \
         -DLLAMA_BUILD_TESTS=OFF -DLLAMA_BUILD_EXAMPLES=OFF -DLLAMA_BUILD_UI=OFF \
         -DLLAMA_BUILD_SERVER=ON -DLLAMA_OPENSSL=OFF "$@"
 }
@@ -44,11 +52,13 @@ if [ "${1:-}" = --native ]; then
     "$mojo" build -O3 --emit object engine/bounded_draft.mojo -o "$obj/bounded.o"
     patch -s -d "$cache/llama-src" -p1 < engine/native.patch
     patch -s -d "$cache/llama-src" -p1 < engine/bounded.patch
+    patch -s -d "$cache/llama-src" -p1 < engine/experts.patch
+    patch -s -d "$cache/llama-src" -p1 < engine/terminal.patch
 fi
 configure "$cache/llama-src" "$cache/build" -DLAB_ENGINE_DIR="$root/engine" -DLAB_OBJECT_DIR="$obj"
 if [ "${1:-}" = --native ]; then
     cmake --build "$cache/build" --target llama-cli llama-server -j "$jobs"
-    "$mojo" build -O3 engine/cli.mojo -o "$cache/blazer"
+    MOJO="$mojo" sh engine/build_cli.sh "$cache/blazer"
     exit 0
 fi
 cmake --build "$cache/build" --target llama-bench llama-server -j "$jobs"

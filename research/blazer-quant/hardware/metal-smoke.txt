@@ -1,0 +1,7 @@
+Blazer   /   Available devices
+  cpu    Apple M4
+  MTL0  ·  Apple M4  ·  25558 / 25559 MiB available
+  Default        metal MTL0
+0.00.440.425 I llama_prepare_model_devices: using device MTL0 (Apple M4) (unknown id) - 25558 MiB free
+0.01.385.799 I load_tensors: offloaded 33/33 layers to GPU
+43

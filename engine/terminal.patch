@@ -1,0 +1,192 @@
+--- a/tools/cli/cli-context.cpp
++++ b/tools/cli/cli-context.cpp
+@@ -11,4 +11,5 @@
+ #include <algorithm>
+ #include <cctype>
++#include <cstdlib>
+ #include <filesystem>
+ #include <fstream>
+@@ -18,4 +19,13 @@
+ using json = common_json;
+ 
++static bool blazer_color() {
++    auto ui = std::getenv("BLAZER_UI");
++    return ui && std::string(ui) == "color";
++}
++
++static const char * blazer_prompt() {
++    return blazer_color() ? "\n\033[1;36mYou  ›\033[0m " : "\nYou  > ";
++}
++
+ struct cli_context_impl {
+     json messages      = json::array();
+@@ -117,5 +127,5 @@
+         }
+ 
+-        if (!params.single_turn) spinner.emplace("\n\nLoading model...");
++        if (!params.single_turn && blazer_color()) spinner.emplace("\n  Blazer   ·   Loading weights");
+ 
+         server.emplace();
+@@ -464,5 +474,15 @@
+     banner += "\n";
+ 
+-    ui::show_message(banner);
++    const bool blazer = std::getenv("BLAZER_UI") != nullptr;
++    if (blazer) {
++        std::string label = std::filesystem::path(model_name).filename().string();
++        for (auto & c : label) if (static_cast<unsigned char>(c) < 32 || c == 127) c = '?';
++        const std::string heading = blazer_color() ? "\033[1;38;5;208mBlazer\033[0m" : "Blazer";
++        ui::show_message("\n  " + heading + "    " + label + "\n  " + model_ftype +
++                         "    ·    " + std::to_string(params.n_ctx) + " requested context" +
++                         "\n\n  /help    /read <file>    /regen    /clear    /exit\n");
++    } else {
++        ui::show_message(banner);
++    }
+ 
+     // interactive loop
+@@ -490,5 +510,5 @@
+ 
+             if (params.prompt.empty()) {
+-                buffer = user_turn.read_input(params.multiline_input);
++                buffer = user_turn.read_input(params.multiline_input, blazer ? blazer_prompt() : nullptr);
+             } else {
+                 // process input prompt from args
+@@ -529,4 +549,8 @@
+ 
+         // process commands
++        if (blazer && buffer == "/help") {
++            ui::show_message(banner.substr(banner.find("available commands:")));
++            continue;
++        }
+         if (string_starts_with(buffer, "/exit")) {
+             break;
+@@ -542,4 +566,5 @@
+         } else if (string_starts_with(buffer, "/clear")) {
+             impl->messages.clear();
++            cur_msg.clear();
+             add_system_prompt();
+ 
+@@ -635,5 +660,10 @@
+         cli_timings timings;
+         generated_content content;
+-        generate_completion(content, timings);
++        if (blazer) ui::show_message(blazer_color() ? "\n\033[1;38;5;208mBlazer\033[0m" : "\nBlazer");
++        if (!generate_completion(content, timings)) {
++            // Discard the failed user turn so an oversized /read can be corrected.
++            if (!impl->messages.empty()) impl->messages.erase(impl->messages.size() - 1);
++            continue;
++        }
+ 
+         json assistant_msg = {
+@@ -661,5 +691,5 @@
+         }
+ 
+-        if (params.show_timings) {
++        if (params.show_timings && !blazer) {
+             std::string moe;
+             const uint64_t n_moe = timings.moe_cache_hits + timings.moe_cache_misses;
+@@ -680,5 +710,5 @@
+     }
+ 
+-    ui::show_message("\n\nExiting...");
++    if (!blazer) ui::show_message("\n\nExiting...");
+ 
+     return 0;
+--- a/tools/server/server-context.cpp
++++ b/tools/server/server-context.cpp
+@@ -1,4 +1,22 @@
+ #include "server-context.h"
+ #include <atomic>
++#include <cstdlib>
++#ifdef __APPLE__
++#include <libproc.h>
++#include <unistd.h>
++#endif
++#include <sys/resource.h>
++
++static double blazer_peak_mib() {
++#ifdef __APPLE__
++    rusage_info_v4 usage{};
++    if (!proc_pid_rusage(getpid(), RUSAGE_INFO_V4, reinterpret_cast<rusage_info_t *>(&usage)))
++        return usage.ri_lifetime_max_phys_footprint / 1048576.0;
++#elif defined(__linux__)
++    rusage usage{};
++    if (getrusage(RUSAGE_SELF, &usage) == 0) return usage.ru_maxrss / 1024.0;
++#endif
++    return -1;
++}
+ #include <thread>
+ #include "base64.hpp"
+@@ -344,4 +362,6 @@
+     // effective generation limit for the current task, -1 means unlimited
+     int32_t n_predict_max = -1;
++    int64_t blazer_start = 0;
++    int64_t blazer_first = 0;
+ 
+     size_t last_nl_pos = 0;
+@@ -1476,4 +1496,13 @@
+ 
+         n_ctx = llama_n_ctx(ctx_tgt);
++        if (std::getenv("BLAZER_STATS")) {
++            fprintf(stderr, "Blazer  ·  fitted context %d  ·  batch %u  ·  KV %s/%s  ·  expert budget %zu MiB\n",
++                    n_ctx_slot(), llama_n_ubatch(ctx_tgt), ggml_type_name(params_base.cache_type_k),
++                    ggml_type_name(params_base.cache_type_v), params_base.moe_cache_size / 1048576);
++            if (params.n_ctx != n_ctx_slot() || params.moe_cache_size != params_base.moe_cache_size ||
++                params.n_ubatch != int(llama_n_ubatch(ctx_tgt)))
++                fprintf(stderr, "Blazer  ·  backend fit or model limits adjusted requested context %d, batch %d or cache %zu MiB\n",
++                        params.n_ctx, params.n_ubatch, params.moe_cache_size / 1048576);
++        }
+ 
+         add_bos_token = llama_vocab_get_add_bos(vocab);
+@@ -2350,4 +2379,6 @@
+         }
+ 
++        slot.blazer_start = std::getenv("BLAZER_STATS") ? ggml_time_us() : 0;
++        slot.blazer_first = 0;
+         // the per-request limit takes priority over the global one
+         slot.n_predict_max = task.params.n_predict != -1 ? task.params.n_predict : params_base.n_predict;
+@@ -2432,4 +2463,6 @@
+             }
+ 
++            if (slot.blazer_start && !slot.blazer_first && !result.text_to_send.empty())
++                slot.blazer_first = ggml_time_us();
+             slot.add_token(result);
+             if (slot.task->params.stream) {
+@@ -2659,4 +2692,17 @@
+ 
+     void send_final_response(server_slot & slot) {
++        if (slot.blazer_start) {
++            const auto first = slot.blazer_first ?
++                string_format("%.2f s", (slot.blazer_first - slot.blazer_start) / 1e6) : std::string("n/a");
++            const auto peak = blazer_peak_mib();
++#ifdef __linux__
++            const char * metric = "peak RSS";
++#else
++            const char * metric = "process peak";
++#endif
++            const auto memory = peak < 0 ? std::string() : string_format("  ·  %.0f MiB %s", peak, metric);
++            fprintf(stderr, "\n  First text %s  ·  %.1f tok/s  ·  %d reused%s\n",
++                    first.c_str(), slot.stats.n_gen_tps(), (int) slot.stats.n_prompt_cached, memory.c_str());
++        }
+         auto res = std::make_unique<server_task_result_cmpl_final>();
+ 
+@@ -4410,4 +4456,19 @@
+                         int n_past = 0;
+ 
++                        // A rounded-up slot must still respect the window advertised by Blazer.
++                        const auto limit = std::getenv("BLAZER_CONTEXT");
++                        if (limit && slot.task->type == SERVER_TASK_TYPE_COMPLETION) {
++                            const int window = std::min(slot.n_ctx, std::atoi(limit));
++                            const int reply = std::max(1, slot.n_predict_max);
++                            if (int64_t(slot.task->n_tokens()) + reply > window) {
++                                send_error(slot, string_format("Need %d prompt + %d reply tokens in a %d-token context window. "
++                                           "Shorten the prompt or lower max_tokens.", slot.task->n_tokens(), reply, window),
++                                           ERROR_TYPE_EXCEED_CONTEXT_SIZE);
++                                slot.release();
++                                return;
++                            }
++                            if (slot.n_predict_max < 0) slot.n_predict_max = window - slot.task->n_tokens();
++                        }
++
+                         // empty prompt passed -> release the slot and send empty response
+                         if (input_tokens.empty()) {

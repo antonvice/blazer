@@ -18,7 +18,7 @@ fi
 if [ ! -s "$POLICY_DIR/libllama-common.1.dylib" ]; then
   node experiments/build_adaptive.mjs "$POLICY_DIR"
 fi
-.cache/mojo/bin/mojo build -O3 engine/cli.mojo -o "$b/qwen"
+sh engine/build_cli.sh "$b/qwen"
 install -m 755 "$b/qwen" .cache/native/blazer
 node experiments/build_prompt.mjs "$b/wide/metal" fused
 bash experiments/adaptive_check.sh "$b/cli"

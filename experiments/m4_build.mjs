@@ -4,6 +4,12 @@ import {readFileSync, writeFileSync, mkdirSync} from 'node:fs'
 import {resolve, dirname} from 'node:path'
 import {execFileSync} from 'node:child_process'
 
+export function metalTarget(brand=execFileSync('sysctl',['-n','machdep.cpu.brand_string'],{encoding:'utf8'})) {
+  const chip=brand.match(/^Apple (M[45])\b/)?.[1]
+  if(!chip) throw Error('The Mojo overlays currently target Apple M4 and M5')
+  return '--target-accelerator=apple-'+chip.toLowerCase()
+}
+
 const root = resolve('.cache/native'), out = resolve(process.argv[2])
 mkdirSync(out)
 const read = file=>readFileSync(file,'utf8')

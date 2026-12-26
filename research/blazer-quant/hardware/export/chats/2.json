@@ -1,0 +1,61 @@
+{
+  "model": "Qwen3.5-4B-Blazer-M4-Q4.gguf",
+  "settings": [
+    "--device",
+    "metal"
+  ],
+  "fit": "Blazer  ·  fitted context 4096  ·  batch 512  ·  KV f16/f16  ·  expert budget 0 MiB",
+  "peak_mib": 827,
+  "rows": [
+    {
+      "name": "warmup",
+      "cap": 6,
+      "prompt": 16,
+      "generated": 2,
+      "answer": "OK",
+      "first_s": 0.14749758318066597,
+      "seconds": 0.2999015413224697,
+      "tps": null
+    },
+    {
+      "name": "extract",
+      "cap": 24,
+      "prompt": 43,
+      "generated": 6,
+      "answer": "B-904",
+      "first_s": 1.0866474155336618,
+      "seconds": 1.6072244998067617,
+      "tps": 11.547177428828029
+    },
+    {
+      "name": "planning",
+      "cap": 64,
+      "prompt": 43,
+      "generated": 64,
+      "answer": "Dealing with a six-hour delay and a dog in tow is stressful, but with preparation, you can turn this into a manageable situation. Here is a practical, step-by-step plan covering immediate actions, the waiting period, and a specific strategy for an overnight delay.\n\n### Phase 1: Immediate Actions (Before",
+      "first_s": 0.5350280003622174,
+      "seconds": 9.692139375023544,
+      "tps": 6.880041350400525
+    },
+    {
+      "name": "code",
+      "cap": 64,
+      "prompt": 51,
+      "generated": 64,
+      "answer": "### Executive Summary\nThe function **is logically incorrect** regarding the requirement \"keep the first occurrence of each item in order.\" While `set` removes duplicates, it does **not** preserve the original order of elements. Additionally, the function has **poor performance** characteristics for large datasets due to the overhead of converting",
+      "first_s": 0.774742417037487,
+      "seconds": 9.545771459117532,
+      "tps": 7.183128507041366
+    },
+    {
+      "name": "rewrite",
+      "cap": 64,
+      "prompt": 49,
+      "generated": 64,
+      "answer": "### Rewritten Version\n\"Thank you for your hard work on this project. We noticed the submission was received after our original deadline, which means we'll need to adjust our current schedule to accommodate this. Could you please send us a brief update by the end of the day so we can plan accordingly?\"\n\n***\n\n",
+      "first_s": 0.5674597080796957,
+      "seconds": 9.359053082764149,
+      "tps": 7.166337596246371
+    }
+  ]
+}

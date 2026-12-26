@@ -1,0 +1,18 @@
+fixed.gguf
+Mean PPL(Q)                   :   8.982881 ±   0.617972
+Mean PPL(base)                :   8.564008 ±   0.581976
+Mean    KLD:   0.038043 ±   0.001259
+99.0%   KLD:   0.256885
+Same top p: 91.978 ± 0.603 %
+blazer.gguf
+Mean PPL(Q)                   :   8.772277 ±   0.600190
+Mean PPL(base)                :   8.564008 ±   0.581976
+Mean    KLD:   0.025043 ±   0.001385
+99.0%   KLD:   0.150557
+Same top p: 93.307 ± 0.555 %
+Qwen3.5-0.8B-UD-Q4_K_XL.gguf
+Mean PPL(Q)                   :   8.852662 ±   0.612120
+Mean PPL(base)                :   8.564008 ±   0.581976
+Mean    KLD:   0.025787 ±   0.000772
+99.0%   KLD:   0.155041
+Same top p: 93.602 ± 0.543 %

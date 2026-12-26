@@ -1,0 +1,9 @@
+Qwen4-35B-A3B-Ora-2.6bpw-00001-of-00002.gguf
+0.07.478.260 I perplexity: calculating perplexity over 4 chunks, n_ctx=256, batch_size=256, n_seq=1
+0.27.101.719 I Final estimate: PPL = 4.6081 +/- 0.45396
+Qwen4-35B-A3B-Blazer-00001-of-00002.gguf
+0.03.115.618 I perplexity: calculating perplexity over 4 chunks, n_ctx=256, batch_size=256, n_seq=1
+0.20.030.198 I Final estimate: PPL = 4.7957 +/- 0.47207
+Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf
+0.02.909.606 I perplexity: calculating perplexity over 4 chunks, n_ctx=256, batch_size=256, n_seq=1
+0.17.489.778 I Final estimate: PPL = 4.4649 +/- 0.42007

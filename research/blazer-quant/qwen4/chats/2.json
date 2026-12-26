@@ -1,0 +1,72 @@
+{
+  "model": "Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf",
+  "settings": [
+    "--device",
+    "metal",
+    "--moe-cache-mib",
+    "6144",
+    "--ssd-experts",
+    "--expert-batch",
+    "512",
+    "--prefetch-experts",
+    "0",
+    "--cache-type-k",
+    "q8_0",
+    "--cache-type-v",
+    "q8_0"
+  ],
+  "fit": "Blazer  ·  fitted context 4096  ·  batch 512  ·  KV q8_0/q8_0  ·  expert budget 6144 MiB",
+  "peak_mib": 7217,
+  "rows": [
+    {
+      "name": "warmup",
+      "cap": 6,
+      "prompt": 27,
+      "generated": 3,
+      "answer": "OK.",
+      "first_s": 1.2059192080050707,
+      "seconds": 1.4017895832657814,
+      "tps": 18.983985182637007
+    },
+    {
+      "name": "extract",
+      "cap": 24,
+      "prompt": 54,
+      "generated": 6,
+      "answer": "B-904",
+      "first_s": 1.1738178748637438,
+      "seconds": 1.5466442499309778,
+      "tps": 16.427291336967716
+    },
+    {
+      "name": "planning",
+      "cap": 64,
+      "prompt": 54,
+      "generated": 64,
+      "answer": "# Six-Hour Flight Delay Plan (With Dog)\n\n## Immediate Actions (First 30 Minutes)\n\n**At the airport:**\n- Confirm the new departure time and gate — gates change often with delays\n- Ask airline staff about lounge access (some offer it for delays over 3+ hours)\n",
+      "first_s": 1.269679999910295,
+      "seconds": 7.29016949981451,
+      "tps": 10.464591818724159
+    },
+    {
+      "name": "code",
+      "cap": 64,
+      "prompt": 62,
+      "generated": 64,
+      "answer": "# Review of `distinct(items)`\n\n## The Bug\n\nThe comment claims it keeps the **first occurrence of each item in order**, but `set()` is **unordered**. The function does **not** preserve insertion order.\n\n```python\n>>> distinct([3, 1, 2, 1, ",
+      "first_s": 1.5075610000640154,
+      "seconds": 7.699841417372227,
+      "tps": 10.174225811267663
+    },
+    {
+      "name": "rewrite",
+      "cap": 64,
+      "prompt": 60,
+      "generated": 64,
+      "answer": "**Rewritten Version**\n\nThank you for your patience. Unfortunately, we've missed the deadline, and this requires us to adjust our schedule. Could you please send an update by end of day today so we can plan accordingly?\n\n**Why Each Change Matters**\n\n- **\"Thank you for your patience\"** — Opens",
+      "first_s": 1.2439722921699286,
+      "seconds": 7.381071457639337,
+      "tps": 10.265706633028193
+    }
+  ]
+}

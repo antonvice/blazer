@@ -1,6 +1,19 @@
 #!/bin/sh
 set -eu
 root=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+if [ "${1:-}" = quantize ]; then
+    shift
+    exec sh "$root/engine/quantize.sh" "$@"
+fi
+if [ "${1:-}" = fetch ]; then
+    case "${2:-}" in
+        qwen4-35b) option=--qwen4-35b ;;
+        qwen3.5-4b) option=--4b ;;
+        *) echo "Usage: ./blazer fetch qwen3.5-4b | qwen4-35b" >&2; exit 2 ;;
+    esac
+    [ "$#" = 2 ] || { echo "Expected one checkpoint name." >&2; exit 2; }
+    exec python3 "$root/engine/fetch.py" "$option"
+fi
 if [ ! -x "$root/.cache/native/blazer" ]; then
     echo 'Build the native CLI with ./engine/build.sh --native first.' >&2
     exit 1

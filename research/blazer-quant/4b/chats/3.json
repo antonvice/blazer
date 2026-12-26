@@ -1,0 +1,61 @@
+{
+  "model": "fixed.gguf",
+  "settings": [
+    "--device",
+    "metal"
+  ],
+  "fit": "Blazer  ·  fitted context 4096  ·  batch 512  ·  KV f16/f16  ·  expert budget 0 MiB",
+  "peak_mib": 826,
+  "rows": [
+    {
+      "name": "warmup",
+      "cap": 6,
+      "prompt": 16,
+      "generated": 2,
+      "answer": "OK",
+      "first_s": 0.1307320836931467,
+      "seconds": 0.17010358441621065,
+      "tps": null
+    },
+    {
+      "name": "extract",
+      "cap": 24,
+      "prompt": 43,
+      "generated": 6,
+      "answer": "B-904",
+      "first_s": 0.63319499976933,
+      "seconds": 0.9698310419917107,
+      "tps": 19.639876674646278
+    },
+    {
+      "name": "planning",
+      "cap": 64,
+      "prompt": 43,
+      "generated": 64,
+      "answer": "Dealing with a six-hour delay and a dog is stressful, but with preparation, you can keep both you and your pet calm and safe. Here is a practical, step-by-step plan covering the immediate wait and a specific strategy for an overnight scenario.\n\n### Phase 1: Immediate Preparation (Before the Gate)",
+      "first_s": 0.5220304997637868,
+      "seconds": 5.366820000112057,
+      "tps": 13.004284231764533
+    },
+    {
+      "name": "code",
+      "cap": 64,
+      "prompt": 51,
+      "generated": 64,
+      "answer": "### Code Review\n\n#### 1. Correctness Analysis\n**The function is incorrect** based on the comment provided.\n\n*   **The Claim:** The comment states: `# keep the first occurrence of each item in order`.\n*   **The Reality:** In Python 3, `set()` is an",
+      "first_s": 0.5445817913860083,
+      "seconds": 5.654121458530426,
+      "tps": 12.330433398926298
+    },
+    {
+      "name": "rewrite",
+      "cap": 64,
+      "prompt": 49,
+      "generated": 64,
+      "answer": "### Rewritten Version\n\"Thank you for your hard work so far. We noticed the submission was received after our original deadline, which means we'll need to adjust our current schedule to accommodate this. Could you please send us a brief update on the current status by the end of the day? We appreciate your flexibility and",
+      "first_s": 0.7514892499893904,
+      "seconds": 5.513757332228124,
+      "tps": 13.229634582943854
+    }
+  ]
+}

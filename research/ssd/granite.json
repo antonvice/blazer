@@ -1,0 +1,190 @@
+{
+  "records": [
+    {
+      "label": "mmap",
+      "output": "7b5a11a60064214e09a6340488c4e37439efd0b680fd5dd907a7b71a6f7d040e",
+      "routing": "c40ad9e48afb64ebe57cbd04131a2e95c78a6d44c3bd2aaa373b5c3c11d55dcc",
+      "stats": {
+        "request": 1,
+        "selections": 9464,
+        "adjacent": 4003,
+        "prior_request": 0,
+        "retained": 0,
+        "hits": 3855,
+        "misses": 2973,
+        "uploaded": 2822123520
+      }
+    },
+    {
+      "label": "ssd",
+      "output": "7b5a11a60064214e09a6340488c4e37439efd0b680fd5dd907a7b71a6f7d040e",
+      "routing": "c40ad9e48afb64ebe57cbd04131a2e95c78a6d44c3bd2aaa373b5c3c11d55dcc",
+      "stats": {
+        "request": 1,
+        "selections": 9464,
+        "adjacent": 4003,
+        "prior_request": 0,
+        "retained": 0,
+        "hits": 3855,
+        "misses": 2973,
+        "uploaded": 2822123520
+      },
+      "io": {
+        "direct_bytes": 2822123520,
+        "active": 1
+      }
+    },
+    {
+      "label": "one",
+      "output": "7b5a11a60064214e09a6340488c4e37439efd0b680fd5dd907a7b71a6f7d040e",
+      "routing": "c40ad9e48afb64ebe57cbd04131a2e95c78a6d44c3bd2aaa373b5c3c11d55dcc",
+      "stats": {
+        "request": 1,
+        "selections": 9464,
+        "adjacent": 4003,
+        "prior_request": 0,
+        "retained": 0,
+        "hits": 3855,
+        "misses": 2973,
+        "uploaded": 2822123520
+      },
+      "pred": {
+        "guessed_bytes": 664461312,
+        "used_bytes": 171159552,
+        "early_bytes": 664461312,
+        "paused": 0
+      },
+      "io": {
+        "direct_bytes": 2822123520,
+        "active": 1
+      }
+    },
+    {
+      "label": "two",
+      "output": "7b5a11a60064214e09a6340488c4e37439efd0b680fd5dd907a7b71a6f7d040e",
+      "routing": "c40ad9e48afb64ebe57cbd04131a2e95c78a6d44c3bd2aaa373b5c3c11d55dcc",
+      "stats": {
+        "request": 1,
+        "selections": 9464,
+        "adjacent": 4003,
+        "prior_request": 0,
+        "retained": 0,
+        "hits": 3855,
+        "misses": 2973,
+        "uploaded": 2822123520
+      },
+      "pred": {
+        "guessed_bytes": 1328627712,
+        "used_bytes": 310517760,
+        "early_bytes": 1328627712,
+        "paused": 0
+      },
+      "io": {
+        "direct_bytes": 2822123520,
+        "active": 1
+      }
+    },
+    {
+      "label": "auto",
+      "output": "7b5a11a60064214e09a6340488c4e37439efd0b680fd5dd907a7b71a6f7d040e",
+      "routing": "c40ad9e48afb64ebe57cbd04131a2e95c78a6d44c3bd2aaa373b5c3c11d55dcc",
+      "stats": {
+        "request": 1,
+        "selections": 9464,
+        "adjacent": 4003,
+        "prior_request": 0,
+        "retained": 0,
+        "hits": 3855,
+        "misses": 2973,
+        "uploaded": 2822123520
+      },
+      "pred": {
+        "guessed_bytes": 30203904,
+        "used_bytes": 6463488,
+        "early_bytes": 30203904,
+        "paused": 1
+      },
+      "io": {
+        "direct_bytes": 2822123520,
+        "active": 1
+      }
+    },
+    {
+      "label": "large-ssd",
+      "output": "89d1e9167f1e87200cc75b70e76bb113428d8a02591eafb9bab736aa3a261b6a",
+      "routing": "30836fb63bd485ce5b8703adf69268b9c6747760c300e77beb9166ef539b25df",
+      "stats": {
+        "request": 1,
+        "selections": 6336,
+        "adjacent": 2477,
+        "prior_request": 0,
+        "retained": 0,
+        "hits": 3857,
+        "misses": 2295,
+        "uploaded": 2175639552
+      },
+      "pred": {
+        "guessed_bytes": 1340080128,
+        "used_bytes": 333606912,
+        "early_bytes": 1340080128,
+        "paused": 0
+      },
+      "io": {
+        "direct_bytes": 2836150272,
+        "active": 1
+      }
+    },
+    {
+      "label": "large-mmap",
+      "output": "89d1e9167f1e87200cc75b70e76bb113428d8a02591eafb9bab736aa3a261b6a",
+      "routing": "30836fb63bd485ce5b8703adf69268b9c6747760c300e77beb9166ef539b25df",
+      "stats": {
+        "request": 1,
+        "selections": 6336,
+        "adjacent": 2477,
+        "prior_request": 0,
+        "retained": 0,
+        "hits": 3857,
+        "misses": 2295,
+        "uploaded": 2175639552
+      }
+    }
+  ],
+  "sessions": [
+    {
+      "request": 1,
+      "selections": 6456,
+      "adjacent": 2853,
+      "prior_request": 0,
+      "retained": 0,
+      "hits": 2955,
+      "misses": 2292,
+      "uploaded": 2175148032
+    },
+    {
+      "request": 2,
+      "selections": 5528,
+      "adjacent": 2142,
+      "prior_request": 709,
+      "retained": 211,
+      "hits": 3227,
+      "misses": 1756,
+      "uploaded": 1659162624
+    },
+    {
+      "request": 3,
+      "selections": 6080,
+      "adjacent": 2511,
+      "prior_request": 744,
+      "retained": 233,
+      "hits": 3255,
+      "misses": 1800,
+      "uploaded": 1706065920
+    }
+  ],
+  "results": [
+    "049437085a3945180d386c045a50d034bf35f070a38e543ecb959aec493bfa54",
+    "0bd7fcc5355412fa880334fd5c721f7cbbf4ae1ba12cf37e80db7d061e4aaf8d",
+    "049437085a3945180d386c045a50d034bf35f070a38e543ecb959aec493bfa54"
+  ]
+}

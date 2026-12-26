@@ -1,0 +1,10 @@
+[
+  ["Laptop", "My laptop fan gets loud on video calls. What are the first three things I should check before spending money?"],
+  ["Dinner", "I have chickpeas, a lemon, an onion and rice. How do I turn that into dinner for two in half an hour?"],
+  ["Code", "My JavaScript app calls fetch twice when someone double-clicks Buy. How would you prevent duplicate charges if the network times out?"],
+  ["Email", "Write a two-sentence email asking my landlord to fix a leak under the sink. Mention that I can be home after 4 pm on Tuesday."],
+  ["Travel", "I'll have six hours between trains in Kyoto with a backpack. Where would you go?", "I'd store the backpack in a station locker and choose a single neighborhood.", "What if it's pouring rain and I'm traveling with my seven-year-old?"],
+  ["Spanish", "Explícame con un ejemplo sencillo por qué la Luna cambia de forma a lo largo del mes. Es para una niña de ocho años."],
+  ["Garden", "My basil looks wilted.", "How much sun and water does it get?", "It's in a pot on a sunny balcony. The soil feels damp and some leaves are yellow. What should I do today?"],
+  ["Planning", "I have a 45-minute meeting with six engineers to decide whether to ship a risky change on Friday. Give me a practical agenda."]
+]
